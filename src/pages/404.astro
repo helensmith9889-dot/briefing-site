@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="未找到">
-  <h1>404</h1>
-  <div class="empty">
+<Base title="未找到 · X/站早报归档">
+  <div class="masthead masthead--standalone">
+    <h1>404</h1>
+  </div>
+  <div class="empty-state">
     <p>没有这个页面。</p>
-    <p><a href="/">回首页</a> · <a href="/sources">看来源</a></p>
+    <div class="entry-actions">
+      <a class="btn-primary" href="/">回首页</a>
+      <a class="btn-outline" href="/sources">看来源</a>
+    </div>
   </div>
 </Base>

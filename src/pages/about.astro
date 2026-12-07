@@ -1,15 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getBriefsSorted } from '../lib/briefs';
+
+const briefs = await getBriefsSorted();
+const latest = briefs[0];
+const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
 ---
-<Base title="关于">
-  <h1>关于本站</h1>
-  <div class="card">
+<Base title="关于 · X/站早报归档" activeNav="about" latestBadge={latestBadge}>
+  <div class="masthead masthead--standalone">
+    <p class="masthead-eyebrow"><a href="/">← 返回首页</a></p>
+    <h1>关于本站</h1>
+  </div>
+
+  <div class="prose-block">
     <p>这是<strong>固定名单早报</strong>的公开归档，不是全网资讯聚合。</p>
     <p>覆盖来源仅限约定的 X 账号 10 个 + 站点 3 个。YouTube 与名单外账号（如 ShopifyEng、AirbnbEng、ClaudeDevs 等）不进入本站。</p>
-    <p>列表、首页与来源页只保留<strong>清洗后原文摘录</strong>（尽量 2–3 句）、<strong>对应中文译文</strong>与<strong>结构化要点</strong>，必要时附原帖/原文配图，并附来源名、日期与原文链接。</p>
-    <p>每条下面的「查看全文翻译」进入单独页面，展示该条<strong>清洗后的全文原文</strong>与<strong>完整中文逐行对照翻译</strong>。不发布导航、广告或未清洗的论坛边栏。</p>
+    <p>列表、首页与来源页保留<strong>清洗后原文摘录</strong>（2–3 句）、<strong>对应中文译文</strong>与<strong>结构化要点</strong>，必要时附原帖/原文配图，并附来源名、日期与原文链接。</p>
+    <p>每条下的「阅读双语全文」进入单独详情页，以手机端友好的<strong>一行中文、一行英文原文</strong>逐段交错展示清洗全文与配图，不发布导航、广告或未清洗的论坛边栏。</p>
     <p class="notice">请以原文为准。摘录、译文与转载配图仅供浏览索引；文字与图片版权均归原作者所有。</p>
+
+    <h2>移除请求</h2>
+    <p>若你是原作者或权利人，希望移除某条摘录或图片，请通过站点维护者联系渠道说明链接与理由，我们会尽快处理。</p>
   </div>
-  <h2>移除请求</h2>
-  <p class="muted">若你是原作者或权利人，希望移除某条摘录或图片，请通过站点维护者联系渠道说明链接与理由，我们会尽快处理。</p>
 </Base>

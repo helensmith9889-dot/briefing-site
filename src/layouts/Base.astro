@@ -1,34 +1,64 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description?: string }
-const { title, description = '固定名单 X/站早报的公开归档：短摘录、中文译文与结构化摘要。' } = Astro.props;
+
+interface Props {
+  title: string;
+  description?: string;
+  variant?: 'default' | 'reader';
+  activeNav?: 'dates' | 'sources' | 'about';
+  latestBadge?: string;
+}
+
+const {
+  title,
+  description = '固定名单 X/站早报的公开归档：短摘录、中文译文与结构化摘要。',
+  variant = 'default',
+  activeNav,
+  latestBadge,
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <header class="site">
-      <div class="wrap">
-        <a class="brand" href="/">X/站早报归档</a>
-        <nav>
-          <a href="/">按日期</a>
-          <a href="/sources">按来源</a>
-          <a href="/about">关于</a>
-        </nav>
-      </div>
-    </header>
+    {variant === 'reader' ? (
+      <slot name="reader-bar" />
+    ) : (
+      <header class="site">
+        <div class="wrap">
+          <div class="brand-group">
+            <a class="brand" href="/">X/站早报归档</a>
+            {latestBadge && <span class="brand-badge">{latestBadge}</span>}
+          </div>
+          <nav class="site-nav" aria-label="主导航">
+            <a href="/" aria-current={activeNav === 'dates' ? 'page' : undefined}>按日期</a>
+            <a href="/sources" aria-current={activeNav === 'sources' ? 'page' : undefined}>按来源</a>
+            <a href="/about" aria-current={activeNav === 'about' ? 'page' : undefined}>关于</a>
+          </nav>
+        </div>
+      </header>
+    )}
     <main class="wrap">
       <slot />
     </main>
     <footer class="site">
       <div class="wrap">
-        <p class="muted" style="margin:0">概览为摘录 + 译文 + 摘要；全文对照见各条「查看全文翻译」。版权归原作者；请以原文为准。</p>
-        <a class="muted" href="/about">版权与范围</a>
+        <p>概览为摘录 + 译文 + 摘要；全文对照见各条「阅读双语全文」。版权归原作者；请以原文为准。</p>
+        <div class="footer-links">
+          <a href="/sources">全部来源</a>
+          <a href="/about">关于与版权</a>
+        </div>
       </div>
     </footer>
   </body>

@@ -1,48 +1,127 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { getBriefsSorted, groupByTheme } from '../lib/briefs';
+import { getBriefsSorted } from '../lib/briefs';
+import { SOURCES } from '../lib/sources';
 
 const briefs = await getBriefsSorted();
 const latest = briefs[0];
-const mode = Astro.url.searchParams.get('view') === 'sources' ? 'sources' : 'dates';
+const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
+const usedSources = latest
+  ? Array.from(new Set(latest.data.items.map((i) => i.sourceId)))
+  : [];
 ---
-<Base title="X/站早报归档">
-  <h1>X/站早报归档</h1>
-  <p class="muted">固定 13 个来源的公开摘录归档（非全网资讯）。可按日期或来源浏览。</p>
-  <div class="pillrow">
-    <a class={`pill ${mode === 'dates' ? 'active' : ''}`} href="/">按日期</a>
-    <a class={`pill ${mode === 'sources' ? 'active' : ''}`} href="/sources">按来源</a>
-  </div>
-
+<Base title="X/站早报归档" activeNav="dates" latestBadge={latestBadge}>
   {briefs.length === 0 ? (
-    <div class="empty">
+    <div class="empty-state">
       <p>暂无公开期次。导入真实早报后会出现在这里。</p>
       <p class="notice">缺期不造假；无新内容不发空刊。</p>
     </div>
   ) : (
-    <>
-      <section>
-        <h2>最新一期 · <a href={`/d/${latest.data.date}`}>{latest.data.date}</a></h2>
-        <p class="meta">{latest.data.items.length} 条</p>
-        {groupByTheme(latest.data.items).map(({ theme, items }) => (
-          <div>
-            <h3>{theme}</h3>
-            {items.map((item) => <ItemCard item={item} />)}
-          </div>
-        ))}
-      </section>
-      <section>
-        <h2>最近日期</h2>
-        <div class="grid">
-          {briefs.map((b) => (
-            <a class="card" href={`/d/${b.data.date}`} style="text-decoration:none;color:inherit">
-              <strong>{b.data.date}</strong>
-              <div class="meta">{b.data.items.length} 条 · 来源 {Array.from(new Set(b.data.items.map((i) => i.sourceId))).length} 个</div>
-            </a>
+    <div class="editorial-shell">
+      <aside class="archive-rail" aria-label="期次归档导航">
+        <div class="rail-switcher">
+          <a class="active" href="/">按日期</a>
+          <a href="/sources">按来源</a>
+        </div>
+        <p class="rail-heading">近期期次</p>
+        <ul class="archive-list">
+          {briefs.map((b, idx) => (
+            <li>
+              <a class={idx === 0 ? 'active' : undefined} href={`/d/${b.data.date}`}>
+                <span class="date-label">
+                  {idx === 0 && <span class="live-dot" aria-hidden="true"></span>}
+                  <span>{b.data.date}</span>
+                </span>
+                <span>{b.data.items.length} 条</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="rail-note">固定 13 源 · 缺期不造假</p>
+      </aside>
+
+      <section class="editorial-stream" aria-label="最新一期早报">
+        <div class="masthead">
+          <p class="masthead-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{latest.data.date} · {latest.data.items.length} 条公开摘录 · 固定 13 源</span>
+          </p>
+          <h1>每日工程与 AI 双语早报</h1>
+          <p class="masthead-sub">追踪 13 位固定工程与 AI 一线作者的公开讨论，中文优先、原文对照。</p>
+        </div>
+
+        <div class="pillrow" id="source-filters" aria-label="按来源筛选">
+          <a class="pill active" data-filter="" href="/">全部来源</a>
+          {usedSources.map((id) => {
+            const s = SOURCES.find((x) => x.id === id);
+            return (
+              <a class="pill" data-filter={id} href={`/?source=${id}`}>
+                {s?.name ?? id}
+              </a>
+            );
+          })}
+        </div>
+
+        <div id="items-root">
+          {latest.data.items.map((item) => (
+            <div data-source={item.sourceId}>
+              <ItemCard item={item} />
+            </div>
           ))}
         </div>
+        <div class="empty-state" id="empty-filter" hidden>
+          <p>该来源筛选下暂无条目。</p>
+          <p><a href="/">查看全部来源</a></p>
+        </div>
+
+        <section class="mobile-recent-issues" aria-label="近期期次">
+          <h2>往期归档</h2>
+          <div class="recent-pills">
+            {briefs.map((b) => (
+              <a class="pill" href={`/d/${b.data.date}`}>
+                {b.data.date} · {b.data.items.length} 条
+              </a>
+            ))}
+          </div>
+        </section>
       </section>
-    </>
+    </div>
   )}
+
+  <script is:inline>
+    (function () {
+      const applyFilter = (source) => {
+        document.querySelectorAll('#source-filters .pill').forEach((el) => {
+          el.classList.toggle('active', (el.getAttribute('data-filter') || '') === source);
+        });
+        let visible = 0;
+        document.querySelectorAll('#items-root [data-source]').forEach((el) => {
+          const show = !source || el.getAttribute('data-source') === source;
+          el.hidden = !show;
+          if (show) visible += 1;
+        });
+        const empty = document.getElementById('empty-filter');
+        if (empty) empty.hidden = visible > 0;
+      };
+
+      const initial = new URLSearchParams(location.search).get('source') || '';
+      applyFilter(initial);
+
+      document.querySelectorAll('#source-filters .pill').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const source = el.getAttribute('data-filter') || '';
+          const nextUrl = source ? `/?source=${encodeURIComponent(source)}` : '/';
+          history.pushState(null, '', nextUrl);
+          applyFilter(source);
+        });
+      });
+
+      window.addEventListener('popstate', () => {
+        const s = new URLSearchParams(location.search).get('source') || '';
+        applyFilter(s);
+      });
+    })();
+  </script>
 </Base>

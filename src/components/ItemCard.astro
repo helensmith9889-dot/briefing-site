@@ -1,49 +1,62 @@
 ---
 import type { BriefItem } from '../lib/briefs';
 import { itemHref } from '../lib/briefs';
-interface Props { item: BriefItem; showDate?: boolean }
+
+interface Props {
+  item: BriefItem;
+  showDate?: boolean;
+}
+
 const { item, showDate = false } = Astro.props;
 const images = item.images ?? [];
 const detailHref = itemHref(item);
 ---
-<article class="card">
-  <h3>{item.theme}</h3>
-  <p class="meta">
+<article class="feed-entry">
+  <p class="entry-meta">
     <a href={`/sources/${item.sourceId}`}>{item.sourceName}</a>
-    {showDate && (
-      <>
-        · <a href={`/d/${item.date}`}>{item.date}</a>
-      </>
+    <span aria-hidden="true">·</span>
+    {showDate ? (
+      <a href={`/d/${item.date}`}>{item.date}</a>
+    ) : (
+      <span>{item.date}</span>
     )}
   </p>
-  <div class="excerpt">
-    <p><strong>摘录</strong>：{item.excerpt}</p>
-    <p><strong>译文</strong>：{item.excerptZh}</p>
+
+  <h3 class="entry-title">
+    <a class="entry-title-link" href={detailHref}>{item.theme}</a>
+  </h3>
+
+  <div class="excerpt-block">
+    <p class="excerpt-zh">{item.excerptZh}</p>
+    <p class="excerpt-en" lang="en">{item.excerpt}</p>
   </div>
+
   {images.length > 0 && (
     <div class="item-images">
       {images.map((img) => (
-        <figure class="item-figure">
-          <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-            <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
-          </a>
-          <figcaption class="meta">
-            图片版权归原作者 · <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a>
+        <figure class="editorial-figure">
+          <div class="editorial-figure-frame">
+            <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
+              <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+            </a>
+          </div>
+          <figcaption>
+            图片版权归原作者 · <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文 ↗</a>
           </figcaption>
         </figure>
       ))}
     </div>
   )}
+
   {item.summary?.length > 0 && (
-    <>
-      <p class="meta" style="margin-bottom:0.2rem">要点</p>
-      <ul class="clean">
-        {item.summary.map((s) => <li>{s}</li>)}
-      </ul>
-    </>
+    <ul class="takeaways">
+      {item.summary.map((s) => <li>{s}</li>)}
+    </ul>
   )}
-  <p class="card-actions">
-    <a class="btn-full" href={detailHref}>查看全文翻译</a>
-  </p>
-  <p class="meta"><a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a> · <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">来源主页</a></p>
+
+  <div class="entry-actions">
+    <a class="btn-primary" href={detailHref}>阅读双语全文</a>
+    <a class="link-inline" href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文 ↗</a>
+    <a class="link-inline" href={item.sourceUrl} rel="noopener noreferrer" target="_blank">来源主页</a>
+  </div>
 </article>

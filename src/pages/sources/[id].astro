@@ -12,48 +12,110 @@ const { id } = Astro.params;
 const source = SOURCE_BY_ID[id!];
 const items = await getItemsBySource(id!);
 const briefs = await getBriefsSorted();
+const latest = briefs[0];
+const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
 const datesWithItems = briefs
   .map((b) => b.data.date)
   .filter((d) => items.some((i) => i.date === d));
 ---
-<Base title={`${source.name} · 来源`}>
-  <p class="meta"><a href="/sources">← 全部来源</a></p>
-  <h1>{source.name}</h1>
-  <p class="muted">{source.platform} · <a href={source.url} rel="noopener noreferrer" target="_blank">{source.url}</a></p>
-  <p class="meta">跨日条目 {items.length} 条（倒序）</p>
-
-  <div class="pillrow" id="date-filters">
-    <a class="pill active" data-filter="" href={`/sources/${id}`}>全部日期</a>
-    {datesWithItems.map((d) => (
-      <a class="pill" data-filter={d} href={`/sources/${id}?date=${d}`}>{d}</a>
-    ))}
-  </div>
-
-  <div id="items-root">
-    {items.map((item) => (
-      <div data-date={item.date}>
-        <ItemCard item={item} showDate />
+<Base title={`${source.name} · 来源 · X/站早报归档`} activeNav="sources" latestBadge={latestBadge}>
+  <div class="editorial-shell">
+    <aside class="archive-rail" aria-label="固定来源列表">
+      <div class="rail-switcher">
+        <a href="/">按日期</a>
+        <a class="active" href="/sources">按来源</a>
       </div>
-    ))}
-  </div>
-  {items.length === 0 && <div class="empty">该来源暂无公开条目。</div>}
-  <div class="empty" id="empty-filter" hidden>该筛选下没有条目。</div>
+      <p class="rail-heading">全部来源</p>
+      <ul class="archive-list">
+        {SOURCES.map((s) => (
+          <li>
+            <a class={s.id === id ? 'active' : undefined} href={`/sources/${s.id}`}>
+              <span>{s.name}</span>
+              <span>{s.platform}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
 
-  <script is:inline>
+    <section class="editorial-stream" aria-label={`${source.name} 条目流`}>
+      <div class="masthead">
+        <p class="masthead-eyebrow">
+          <a href="/sources">← 全部来源</a>
+          <span aria-hidden="true">·</span>
+          <span>{source.platform}</span>
+          <span aria-hidden="true">·</span>
+          <span>跨日条目 {items.length} 条</span>
+        </p>
+        <h1>{source.name}</h1>
+        <p class="masthead-sub">
+          <a href={source.url} rel="noopener noreferrer" target="_blank">{source.url} ↗</a>
+        </p>
+      </div>
+
+      <div class="pillrow" id="date-filters" aria-label="按日期筛选">
+        <a class="pill active" data-filter="" href={`/sources/${id}`}>全部日期</a>
+        {datesWithItems.map((d) => (
+          <a class="pill" data-filter={d} href={`/sources/${id}?date=${d}`}>{d}</a>
+        ))}
+      </div>
+
+      <div id="items-root">
+        {items.map((item) => (
+          <div data-date={item.date}>
+            <ItemCard item={item} showDate />
+          </div>
+        ))}
+      </div>
+
+      {items.length === 0 && (
+        <div class="empty-state">
+          <p>该来源暂无公开条目。</p>
+          <p><a href="/sources">返回来源索引</a></p>
+        </div>
+      )}
+
+      <div class="empty-state" id="empty-filter" hidden>
+        <p>该日期筛选下没有条目。</p>
+        <p><a href={`/sources/${id}`}>显示全部日期</a></p>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ sourceId: id }}>
     (function () {
-      const params = new URLSearchParams(location.search);
-      const date = params.get('date') || '';
+      const applyFilter = (date) => {
+        document.querySelectorAll('#date-filters .pill').forEach((el) => {
+          el.classList.toggle('active', (el.getAttribute('data-filter') || '') === date);
+        });
+        let visible = 0;
+        document.querySelectorAll('#items-root [data-date]').forEach((el) => {
+          const show = !date || el.getAttribute('data-date') === date;
+          el.hidden = !show;
+          if (show) visible += 1;
+        });
+        const empty = document.getElementById('empty-filter');
+        if (empty) empty.hidden = visible > 0;
+      };
+
+      const initial = new URLSearchParams(location.search).get('date') || '';
+      applyFilter(initial);
+
       document.querySelectorAll('#date-filters .pill').forEach((el) => {
-        el.classList.toggle('active', (el.getAttribute('data-filter') || '') === date);
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const date = el.getAttribute('data-filter') || '';
+          const base = `/sources/${sourceId}`;
+          const nextUrl = date ? `${base}?date=${encodeURIComponent(date)}` : base;
+          history.pushState(null, '', nextUrl);
+          applyFilter(date);
+        });
       });
-      let visible = 0;
-      document.querySelectorAll('#items-root [data-date]').forEach((el) => {
-        const show = !date || el.getAttribute('data-date') === date;
-        el.hidden = !show;
-        if (show) visible += 1;
+
+      window.addEventListener('popstate', () => {
+        const d = new URLSearchParams(location.search).get('date') || '';
+        applyFilter(d);
       });
-      const empty = document.getElementById('empty-filter');
-      if (empty) empty.hidden = visible > 0;
     })();
   </script>
 </Base>

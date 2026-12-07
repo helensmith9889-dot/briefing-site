@@ -4,31 +4,56 @@ import { SOURCES } from '../../lib/sources';
 import { getBriefsSorted } from '../../lib/briefs';
 
 const briefs = await getBriefsSorted();
+const latest = briefs[0];
+const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
 const counts = Object.fromEntries(SOURCES.map((s) => [s.id, 0]));
 for (const b of briefs) {
   for (const it of b.data.items) {
     if (counts[it.sourceId] != null) counts[it.sourceId] += 1;
   }
 }
-const dateFilter = Astro.url.searchParams.get('date');
 ---
-<Base title="来源索引">
-  <h1>来源索引</h1>
-  <p class="muted">固定名单 13 个来源。点击进入该来源跨日条目。</p>
-  <div class="pillrow">
-    <a class="pill" href="/">按日期</a>
-    <a class="pill active" href="/sources">按来源</a>
-  </div>
-  {dateFilter && (
-    <p class="meta">也可在日期页筛选来源，例如 <a href={`/d/${dateFilter}`}>/d/{dateFilter}</a></p>
-  )}
-  <div class="grid">
-    {SOURCES.map((s) => (
-      <a class="card" href={`/sources/${s.id}`} style="text-decoration:none;color:inherit">
-        <strong>{s.name}</strong>
-        <div class="meta">{s.platform} · <span>{s.id}</span> · 公开条目 {counts[s.id]}</div>
-        <div class="meta">{s.url}</div>
-      </a>
-    ))}
+<Base title="来源索引 · X/站早报归档" activeNav="sources" latestBadge={latestBadge}>
+  <div class="editorial-shell">
+    <aside class="archive-rail" aria-label="视图切换与近期期次">
+      <div class="rail-switcher">
+        <a href="/">按日期</a>
+        <a class="active" href="/sources">按来源</a>
+      </div>
+      <p class="rail-heading">近期期次</p>
+      <ul class="archive-list">
+        {briefs.slice(0, 8).map((b) => (
+          <li>
+            <a href={`/d/${b.data.date}`}>
+              <span>{b.data.date}</span>
+              <span>{b.data.items.length} 条</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="rail-note">固定 13 源 · 缺期不造假</p>
+    </aside>
+
+    <section class="editorial-stream" aria-label="来源目录">
+      <div class="masthead">
+        <p class="masthead-eyebrow">
+          <span>固定名单 · 共 {SOURCES.length} 个来源</span>
+        </p>
+        <h1>来源索引</h1>
+        <p class="masthead-sub">点击任一作者或站点，按时间倒序浏览跨日公开条目。</p>
+      </div>
+
+      <div class="sources-grid">
+        {SOURCES.map((s) => (
+          <a class="source-row" href={`/sources/${s.id}`}>
+            <span class="source-row-top">
+              <span class="source-name">{s.name}</span>
+              <span class="source-count">{counts[s.id]} 条</span>
+            </span>
+            <span class="source-sub">{s.platform} · {s.id} · {s.url}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   </div>
 </Base>
