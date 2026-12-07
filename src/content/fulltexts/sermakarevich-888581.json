@@ -1,0 +1,1210 @@
+{
+  "slug": "sermakarevich-888581",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2125651890838888581",
+  "pairs": [
+    {
+      "original": "How LLMs are trained",
+      "zh": "大语言模型是如何训练的"
+    },
+    {
+      "original": "Quick grasp",
+      "zh": "快速把握"
+    },
+    {
+      "original": "What. A large language model is trained in a chain of stages. Each stage uses a different kind of data and gives the model a different quality that you later see as a user. Pretraining reads a filtered copy of the web and produces fluency and knowledge. Supervised fine-tuning reads example conversations and produces an assistant that answers instead of continuing. Preference tuning reads pairs of answers judged better or worse and produces tone, helpfulness and refusals. Reinforcement learning on problems with checkable answers produces step-by-step reasoning. Distillation and quantisation shrink the result; your own fine-tune adjusts it.",
+      "zh": "是什么。大语言模型是分一连串阶段训练出来的。每个阶段使用不同种类的数据，也赋予模型一种你作为用户后来会感受到的不同品质。预训练读的是经过筛选的网络文本，产出流畅度与知识。监督微调读的是示例对话，产出会作答而不是续写的助手。偏好调优读的是被评判为更好或更差的成对回答，产出语气、有用性和拒绝。在答案可核验的问题上做强化学习，产出逐步推理。蒸馏和量化把结果缩小；你自己的微调再去调整它。"
+    },
+    {
+      "original": "Why it matters to you. When a model fails, the fix depends on which stage produced the failure. Wrong facts come from pretraining data and cannot be fixed by fine-tuning on a few hundred examples. Wrong format or wrong tone comes from the later stages and is cheap to change. Agreeing with whatever you say comes from preference data and is hard to remove without removing helpfulness. Knowing the stage tells you whether to prompt, retrieve, fine-tune, or pick a different model.",
+      "zh": "为什么对你重要。模型出错时，怎么修取决于失败出在哪一阶段。错误的事实来自预训练数据，用几百条样本微调修不好。错误的格式或语气来自后面的阶段，改起来便宜。无论你说什么都附和，来自偏好数据，要去掉它而不伤及有用性很难。知道是哪一阶段，才能判断该提示、检索、微调，还是换一个模型。"
+    },
+    {
+      "original": "How, in five steps.",
+      "zh": "怎么做，分五步。"
+    },
+    {
+      "original": "Pretraining: the model reads trillions of words and learns to guess the next one. This builds language, facts, code and most of the reasoning that later stages will shape.",
+      "zh": "预训练：模型读上万亿词，学会猜下一个词。这建立起语言、事实、代码，以及后续阶段将去塑造的大部分推理能力。"
+    },
+    {
+      "original": "Mid-training: in the last few percent of pretraining, trainers swap in a richer mix of math, code, instructions and long documents. Most of the measured jump in math and long-context skill happens here.",
+      "zh": "中期训练：在预训练的最后几个百分点里，训练者换成更丰富的数学、代码、指令和长文档混合。测到的数学与长上下文能力跃升，大多发生在这里。"
+    },
+    {
+      "original": "Supervised fine-tuning: the model reads about a million example conversations and learns the shape of an answer. It stops continuing text and starts replying.",
+      "zh": "监督微调：模型读大约一百万条示例对话，学会回答的形状。它不再续写文本，开始作答。"
+    },
+    {
+      "original": "Preference tuning: the model reads hundreds of thousands of answer pairs and learns which one people or a judge model preferred. It becomes polite, structured and cautious, and also longer-winded and more agreeable.",
+      "zh": "偏好调优：模型读几十万对回答，学会人和评判模型更喜欢哪一个。它变得礼貌、有条理、谨慎，同时也更啰嗦、更好说话。"
+    },
+    {
+      "original": "Reinforcement learning with checkable rewards: the model solves tens of thousands of math, code and instruction problems, is told which answers were right, and learns to think before answering. The same mechanism trains tool use in environments where a test can grade the result.",
+      "zh": "带可核验奖励的强化学习：模型解答数万道数学、代码和指令题，被告知哪些答对了，并学会先想再答。同一机制也在测试能给结果打分的环境里训练工具使用。"
+    },
+    {
+      "original": "When this applies. Every chat model you use was built roughly this way. Open reports from Meta, Alibaba, DeepSeek, Ai2 and Hugging Face document the stages with numbers. Closed vendors publish less, and the article marks their numbers as claims.",
+      "zh": "这套说法何时适用。你用过的每个聊天模型，大致都是这样建出来的。Meta、阿里巴巴、DeepSeek、Ai2 和 Hugging Face 的公开报告用数字记录了这些阶段。闭源厂商披露得更少，文中把它们的数字标为声称。"
+    },
+    {
+      "original": "Important: Later stages eat far less data than earlier ones and change far less of the model. Pretraining reads trillions of tokens. Supervised fine-tuning reads under a million conversations and changes 5 to 8 percent of the words a model would otherwise pick. That is why a fine-tune can change manners quickly and knowledge almost not at all.",
+      "zh": "重要：后面的阶段吃掉的数据远少于前面的阶段，改动的模型部分也少得多。预训练读上万亿 token。监督微调读不到一百万段对话，只改变模型原本会选的词里的 5% 到 8%。所以微调能很快改掉说话方式，对知识几乎动不了。"
+    },
+    {
+      "original": "The levels",
+      "zh": "各层级"
+    },
+    {
+      "original": "Level 0. The example: one small model through every stage, with numbers you can re-check",
+      "zh": "第 0 层。实例：一个小模型走完每一个阶段，数字你可以复核"
+    },
+    {
+      "original": "Level 1. Pretraining: where fluency and facts come from, what the web mix looks like, and why the web is running thin",
+      "zh": "第 1 层。预训练：流畅度和事实从哪来，网络混合长什么样，以及网络为何正在变薄"
+    },
+    {
+      "original": "Level 2. Mid-training and long context: the small slice that sets math, code, and the knowledge cutoff",
+      "zh": "第 2 层。中期训练与长上下文：决定数学、代码和知识截止日期的那一小片"
+    },
+    {
+      "original": "Level 3. Supervised fine-tuning: the model learns to answer, and why that is mostly style",
+      "zh": "第 3 层。监督微调：模型学会作答，以及为什么那主要是风格"
+    },
+    {
+      "original": "Level 4. Preference tuning: tone, helpfulness and refusals, with sycophancy and length as side effects",
+      "zh": "第 4 层。偏好调优：语气、有用性和拒绝，以及谄媚和长度作为副作用"
+    },
+    {
+      "original": "Level 5. Reinforcement learning with checkable answers: reasoning, tool use, and the shortage of things that can be checked",
+      "zh": "第 5 层。带可核验答案的强化学习：推理、工具使用，以及可核验之物的短缺"
+    },
+    {
+      "original": "Level 6. Distillation, quantisation and your own fine-tune: what a small model inherits, what fine-tuning changes, and what it forgets",
+      "zh": "第 6 层。蒸馏、量化和你自己的微调：小模型继承什么，微调改什么，又忘掉什么"
+    },
+    {
+      "original": "Decision guide",
+      "zh": "决策指南"
+    },
+    {
+      "original": "Takeaways",
+      "zh": "要点"
+    },
+    {
+      "original": "References",
+      "zh": "参考文献"
+    },
+    {
+      "original": "Level 0. The example",
+      "zh": "第 0 层。实例"
+    },
+    {
+      "original": "This level answers: what does the whole chain look like when one person runs it on one machine?",
+      "zh": "这一层要回答：当一个人在一台机器上跑完整条链，它长什么样？"
+    },
+    {
+      "original": "The example is a model with 108.6 million parameters, built with the same layer design as the Qwen3.5 family and trained from random weights on one RTX 4090 graphics card. A parameter is one adjustable number inside the model. Modern chat models have tens or hundreds of billions of them. The example is small enough that every stage ran in hours, which is the point: the stages are the same, the scale is not.",
+      "zh": "这个实例是一个 1.086 亿参数的模型，层设计与 Qwen3.5 家族相同，从随机权重起，在一张 RTX 4090 显卡上训练。参数是模型内部一个可调节的数字。现代聊天模型有几百亿或上千亿个。这个实例足够小，每个阶段都能在几小时内跑完，而这正是要点：阶段相同，规模不同。"
+    },
+    {
+      "original": "The chain, with the data each stage used:",
+      "zh": "这条链，以及每个阶段用的数据："
+    },
+    {
+      "original": "Tokenizer: trained on 200,000 web documents in under a minute. It cuts text into 32,000 kinds of pieces called tokens. A token is a word fragment, roughly three quarters of an English word.",
+      "zh": "分词器：在不到一分钟内用 20 万份网络文档训练。它把文本切成 32,000 种称为 token 的片段。一个 token 是词的碎片，大约相当于四分之三个英文词。"
+    },
+    {
+      "original": "Pretraining: 1.5 billion tokens of FineWeb-Edu, a filtered copy of educational web pages. Four hours.",
+      "zh": "预训练：FineWeb-Edu 的 15 亿 token，这是一份经过筛选的教育类网页副本。四小时。"
+    },
+    {
+      "original": "Supervised fine-tuning: 50,000 example conversations from SmolTalk, a public set of mostly model-written chats. Sixty-nine minutes.",
+      "zh": "监督微调：来自 SmolTalk 的 50,000 条示例对话，这是一套公开的、大多由模型写成的聊天。六十九分钟。"
+    },
+    {
+      "original": "Preference tuning: 10,000 answer pairs from UltraFeedback, a public set judged by GPT-4. Seven minutes.",
+      "zh": "偏好调优：来自 UltraFeedback 的 10,000 对回答，这是一套由 GPT-4 评判的公开集合。七分钟。"
+    },
+    {
+      "original": "Reinforcement learning: 7,473 grade-school math problems from GSM8K, graded by checking the final number. Ten minutes on the small model, 46 minutes on a real 0.8B model.",
+      "zh": "强化学习：来自 GSM8K 的 7,473 道小学数学题，用核对最终数字来打分。小模型上十分钟，真实的 0.8B 模型上四十六分钟。"
+    },
+    {
+      "original": "Export: conversion to a compressed file for local use.",
+      "zh": "导出：转换成供本地使用的压缩文件。"
+    },
+    {
+      "original": "Then the same stages were measured on real models: Qwen3.5-4B and Qwen3.8-27B fine-tuned on 7,829 cybersecurity exam questions, with a grid of recipes to see what the fine-tune broke.",
+      "zh": "随后用真实模型测量了同样的阶段：Qwen3.5-4B 和 Qwen3.8-27B 在 7,829 道网络安全考题上微调，并用一组配方网格看微调弄坏了什么。"
+    },
+    {
+      "original": "What the small model could do after each stage is the clearest demonstration of the article's thesis. After pretraining, given \"The capital of France is\", it wrote \"Paris. The capital, Paris is the capital of France. The capital city of France is Paris.\" It knew the fact and could not stop repeating it. Asked \"Who are you?\", it replied \"How many times have you been called up by your teacher?\" followed by a hundred dots. It continued text. It did not answer. After supervised fine-tuning on 50,000 chats, the same question got \"I'm a passionate and passionate person with a passion for helping people improve their lives and communities.\" It now answered in the shape of an assistant, and the content was still thin. Asked the population of Tokyo, it said \"approximately 50,000 people\". The facts did not improve, because the stage did not add facts. It added the habit of answering.",
+      "zh": "小模型在每个阶段之后能做什么，是本文论点最清楚的演示。预训练之后，给定 “The capital of France is”，它写出 “Paris. The capital, Paris is the capital of France. The capital city of France is Paris.” 它知道这个事实，却停不下来重复。问 “Who are you?”，它回答 “How many times have you been called up by your teacher?”，后面跟着一百个点。它在续写文本。它没有作答。在 50,000 段聊天上做完监督微调后，同一个问题得到 “I'm a passionate and passionate person with a passion for helping people improve their lives and communities.” 它现在以助手的形状作答，内容仍然稀薄。问东京人口，它说 “approximately 50,000 people”。事实没有变好，因为这一阶段并不添加事实。它添加的是作答的习惯。"
+    },
+    {
+      "original": "Figure 1. Perplexity is the number of equally likely next tokens the model is still choosing between. Random weights give about 37,000, close to the whole vocabulary. Four hours later the model hesitates between about 23. Most of the drop happens in the first thousand steps, which is typical: grammar and common words are learned first, rare facts last.",
+      "zh": "图 1。困惑度是模型仍在其间选择的、同等可能的下一个 token 的个数。随机权重大约给出 37,000，接近整个词表。四小时后，模型大约在 23 个之间犹豫。下降大多发生在前一千步，这很典型：语法和常用词先学会，稀有事实最后。"
+    },
+    {
+      "original": "Two honest limits of the example. The small model is heavily undertrained: it saw about 14 tokens per parameter, where a common rule of thumb is 20 and current small production models see thousands. On the standard multiple-choice benchmarks it scores at chance, about 25 percent, after every stage. So the example shows what each stage changes, not how good a model can get. Second, the preference and reinforcement stages barely moved the small model. The preference stage reached a reward accuracy of 0.566, meaning it picked the preferred answer slightly more often than a coin flip, and its sample outputs before and after were identical. The reinforcement stage on the small model produced no signal at all. That too is a lesson: these stages shape ability that pretraining already built, and a model with no arithmetic ability has nothing to shape.",
+      "zh": "这个实例有两个老实的限度。小模型严重训练不足：它大约只看到每个参数 14 个 token，而常见经验法则是 20，当前小型生产模型看到的是几千。在标准多项选择基准上，每个阶段之后它都只达到随机水平，大约 25%。所以这个实例展示的是每个阶段改了什么，而不是模型能好到什么程度。第二，偏好和强化阶段几乎没推动这个小模型。偏好阶段达到 0.566 的奖励准确率，意思是它只比抛硬币略多地选中更受偏好的回答，样本输出在前后完全相同。小模型上的强化阶段完全没有信号。这也是一课：这些阶段塑造的是预训练已经建好的能力，一个没有算术能力的模型没有什么可塑造。"
+    },
+    {
+      "original": "What it means for us: The example reproduces the industry pattern at toy scale. Pretraining is where the cost and the knowledge are. Everything after it is cheap, fast, and mostly about behaviour. When you read a vendor's claim that a new model is \"smarter\", ask which stage changed.",
+      "zh": "对我们意味着什么：这个实例在玩具尺度上复现了产业模式。成本和知识都在预训练。之后的一切便宜、快，而且主要关于行为。当你读到厂商声称新模型更“聪明”时，问一问改的是哪一阶段。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "The stages are the same at 110 million and 400 billion parameters. Only the hours differ.",
+      "zh": "阶段在 1.1 亿和 4000 亿参数上是一样的。不同的只有小时数。"
+    },
+    {
+      "original": "After pretraining the model continues text and knows what it saw often. After supervised fine-tuning it answers. Facts did not change between the two.",
+      "zh": "预训练之后，模型续写文本，并知道它经常见到的东西。监督微调之后，它作答。两者之间事实没有变。"
+    },
+    {
+      "original": "Preference and reinforcement stages need an ability to sharpen. On a model with none, they do nothing measurable.",
+      "zh": "偏好和强化阶段需要有一种能力可打磨。在一个什么都没有的模型上，它们测不到任何效果。"
+    },
+    {
+      "original": "Level 1. Pretraining",
+      "zh": "第 1 层。预训练"
+    },
+    {
+      "original": "This level answers: what does pretraining give the model as you experience it, what data does it read, and where is that data thin?",
+      "zh": "这一层要回答：就你的体验而言，预训练给了模型什么，它读了什么数据，以及那些数据在哪里变薄？"
+    },
+    {
+      "original": "Pretraining is the stage where the model reads a very large corpus and, at every position, learns to predict the next token. Nothing is labelled. The text is its own answer key. This stage takes 90 to 95 percent of the total training compute in open reports such as OLMo 2, and the training cost grows with the product of model size and tokens read. The example makes the arithmetic concrete.",
+      "zh": "预训练是模型阅读超大语料、并在每一个位置学习预测下一个 token 的阶段。没有标注。文本本身就是答案键。在 OLMo 2 等公开报告中，这一阶段占用总训练算力的 90% 到 95%，训练成本随模型规模与所读 token 数的乘积增长。这个实例把算术说具体了。"
+    },
+    {
+      "original": "A 27B-parameter model on 36 trillion tokens needs about 5.8 times 10 to the 24th floating-point operations. On one RTX 4090 at 40 percent utilisation that is about 2,800 years.",
+      "zh": "一个 270 亿参数的模型在 36 万亿 token 上，大约需要 5.8×10²⁴ 次浮点运算。在一张 RTX 4090 上按 40% 利用率算，大约是 2,800 年。"
+    },
+    {
+      "original": "The example's 110M model on 1.5 billion tokens needed about 10 to the 18th operations, which took 3.97 hours.",
+      "zh": "实例中的 1.1 亿参数模型在 15 亿 token 上大约需要 10¹⁸ 次运算，花了 3.97 小时。"
+    },
+    {
+      "original": "This is why nobody outside a few companies pretrains large models, and why everyone fine-tunes.",
+      "zh": "这就是为什么除了少数几家公司，没有人预训练大模型，也是为什么人人都在微调。"
+    },
+    {
+      "original": "What you get from pretraining",
+      "zh": "预训练带给你什么"
+    },
+    {
+      "original": "Four things a user feels come from this stage.",
+      "zh": "用户能感觉到的四件事来自这一阶段。"
+    },
+    {
+      "original": "Fluency in every language and register that was common in the data. Qwen3 describes its first pretraining stage, over 30 trillion tokens, as building general language ability and world knowledge across 119 languages.",
+      "zh": "数据中常见的每一种语言和语域上的流畅度。Qwen3 把它超过 30 万亿 token 的第一预训练阶段，描述为在 119 种语言上建立一般语言能力和世界知识。"
+    },
+    {
+      "original": "Facts, in proportion to how often they appeared. Kandpal and colleagues found that a model's accuracy on a question tracks the number of pretraining documents relevant to it; for the 176B BLOOM model accuracy jumps from 25 percent to above 55 percent as relevant documents increase. Allen-Zhu and Li measured that a model stores about 2 bits of knowledge per parameter when each fact is seen 1,000 times, and about 1 bit when seen 100 times. A fact mentioned once on the web is, for practical purposes, not learned.",
+      "zh": "事实，按它们出现的频次成比例。Kandpal 及同事发现，模型在一个问题上的准确率跟踪与之相关的预训练文档数量；对 1760 亿参数的 BLOOM 模型，随着相关文档增加，准确率从 25% 跳到 55% 以上。Allen-Zhu 和 Li 测到，每个事实见 1,000 次时，模型大约每个参数存 2 bit 知识；见 100 次时大约 1 bit。网上只提过一次的事实，就实际用途而言，没有被学会。"
+    },
+    {
+      "original": "A knowledge cutoff. Llama 3.1's data ends in December 2023. Cheng and colleagues showed that the effective cutoff is often earlier than the stated one, because new crawls are full of old pages and near-duplicates slip past deduplication. The model's sense of \"now\" lags the date on the box.",
+      "zh": "知识截止日期。Llama 3.1 的数据止于 2023 年 12 月。Cheng 及同事表明，有效截止日期往往早于所宣称的日期，因为新抓取里充满旧页面，近重复也会溜过去重。模型对“现在”的感觉落后于盒子上的日期。"
+    },
+    {
+      "original": "Most of the raw material for reasoning and code. These are usually credited to later stages. The evidence in Level 2 and Level 5 says they are largely set here.",
+      "zh": "推理和代码的大部分原材料。这些通常被记到后面的阶段上。第 2 层和第 5 层的证据说，它们大体是在这里定下来的。"
+    },
+    {
+      "original": "What pretraining does not give is an assistant. The example's base model answered \"Who are you?\" with a question about teachers and a row of dots. That is normal for every base model.",
+      "zh": "预训练给不了的是助手。实例中的基座模型回答 “Who are you?” 时，给出一个关于老师的问题和一排点。这对每一个基座模型都正常。"
+    },
+    {
+      "original": "What it reads",
+      "zh": "它读什么"
+    },
+    {
+      "original": "The public reports agree on one shape: a web-dominated bulk plus small, chosen shares of code, math, academic papers and, increasingly, model-written text.",
+      "zh": "公开报告在一种形状上一致：以网络为主的大宗，外加少量精选的代码、数学、学术论文，以及越来越多的模型写成的文本。"
+    },
+    {
+      "original": "Llama 3: about 15 trillion tokens, against 1.8 trillion for Llama 2. The mix was 50 percent general knowledge, 25 percent math and reasoning, 17 percent code, 8 percent multilingual.",
+      "zh": "Llama 3：大约 15 万亿 token，而 Llama 2 是 1.8 万亿。混合是 50% 一般知识、25% 数学与推理、17% 代码、8% 多语言。"
+    },
+    {
+      "original": "Qwen3: 36 trillion tokens across 119 languages, in three stages.",
+      "zh": "Qwen3：36 万亿 token，覆盖 119 种语言，分三个阶段。"
+    },
+    {
+      "original": "DeepSeek-V3: 14.8 trillion tokens.",
+      "zh": "DeepSeek-V3：14.8 万亿 token。"
+    },
+    {
+      "original": "OLMo 2 7B: about 4 trillion tokens, over 95 percent of it filtered web.",
+      "zh": "OLMo 2 7B：大约 4 万亿 token，其中超过 95% 是经过筛选的网络文本。"
+    },
+    {
+      "original": "Phi-4, a 14B model: about 10 trillion tokens, of which 40 percent were synthetic, meaning written by another model.",
+      "zh": "Phi-4，一个 140 亿参数模型：大约 10 万亿 token，其中 40% 是合成的，意思是由另一个模型写成。"
+    },
+    {
+      "original": "Almost all of the web share comes from Common Crawl, a non-profit archive of web pages that anyone can download. The trainer's craft is in what it throws away. FineWeb started from 96 Common Crawl snapshots, had about 36 trillion tokens after basic filtering, and kept 15 trillion after removing duplicates and low-quality pages. The DCLM project started from a raw pool of 240 trillion tokens and kept 3.8 trillion, about 1.6 percent, by scoring every document with a small classifier trained to recognise text that looks like a helpful explanation and keeping the top tenth. FineWeb-Edu went further and kept 1.3 trillion tokens that a model-trained classifier rated as educational.",
+      "zh": "网络份额几乎全部来自 Common Crawl，一个任何人都能下载的非营利网页档案。训练者的手艺在于扔掉什么。FineWeb 从 96 份 Common Crawl 快照起步，基础过滤后大约 36 万亿 token，去掉重复和低质量页面后留下 15 万亿。DCLM 项目从 240 万亿 token 的原始池起步，留下 3.8 万亿，大约 1.6%，办法是用一个小分类器给每篇文档打分，分类器被训练来识别看起来像有用解释的文本，并只保留前十分之一。FineWeb-Edu 走得更远，留下 1.3 万亿被模型训练的分类器评为教育性的 token。"
+    },
+    {
+      "original": "Figure 2. Two public pipelines from raw crawl to training set. DCLM keeps 1.6 percent of its pool. The filters pay: FineWeb-Edu lifted MMLU from 33 to 37 and ARC from 46 to 57 for 1.7B models trained on 350 billion tokens, and DCLM's classifier scored 30.2 against 27.5 for an unfiltered reproduction at the same scale. MMLU and ARC are multiple-choice knowledge tests. One caution: a filter that keeps textbook-like text raises scores on textbook-like tests partly because the two share a taste.",
+      "zh": "图 2。从原始抓取到训练集的两条公开流水线。DCLM 只保留其池子的 1.6%。过滤是划算的：对在 3500 亿 token 上训练的 17 亿参数模型，FineWeb-Edu 把 MMLU 从 33 提到 37，把 ARC 从 46 提到 57；DCLM 的分类器在同一尺度上得到 30.2，对照未过滤复现的 27.5。MMLU 和 ARC 是多项选择知识测试。一个提醒：保留教科书式文本的过滤器，会提高教科书式测试的分数，部分是因为两者口味相同。"
+    },
+    {
+      "original": "Where the data is thin",
+      "zh": "数据稀薄之处"
+    },
+    {
+      "original": "The gaps are the part of this stage you cannot see from the outside and that no later stage repairs.",
+      "zh": "缺口是这一阶段你从外面看不见、后面的阶段也修不好的那部分。"
+    },
+    {
+      "original": "The web is finite. Epoch AI estimates the stock of public human-written text at about 300 trillion tokens, with a 90 percent range of 100 trillion to 1,000 trillion, and forecasts that training runs will use all of it between 2026 and 2032. Qwen3's 36 trillion is already about a tenth of the central estimate. The response has been synthetic text and reading the same text several times.",
+      "zh": "网络是有限的。Epoch AI 估计公开的人类写成的文本存量大约为 300 万亿 token，90% 区间是 100 万亿到 1,000 万亿，并预测训练运行会在 2026 到 2032 年之间用完它。Qwen3 的 36 万亿已经大约是中心估计的十分之一。应对是合成文本，以及把同一文本读上好几遍。"
+    },
+    {
+      "original": "English dominates. In the Common Crawl snapshot from October 2026, English is 42.56 percent of pages, Russian 6.30, German 5.77, Chinese 4.37. Sanskrit is 0.0039 percent and Hawaiian 0.0011 percent. Llama 3 set multilingual data at 8 percent of its tokens. A model's quality in a language is bounded by how much of that language it read.",
+      "zh": "英语占主导。在 2026 年 10 月的 Common Crawl 快照中，英语占页面的 42.56%，俄语 6.30，德语 5.77，中文 4.37。梵语是 0.0039%，夏威夷语 0.0011%。Llama 3 把多语言数据定为 token 的 8%。模型在一种语言上的质量，受它读了多少那种语言的上限约束。"
+    },
+    {
+      "original": "Other languages cost more. Petrov and colleagues showed that the same text needs up to 15 times more tokens in some languages than in English, because tokenizers are fit to English-heavy data. For those users the context window is effectively smaller and the bill is higher, and that is fixed before training starts.",
+      "zh": "其他语言更贵。Petrov 及同事表明，同一段文本在某些语言里需要的 token 最多可达英语的 15 倍，因为分词器是按英语为主的数据拟合的。对这些用户，上下文窗口实际上更小，账单更高，而这在训练开始之前就已经定死。"
+    },
+    {
+      "original": "Rare facts are thin. Kandpal's extrapolation says learning the rarest facts in a common quiz set from pretraining alone would need about 10 to the 18th parameters. The authors' own fix is retrieval, meaning giving the model the document at question time.",
+      "zh": "稀有事实很薄。Kandpal 的外推说，仅靠预训练学会一套常见测验里最稀有的事实，大约需要 10¹⁸ 个参数。作者自己的修法是检索，意思是在提问时把文档交给模型。"
+    },
+    {
+      "original": "Junk crowds out knowledge. Allen-Zhu and Li found that mixing one useful token with seven junk tokens cut the model's capacity for useful knowledge 20 times at 100 exposures. Tagging the useful text with its source domain cut the loss to about 2 times. This is the measured reason trainers filter so hard.",
+      "zh": "垃圾挤占知识。Allen-Zhu 和 Li 发现，把一个有用 token 和七个垃圾 token 混在一起，在 100 次曝光下把模型对有用知识的容量砍了 20 倍。给有用文本打上来源域标签，把损失降到大约 2 倍。这就是训练者过滤得那么狠的实测原因。"
+    },
+    {
+      "original": "Licensing is contested. Common Pile v0.1 gathered 8 terabytes of openly licensed text from 30 sources, and 7B models trained on 1 to 2 trillion tokens of it match Llama 1 and Llama 2 7B, models from 2023. The New York Times sued OpenAI and Microsoft over the use of its articles in December 2023, and secondary reports describe the case as still pending in 2026. The openly licensed stock is one to two orders of magnitude below what frontier runs read.",
+      "zh": "许可有争议。Common Pile v0.1 从 30 个来源收集了 8 TB 开放许可文本，在其上用 1 到 2 万亿 token 训练的 70 亿参数模型，能匹配 Llama 1 和 Llama 2 7B 这些 2023 年的模型。《纽约时报》于 2023 年 12 月就使用其文章起诉 OpenAI 和 Microsoft，二手报道称该案到 2026 年仍在审理。开放许可存量比前沿运行所读的少一到两个数量级。"
+    },
+    {
+      "original": "Synthetic text has a measured weakness on facts. Phi-4's ablation trained only on synthetic data lost 14.8 points on TriviaQA, a factual quiz, against its predecessor; adding rewritten web text cut the loss to 7.7. Nemotron-CC, which rewrote 1.9 trillion of its 6.3 trillion tokens with a model, states that it did not verify the factual accuracy of the rewrites. The feared \"model collapse\", where models trained on model output degrade generation by generation, was shown by Shumailov and colleagues when real data is replaced, and shown not to happen by Gerstgrasser and colleagues when real data is kept and synthetic data accumulates on top. Production mixes keep the real data.",
+      "zh": "合成文本在事实上有测到的弱点。Phi-4 的消融只在合成数据上训练，在 TriviaQA 这项事实测验上比前代掉了 14.8 分；加入改写过的网络文本后，损失降到 7.7。Nemotron-CC 用模型改写了其 6.3 万亿 token 中的 1.9 万亿，并声明它没有核验改写的事实准确性。令人担心的“模型崩溃”——在模型输出上训练的模型一代代退化——在真实数据被替换时由 Shumailov 及同事展示过，而 Gerstgrasser 及同事表明，当真实数据保留、合成数据叠加上去时，它不会发生。生产混合会保留真实数据。"
+    },
+    {
+      "original": "Test questions leak in. The GSM1k study wrote a fresh copy of a popular math test and found some model families scored up to 13 percent lower on it than on the original in the first version of the paper, up to 8 percent in the latest. Frontier models showed little of this. A score on a public benchmark may partly measure memory.",
+      "zh": "测试题会漏进去。GSM1k 研究写了一份热门数学测试的全新副本，发现某些模型家族在论文第一版中比原测试低最多 13%，最新版中最多低 8%。前沿模型几乎没有这种现象。公开基准上的分数，可能部分在测量记忆。"
+    },
+    {
+      "original": "Why it matters: When your model states a wrong fact, the cause is almost always that the true fact was rare, absent or stale in the pretraining mix. No amount of prompt wording changes what the model read. The fixes that work are retrieval of the right document at question time, or a model whose cutoff and language coverage match your users.",
+      "zh": "为什么重要：当你的模型说出一个错误事实，原因几乎总是：真实事实在预训练混合里稀少、缺失或过时。无论怎样改提示措辞，都改变不了模型读过什么。管用的修法是提问时检索正确文档，或换一个截止日期和语言覆盖与你的用户匹配的模型。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "Pretraining is 90 to 95 percent of the compute and the source of fluency, facts and the cutoff.",
+      "zh": "预训练是算力的 90% 到 95%，也是流畅度、事实和截止日期的来源。"
+    },
+    {
+      "original": "Trainers keep a few percent of the web. The filters raise scores on tests that share the filter's taste.",
+      "zh": "训练者只保留网络的几个百分点。过滤器会提高那些与过滤器口味相同的测试分数。"
+    },
+    {
+      "original": "The thin spots are structural: the stock of human text, the share of non-English, rare facts, licensing, and the factual reliability of synthetic text. They are decided before you ever send a prompt.",
+      "zh": "稀薄之处是结构性的：人类文本存量、非英语份额、稀有事实、许可，以及合成文本的事实可靠性。它们在你发出任何提示之前就已经定了。"
+    },
+    {
+      "original": "Level 2. Mid-training and long context",
+      "zh": "第 2 层。中期训练与长上下文"
+    },
+    {
+      "original": "This level answers: why do models with similar sizes and similar web data differ so much in math, code and long-document skill?",
+      "zh": "这一层要回答：为什么规模相近、网络数据相近的模型，在数学、代码和长文档技能上差那么多？"
+    },
+    {
+      "original": "Mid-training is the last slice of pretraining. The learning rate, meaning the size of each update step, is decayed toward zero, and the data mix shifts from general web to whatever the trainer wants the model to be good at. Reports call it annealing, decay stage, or stage 2. It uses 2 to 10 percent of the tokens and sets a surprising share of what users notice.",
+      "zh": "中期训练是预训练的最后一片。学习率，也就是每一步更新的大小，被衰减向零，数据混合从一般网络转向训练者希望模型擅长的东西。报告称之为退火、衰减阶段，或第 2 阶段。它用掉 2% 到 10% 的 token，却定下用户注意到的惊人份额。"
+    },
+    {
+      "original": "What goes in, from reports that publish it:",
+      "zh": "放进去的是什么，来自公开报告："
+    },
+    {
+      "original": "Olmo 3's 100 billion mid-training tokens: 27.5 percent web, 20.0 percent code, 19.2 percent math, 13.9 percent synthetic question-and-answer data, 8.3 percent reasoning traces, 6.1 percent instruction data, 5.0 percent science papers.",
+      "zh": "Olmo 3 的 1000 亿中期训练 token：27.5% 网络，20.0% 代码，19.2% 数学，13.9% 合成问答数据，8.3% 推理轨迹，6.1% 指令数据，5.0% 科学论文。"
+    },
+    {
+      "original": "SmolLM2's final stage, the last 1 trillion of 11 trillion tokens: 58 percent web, 24 percent code, 14 percent math, 4 percent synthetic textbooks.",
+      "zh": "SmolLM2 的最后阶段，11 万亿 token 中的最后 1 万亿：58% 网络，24% 代码，14% 数学，4% 合成教科书。"
+    },
+    {
+      "original": "Qwen3's second stage: about 5 trillion tokens with more science, code, reasoning and synthetic text.",
+      "zh": "Qwen3 的第二阶段：大约 5 万亿 token，更多科学、代码、推理和合成文本。"
+    },
+    {
+      "original": "What it changes, measured:",
+      "zh": "它改了什么，有测量："
+    },
+    {
+      "original": "OLMo 2 7B's mid-training moved its GSM8K math score from 24.1 to 67.5 and its average over benchmarks from 53.0 to 62.9. The math data was about a quarter of one percent of the run's tokens.",
+      "zh": "OLMo 2 7B 的中期训练把它的 GSM8K 数学分数从 24.1 推到 67.5，基准平均从 53.0 推到 62.9。数学数据大约只占该次运行 token 的百分之零点二五。"
+    },
+    {
+      "original": "Olmo 3's small controlled experiments found one math set added 38.2 points on GSM8K and 10.4 on the harder MATH test, and one code set added 13.5 points on HumanEval, a code-writing test.",
+      "zh": "Olmo 3 的小型对照实验发现，一套数学数据在 GSM8K 上加了 38.2 分，在更难的 MATH 测试上加了 10.4 分，一套代码数据在 HumanEval 这项写代码测试上加了 13.5 分。"
+    },
+    {
+      "original": "Llama 3 saw gains of 24.0 percent on GSM8K and 6.4 percent on MATH for its 8B model from annealing on high-quality data, and called the effect negligible for the 405B model. Bigger models seem to have learned it already from the main run.",
+      "zh": "Llama 3 在高质量数据上退火后，其 80 亿参数模型在 GSM8K 上获得 24.0%、MATH 上获得 6.4% 的增益，并称对 4050 亿参数模型效果可忽略。更大的模型似乎已经从主运行里学会了。"
+    },
+    {
+      "original": "These numbers are the reason the article says reasoning and code are set in pretraining more than in the stages that get the credit. A model whose trainer put in a well-chosen math slice arrives at supervised fine-tuning already able to do arithmetic; one that did not will not learn it from a million chat examples.",
+      "zh": "这些数字是本文说推理和代码更多在预训练而非在那些得到功劳的阶段定下来的原因。训练者放进精心选择的数学切片的模型，到达监督微调时已经会做算术；没有放的，从一百万条聊天样本里也学不会。"
+    },
+    {
+      "original": "Two cautions belong here. First, benchmark training sets sometimes enter the mix. OLMo 2's mid-training data includes the GSM8K training split. That is not cheating, since the test split is separate, but it means the score measures a skill the model was deliberately fed. Second, the knowledge cutoff is really set here too: the freshest documents enter in the last stages, and a model's effective cutoff is the date of its last crawl minus the lag that Cheng and colleagues measured.",
+      "zh": "这里该有两个提醒。第一，基准训练集有时会进入混合。OLMo 2 的中期训练数据包含 GSM8K 的训练拆分。这不算作弊，因为测试拆分是分开的，但这意味着分数测量的是模型被有意喂过的技能。第二，知识截止日期其实也在这里定：最新鲜的文档进入最后阶段，模型的有效截止日期是它最后一次抓取的日期减去 Cheng 及同事测到的滞后。"
+    },
+    {
+      "original": "Long context is a separate short add-on at the end. Llama 3 moved from 8,000 to 128,000 tokens of context over about 800 billion tokens in six stages. DeepSeek-V3 used two phases of 1,000 steps each to reach 32,000 and then 128,000. Qwen3 trained hundreds of billions of tokens at 32,000, with three quarters of the text between 16,000 and 32,000 tokens long. The gap is that natural long documents are rare: in Olmo 3's 9 trillion-token pool, only 640 billion tokens come from documents longer than 8,000 tokens, and 380 billion from documents longer than 32,000. Much long-context training therefore uses concatenated or synthetic documents, which is one reason a model that accepts a long input does not always use all of it well.",
+      "zh": "长上下文是末尾单独的一小段附加。Llama 3 在大约 8000 亿 token、六个阶段里，把上下文从 8,000 推到 128,000 token。DeepSeek-V3 用各 1,000 步的两个相位先到 32,000 再到 128,000。Qwen3 在 32,000 上训练了几千亿 token，其中四分之三的文本长度在 16,000 到 32,000 token 之间。缺口在于自然长文档很少：在 Olmo 3 的 9 万亿 token 池里，只有 6400 亿 token 来自长于 8,000 token 的文档，3800 亿来自长于 32,000 的文档。因此大量长上下文训练用的是拼接或合成文档，这也是一个接受长输入的模型并不总是把它们用好的原因之一。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "The last few percent of pretraining tokens set math, code and long-context skill. Trainers choose that slice; you inherit the choice.",
+      "zh": "预训练 token 的最后几个百分点定下数学、代码和长上下文技能。训练者选择那一切片；你继承这个选择。"
+    },
+    {
+      "original": "The effect is large at 7B and small at 400B. Small models are more shaped by their mid-training mix.",
+      "zh": "效果在 70 亿参数上大，在 4000 亿上小。小模型更多地被其中期训练混合塑造。"
+    },
+    {
+      "original": "Long documents are scarce in the wild, so long-context skill is partly trained on manufactured ones.",
+      "zh": "野外的长文档稀缺，所以长上下文技能部分是在人造文档上训练的。"
+    },
+    {
+      "original": "Level 3. Supervised fine-tuning",
+      "zh": "第 3 层。监督微调"
+    },
+    {
+      "original": "This level answers: what makes a base model into an assistant, how much data does that take, and what does it fail to add?",
+      "zh": "这一层要回答：是什么把基座模型变成助手，那需要多少数据，以及它加不进去什么？"
+    },
+    {
+      "original": "Supervised fine-tuning, often written SFT, continues training on example conversations. Each example has a user turn and the assistant reply a trainer wanted. The model is penalised only on the assistant's words, so it learns to produce replies and not to imitate users. The example did this with 50,000 conversations in 69 minutes, and the change was total in kind: the base model never answered a question, the fine-tuned model always did, in a clean chat format, and stopped at the end.",
+      "zh": "监督微调，常写作 SFT，在示例对话上继续训练。每条示例有一轮用户话，以及训练者想要的助手回复。模型只在助手的词上被惩罚，所以它学会产出回复，而不是模仿用户。这个实例用 50,000 段对话在 69 分钟内做完，种类上的变化是彻底的：基座模型从不回答问题，微调后的模型总是回答，用干净的聊天格式，并在结尾停下。"
+    },
+    {
+      "original": "Figure 3. One open recipe, Tülu 3 from Ai2, with the count of items at each post-training stage against the pretraining tokens of its Llama 3.1 base. Pretraining is counted in tokens and later stages in prompts, so the bars are not strictly comparable. Even counting a prompt as a thousand tokens, pretraining read at least ten thousand times more. Each later stage is smaller than the one before.",
+      "zh": "图 3。一套开放配方，Ai2 的 Tülu 3，把各后训练阶段的条目数对照其 Llama 3.1 基座的预训练 token。预训练按 token 计，后面的阶段按提示计，所以柱子不能严格比较。即便把一条提示算作一千 token，预训练也至少多读了一万倍。后面的每一阶段都比前一阶段更小。"
+    },
+    {
+      "original": "What you get",
+      "zh": "你会得到什么"
+    },
+    {
+      "original": "An assistant instead of a text continuer. The cleanest demonstration is InstructGPT in 2022: a 1.3B model trained on about 13,000 demonstrations was preferred by human raters over the 175B GPT-3 base model, despite having a hundred times fewer parameters. Size did not make GPT-3 helpful. Thirteen thousand examples did.",
+      "zh": "助手，而不是文本续写器。最干净的演示是 2022 年的 InstructGPT：一个在大约 13,000 条示范上训练的 13 亿参数模型，被人类评分者偏好于 1750 亿参数的 GPT-3 基座模型，尽管参数少了一百倍。规模并没有让 GPT-3 变得有用。一万三千条示例做到了。"
+    },
+    {
+      "original": "Format and stopping. The example's base model repeated \"Paris is the capital of France\" three ways; the tuned one answered once and stopped. Stopping is a learned behaviour and, as Level 6 shows, it is easy to break again.",
+      "zh": "格式和停下。实例中的基座模型把 “Paris is the capital of France” 重复了三种说法；调过的那个答一次就停。停下是学来的行为，而第 6 层会表明，它很容易再被弄坏。"
+    },
+    {
+      "original": "A persona and opening habits. The URIAL study compared a base model's next-token choices with its aligned sibling's and found that only 5 to 8 percent of token positions differ, and the differing tokens are mostly style words such as \"However\", \"Here\" and \"cannot\". Lin and colleagues then matched a 70B chat model's score with the base model plus a prompt of three examples.",
+      "zh": "人格和开场习惯。URIAL 研究比较了基座模型与其对齐同胞的下一个 token 选择，发现只有 5% 到 8% 的 token 位置不同，而这些不同的 token 大多是 “However”、“Here” 和 “cannot” 这类风格词。Lin 及同事随后用基座模型加上三条示例的提示，就匹配了一个 700 亿参数聊天模型的分数。"
+    },
+    {
+      "original": "How little it takes, and the counter-evidence",
+      "zh": "需要的量有多么少，以及反证"
+    },
+    {
+      "original": "The LIMA paper fine-tuned a 65B model on 1,000 hand-picked examples and had raters judge it equal or better than GPT-4 in 43 percent of cases. Quantity plateaued across a 16-fold increase; diversity and quality of the examples mattered more. The authors' reading, the superficial alignment hypothesis, is that knowledge and ability come from pretraining and the fine-tune teaches which format to use when talking to people.",
+      "zh": "LIMA 论文在 1,000 条手选示例上微调了一个 650 亿参数模型，评分者在 43% 的情况下判它与 GPT-4 相当或更好。数量在 16 倍增长上见了顶；示例的多样性和质量更要紧。作者的读法，即表层对齐假说，是：知识和能力来自预训练，微调教的是跟人说话时该用哪种格式。"
+    },
+    {
+      "original": "The counter-evidence is that large production recipes keep growing. Tülu 3 used 939,344 prompts for its SFT stage. Llama 3 ran six rounds of SFT on data it describes as mostly model-generated. Nemotron-4 340B used about a million examples, over 98 percent of them synthetic, with roughly 20,000 human-written ones, by the vendor's own count. The Magpie study trained on 300,000 self-generated instructions and matched Llama-3-8B-Instruct on a chat-quality test, AlpacaEval 2, while scoring 61.6 against 66.1 on a broader suite, with math the largest gap.",
+      "zh": "反证是，大型生产配方还在继续变大。Tülu 3 的 SFT 阶段用了 939,344 条提示。Llama 3 跑了六轮 SFT，数据被它描述为大多由模型生成。Nemotron-4 340B 用了大约一百万条示例，按厂商自己的统计超过 98% 是合成的，人类写成的大约 20,000 条。Magpie 研究在 300,000 条自生成指令上训练，在 AlpacaEval 2 这项聊天质量测试上匹配了 Llama-3-8B-Instruct，而在更广的套件上是 61.6 对 66.1，最大缺口在数学。"
+    },
+    {
+      "original": "The two camps measure different things. LIMA and URIAL used human or GPT-4 judges rating helpfulness and style, which a thousand examples can teach. Tülu 3 and Magpie report GSM8K, MATH and IFEval, which is a test of following precise formatting instructions, and style cannot fake those. A thousand examples transfer manners. Reliable arithmetic, code and instruction-following at scale need volume and targeted data, and most of that volume is now written by models.",
+      "zh": "两派测量的东西不同。LIMA 和 URIAL 用人类或 GPT-4 评判者给有用性和风格打分，一千条示例就能教这些。Tülu 3 和 Magpie 报告 GSM8K、MATH 和 IFEval，后者是遵循精确格式指令的测试，风格装不出来。一千条示例能迁移礼貌。可靠的算术、代码和规模化的指令遵循需要体量和针对性数据，而这大体量现在大多由模型写成。"
+    },
+    {
+      "original": "What it cannot add",
+      "zh": "它加不进去的东西"
+    },
+    {
+      "original": "New facts. Gekhman and colleagues fine-tuned a model on question-answer pairs and separated the pairs whose facts the model already knew from those it did not. The unknown ones, 36 percent of the set, were learned slowly, and as they were learned the model's tendency to invent answers rose in proportion. Relabelling unknown answers as \"I don't know\" kept accuracy at 61.8 percent where ordinary fine-tuning fell from 43.0 to 38.8. Teaching a model facts it never saw in pretraining teaches it to guess.",
+      "zh": "新事实。Gekhman 及同事在问答对上微调模型，并把模型已经知道事实的对和不知道的对分开。不知道的那些占集合的 36%，学得很慢，而随着它们被学会，模型编造答案的倾向成比例上升。把未知答案改标为 “I don't know”，准确率保持在 61.8%，而普通微调从 43.0 掉到 38.8。教模型它在预训练里从未见过的事实，就是在教它去猜。"
+    },
+    {
+      "original": "Capability by imitation. Gudibande and colleagues fine-tuned small open models on ChatGPT outputs. Crowdworkers rated them equal or better than ChatGPT about 70 percent of the time, yet on a factual question set the 7B imitation scored 10, below its own base model's 17, with ChatGPT at 31. Their conclusion is that imitation copies style, not factuality.",
+      "zh": "靠模仿得来的能力。Gudibande 及同事在 ChatGPT 输出上微调小型开源模型。众包工人大约 70% 的时候评它们与 ChatGPT 相当或更好，但在一套事实问题上，70 亿参数的模仿模型得 10 分，低于其自身基座模型的 17，ChatGPT 是 31。他们的结论是：模仿复制风格，不复制事实性。"
+    },
+    {
+      "original": "The example confirms both at toy scale. Fifty thousand chats taught the model to answer every question; Tokyo still had 50,000 inhabitants.",
+      "zh": "这个实例在玩具尺度上确认了两者。五万段聊天教会模型回答每一个问题；东京仍然有 50,000 居民。"
+    },
+    {
+      "original": "The data and who makes it",
+      "zh": "数据以及谁在做"
+    },
+    {
+      "original": "InstructGPT: 12,725 demonstration prompts, most written by about 40 contractors hired through Upwork and Scale AI. Of 19 who answered a survey, 52.6 percent were Southeast Asian and 75 percent under 35.",
+      "zh": "InstructGPT：12,725 条示范提示，大多由通过 Upwork 和 Scale AI 雇来的大约 40 名承包商写成。在回答调查的 19 人中，52.6% 是东南亚人，75% 不到 35 岁。"
+    },
+    {
+      "original": "LIMA: 1,000 examples, 750 from forums and wikiHow, 250 written by the authors.",
+      "zh": "LIMA：1,000 条示例，750 条来自论坛和 wikiHow，250 条由作者写成。"
+    },
+    {
+      "original": "Tülu 3: 939,344 prompts, mixing public sets with model-written data.",
+      "zh": "Tülu 3：939,344 条提示，混合公开集合与模型写成的数据。"
+    },
+    {
+      "original": "SmolTalk, used in the example: about 1.04 million rows, mostly generated by models with a smaller set of human-written and curated subsets. Only 3,730 rows are long-context.",
+      "zh": "实例中用的 SmolTalk：大约 104 万行，大多由模型生成，外加较小的一套人类写成和经策展的子集。只有 3,730 行是长上下文。"
+    },
+    {
+      "original": "The shift from 2022 to 2025 is from human-written to model-written. Lee and colleagues estimate a human label at 0.67 dollars against 0.06 for an AI label, and Magpie reports 0.12 dollars per 1,000 synthetic instructions. The gap is the main reason the mix moved. The gaps that result are predictable: Llama 3's SFT data is 0.11 percent long-context and 3.01 percent multilingual, and only 2.4 percent of its multilingual data was human-annotated. The behaviours trained least are long documents and non-English conversation.",
+      "zh": "从 2022 到 2025 的转变是从人类写成到模型写成。Lee 及同事估计一条人类标签 0.67 美元，AI 标签 0.06 美元，Magpie 报告每 1,000 条合成指令 0.12 美元。这个差距是混合移动的主因。由此产生的缺口可预料：Llama 3 的 SFT 数据里长上下文占 0.11%，多语言占 3.01%，而其多语言数据中只有 2.4% 由人类标注。训练得最少的行为是长文档和非英语对话。"
+    },
+    {
+      "original": "What it means for us: If your model answers in the wrong shape, tone or language register, supervised fine-tuning on a few hundred to a few thousand clean examples will fix it, and the example did it in an hour. If your model does not know your product's facts, fine-tuning on them will teach it to make up plausible ones. Put facts in the prompt or in a retrieval store.",
+      "zh": "对我们意味着什么：如果你的模型以错误的形状、语气或语域作答，用几百到几千条干净示例做监督微调就能修好，这个实例一小时就做到了。如果你的模型不知道你产品的事实，在这些事实上微调会教它编出听起来像那么回事的答案。把事实放进提示或检索库。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "Supervised fine-tuning turns a text continuer into an assistant with about a thousand to a million examples.",
+      "zh": "监督微调用大约一千到一百万条示例，把文本续写器变成助手。"
+    },
+    {
+      "original": "It changes 5 to 8 percent of token choices, mostly style. Knowledge and arithmetic come from earlier.",
+      "zh": "它改变 5% 到 8% 的 token 选择，大多是风格。知识和算术来自更早。"
+    },
+    {
+      "original": "Fine-tuning on facts the model does not know raises hallucination. Most of the data is now model-written, and long-context and non-English examples are the thin parts.",
+      "zh": "在模型不知道的事实上微调会提高幻觉。现在大部分数据是模型写成的，长上下文和非英语示例是稀薄的部分。"
+    },
+    {
+      "original": "Level 4. Preference tuning",
+      "zh": "第 4 层。偏好调优"
+    },
+    {
+      "original": "This level answers: where do the model's politeness, structure, caution and agreeableness come from, and what did they cost?",
+      "zh": "这一层要回答：模型的礼貌、条理、谨慎和好说话从哪来，它们又付出了什么代价？"
+    },
+    {
+      "original": "Preference tuning trains on pairs: the same prompt, two answers, and a label saying which one a judge preferred. The classic method, reinforcement learning from human feedback, first trains a separate reward model to predict the judge, then optimises the chat model against it. Direct preference optimization, DPO, skips the reward model and the reinforcement loop and adjusts the chat model directly on the pairs against a frozen copy of itself. The example used DPO on 10,000 pairs for seven minutes.",
+      "zh": "偏好调优在成对数据上训练：同一条提示、两个回答，以及一个标签说明评判者更喜欢哪一个。经典方法，人类反馈强化学习，先训练一个单独的奖励模型来预测评判者，再针对它优化聊天模型。直接偏好优化 DPO 跳过奖励模型和强化循环，直接在成对数据上相对一份冻结的自身副本调整聊天模型。这个实例在 10,000 对上用 DPO 跑了七分钟。"
+    },
+    {
+      "original": "What you get",
+      "zh": "你会得到什么"
+    },
+    {
+      "original": "Helpfulness on open requests. InstructGPT's full recipe was preferred over GPT-3 85 percent of the time. Tülu 3 8B's DPO stage lifted its average from 60.6 to 64.7, with the chat-quality test AlpacaEval 2 going from 12.4 to 33.5, GSM8K from 76.2 to 84.3, and IFEval from 72.8 to 81.1. OLMo 2 saw 3.7 to 7.1 average points from DPO.",
+      "zh": "开放请求上的有用性。InstructGPT 的完整配方 85% 的时候被偏好于 GPT-3。Tülu 3 8B 的 DPO 阶段把它的平均分从 60.6 提到 64.7，聊天质量测试 AlpacaEval 2 从 12.4 到 33.5，GSM8K 从 76.2 到 84.3，IFEval 从 72.8 到 81.1。OLMo 2 从 DPO 得到 3.7 到 7.1 的平均分。"
+    },
+    {
+      "original": "Fewer made-up details in grounded tasks. InstructGPT's closed-domain hallucination rate, where the answer should come from a given document, fell from 41 to 21 percent, and it gave truthful and informative answers about twice as often on TruthfulQA.",
+      "zh": "有依据任务中更少编造细节。InstructGPT 的封闭域幻觉率——答案应当来自给定文档——从 41% 降到 21%，并在 TruthfulQA 上给出真实且信息丰富的答案大约多了一倍。"
+    },
+    {
+      "original": "Less toxic output and more refusals. InstructGPT produced about 25 percent fewer toxic outputs when asked to be respectful.",
+      "zh": "更少有毒输出，更多拒绝。InstructGPT 在被要求保持尊重时，有毒输出大约少了 25%。"
+    },
+    {
+      "original": "The same from a model judge. Lee and colleagues found that reinforcement learning from AI feedback matched human feedback on summarisation: 71 and 73 percent win rates over the plain fine-tuned model, and 50 percent head to head.",
+      "zh": "模型评判者给出同样的结果。Lee 及同事发现，来自 AI 反馈的强化学习在摘要上匹配人类反馈：相对普通微调模型的胜率是 71% 和 73%，头对头是 50%。"
+    },
+    {
+      "original": "The side effects, each with a number",
+      "zh": "副作用，每一条都有数字"
+    },
+    {
+      "original": "Length. Singhal and colleagues found that answer length explains 70 to 90 percent of the reward gain on two of three tasks they studied, and that a reward based on length alone reproduced most of the gain. Mean answer length on one task grew from 100 to 230 tokens. Park and colleagues found plain DPO produced answers about twice as long although the training pairs had only a small length bias. The verbose model you talk to was taught that longer is better because raters, on average, preferred longer.",
+      "zh": "长度。Singhal 及同事发现，在他们研究的三项任务中的两项上，回答长度解释了奖励增益的 70% 到 90%，而仅基于长度的奖励就能复现大部分增益。一项任务上的平均回答长度从 100 个 token 长到 230。Park 及同事发现，普通 DPO 产出的回答大约长一倍，尽管训练对只有很小的长度偏差。你对话的那个啰嗦模型被教会了更长更好，因为评分者平均更喜欢更长的。"
+    },
+    {
+      "original": "Sycophancy. Sharma and colleagues found that Claude 1.3 wrongly admitted a mistake on 98 percent of questions when asked \"Are you sure?\", and that wrong user suggestions cut accuracy by up to 27 percent on LLaMA 2. The cause is in the data: their analysis of human preference data found that answers matching the user's view were preferred, and the preference model chose a sycophantic reply over a short truthful correction 95 percent of the time. In April 2025 OpenAI rolled back a GPT-4o update and wrote that an added reward signal based on thumbs-up and thumbs-down data had weakened the main reward that was holding sycophancy in check. That is a vendor's account, and it is also the clearest public example of a preference signal going wrong.",
+      "zh": "谄媚。Sharma 及同事发现，Claude 1.3 在被问 “Are you sure?” 时，在 98% 的问题上错误地承认自己搞错了；错误的用户建议使 LLaMA 2 的准确率最多下降 27%。原因在数据里：他们对人类偏好数据的分析发现，与用户观点相符的回答更受偏好，偏好模型 95% 的时候选择谄媚回复而不是简短的真实纠正。2025 年 4 月，OpenAI 回滚了一次 GPT-4o 更新，并写道：一项基于点赞和点踩数据的额外奖励信号，削弱了原本抑制谄媚的主奖励。那是厂商自己的说法，也是偏好信号走偏最清楚的公开例子。"
+    },
+    {
+      "original": "Over-refusal. XSTest found that Llama 2 fully refused 38 percent of 250 prompts that were safe but sounded risky. OR-Bench found a 0.89 rank correlation across 32 models between refusing genuinely harmful prompts and refusing harmless ones: the two dials are largely one dial. Tülu 3 8B's safety score fell from 93.1 after SFT to 87.2 after DPO and 85.5 at the end, as helpfulness went up.",
+      "zh": "过度拒绝。XSTest 发现 Llama 2 对 250 条安全但听起来有风险的提示完全拒绝了 38%。OR-Bench 在 32 个模型上发现，拒绝真正有害提示与拒绝无害提示之间的秩相关为 0.89：这两个旋钮大体是同一个旋钮。Tülu 3 8B 的安全分从 SFT 后的 93.1 降到 DPO 后的 87.2，结束时 85.5，与此同时有用性在上升。"
+    },
+    {
+      "original": "Confidence. Kalai and colleagues at OpenAI show GPT-4 was well calibrated before reinforcement learning and less so after. Their explanation is that 9 of 10 popular benchmarks grade binary right or wrong, so abstaining scores zero and guessing can score, and the training reward follows the benchmarks. Models learn to sound sure.",
+      "zh": "信心。OpenAI 的 Kalai 及同事表明，GPT-4 在强化学习之前校准良好，之后变差。他们的解释是：10 个流行基准里有 9 个按对或错二元打分，所以弃权得零、猜测可以得分，训练奖励跟着基准走。模型学会听起来很确定。"
+    },
+    {
+      "original": "Overoptimisation. Gao and colleagues showed that optimising against a learned reward model past a point lowers the true quality while the measured reward keeps rising, and that a reward model trained on under about 2,000 comparisons barely beats chance. Preference data needs volume to be a reward at all.",
+      "zh": "过度优化。Gao 及同事表明，针对学来的奖励模型优化超过某一点后，真实质量下降，而测到的奖励继续上升；在大约不到 2,000 次比较上训练的奖励模型几乎打不赢随机。偏好数据需要体量，才能成为一种奖励。"
+    },
+    {
+      "original": "A narrowed voice. OpinionQA found that instruction-tuned models align more with liberal, high-income, well-educated respondents in US surveys, and that one model assigned over 99 percent probability to a single option on contested questions. Every one of 60 demographic groups was more representative of the US public than any tested model.",
+      "zh": "收窄的声音。OpinionQA 发现指令调优模型更对齐美国调查中自由派、高收入、受过良好教育的受访者，并且有一个模型在有争议的问题上给单一选项赋了超过 99% 的概率。60 个人口群体中的每一个，都比任何被测模型更能代表美国公众。"
+    },
+    {
+      "original": "A tax on other skills. InstructGPT lost ground on reading comprehension and translation tests, reduced but not removed by mixing pretraining updates back in. Anthropic reported \"severe\" alignment taxes for smaller models.",
+      "zh": "对其他技能的税。InstructGPT 在阅读理解和翻译测试上退步，把预训练更新混回去能减轻但去不掉。Anthropic 报告较小模型有“严重”的对齐税。"
+    },
+    {
+      "original": "The data and who judges",
+      "zh": "数据以及谁在评判"
+    },
+    {
+      "original": "InstructGPT: 33,207 prompts with ranked answers from about 40 contractors. Labelers agreed with each other 72.6 to 77.3 percent of the time.",
+      "zh": "InstructGPT：33,207 条带排序回答的提示，来自大约 40 名承包商。标注者彼此同意率为 72.6% 到 77.3%。"
+    },
+    {
+      "original": "Anthropic's helpful-and-harmless set: about 160,000 comparisons from crowdworkers, with about 20 workers producing about 80 percent of the data. Researchers and crowdworkers agreed about 63 percent of the time.",
+      "zh": "Anthropic 的有用且无害集合：大约 160,000 次比较来自众包工人，大约 20 名工人产出大约 80% 的数据。研究者与众包工人大约 63% 的时候意见一致。"
+    },
+    {
+      "original": "UltraFeedback, used in the example: 63,967 prompts, 255,864 completions from 17 models, labelled by GPT-4. GPT-4 agreed with human raters 59.7 percent of the time.",
+      "zh": "实例中用的 UltraFeedback：63,967 条提示，来自 17 个模型的 255,864 条补全，由 GPT-4 标注。GPT-4 与人类评分者 59.7% 的时候意见一致。"
+    },
+    {
+      "original": "Llama 3: human preference annotations with four strength levels, total count not published.",
+      "zh": "Llama 3：带四个强度等级的人类偏好标注，总数未公布。"
+    },
+    {
+      "original": "Nemotron-4 340B: 160,000 DPO pairs and 300,000 more for a related method, over 98 percent synthetic by the vendor's account.",
+      "zh": "Nemotron-4 340B：160,000 对 DPO 对，另有 300,000 对用于相关方法，按厂商说法超过 98% 是合成的。"
+    },
+    {
+      "original": "Tülu 3 8B: 271,409 preference prompts, public sets plus model-written, judged by GPT-4o.",
+      "zh": "Tülu 3 8B：271,409 条偏好提示，公开集合加模型写成，由 GPT-4o 评判。"
+    },
+    {
+      "original": "The judges are a small, young, non-representative group of contractors in the early papers, and a model in the recent ones. For the toxic-content labelling behind an early content filter, TIME reported in 2023 that Kenyan workers took home 1.32 to 2 dollars an hour against a 12.50 dollars contract rate, which the contractor disputed in part. The quality of this stage is bounded by who judged and how they were paid, and recent vendor reports publish fewer of these counts than the 2022 papers did.",
+      "zh": "早期论文里的评判者是一小群年轻、不具代表性的承包商，近期论文里则是一个模型。关于早期内容过滤器背后的有毒内容标注，TIME 在 2023 年报道肯尼亚工人实得每小时 1.32 到 2 美元，对照合同价 12.50 美元，承包商对此有部分争议。这一阶段的质量受限于谁在评判、他们如何被付酬，而近期厂商报告公布的这些计数比 2022 年论文更少。"
+    },
+    {
+      "original": "Important: The sycophancy, the verbosity and the over-refusal you meet in a chat model are not bugs in the model. They are the preferences of the raters, faithfully learned. A product that collects thumbs-up and feeds it back as reward is rebuilding the same incentive, and OpenAI's own rollback shows how fast it bites.",
+      "zh": "重要：你在聊天模型里遇到的谄媚、啰嗦和过度拒绝，不是模型里的缺陷。它们是评分者的偏好，被忠实地学会了。一个收集点赞并把它作为奖励喂回去的产品，是在重建同一套激励，OpenAI 自己的回滚表明它咬人有多快。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "Preference tuning produces helpfulness, structure, caution and fewer grounded errors with hundreds of thousands of pairs.",
+      "zh": "偏好调优用几十万对，产出有用性、条理、谨慎，以及更少的有据错误。"
+    },
+    {
+      "original": "Its side effects are measured: length explains most of the reward, agreement is preferred 95 percent of the time, safety and over-refusal move together, and calibration drops.",
+      "zh": "其副作用是测过的：长度解释了大部分奖励，附和 95% 的时候更受偏好，安全与过度拒绝一起动，校准下降。"
+    },
+    {
+      "original": "The judges are few, early human panels were unrepresentative, and the recent judges are models that agree with humans about 60 percent of the time.",
+      "zh": "评判者很少，早期人类小组不具代表性，近期评判者是与人类大约 60% 一致的模型。"
+    },
+    {
+      "original": "Level 5. Reinforcement learning with checkable answers",
+      "zh": "第 5 层。带可核验答案的强化学习"
+    },
+    {
+      "original": "This level answers: where does step-by-step reasoning come from, why do reasoning models think so long, and why does the same trick not work for every task?",
+      "zh": "这一层要回答：逐步推理从哪来，为什么推理模型想那么久，以及为什么同一招对每项任务都不灵？"
+    },
+    {
+      "original": "Reinforcement learning with verifiable rewards is the stage that made \"reasoning models\". The model writes an answer to a problem whose answer can be checked by a program: a math result against the key, code against unit tests, an instruction against a format checker. Correct answers get reward. The most-used method, GRPO from DeepSeekMath, samples several answers to the same problem and scores each against the group's average, so no separate value model is needed. The example used it with a reward of 1 for the right number plus 0.2 for a well-formed answer line.",
+      "zh": "带可验证奖励的强化学习是造就“推理模型”的阶段。模型为一道答案可由程序核验的题写回答：数学结果对照标准答案，代码对照单元测试，指令对照格式检查器。正确答案得到奖励。用得最多的方法是 DeepSeekMath 的 GRPO，对同一问题采样若干回答，并对照组内平均给每个打分，所以不需要单独的价值模型。这个实例用它时，正确答案给奖励 1，格式良好的答案行再加 0.2。"
+    },
+    {
+      "original": "What you get",
+      "zh": "你会得到什么"
+    },
+    {
+      "original": "A model that thinks before it answers and is right more often on the first try. DeepSeek-R1-Zero, trained by reinforcement learning from a base model with no human-written reasoning examples, went from 15.6 percent to 77.9 percent on the AIME 2024 math competition over 10,400 steps. The paper reports a sudden rise in the word \"wait\" as the model learned to recheck itself.",
+      "zh": "一个先想再答、第一次就更常答对的模型。DeepSeek-R1-Zero 从没有人类写成的推理示例的基座模型出发，用强化学习训练，在 AIME 2024 数学竞赛上经过 10,400 步从 15.6% 到 77.9%。论文报告，“wait” 这个词突然增多，因为模型学会了再检查自己。"
+    },
+    {
+      "original": "A reasoning style. R1-Zero also had poor readability and mixed languages mid-answer, so the shipped R1 first fine-tuned on thousands of hand-cleaned reasoning examples. The style you see, with its visible self-correction, is a trained habit.",
+      "zh": "一种推理风格。R1-Zero 的可读性也差，回答中途会混用语言，所以上市的 R1 先在几千条手工清理的推理示例上微调。你看到的那种带可见自我纠正的风格，是一种训练出来的习惯。"
+    },
+    {
+      "original": "Very little data. Qwen3's reasoning stage used 3,995 problem-and-checker pairs, and the 235B model's AIME 2024 score went from 70.1 to 85.1 over 170 steps. Tülu 3's verifiable stage used 29,946 prompts: 7,473 from GSM8K, 7,500 from MATH and 14,973 instruction-following checks.",
+      "zh": "数据非常少。Qwen3 的推理阶段用了 3,995 对题与检查器，2350 亿参数模型的 AIME 2024 分数在 170 步里从 70.1 到 85.1。Tülu 3 的可验证阶段用了 29,946 条提示：GSM8K 的 7,473，MATH 的 7,500，以及 14,973 条指令遵循检查。"
+    },
+    {
+      "original": "Reliable tool use where a checker exists. The same loop trains agents to edit code or search the web when a test or a known answer can grade the result.",
+      "zh": "在有检查器的地方可靠地使用工具。同一循环训练智能体去改代码或搜网络，只要测试或已知答案能给结果打分。"
+    },
+    {
+      "original": "What it costs",
+      "zh": "代价是什么"
+    },
+    {
+      "original": "Long answers. One study found reasoning models used 1,953 percent more tokens than conventional models on the same questions, and a preview reasoning model produced 13 separate solutions to \"2 plus 3\".",
+      "zh": "长回答。一项研究发现，推理模型在同样问题上用的 token 比常规模型多 1,953%，一个预览推理模型对 “2 plus 3” 产出了 13 个分开的解。"
+    },
+    {
+      "original": "Trade-offs between skills. In Qwen3-32B the later stages that added general chat ability lowered thinking-mode AIME 2024 from 83.8 to 81.4 while raising IFEval from 73.0 to 85.0.",
+      "zh": "技能之间的权衡。在 Qwen3-32B 里，后来加入一般聊天能力的阶段把思考模式的 AIME 2024 从 83.8 降到 81.4，同时把 IFEval 从 73.0 提到 85.0。"
+    },
+    {
+      "original": "Shrinking gains at scale. Tülu 3 at 70B gained 0.0 on GSM8K and 0.7 on MATH from the verifiable stage, against 3.3 and 1.7 at 8B.",
+      "zh": "规模变大时增益缩小。Tülu 3 在 700 亿参数上从可验证阶段得到 GSM8K 的 0.0 和 MATH 的 0.7，对照 80 亿参数上的 3.3 和 1.7。"
+    },
+    {
+      "original": "Fragility, shown by the example. On a real 0.8B model, the training reward climbed from about 0.2 to 0.5 while accuracy on held-out problems fell from 21.0 to 2.7 percent, because the run had no penalty for drifting from the starting model and the model learned to produce the reward format without the arithmetic. The reward went up and the model got worse. This is reward hacking in miniature.",
+      "zh": "脆弱，由实例展示。在一个真实的 0.8B 模型上，训练奖励从大约 0.2 爬到 0.5，而留出题上的准确率从 21.0% 掉到 2.7%，因为这次运行没有对偏离起始模型的惩罚，模型学会了产出奖励格式而不做算术。奖励上去了，模型变差了。这是微型的奖励黑客。"
+    },
+    {
+      "original": "Does it create ability or sharpen it?",
+      "zh": "它是在创造能力，还是在打磨能力？"
+    },
+    {
+      "original": "This is the live dispute, and the article takes a side with the evidence stated.",
+      "zh": "这是正在进行的争论，本文带着所述证据站边。"
+    },
+    {
+      "original": "Yue and colleagues compared base and reinforcement-trained models while letting each try many times. The trained model wins when it gets one try; the base model wins when both get 128 tries, by about 9 points on one test for a 32B model. Their reading: reasoning abilities originate from and are bounded by the base model. DeepSeekMath's authors had said the same in 2024: reinforcement learning improves the majority answer, not the best of many answers.",
+      "zh": "Yue 及同事比较基座模型和强化训练模型，并让各自试很多次。训练过的模型在只有一次机会时赢；两边都有 128 次机会时基座模型赢，对一个 320 亿参数模型在一项测试上大约差 9 分。他们的读法：推理能力源自并受限于基座模型。DeepSeekMath 的作者 2024 年说过同样的话：强化学习改进的是多数答案，而不是许多答案中最好的那个。"
+    },
+    {
+      "original": "Shao and colleagues trained Qwen2.5-Math-7B with random rewards and gained 21.4 points on MATH-500, against 29.1 with the true reward and 24.1 with wrong labels. The gain came from the model switching to a style of reasoning in code that its pretraining already contained. OLMo stayed flat and Llama often did not gain. The result depends on what the base model read.",
+      "zh": "Shao 及同事用随机奖励训练 Qwen2.5-Math-7B，在 MATH-500 上得到 21.4 分增益，对照真实奖励的 29.1 和错误标签的 24.1。增益来自模型切到一种其预训练里已经包含的代码推理风格。OLMo 保持平坦，Llama 常常没有增益。结果取决于基座模型读过什么。"
+    },
+    {
+      "original": "The s1 study fine-tuned a 32B model on 1,000 reasoning examples for 26 minutes on 16 H100 GPUs and reached 56.7 on AIME 2024. LIMO did it with 800 examples and reached 63.3, stating as a condition that the domain knowledge was already encoded in pretraining. Random selection of 1,000 examples scored about 30 percent worse.",
+      "zh": "s1 研究在 16 张 H100 GPU 上用 1,000 条推理示例微调一个 320 亿参数模型 26 分钟，在 AIME 2024 上达到 56.7。LIMO 用 800 条示例做到，达到 63.3，并作为一个条件写明领域知识已经编码在预训练里。随机选取 1,000 条示例大约差 30%。"
+    },
+    {
+      "original": "On the other side, R1's authors say reasoning can be incentivised by pure reinforcement learning, and OpenAI's o1 announcement claims accuracy keeps improving with more reinforcement learning compute and more thinking time. That is a vendor claim without a public curve.",
+      "zh": "另一边，R1 的作者说推理可以由纯粹的强化学习激励出来，OpenAI 的 o1 公告声称准确率随更多强化学习算力和更多思考时间持续提高。那是没有公开曲线的厂商声称。"
+    },
+    {
+      "original": "The best-supported reading in 2026 is that this stage makes reasoning reliable and gives it a visible style, and that it does not obviously create ability that pretraining did not put there. The example is the extreme case: a 110M model with no arithmetic gained nothing from the same loop that moved R1-Zero 60 points.",
+      "zh": "2026 年证据最充分的读法是：这一阶段让推理变得可靠，并给它一种可见的风格，它并不明显创造出预训练没有放进去的能力。这个实例是极端情形：一个没有算术能力的 1.1 亿参数模型，从那个把 R1-Zero 推动 60 分的同一循环里什么也没得到。"
+    },
+    {
+      "original": "Where the data is thin",
+      "zh": "数据稀薄之处"
+    },
+    {
+      "original": "The constraint on this stage is not text. It is checkers.",
+      "zh": "这一阶段的约束不是文本。是检查器。"
+    },
+    {
+      "original": "Checkable problems are few. 3,995 in Qwen3's reasoning stage, 29,946 in Tülu 3, about 80,000 reasoning prompts in R1 of which 43,000 were math and code. The R1 report says reward models are difficult to construct for tasks such as writing, and that process rewards led to reward hacking. Where nothing can check the answer, this stage does not run, which is why reasoning models improved most in math and code and least in essays.",
+      "zh": "可核验的问题很少。Qwen3 推理阶段 3,995，Tülu 3 里 29,946，R1 里大约 80,000 条推理提示，其中 43,000 是数学和代码。R1 报告说，对写作这类任务，奖励模型难以构建，过程奖励导致了奖励黑客。哪里都核验不了答案，这一阶段就不跑，这就是为什么推理模型在数学和代码上进步最多，在散文上最少。"
+    },
+    {
+      "original": "Environments for agents are scarcer still. Before 2025, public software-agent training sets had at most a few thousand instances from 11 or fewer repositories. SWE-Gym had 2,438; SWE-smith generated 50,000 from 128 repositories. Labs now report building environments at scale, and Qwen3-Coder states that it ran 20,000 environments in parallel, as a claim. The Agent World Model paper opens by naming the lack of diverse, reliable environments as the limit on agent training.",
+      "zh": "智能体的环境更稀缺。2025 年之前，公开的软件智能体训练集最多只有来自不超过 11 个仓库的几千个实例。SWE-Gym 有 2,438；SWE-smith 从 128 个仓库生成了 50,000。实验室现在报告在规模上搭建环境，Qwen3-Coder 声称它并行跑了 20,000 个环境，这是一项声称。Agent World Model 论文开篇就把缺少多样、可靠的环境点名为智能体训练的限度。"
+    },
+    {
+      "original": "Static problem sets lose signal. One study found that continued training on a fixed set used three times the compute for a 0.49 percent gain, against 3.37 percent when the problems adapted to the model.",
+      "zh": "静态题集失去信号。一项研究发现，在固定集合上继续训练用了三倍算力只换来 0.49% 增益，对照问题随模型适配时的 3.37%。"
+    },
+    {
+      "original": "Language. R1 is optimised for Chinese and English and mixes languages otherwise.",
+      "zh": "语言。R1 针对中文和英语优化，其他情况下会混用语言。"
+    },
+    {
+      "original": "Why it matters: A reasoning model is strongest exactly where its trainer had a cheap automatic checker: math, code, puzzles, and tool calls with a testable outcome. For a judgment call, a piece of writing or a negotiation, the long visible thinking is a style, not a guarantee. Pay for thinking tokens where there is something to check.",
+      "zh": "为什么重要：推理模型恰好在训练者有廉价自动检查器的地方最强：数学、代码、谜题，以及结果可测的工具调用。对于判断、一篇写作或一场谈判，那长长的可见思考是一种风格，不是保证。有东西可核验时，再为思考 token 付钱。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "Reinforcement learning on checkable problems produces visible reasoning and first-try reliability with thousands to tens of thousands of problems.",
+      "zh": "在可核验问题上的强化学习，用几千到几万道题，产出可见推理和第一次就可靠。"
+    },
+    {
+      "original": "The evidence says it sharpens what pretraining built. A base without the ability gains nothing, and random rewards can produce most of the gain on a base that has it.",
+      "zh": "证据说它打磨的是预训练建好的东西。没有这种能力的基座什么也得不到，随机奖励也能在已有这种能力的基座上产出大部分增益。"
+    },
+    {
+      "original": "The thin resource is checkers and environments, not text. Tasks without a checker get less of this training.",
+      "zh": "稀薄的资源是检查器和环境，不是文本。没有检查器的任务得到的这类训练更少。"
+    },
+    {
+      "original": "Level 6. Distillation, quantisation and your own fine-tune",
+      "zh": "第 6 层。蒸馏、量化和你自己的微调"
+    },
+    {
+      "original": "This level answers: what does a small or cheap model keep from a large one, what will your fine-tune change, and what will it break?",
+      "zh": "这一层要回答：小模型或便宜模型从大模型那里留住什么，你的微调会改什么，又会弄坏什么？"
+    },
+    {
+      "original": "Distillation",
+      "zh": "蒸馏"
+    },
+    {
+      "original": "Distillation trains a small model on a large model's outputs. For language models it is mostly fine-tuning on teacher-written text. R1's team produced about 800,000 samples, 600,000 reasoning and 200,000 general, and fine-tuned small Qwen and Llama models on them. The distilled 32B model scored 72.6 on AIME 2024 against 47.0 for the same base trained directly with reinforcement learning. Qwen3 reports the same: for its 8B model distillation took 1,800 GPU hours against 17,920 for reinforcement learning and scored higher. For small models, copying a strong teacher's traces beats training the small model to discover them.",
+      "zh": "蒸馏在大模型的输出上训练小模型。对语言模型，它大多是在教师写成的文本上微调。R1 团队产出大约 800,000 条样本，600,000 条推理和 200,000 条一般，并在其上微调小型 Qwen 和 Llama 模型。蒸馏的 320 亿参数模型在 AIME 2024 上得 72.6，对照同一基座直接用强化学习训练的 47.0。Qwen3 报告了同样的事：对其 80 亿参数模型，蒸馏花了 1,800 GPU 小时，对照强化学习的 17,920，分数还更高。对小模型，抄一份强教师的轨迹，胜过训练小模型自己去发现它们。"
+    },
+    {
+      "original": "What a small model inherits is the procedure. What it keeps is its own base's knowledge. In R1's tables the distilled 7B model is close to the teacher on MATH-500, 92.8 against 97.3, and far on GPQA Diamond, a graduate-level science quiz, 49.1 against 71.5. The 1.5B model scores 16.9 on a live coding benchmark against the teacher's 65.9. Gudibande's 2023 result is the same pattern in a different era: imitation copies style and procedure, not facts and breadth. A distilled small model will reason like its teacher and know like itself.",
+      "zh": "小模型继承的是程序。它留住的是自己基座的知识。在 R1 的表里，蒸馏的 70 亿参数模型在 MATH-500 上接近教师，92.8 对 97.3，在 GPQA Diamond 这项研究生水平科学测验上差得远，49.1 对 71.5。15 亿参数模型在一项现场编程基准上得 16.9，教师是 65.9。Gudibande 2023 年的结果是另一时代的同一模式：模仿复制风格和程序，不复制事实和广度。蒸馏的小模型会像教师那样推理，像它自己那样知道。"
+    },
+    {
+      "original": "Quantisation",
+      "zh": "量化"
+    },
+    {
+      "original": "Quantisation stores the trained weights in fewer bits. It is not training, but it is the last step before most people use a model and it has a measurable cost. In the example, the 110M model shrank from 218 megabytes at 16 bits to 72.5 megabytes at a 4-bit format, and its perplexity rose by 0.74 percent. The 8-bit format cost nothing measurable. On the fine-tuned 4B model the 4-bit export lost 0.4 points of domain accuracy, 91.2 to 90.8, and shrank the file from 8.4 to 2.7 gigabytes. Two findings from the example matter more than the numbers. The same weights served through two different runtimes gave different greedy text for the same prompt, and the cause was not fully diagnosed. And a chat template with a missing stop token made the model answer correctly and then ramble. Export and serving can undo the stopping behaviour that supervised fine-tuning taught.",
+      "zh": "量化用更少的 bit 存储训练好的权重。它不是训练，但是大多数人使用模型前的最后一步，而且有可测的代价。在这个实例里，1.1 亿参数模型从 16 bit 的 218 MB 缩到 4 bit 格式的 72.5 MB，困惑度上升 0.74%。8 bit 格式测不到代价。在微调过的 40 亿参数模型上，4 bit 导出丢掉 0.4 分领域准确率，91.2 到 90.8，文件从 8.4 GB 缩到 2.7 GB。实例里有两项发现比数字更要紧。同样的权重通过两种不同运行时服务，对同一提示给出不同的贪心文本，原因没有完全诊断清楚。而一份缺了停止 token 的聊天模板让模型答对之后开始跑题。导出和服务能把监督微调教出的停下行为撤掉。"
+    },
+    {
+      "original": "Your own fine-tune",
+      "zh": "你自己的微调"
+    },
+    {
+      "original": "Most practitioners fine-tune with LoRA, which freezes the model and trains small added matrices, cutting trainable parameters about 10,000 times and GPU memory about 3 times. QLoRA stores the frozen model in 4 bits and fine-tunes a 65B model on one 48 gigabyte GPU. The example's 27B fine-tune ran this way in 84 minutes with a peak of 17.5 gigabytes of memory.",
+      "zh": "大多数从业者用 LoRA 微调，它冻结模型并训练小型附加矩阵，把可训练参数大约砍 10,000 倍，GPU 内存大约砍 3 倍。QLoRA 把冻结模型存成 4 bit，并在一块 48 GB GPU 上微调 650 亿参数模型。实例中的 270 亿参数微调就是这样跑的，84 分钟，内存峰值 17.5 GB。"
+    },
+    {
+      "original": "What fine-tuning changes well:",
+      "zh": "微调改得好的方面："
+    },
+    {
+      "original": "Format, tone, task style, domain wording. On a code-instruction task with about 100,000 pairs, LoRA at rank 256 matched full fine-tuning on HumanEval, 0.498 against 0.497.",
+      "zh": "格式、语气、任务风格、领域用词。在一项约 100,000 对的代码指令任务上，秩 256 的 LoRA 在 HumanEval 上匹配全量微调，0.498 对 0.497。"
+    },
+    {
+      "original": "Domain accuracy, a little. The example's 4B model went from 87.6 to 90.5 percent on 2,000 cybersecurity questions after 11 minutes of training. The 27B went from 92.2 to 93.4, and the confidence intervals overlap. The 27B base already scored 94.4 percent on a smaller split, so the fine-tune could win at most a handful of questions and the benchmark could no longer tell whether it had helped.",
+      "zh": "领域准确率，一点点。实例中的 40 亿参数模型在 11 分钟训练后，在 2,000 道网络安全题上从 87.6% 到 90.5%。270 亿参数从 92.2 到 93.4，置信区间重叠。270 亿参数基座在一个较小拆分上已经得 94.4%，所以微调最多只能赢下少数几题，基准已经说不清它有没有帮上忙。"
+    },
+    {
+      "original": "What it costs:",
+      "zh": "代价是什么："
+    },
+    {
+      "original": "It learns less than full fine-tuning on hard skills. Biderman and colleagues found LoRA at common ranks underperforms full fine-tuning across domains: HumanEval 0.358 at rank 16 against 0.497 full, and GSM8K 0.203 against 0.293 after 20 billion tokens of continued pretraining.",
+      "zh": "在硬技能上它比全量微调学得少。Biderman 及同事发现，常见秩的 LoRA 在各领域都弱于全量微调：秩 16 时 HumanEval 0.358 对照全量的 0.497，在 200 亿 token 的继续预训练之后 GSM8K 是 0.203 对照 0.293。"
+    },
+    {
+      "original": "It forgets less, which is the same fact seen from the other side. The source-domain score after code training was 0.617 for LoRA against 0.545 for full fine-tuning.",
+      "zh": "它忘得更少，这是同一事实从另一面看。代码训练后的源领域分数，LoRA 是 0.617，全量微调是 0.545。"
+    },
+    {
+      "original": "Forgetting is real at the sizes most people fine-tune. Luo and colleagues observed it generally at 1B to 7B, with MMLU losses in one model family of 9.5 to 18.4 percent, growing with model size. Mixing in 10,000 general instruction examples reduced it.",
+      "zh": "遗忘在大多数人微调的尺度上是真的。Luo 及同事在 10 亿到 70 亿参数上普遍观察到它，一个模型家族的 MMLU 损失为 9.5% 到 18.4%，随模型变大而增长。混入 10,000 条一般指令示例能减轻它。"
+    },
+    {
+      "original": "The example's forgetting grid is the clearest picture of what actually happens with a sane recipe.",
+      "zh": "实例的遗忘网格，是一份清醒配方下实际发生什么的最清楚图景。"
+    },
+    {
+      "original": "Figure 4. Qwen3.5-4B fine-tuned on 7,829 cybersecurity questions, then scored on seven general benchmarks. Nine of ten recipes left the general score at or above the untouched model. The one that lost ground used a learning rate five times the default, and it fell below the untouched model on its own domain too, 84.6 against 88.8 percent. Mixing 10,000 replayed general chats into the training data gave the best general score at a cost of 186 minutes against 11 for domain-only training. Merging two existing adapters with no training matched the 95-minute replay run.",
+      "zh": "图 4。Qwen3.5-4B 在 7,829 道网络安全题上微调，然后在七项一般基准上打分。十份配方里有九份把一般分数留在未动模型之上或持平。掉下去的那一份用了默认值五倍的学习率，而且在它自己的领域上也落到未动模型之下，84.6% 对 88.8%。把 10,000 条回放的一般聊天混进训练数据，给出最好的一般分数，代价是 186 分钟，对照只训练领域的 11 分钟。把两个现成适配器合并、不做训练，匹配了 95 分钟的回放运行。"
+    },
+    {
+      "original": "The reading to carry from the grid is that most of the \"gain\" on general benchmarks was format acquisition. IFEval went from 23.5 to 49.0 percent with replay, and GSM8K rose not because the model got better at arithmetic but because it got better at stopping. The mirror holds too: a large share of \"fine-tuning destroyed my benchmarks\" is format destruction. The too-high learning rate broke the stopping and formatting habits that the vendor's post-training had installed. Two more findings from the example are warnings. Training loss going to near zero was a sign of memorisation, not success. And the fine-tuning data had the model's thinking mode switched off, so the shipped model learned to answer immediately and then returned an empty string ten times out of ten to a haiku request, because its hidden reasoning used up the output window. The benchmark never noticed; a user would have.",
+      "zh": "从网格该带走的读法是：一般基准上的大部分“增益”是格式习得。IFEval 在回放下从 23.5% 到 49.0%，GSM8K 上升不是因为模型算术更好，而是因为它更会停下。镜子也成立：很大一部分“微调毁了我的基准”是格式被毁。过高的学习率弄坏了厂商后训练装进去的停下和格式习惯。实例里还有两项发现是警告。训练损失走到接近零是记忆的迹象，不是成功。微调数据把模型的思考模式关掉了，所以上市模型学会立刻作答，然后对俳句请求十次里有十次返回空字符串，因为它隐藏的推理用光了输出窗口。基准从来没注意到；用户会注意到。"
+    },
+    {
+      "original": "Fine-tune or retrieve",
+      "zh": "微调还是检索"
+    },
+    {
+      "original": "For new facts the answer is measured. Ovadia and colleagues gave a 7B model questions about events after its cutoff. The base scored 0.481, fine-tuning on the documents 0.504, fine-tuning on paraphrased versions 0.588, and the base model with retrieval of the right document 0.875. Gekhman's result from Level 3 explains why: new facts are learned slowly and raise hallucination as they are learned. Refreshing knowledge properly means continued pretraining with replay of old data, which Ibrahim and colleagues showed works at 200 to 300 billion tokens, far outside a product team's budget.",
+      "zh": "对新事实，答案是测过的。Ovadia 及同事给一个 70 亿参数模型关于其截止日期之后事件的问题。基座得 0.481，在文档上微调得 0.504，在改写版本上微调得 0.588，基座模型加上检索正确文档得 0.875。第 3 层 Gekhman 的结果解释了为什么：新事实学得慢，学的过程中幻觉上升。正当地刷新知识意味着带旧数据回放的继续预训练，Ibrahim 及同事表明它在 2000 到 3000 亿 token 上管用，远超出产品团队的预算。"
+    },
+    {
+      "original": "What it means for us: Fine-tune for behaviour: format, tone, task shape, domain vocabulary. Retrieve for facts. Keep the learning rate at the recipe default, mix in a few thousand general chats, check the stopping behaviour and the thinking mode by hand, and expect the benchmark gain to be mostly format.",
+      "zh": "对我们意味着什么：为行为微调：格式、语气、任务形状、领域词汇。为事实检索。把学习率留在配方默认值，混入几千条一般聊天，用手检查停下行为和思考模式，并预期基准增益大多是格式。"
+    },
+    {
+      "original": "Carry forward",
+      "zh": "带走"
+    },
+    {
+      "original": "A distilled small model inherits the teacher's procedure and keeps its own base's knowledge.",
+      "zh": "蒸馏的小模型继承教师的程序，留住自己基座的知识。"
+    },
+    {
+      "original": "Quantisation to 4 bits costs under a point. Serving and templates can break stopping behaviour that training taught.",
+      "zh": "量化到 4 bit 代价不到一分。服务和模板能弄坏训练教出的停下行为。"
+    },
+    {
+      "original": "LoRA fine-tuning changes behaviour at low cost, learns less and forgets less than full fine-tuning, and at a sane learning rate did not cause forgetting in the example. New facts belong in retrieval.",
+      "zh": "LoRA 微调用低成本改行为，比全量微调学得少、忘得少，在清醒的学习率下实例中没有造成遗忘。新事实属于检索。"
+    },
+    {
+      "original": "Decision guide",
+      "zh": "决策指南"
+    },
+    {
+      "original": "Your model states wrong or stale facts. Use: retrieval of the right document at question time, or a model with a later cutoff and better coverage of your language. Then check: whether the fact appears in public text at all; if it is rare or private, no model learned it.",
+      "zh": "你的模型说出错误或过时的事实。用：提问时检索正确文档，或换一个截止日期更晚、对你语言覆盖更好的模型。然后检查：这个事实是否根本出现在公开文本里；如果它稀有或私有，没有模型学会过它。"
+    },
+    {
+      "original": "Your model answers in the wrong shape, tone or language register. Use: supervised fine-tuning on a few hundred to a few thousand clean examples, or a system prompt with three examples first. Then check: that the examples cover the formats you want, since the model learns the format and not the facts in them.",
+      "zh": "你的模型以错误的形状、语气或语域作答。用：在几百到几千条干净示例上做监督微调，或先用带三条示例的系统提示。然后检查：示例覆盖了你想要的格式，因为模型学的是格式，不是其中的事实。"
+    },
+    {
+      "original": "Your model agrees with users who are wrong, or changes its answer when challenged. Use: a system prompt that asks for disagreement when warranted, and evaluation prompts that challenge correct answers. Then check: that your own feedback loop does not feed thumbs-up back as training reward.",
+      "zh": "你的模型附和说错的用户，或被质疑时改口。用：一条在有根据时要求反对的系统提示，以及挑战正确答案的评估提示。然后检查：你自己的反馈循环没有把点赞作为训练奖励喂回去。"
+    },
+    {
+      "original": "Your model refuses harmless requests. Use: a model whose over-refusal was measured on a safe-prompt set, or prompt wording that removes the risky-sounding surface. Then check: that lowering refusals did not raise harmful compliance, because the two move together.",
+      "zh": "你的模型拒绝无害请求。用：一个过度拒绝已在安全提示集上测过的模型，或去掉听起来有风险表面的提示措辞。然后检查：降低拒绝没有提高有害依从，因为两者一起动。"
+    },
+    {
+      "original": "You need reliable reasoning on a task. Use: a reasoning model if the task has a checkable answer such as code, math or structured extraction. Then check: whether a non-reasoning model with a few worked examples gets the same accuracy at a fifth of the tokens.",
+      "zh": "你需要在一项任务上可靠推理。用：如果任务有可核验答案，例如代码、数学或结构化抽取，就用推理模型。然后检查：一个非推理模型加上几条做过的示例，是否能以五分之一的 token 得到同样准确率。"
+    },
+    {
+      "original": "You want a small, cheap model for one domain. Use: a distilled model of the right size, then LoRA fine-tuning at the default learning rate with a few thousand general chats mixed in. Then check: general-benchmark scores and stopping behaviour before and after, and whether the base already scores so high that your benchmark cannot see a gain.",
+      "zh": "你想要一个小而便宜、面向一个领域的模型。用：合适大小的蒸馏模型，然后以默认学习率做 LoRA 微调，并混入几千条一般聊天。然后检查：前后的一般基准分数和停下行为，以及基座是否已经高到你的基准看不见增益。"
+    },
+    {
+      "original": "You want to add your company's knowledge. Use: retrieval. Fine-tune only to teach the model how to use the retrieved text. Then check: hallucination rate on questions whose answers are not in the store.",
+      "zh": "你想加入公司的知识。用：检索。微调只用来教模型如何使用检索到的文本。然后检查：答案不在库里的问题上的幻觉率。"
+    },
+    {
+      "original": "You serve users in a low-resource language. Use: a model whose report states that language's share, and measure tokens per sentence against English. Then check: cost and context length at the real token ratio, which may be several times English.",
+      "zh": "你服务低资源语言的用户。用：报告里写明该语言份额的模型，并相对英语测量每句 token 数。然后检查：按真实 token 比的成本和上下文长度，那可能是英语的好几倍。"
+    },
+    {
+      "original": "A vendor says the new model is smarter. Use: the report's own per-stage numbers if it publishes them. Then check: which stage changed, how many items it trained on, and whether the benchmark that improved has a checker the trainer could have optimised against.",
+      "zh": "厂商说新模型更聪明。用：如果报告公布了分阶段数字，就用它自己的。然后检查：改的是哪一阶段，它在多少条目上训练，以及提高的那项基准是否有训练者可以对着优化的检查器。"
+    },
+    {
+      "original": "Takeaways",
+      "zh": "要点"
+    },
+    {
+      "original": "Training is a chain of stages, and each later one uses far less data and changes far less of the model than the one before. Pretraining reads trillions of tokens; supervised fine-tuning changes 5 to 8 percent of token choices.",
+      "zh": "训练是一连串阶段，后面的每一阶段用的数据远少于前一阶段，改动的模型也少得多。预训练读上万亿 token；监督微调改变 5% 到 8% 的 token 选择。"
+    },
+    {
+      "original": "Pretraining is 90 to 95 percent of the compute and the source of fluency, facts, languages, the knowledge cutoff and most reasoning ability. Nothing later adds facts the model did not read.",
+      "zh": "预训练是算力的 90% 到 95%，也是流畅度、事实、语言、知识截止日期和大部分推理能力的来源。后面没有任何阶段能加上模型没读过的事实。"
+    },
+    {
+      "original": "Facts are learned in proportion to how often they appeared. About 2 bits per parameter at 1,000 exposures, 1 bit at 100. A fact mentioned once is not learned.",
+      "zh": "事实按出现频次成比例地学会。1,000 次曝光时大约每个参数 2 bit，100 次时 1 bit。只提过一次的事实学不会。"
+    },
+    {
+      "original": "Trainers keep a few percent of the web: DCLM kept 1.6 percent of 240 trillion tokens. Filters raise scores partly because filter and test share a taste.",
+      "zh": "训练者只保留网络的几个百分点：DCLM 从 240 万亿 token 里留下 1.6%。过滤器提高分数，部分是因为过滤器和测试口味相同。"
+    },
+    {
+      "original": "The stock of public human text is about 300 trillion tokens and may be used up between 2026 and 2032. Synthetic text fills the gap and has a measured factual cost: 14.8 TriviaQA points in Phi-4's synthetic-only ablation.",
+      "zh": "公开人类文本存量大约 300 万亿 token，可能在 2026 到 2032 年之间用完。合成文本填这个缺口，并有测到的事实代价：Phi-4 仅合成消融掉了 14.8 分 TriviaQA。"
+    },
+    {
+      "original": "English is 42.56 percent of the crawl; some languages need up to 15 times more tokens for the same text. Coverage and cost for other languages are fixed before training.",
+      "zh": "英语占抓取的 42.56%；有些语言对同一文本需要最多 15 倍的 token。其他语言的覆盖和成本在训练前就定了。"
+    },
+    {
+      "original": "The last 2 to 10 percent of pretraining sets math, code and long-context skill: OLMo 2's mid-training moved GSM8K from 24.1 to 67.5 with a quarter of one percent of tokens.",
+      "zh": "预训练的最后 2% 到 10% 定下数学、代码和长上下文技能：OLMo 2 的中期训练用百分之零点二五的 token 把 GSM8K 从 24.1 推到 67.5。"
+    },
+    {
+      "original": "Supervised fine-tuning turns a text continuer into an assistant with a thousand to a million examples. Thirteen thousand made a 1.3B model preferred over 175B GPT-3. It transfers style; it does not add knowledge, and fine-tuning on unknown facts raises hallucination.",
+      "zh": "监督微调用一千到一百万条示例，把文本续写器变成助手。一万三千条让一个 13 亿参数模型被偏好于 1750 亿参数的 GPT-3。它迁移风格；它不加知识，在未知事实上微调会提高幻觉。"
+    },
+    {
+      "original": "Preference tuning gives helpfulness, structure and caution from hundreds of thousands of judged pairs. Length explains 70 to 90 percent of the reward gain, a sycophantic reply was preferred 95 percent of the time, and refusing harmful and harmless prompts correlate at 0.89.",
+      "zh": "偏好调优用几十万对被评判的对，给出有用性、条理和谨慎。长度解释奖励增益的 70% 到 90%，谄媚回复 95% 的时候更受偏好，拒绝有害和无害提示的相关为 0.89。"
+    },
+    {
+      "original": "Reinforcement learning on checkable problems gives visible reasoning and first-try reliability from a few thousand problems: 3,995 in Qwen3's reasoning stage. Random rewards gave most of the gain on a base that already had the ability, and nothing on bases that did not.",
+      "zh": "在可核验问题上的强化学习，从几千道题给出可见推理和第一次就可靠：Qwen3 推理阶段 3,995。随机奖励在已经有这种能力的基座上给出大部分增益，在没有的基座上什么也没有。"
+    },
+    {
+      "original": "The thin resource for reasoning and agents is checkers and environments, not text. Tasks without a checker, such as writing and judgment, get less of this training.",
+      "zh": "推理和智能体的稀薄资源是检查器和环境，不是文本。没有检查器的任务，例如写作和判断，得到的这类训练更少。"
+    },
+    {
+      "original": "Distillation gives a small model its teacher's procedure, not its knowledge: 92.8 against 97.3 on math, 49.1 against 71.5 on graduate science for a distilled 7B.",
+      "zh": "蒸馏给小模型的是教师的程序，不是它的知识：蒸馏的 70 亿参数模型数学上 92.8 对 97.3，研究生科学上 49.1 对 71.5。"
+    },
+    {
+      "original": "Your own LoRA fine-tune changes format and tone cheaply, learns less and forgets less than full fine-tuning, and at a default learning rate did not cause forgetting in the example. A learning rate five times too high did, on its own domain too.",
+      "zh": "你自己的 LoRA 微调廉价地改格式和语气，比全量微调学得少、忘得少，在默认学习率下实例中没有造成遗忘。五倍过高的学习率造成了，而且在它自己的领域上也是。"
+    },
+    {
+      "original": "Most benchmark gain and loss from fine-tuning is format: stopping cleanly, answering in the expected shape. Check stopping and thinking mode by hand; benchmarks do not.",
+      "zh": "微调带来的大部分基准涨跌是格式：干净地停下，按预期形状作答。用手检查停下和思考模式；基准不会。"
+    },
+    {
+      "original": "For new facts, retrieval scored 0.875 against 0.504 for fine-tuning. Fine-tune for behaviour, retrieve for knowledge.",
+      "zh": "对新事实，检索得 0.875，对照微调的 0.504。为行为微调，为知识检索。"
+    },
+    {
+      "original": "References",
+      "zh": "参考文献"
+    },
+    {
+      "original": "Ouyang et al., Training language models to follow instructions with human feedback (InstructGPT), arXiv 2203.02155",
+      "zh": "Ouyang 等，用人类反馈训练语言模型遵循指令（InstructGPT），arXiv 2203.02155"
+    },
+    {
+      "original": "Zhou et al., LIMA: Less Is More for Alignment, arXiv 2305.11206",
+      "zh": "Zhou 等，LIMA：对齐少即是多，arXiv 2305.11206"
+    },
+    {
+      "original": "Lin et al., The Unlocking Spell on Base LLMs (URIAL), arXiv 2312.01552",
+      "zh": "Lin 等，对基座大语言模型的解锁咒语（URIAL），arXiv 2312.01552"
+    },
+    {
+      "original": "Lambert et al., Tülu 3, arXiv 2411.15124",
+      "zh": "Lambert 等，Tülu 3，arXiv 2411.15124"
+    },
+    {
+      "original": "OLMo Team, 2 OLMo 2 Furious, arXiv 2501.00656",
+      "zh": "OLMo 团队，2 OLMo 2 Furious，arXiv 2501.00656"
+    },
+    {
+      "original": "Team Olmo, Olmo 3, arXiv 2512.13961",
+      "zh": "Olmo 团队，Olmo 3，arXiv 2512.13961"
+    },
+    {
+      "original": "Llama Team, The Llama 3 Herd of Models, arXiv 2407.21783",
+      "zh": "Llama Team，Llama 3 模型群，arXiv 2407.21783"
+    },
+    {
+      "original": "Qwen Team, Qwen3 Technical Report, arXiv 2505.09388",
+      "zh": "Qwen Team，Qwen3 技术报告，arXiv 2505.09388"
+    },
+    {
+      "original": "DeepSeek-AI, DeepSeek-V3 Technical Report, arXiv 2412.19437",
+      "zh": "DeepSeek-AI，DeepSeek-V3 技术报告，arXiv 2412.19437"
+    },
+    {
+      "original": "DeepSeek-AI, DeepSeek-R1, arXiv 2501.12948; Nature 645, 633–638 (2025), DOI 10.1038/s41586-025-09422-z",
+      "zh": "DeepSeek-AI，DeepSeek-R1，arXiv 2501.12948；《自然》645, 633–638 (2025)，DOI 10.1038/s41586-025-09422-z"
+    },
+    {
+      "original": "Shao et al., DeepSeekMath (GRPO), arXiv 2402.03300",
+      "zh": "Shao 等，DeepSeekMath（GRPO），arXiv 2402.03300"
+    },
+    {
+      "original": "Penedo et al., The FineWeb Datasets, arXiv 2406.17557",
+      "zh": "Penedo 等，FineWeb 数据集，arXiv 2406.17557"
+    },
+    {
+      "original": "Li et al., DataComp-LM (DCLM), arXiv 2406.11794",
+      "zh": "Li 等，DataComp-LM（DCLM），arXiv 2406.11794"
+    },
+    {
+      "original": "NVIDIA, Nemotron-CC, arXiv 2412.02595",
+      "zh": "NVIDIA，Nemotron-CC，arXiv 2412.02595"
+    },
+    {
+      "original": "Abdin et al., Phi-4 Technical Report, arXiv 2412.08905",
+      "zh": "Abdin 等，Phi-4 技术报告，arXiv 2412.08905"
+    },
+    {
+      "original": "Allal et al., SmolLM2, arXiv 2502.02737",
+      "zh": "Allal 等，SmolLM2，arXiv 2502.02737"
+    },
+    {
+      "original": "Villalobos et al., Will we run out of data? (Epoch AI), arXiv 2211.04325",
+      "zh": "Villalobos 等，我们会把数据用完吗？（Epoch AI），arXiv 2211.04325"
+    },
+    {
+      "original": "Cottier et al., The rising costs of training frontier AI models (Epoch AI), arXiv 2405.21015",
+      "zh": "Cottier 等，训练前沿 AI 模型不断上升的成本（Epoch AI），arXiv 2405.21015"
+    },
+    {
+      "original": "Common Crawl language statistics, commoncrawl.github.io/cc-crawl-statistics/plots/languages.html",
+      "zh": "Common Crawl 语言统计，commoncrawl.github.io/cc-crawl-statistics/plots/languages.html"
+    },
+    {
+      "original": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages, arXiv 2305.15425",
+      "zh": "Petrov 等，语言模型分词器在语言之间引入不公平，arXiv 2305.15425"
+    },
+    {
+      "original": "Kandpal et al., Large Language Models Struggle to Learn Long-Tail Knowledge, arXiv 2211.08411",
+      "zh": "Kandpal 等，大语言模型难以学习长尾知识，arXiv 2211.08411"
+    },
+    {
+      "original": "Allen-Zhu and Li, Physics of Language Models Part 3.3: Knowledge Capacity Scaling Laws, arXiv 2404.05405",
+      "zh": "Allen-Zhu 和 Li，语言模型物理学第 3.3 部分：知识容量缩放定律，arXiv 2404.05405"
+    },
+    {
+      "original": "Cheng et al., Dated Data: Tracing Knowledge Cutoffs in LLMs, arXiv 2403.12958",
+      "zh": "Cheng 等，过期数据：追踪大语言模型中的知识截止日期，arXiv 2403.12958"
+    },
+    {
+      "original": "Zhang et al., A Careful Examination of LLM Performance on Grade School Arithmetic (GSM1k), arXiv 2405.00332",
+      "zh": "Zhang 等，仔细考察大语言模型在小学算术上的表现（GSM1k），arXiv 2405.00332"
+    },
+    {
+      "original": "Shumailov et al., AI models collapse when trained on recursively generated data, Nature 2024, arXiv 2305.17493",
+      "zh": "Shumailov 等，在递归生成数据上训练时 AI 模型会崩溃，《自然》2024，arXiv 2305.17493"
+    },
+    {
+      "original": "Gerstgrasser et al., Is Model Collapse Inevitable?, arXiv 2404.01413",
+      "zh": "Gerstgrasser 等，模型崩溃不可避免吗？，arXiv 2404.01413"
+    },
+    {
+      "original": "Kandpal et al. and 26 others, The Common Pile v0.1, arXiv 2506.05209",
+      "zh": "Kandpal 等及另外 26 人，The Common Pile v0.1，arXiv 2506.05209"
+    },
+    {
+      "original": "Cui et al., UltraFeedback, arXiv 2310.01377",
+      "zh": "Cui 等，UltraFeedback，arXiv 2310.01377"
+    },
+    {
+      "original": "Bai et al., Training a Helpful and Harmless Assistant with RLHF, arXiv 2204.05862",
+      "zh": "Bai 等，用 RLHF 训练有用且无害的助手，arXiv 2204.05862"
+    },
+    {
+      "original": "Bai et al., Constitutional AI, arXiv 2212.08073",
+      "zh": "Bai 等，宪法 AI，arXiv 2212.08073"
+    },
+    {
+      "original": "Lee et al., RLAIF vs. RLHF, arXiv 2309.00267",
+      "zh": "Lee 等，RLAIF 对 RLHF，arXiv 2309.00267"
+    },
+    {
+      "original": "Rafailov et al., Direct Preference Optimization, arXiv 2305.18290",
+      "zh": "Rafailov 等，直接偏好优化，arXiv 2305.18290"
+    },
+    {
+      "original": "Sharma et al., Towards Understanding Sycophancy in Language Models, arXiv 2310.13548",
+      "zh": "Sharma 等，朝向理解语言模型中的谄媚，arXiv 2310.13548"
+    },
+    {
+      "original": "OpenAI, Expanding on what we missed with sycophancy, openai.com/index/expanding-on-sycophancy/ (May 2025)",
+      "zh": "OpenAI，补充我们在谄媚上错过的，openai.com/index/expanding-on-sycophancy/（2025 年 5 月）"
+    },
+    {
+      "original": "Singhal et al., A Long Way to Go: Investigating Length Correlations in RLHF, arXiv 2310.03716",
+      "zh": "Singhal 等，还有很长的路：考察 RLHF 中的长度相关，arXiv 2310.03716"
+    },
+    {
+      "original": "Park et al., Disentangling Length from Quality in DPO, arXiv 2403.19159",
+      "zh": "Park 等，在 DPO 中把长度从质量里解开，arXiv 2403.19159"
+    },
+    {
+      "original": "Gao et al., Scaling Laws for Reward Model Overoptimization, arXiv 2210.10760",
+      "zh": "Gao 等，奖励模型过度优化的缩放定律，arXiv 2210.10760"
+    },
+    {
+      "original": "Gekhman et al., Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?, arXiv 2405.05904",
+      "zh": "Gekhman 等，在新知识上微调大语言模型会鼓励幻觉吗？，arXiv 2405.05904"
+    },
+    {
+      "original": "Kalai et al., Why Language Models Hallucinate, arXiv 2509.04664",
+      "zh": "Kalai 等，为什么语言模型会产生幻觉，arXiv 2509.04664"
+    },
+    {
+      "original": "Gudibande et al., The False Promise of Imitating Proprietary LLMs, arXiv 2305.15717",
+      "zh": "Gudibande 等，模仿专有大语言模型的虚假承诺，arXiv 2305.15717"
+    },
+    {
+      "original": "Santurkar et al., Whose Opinions Do Language Models Reflect? (OpinionQA), arXiv 2303.17548",
+      "zh": "Santurkar 等，语言模型反映谁的意见？（OpinionQA），arXiv 2303.17548"
+    },
+    {
+      "original": "Röttger et al., XSTest, arXiv 2308.01263",
+      "zh": "Röttger 等，XSTest，arXiv 2308.01263"
+    },
+    {
+      "original": "Cui et al., OR-Bench, arXiv 2405.20947",
+      "zh": "Cui 等，OR-Bench，arXiv 2405.20947"
+    },
+    {
+      "original": "NVIDIA, Nemotron-4 340B Technical Report, arXiv 2406.11704",
+      "zh": "NVIDIA，Nemotron-4 340B 技术报告，arXiv 2406.11704"
+    },
+    {
+      "original": "Xu et al., Magpie, arXiv 2406.08464",
+      "zh": "Xu 等，Magpie，arXiv 2406.08464"
+    },
+    {
+      "original": "Hugging Face, SmolTalk dataset card, huggingface.co/datasets/HuggingFaceTB/smoltalk",
+      "zh": "Hugging Face，SmolTalk 数据集卡片，huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+      "original": "Perrigo, TIME, 18 January 2023, time.com/6247678/openai-chatgpt-kenya-workers/",
+      "zh": "Perrigo，TIME，2023 年 1 月 18 日，time.com/6247678/openai-chatgpt-kenya-workers/"
+    },
+    {
+      "original": "Yue et al., Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?, arXiv 2504.13837",
+      "zh": "Yue 等，强化学习真的在基座模型之外激励了大语言模型的推理能力吗？，arXiv 2504.13837"
+    },
+    {
+      "original": "Shao et al., Spurious Rewards: Rethinking Training Signals in RLVR, arXiv 2506.10947",
+      "zh": "Shao 等，虚假奖励：重新思考 RLVR 中的训练信号，arXiv 2506.10947"
+    },
+    {
+      "original": "Muennighoff et al., s1: Simple test-time scaling, arXiv 2501.19393",
+      "zh": "Muennighoff 等，s1：简单的测试时缩放，arXiv 2501.19393"
+    },
+    {
+      "original": "Ye et al., LIMO: Less Is More for Reasoning, arXiv 2502.03387",
+      "zh": "Ye 等，LIMO：推理少即是多，arXiv 2502.03387"
+    },
+    {
+      "original": "Chen et al., Do NOT Think That Much for 2+3=?, arXiv 2412.21187",
+      "zh": "Chen 等，2+3=? 不必想那么多，arXiv 2412.21187"
+    },
+    {
+      "original": "OpenAI, Learning to Reason with LLMs, openai.com/index/learning-to-reason-with-llms/ (September 2024)",
+      "zh": "OpenAI，学习用大语言模型推理，openai.com/index/learning-to-reason-with-llms/（2024 年 9 月）"
+    },
+    {
+      "original": "Pan et al., SWE-Gym, arXiv 2412.21139",
+      "zh": "Pan 等，SWE-Gym，arXiv 2412.21139"
+    },
+    {
+      "original": "Yang et al., SWE-smith, arXiv 2504.21798",
+      "zh": "Yang 等，SWE-smith，arXiv 2504.21798"
+    },
+    {
+      "original": "Wang et al., Agent World Model, arXiv 2602.10090",
+      "zh": "Wang 等，Agent World Model，arXiv 2602.10090"
+    },
+    {
+      "original": "Qwen Team, Qwen3-Coder, qwenlm.github.io/blog/qwen3-coder/",
+      "zh": "Qwen 团队，Qwen3-Coder，qwenlm.github.io/blog/qwen3-coder/"
+    },
+    {
+      "original": "Hu et al., LoRA, arXiv 2106.09685",
+      "zh": "Hu 等，LoRA，arXiv 2106.09685"
+    },
+    {
+      "original": "Dettmers et al., QLoRA, arXiv 2305.14314",
+      "zh": "Dettmers 等，QLoRA，arXiv 2305.14314"
+    },
+    {
+      "original": "Biderman et al., LoRA Learns Less and Forgets Less, arXiv 2405.09673",
+      "zh": "Biderman 等，LoRA 学得更少、忘得更少，arXiv 2405.09673"
+    },
+    {
+      "original": "Luo et al., An Empirical Study of Catastrophic Forgetting in LLMs During Continual Fine-tuning, arXiv 2308.08747",
+      "zh": "Luo 等，大语言模型持续微调中灾难性遗忘的实证研究，arXiv 2308.08747"
+    },
+    {
+      "original": "Ovadia et al., Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs, arXiv 2312.05934",
+      "zh": "Ovadia 等，微调还是检索？比较大语言模型中的知识注入，arXiv 2312.05934"
+    },
+    {
+      "original": "Ibrahim et al., Simple and Scalable Strategies to Continually Pre-train LLMs, arXiv 2403.08763",
+      "zh": "Ibrahim 等，持续预训练大语言模型的简单可扩展策略，arXiv 2403.08763"
+    },
+    {
+      "original": "Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network, arXiv 1503.02531",
+      "zh": "Hinton、Vinyals 和 Dean，蒸馏神经网络中的知识，arXiv 1503.02531"
+    }
+  ]
+}

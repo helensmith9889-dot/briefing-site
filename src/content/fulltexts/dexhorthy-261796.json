@@ -1,0 +1,14 @@
+{
+  "slug": "dexhorthy-261796",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2127462668659261796",
+  "pairs": [
+    {
+      "original": "slop (or perhaps \"unreviewed output\") is not always bad. slop is bad when it undermines our outcome - a usable product, a maintainable system, or just generally saving time and energy",
+      "zh": "slop（或者叫「未经审查的产出」）并不总是坏事。slop 变坏是当它损害我们的结果时——一个能用的产品、一个可维护的系统，或者只是总体上节省时间和精力"
+    },
+    {
+      "original": "incidentally, the data from SlopCodeBench (shouts out @GOrlanski at UW madison) would seem to suggest that the things that humans find to make maintainability challenging, happen to be the same patterns that challenge models in maintaining complex systems.",
+      "zh": "顺便说，SlopCodeBench 的数据（喊一声 UW madison 的 @GOrlanski）似乎表明：人类觉得让可维护性变难的那些东西，恰好也是让模型在维护复杂系统时犯难的同一类模式。"
+    }
+  ]
+}

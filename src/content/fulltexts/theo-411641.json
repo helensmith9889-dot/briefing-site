@@ -1,0 +1,26 @@
+{
+  "slug": "theo-411641",
+  "canonicalUrl": "https://x.com/theo/status/2124665075638411641",
+  "pairs": [
+    {
+      "original": "Seeing a lot of confusion so let's make this very clear:",
+      "zh": "看到一堆困惑，所以咱们把话说清楚："
+    },
+    {
+      "original": "You can only use your Gemini subscription in Antigravity. T3 Code uses Antigravity. Other harnesses (i.e. Pi) do not use Antigravity, so they are not allowed.",
+      "zh": "你的 Gemini 订阅只能在 Antigravity 里用。T3 Code 用的是 Antigravity。其他 harness（比如 Pi）不用 Antigravity，所以不行。"
+    },
+    {
+      "original": "T3 Code -> Antigravity binary -> Google API ✅",
+      "zh": "T3 Code -> Antigravity 二进制 -> Google API ✅"
+    },
+    {
+      "original": "Pi -> (fake antigravity shim) -> Google API ❌",
+      "zh": "Pi ->（假的 antigravity shim）-> Google API ❌"
+    },
+    {
+      "original": "IMO this is pretty clear (same way that Claude subs work)",
+      "zh": "我觉得这挺清楚的（跟 Claude 订阅的规则一样）"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "dexhorthy-118515",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2126446998543118515",
+  "pairs": [
+    {
+      "original": "some fun early results from my SlopCodeBench (eval by @GOrlanski and team) on my biggest question:",
+      "zh": "我最大的那个问题上，SlopCodeBench（@GOrlanski 和团队做的评测）出了些有趣的早期结果："
+    },
+    {
+      "original": "what happens to code quality when you tell fable 5.2 \"you own this codebase and will be working in it over time\"",
+      "zh": "当你告诉 fable 5.2「你拥有这个代码库，会长期在里面干活」时，代码质量会怎样"
+    },
+    {
+      "original": "this prompt tip comes from anthropic's official fable 5.2 prompting guide. some interesting behavior:",
+      "zh": "这个提示技巧来自 anthropic 官方的 fable 5.2 prompting 指南。一些有趣的行为："
+    },
+    {
+      "original": "1) it definitely reduces code duplication compared to just asking for features, and results in more tests being written",
+      "zh": "1) 跟只是要功能相比，它确实减少了代码重复，而且会写出更多测试"
+    },
+    {
+      "original": "2) it improved scores on one of the easy challenges (still early in the campaign here)",
+      "zh": "2) 它在其中一个简单挑战上提高了分数（这边战役还早）"
+    },
+    {
+      "original": "3) in at least one case, the tests written early locked in bad behavior that caused worse performance over time, compared to the stock \"just build the feature\" prompt without the ownership line",
+      "zh": "3) 至少有一个案例里，早期写的测试把坏行为锁死了，导致后期表现更差，还不如原版「就做这个功能」那个没有所有权那行的提示"
+    }
+  ]
+}

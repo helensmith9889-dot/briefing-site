@@ -1,0 +1,46 @@
+{
+  "slug": "antigravity-077667",
+  "canonicalUrl": "https://x.com/antigravity/status/2129018695574077667",
+  "pairs": [
+    {
+      "original": "Whether your agents work locally or remotely, we're bringing them closer to the same Antigravity experience. Here's what shipped.",
+      "zh": "无论你的 agent 在本地还是远程干活，我们都在把它们拉近到同一套 Antigravity 体验。下面是这次上线的内容。"
+    },
+    {
+      "original": "Terminal: Drop straight into an interactive shell inside your running cloud sandbox to run commands, inspect files, and check dev servers right alongside the agent.",
+      "zh": "Terminal：直接进入正在运行的云沙盒里的交互式 shell，跟 agent 一起跑命令、检查文件、看开发服务器。"
+    },
+    {
+      "original": "Source control / Git integration: Review file-by-file diffs, stage changes, write commit messages, and push straight to GitHub without leaving Antigravity.",
+      "zh": "源码控制 / Git 集成：逐文件看 diff、暂存改动、写提交说明，直接推到 GitHub，不用离开 Antigravity。"
+    },
+    {
+      "original": "Setup scripts: Automatically install runtimes and dependencies every time a new cloud environment boots, scoped to your repo or project so the agent starts productive on turn one.",
+      "zh": "Setup scripts：每次新云环境启动时自动安装运行时和依赖，按仓库或项目作用域，让 agent 第一轮就能干活。"
+    },
+    {
+      "original": "80+ new plugins: Connect your cloud agent to tools like @canva, @Firebase, @vercel, @NotionHQ, @supabase, @Cloudflare, @Netlify, @FlutterDev, @linear, @coderabbitai, and @stripe with one-click marketplace install and OAuth.",
+      "zh": "80+ 个新插件：用一键 marketplace 安装和 OAuth，把云 agent 接到 @canva、@Firebase、@vercel、@NotionHQ、@supabase、@Cloudflare、@Netlify、@FlutterDev、@linear、@coderabbitai 和 @stripe 这类工具。"
+    },
+    {
+      "original": "Bring your own credentials: Pass environment variables or store API keys as network secrets, kept out of the sandbox and injected by the proxy only on requests to your allowed hosts.",
+      "zh": "自带凭据：传入环境变量，或把 API 密钥存成网络密钥，放在沙盒外，由代理仅在请求你允许的主机时注入。"
+    },
+    {
+      "original": "Browser use: Agents run a built-in browser inside the cloud sandbox to open web apps, click through flows, inspect logs, and visually verify UI changes.",
+      "zh": "Browser use：agent 在云沙盒里跑内置浏览器，打开 web 应用、点完流程、检查日志，并视觉核验 UI 改动。"
+    },
+    {
+      "original": "Upload your own skills: Upload personal skill folders under Customizations > Skills so your workflows and instructions follow you into every cloud session.",
+      "zh": "上传你自己的 skills：在 Customizations > Skills 下上传个人 skill 文件夹，让你的工作流和指令跟着你进每一次云会话。"
+    },
+    {
+      "original": "Scheduled Automations: Run recurring cloud tasks hourly, daily, or weekly in the background, even when your laptop is closed.",
+      "zh": "Scheduled Automations：按小时、每天或每周在后台跑循环云任务，即便笔记本合上了。"
+    },
+    {
+      "original": "/swarm: Spin up a coordinated team of parallel cloud agents on a shared board to split coding, testing, and verification across isolated workers.",
+      "zh": "/swarm：在共享看板上升起一组协调的并行云 agent，把编码、测试和核验拆到隔离的 worker 上。"
+    }
+  ]
+}

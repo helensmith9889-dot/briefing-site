@@ -1,0 +1,14 @@
+{
+  "slug": "dexhorthy-940586",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2128187446709940586",
+  "pairs": [
+    {
+      "original": "one of the cool things that @GOrlanski did in the slopcodebench work was building something like 150 custom python lint rules to detect/identify what patterns that models write all the time that most humans would not generally allow past a pre-ai code review",
+      "zh": "@GOrlanski 在 slopcodebench 工作里很酷的一件事，是做了大约 150 条自定义 python lint 规则，用来检测/识别模型经常写、但大多数人在 AI 之前的代码审查里通常不会放行的那些模式"
+    },
+    {
+      "original": "@vaibcode breaks it down:",
+      "zh": "@vaibcode 拆开讲："
+    }
+  ]
+}

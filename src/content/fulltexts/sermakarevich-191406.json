@@ -1,0 +1,362 @@
+{
+  "slug": "sermakarevich-191406",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2128803108155191406",
+  "pairs": [
+    {
+      "original": "December 2026: Self-Improving Memory, RAG and Harnesses",
+      "zh": "2026 年 12 月：自我改进记忆、RAG 与运行套件"
+    },
+    {
+      "original": "Memory and recursive self-improvement",
+      "zh": "记忆与递归自我改进"
+    },
+    {
+      "original": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+      "zh": "MemRSI：通过递归策略-运行套件进化学习自我改进记忆智能体"
+    },
+    {
+      "original": "Personal assistants fail on the facts a user shared weeks ago: a photo, a correction, a changed plan. MemRSI splits the job in two — a trainable memory manager writes a persistent Memory Bank from multimodal sessions, a frozen answer agent reads it and its answer quality trains the manager. The key step is recursive: the manager diagnoses its own failures from source-linked traces, revises its own learning harness, retrains under it, and keeps the revision only when held-out answers improve. The result is a memory system that gets better at remembering without anyone writing memory rules by hand, and the improvement survives across question types instead of overfitting the ones it was tuned on.",
+      "zh": "私人助手常会忘掉用户几周前分享的事实：一张照片、一次更正、一个改过的计划。MemRSI 把工作拆成两块——可训练的记忆管理器从多模态会话写入持久 Memory Bank，冻结的答题智能体读取它，并用答题质量训练管理器。关键一步是递归：管理器从带出处的轨迹诊断自己的失败，改自己的学习 harness，在其下重新训练，并且只在留出集答案变好时才保留这次修改。结果是一套无需任何人手写记忆规则、却会越记越好的记忆系统，而且改进能跨问题类型站住，而不是过拟合当初调过的那些题。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.36706",
+      "zh": "https://arxiv.org/pdf/2611.36706"
+    },
+    {
+      "original": "Distilled summary: MemRSI",
+      "zh": "精炼摘要：MemRSI"
+    },
+    {
+      "original": "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      "zh": "改进什么、谁来驱动：通向可靠递归自我改进的路线图"
+    },
+    {
+      "original": "The RSI field studies one fixed model on one fixed benchmark, so results do not transfer. This survey gives the field its map: an agent at version k is (model, harness, environment), improvement modifies one of them, and what guides the change — the feedback — matters as much as what changes. It organizes work into seven milestones from task-local output refinement up to improving the improver itself, and its central claim is uncomfortable: expanding scope plus automating feedback does not automatically produce reliable improvement — gains at the current job do not carry to the next, and the loop needs evidence that they did.",
+      "zh": "RSI 领域研究的是一个固定模型在一个固定基准上，所以结果迁不走。这篇综述给这个领域画了地图：版本 k 的智能体是（模型，harness，环境），改进改动其中之一，而引导这次改动的东西——反馈——和改了什么一样要紧。它把工作整理成七个里程碑，从任务局部的输出精炼一直到改进「改进者」本身，中心主张并不舒服：扩大范围再加上自动化反馈，并不会自动产生可靠改进——当前这份工作上的增益带不到下一份，循环需要证据证明它们带过去了。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.37168",
+      "zh": "https://arxiv.org/pdf/2611.37168"
+    },
+    {
+      "original": "Distilled summary: WhatImprovesWhoDrivesIt",
+      "zh": "精炼摘要：WhatImprovesWhoDrivesIt"
+    },
+    {
+      "original": "Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems",
+      "zh": "记忆重要，但检索还不够：记忆系统的实证研究"
+    },
+    {
+      "original": "A matched comparison of three memory systems (Mem0, Hindsight, Acontext) against a stateless baseline on 40 six-step shopping tasks, three LLMs, 1,440 task runs. Memory helps: partial progress rises from 0.238 stateless to about 0.32 with Mem0. But strict completion — all six ordered steps right — stays near the floor everywhere, and storing and retrieving ever more notes does not fix it. The measured gap is not retrieval but use: what the memory system feeds forward when steps depend on each other. For builders: buying a memory layer raises step completion; getting tasks finished needs work on how retrieved records shape the next action.",
+      "zh": "在 40 个六步购物任务、三个 LLM、1,440 次任务运行上，把三种记忆系统（Mem0、Hindsight、Acontext）与无状态基线做配对比较。记忆有帮助：部分进度从无状态的 0.238 升到 Mem0 大约 0.32。但严格完成——六个有序步骤全对——到处都贴着地板，存和取越来越多的笔记也修不好。测到的缺口不是检索而是使用：步骤彼此依赖时，记忆系统往前送的是什么。给构建者：买一层记忆能提高步骤完成；要把任务做完，需要做的是检索到的记录如何塑造下一步动作。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.35997",
+      "zh": "https://arxiv.org/abs/2611.35997"
+    },
+    {
+      "original": "Distilled summary: MemoryMattersButRetrievalIsNotEnough",
+      "zh": "精炼摘要：MemoryMattersButRetrievalIsNotEnough"
+    },
+    {
+      "original": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+      "zh": "自我进化记忆系统的增益丢在哪：进化循环的失败模式"
+    },
+    {
+      "original": "Self-evolving memory systems improve fast in early rounds and then plateau; this paper asks why, with question-level evidence independent of the agent across four systems and three benchmarks. Three failure modes fall out. Evaluation is unstable: re-running an unchanged version changes which questions fail, and at least half of accepted single-step gains sit inside that noise. Revisions break untargeted questions: edits aligned for one question cause as many regressions through shared components. And repairs do not accumulate: late repair volumes fall to no-edit flip rates while regressions persist. If you run a memory evolution loop, measure per-question churn before trusting an average gain — much of it is wobble.",
+      "zh": "自我进化记忆系统在早期几轮涨得快，随后平台期；这篇论文问为什么，用独立于智能体的题目级证据，覆盖四个系统和三个基准。落下三种失败模式。评测不稳定：原样重跑一个未改版本，失败的题目就会变，被接受的单步增益至少有一半落在这团噪声里。修改会弄坏未瞄准的题目：为某一题对齐的编辑，会通过共享部件造成同样多的回退。而且修复不会累积：后期修复量掉到和不编辑时的翻转率差不多，回退却还在。如果你跑记忆进化循环，先量每题换了哪些，再去信平均增益——里面很多是晃动。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.39847",
+      "zh": "https://arxiv.org/abs/2611.39847"
+    },
+    {
+      "original": "Distilled summary: WhereSelfEvolvingMemorySystemsLoseTheirGains",
+      "zh": "精炼摘要：WhereSelfEvolvingMemorySystemsLoseTheirGains"
+    },
+    {
+      "original": "Self-Improving Memory (FAIR, RAM blog)",
+      "zh": "自我改进记忆（FAIR，RAM 博客）"
+    },
+    {
+      "original": "The same model acts as meta agent and task agent in a Discover-Demonstrate-Distill pipeline: it analyzes its own task histories, rewrites the memory LOAD/OFFLOAD prompts, keeps the highest-scoring designs on a holdout set, then fine-tunes on demonstrations in which the optimized prompts have been swapped for generic ones — moving prompt-taught memory behavior into weights. Optimized harnesses average 56.0 against 44.6 for the best human-written seeds. The transferable idea: memory skill can be discovered by search, then distilled out of the prompt so the behavior survives when the prompt is gone.",
+      "zh": "同一个模型在 Discover-Demonstrate-Distill 管线里既当元智能体又当任务智能体：它分析自己的任务历史，改写记忆的 LOAD/OFFLOAD 提示，在留出集上留下得分最高的设计，然后在把优化过的提示换成通用提示的示范上微调——把提示教出来的记忆行为搬进权重。优化过的 harness 平均 56.0，最佳人手写的种子是 44.6。可迁移的想法：记忆技能可以用搜索发现，再从提示里蒸馏出来，这样提示没了行为还在。"
+    },
+    {
+      "original": "https://facebookresearch.github.io/RAM/blogs/self_improving_memory/",
+      "zh": "https://facebookresearch.github.io/RAM/blogs/self_improving_memory/"
+    },
+    {
+      "original": "Distilled summary: SelfImprovingMemory",
+      "zh": "精炼摘要：SelfImprovingMemory"
+    },
+    {
+      "original": "Context management and RAG",
+      "zh": "上下文管理与 RAG"
+    },
+    {
+      "original": "Letting Models Manage Their Own Context: Where We Stand (NVIDIA)",
+      "zh": "让模型自己管理上下文：我们现在走到哪了（NVIDIA）"
+    },
+    {
+      "original": "The NVIDIA technical report that asks who should shorten an agent's history: the harness on fixed rules, or the model itself. Harness compaction summarizes at 80% of the context budget and keeps the last 10 events verbatim; model-driven management gives the model a live usage indicator and an API to collapse and re-retrieve its own events by tag. Across 8K–512K budgets on OfficeQA Pro v2 and MLE-bench Lite, letting the model manage wins most where budgets are tight: GPT-6.1 Sol nearly triples its OfficeQA score at 32K (21% to 56%), and Kimi K3 scores slightly higher with 41% fewer cumulative input tokens (36M vs 62M). Behavior varies widely by model — API adoption, compression aggressiveness, and timing anxiety included — so the pattern is per-model tuning, not plug and play.",
+      "zh": "这篇 NVIDIA 技术报告问的是：该由谁来缩短智能体的历史——按固定规则的 harness，还是模型自己。Harness 压缩在上下文预算的 80% 处做摘要，并原样保留最近 10 个事件；模型驱动的管理给模型一个实时用量指示，以及一个按标签折叠并重新取回自己事件的 API。在 OfficeQA Pro v2 和 MLE-bench Lite 上、8K–512K 预算里，让模型自己管在预算紧时最常赢：GPT-6.1 Sol 在 32K 上几乎把 OfficeQA 分数翻了三倍（21% 到 56%），Kimi K3 分数略高，累计输入 token 少 41%（36M 对 62M）。行为随模型差得很远——包括 API 采用、压缩激进程度和时间焦虑——所以模式是按模型调，不是即插即用。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.34147",
+      "zh": "https://arxiv.org/pdf/2611.34147"
+    },
+    {
+      "original": "Distilled summary: LettingModelsManageTheirOwnContextWhereWeStand",
+      "zh": "精炼摘要：LettingModelsManageTheirOwnContextWhereWeStand"
+    },
+    {
+      "original": "Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect",
+      "zh": "智能体时代的检索增强生成：传统、当下与前景"
+    },
+    {
+      "original": "The reference survey for RAG, reframed on one lifecycle axis with five components: offline indexing, pre-retrieval, retrieval, post-retrieval, and orchestration over the stages — indexing and orchestration treated as first-class, agentic workflows as a distinct paradigm rather than another pipeline variant. It consolidates the traditional methods (chunking, tree/graph/hypergraph/ontology indexing, sparse/dense/hybrid retrieval, reranking and fusion) and the agentic wave (Self-RAG, Search-R1/O1/R2, DeepRAG, Graph-R1, multi-agent systems), and systematizes evaluation around question and evidence sources, annotations, procedure and metrics. The map to keep open while choosing what to build.",
+      "zh": "RAG 的参考综述，被收进一条生命周期轴上的五个部件：离线索引、检索前、检索、检索后，以及对各阶段的编排——索引和编排被当作一等公民，智能体工作流被当作一种独立范式，而不是又一种管线变体。它汇总了传统方法（切块，树/图/超图/本体索引，稀疏/稠密/混合检索，重排与融合）和智能体这一波（Self-RAG、Search-R1/O1/R2、DeepRAG、Graph-R1、多智能体系统），并围绕问题与证据来源、标注、流程和指标把评测系统化。选要建什么时，把这张地图摊开。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.30181",
+      "zh": "https://arxiv.org/pdf/2611.30181"
+    },
+    {
+      "original": "Distilled summary: RetrievalAugmentedGenerationInTheAgenticEra",
+      "zh": "精炼摘要：RetrievalAugmentedGenerationInTheAgenticEra"
+    },
+    {
+      "original": "Machine Learning-Driven RAG System Design",
+      "zh": "机器学习驱动的 RAG 系统设计"
+    },
+    {
+      "original": "RAG tuning is usually a grid search over configurations nobody can afford. This paper reframes it as supervised prediction: ensemble surrogate models map configuration parameters to six retrieval and generation metrics at R² ≥ 0.84 in-domain across three chemistry QA domains with 648 evaluated configurations each. SHAP-IQ analysis shows consistent interaction structure across domains — retrieval parameters central, while reranking, hybrid search and LLM choice sometimes have counter-intuitive negative or weak effects. Two metrics transfer zero-shot across domains; adding 10% of target-domain data restores R² > 0.8 and cuts target evaluation cost from about 324 to about 32.5 compute-hours. The lesson: predict your configuration score before running it, and distrust blanket RAG advice — effects are domain-specific.",
+      "zh": "RAG 调参通常是谁也负担不起的配置网格搜索。这篇论文把它改写成有监督预测：集成替代模型把配置参数映射到六项检索与生成指标，在三个化学问答领域、每个领域 648 组已评配置上，域内 R² ≥ 0.84。SHAP-IQ 分析显示跨领域交互结构一致——检索参数居中，而重排、混合搜索和 LLM 选择有时有反直觉的负向或弱效应。两项指标可以跨领域零样本迁移；加上 10% 的目标域数据就能把 R² 恢复到 > 0.8，并把目标评测成本从大约 324 计算小时降到大约 32.5。教训：先预测你的配置分数再去跑，也不要轻信一刀切的 RAG 建议——效应是领域特定的。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.36150",
+      "zh": "https://arxiv.org/abs/2611.36150"
+    },
+    {
+      "original": "Distilled summary: MachineLearningDrivenRAGSystemDesign",
+      "zh": "精炼摘要：MachineLearningDrivenRAGSystemDesign"
+    },
+    {
+      "original": "A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation",
+      "zh": "单次遍历就能抓住检索增强生成里文档评估的增益"
+    },
+    {
+      "original": "Bad documents push good ones out of the small reading set before the generator ever sees them. A matched protocol isolates assessment from retriever, generator and context budget and compares recipes: one greedy 0–5 relevance judgment per document (RelScore) beats unfiltered first-k on every benchmark (CONFLICTS, RAMDocs, NQ Open), while repeated judgments, extra judging roles and answer voting cost two to three times the assessment calls with no reliable further gain. For builders the decision is simple: score each retrieved document once, keep the top — and stop there.",
+      "zh": "坏文档会在生成器看到之前，把好文档挤出那一小份阅读集。一套配对协议把评估从检索器、生成器和上下文预算里拆开，并比较配方：每篇文档一次贪心的 0–5 相关性判断（RelScore）在每个基准（CONFLICTS、RAMDocs、NQ Open）上都胜过未过滤的前 k 篇，而重复判断、额外评判角色和答案投票要把评估调用加到两到三倍，却没有可靠的进一步增益。给构建者的决定很简单：每篇检索到的文档打一次分，留下最好的——然后停。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.37839",
+      "zh": "https://arxiv.org/abs/2611.37839"
+    },
+    {
+      "original": "Distilled summary: ASinglePassCapturesTheGainOfDocumentAssessmentInRetrievalAugmentedGeneration",
+      "zh": "精炼摘要：ASinglePassCapturesTheGainOfDocumentAssessmentInRetrievalAugmentedGeneration"
+    },
+    {
+      "original": "Harnesses, teams, and agent evaluation",
+      "zh": "运行套件、团队与智能体评测"
+    },
+    {
+      "original": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "zh": "Freehand：苦涩的教训来到智能体运行套件"
+    },
+    {
+      "original": "The Bitter Lesson reaches the harness: fixed prescriptions that once helped weaker models now constrain frontier ones, and the best harness is the one that decides the least. Freehand replaces multi-thousand-token static prefixes, dozens of tools and threshold-triggered auto-compaction with a ~200-word descriptive prompt, one bash tool, and model-side context self-management through an editable transcript plus a per-turn status footer. Across 11 frontier model-benchmark settings (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, AutomationBench) it takes the highest score at the lowest per-task cost in every setting. The reading: scaffold for the model you have — heavy scaffolding helps small models and taxes big ones.",
+      "zh": "苦涩的教训落到了 harness 上：曾经帮过较弱模型的固定处方，现在在约束前沿模型，而最好的 harness 是决定得最少的那个。Freehand 用大约 200 词的描述性提示、一个 bash 工具，以及通过可编辑记录加每轮状态页脚的模型侧上下文自管理，取代了数千 token 的静态前缀、几十个工具和按阈值触发的自动压缩。在 11 个前沿模型-基准设置上（Terminal-Bench 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1、AutomationBench），它在每个设置里都以最低每任务成本拿到最高分。读法：为你手头这个模型搭脚手架——重脚手架帮小模型，向大模型收税。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2612.02442",
+      "zh": "https://arxiv.org/abs/2612.02442"
+    },
+    {
+      "original": "Distilled summary: FreehandTheBitterLessonComesToAgentHarnesses",
+      "zh": "精炼摘要：FreehandTheBitterLessonComesToAgentHarnesses"
+    },
+    {
+      "original": "Test-Time Compute Scales Better with Parallel Agent Teams",
+      "zh": "测试时计算与并行智能体团队一起扩得更好"
+    },
+    {
+      "original": "When every attempt can be verified and only the best counts, how do you spend the compute — many independent agents, one big cooperating team, or something between? With Qwen3.8-27B on 12 long-horizon tasks (GPU kernels, formal proofs, exploit development) at budgets up to 100 agents running 12 hours each: Best-of-N over independent agents saturates quickly, one team of 100 struggles on coordination, and parallel small teams (Best-of-N over teams of ten) beat parallel agents on 10 of 12 tasks and one big team on all four where it ran — averaging 10% higher at 10 agents, 27% higher at 100, and still climbing where parallel agents flatten. The statistical story: collaboration raises each sample's mean, diversity keeps the variance, and the best-of-both compounds.",
+      "zh": "当每次尝试都能核验、而且只算最好的那次时，计算该怎么花——许多独立智能体、一个大协作团队，还是介于两者之间？用 Qwen3.8-27B 在 12 个长程任务上（GPU 内核、形式化证明、漏洞利用开发），预算最多 100 个智能体各跑 12 小时：独立智能体上的 Best-of-N 很快饱和，一个 100 人的团队在协调上吃力，而并行小团队（十人团队上的 Best-of-N）在 12 个任务中的 10 个上胜过并行智能体，并在跑过的全部 4 个设置上胜过一个大团队——10 个智能体时平均高 10%，100 个时高 27%，而且在并行智能体走平的地方还在往上爬。统计故事：协作提高每个样本的均值，多样性保住方差，两者最好的一面会叠加。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.09798",
+      "zh": "https://arxiv.org/abs/2611.09798"
+    },
+    {
+      "original": "Distilled summary: TestTimeComputeScalesBetterWithParallelAgentTeams",
+      "zh": "精炼摘要：TestTimeComputeScalesBetterWithParallelAgentTeams"
+    },
+    {
+      "original": "Simplicity is Enough: ReAct Agents for Prompt Optimization",
+      "zh": "简单就够：用 ReAct 智能体做提示优化"
+    },
+    {
+      "original": "ReAPO reframes prompt optimization as a plain ReAct loop: evaluate on a training set, read the failures and traces, rewrite the prompt, keep the best of one lineage. With GPT-5 as optimizer and GPT-4.1 Mini as system model, it matches or beats GEPA and MIPROv2 on six public benchmarks plus five enterprise agentic tasks with 2–7× fewer evaluation rollouts, about a quarter of GEPA's token cost ($17.4 vs $64.5) and wall-time (5.3 vs 20.5 hours), and the optimized prompts transfer zero-shot to Qwen3.5-9B. Before reaching for a prompt-optimization framework, try an agent that reads its own failures — the fancy search may not be buying anything.",
+      "zh": "ReAPO 把提示优化改写成一个朴素的 ReAct 循环：在训练集上评估，读失败和轨迹，改写提示，留下一条谱系里最好的。用 GPT-5 做优化器、GPT-4.1 Mini 做系统模型，它在六个公开基准外加五个企业智能体任务上追平或超过 GEPA 和 MIPROv2，评估 rollout 少 2–7 倍，token 成本和墙上时间大约是 GEPA 的四分之一（17.4 美元对 64.5 美元，5.3 小时对 20.5 小时），优化过的提示还能零样本迁到 Qwen3.5-9B。伸手去拿提示优化框架之前，先试一个会读自己失败的智能体——花哨的搜索未必买到什么。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.36061",
+      "zh": "https://arxiv.org/abs/2611.36061"
+    },
+    {
+      "original": "Distilled summary: SimplicityIsEnoughReActAgentsForPromptOptimization",
+      "zh": "精炼摘要：SimplicityIsEnoughReActAgentsForPromptOptimization"
+    },
+    {
+      "original": "REE: A Scientific Research Entrance Exam for AI Agents",
+      "zh": "REE：面向 AI 智能体的科学研究入学考试"
+    },
+    {
+      "original": "The benchmark for iterative research improvement: 100 open-ended problems across five scientific areas, 23 domains, 91 sub-fields, 10 data modalities, each with a working starter solution, an offline container with a checker and a 12-hour budget, graded on held-out test instances on a 0–100 scale against an expert solution re-run under comparable conditions. Claude Opus 5.5 and GPT-6.1 Sol average 39.6 and 38.2 against the expert's 24.4, beating the expert on 86% and 81% of tasks in every area, surpassing it on average within two hours. Agents now improve on expert research code given a checker and time — the scarce input is verifiable tasks, not models.",
+      "zh": "给迭代式研究改进用的基准：100 道开放题，覆盖五个科学领域、23 个学科、91 个子领域、10 种数据模态，每道都有可运行的起步解、带检查器的离线容器和 12 小时预算，在留出测试实例上按 0–100 打分，对照在可比条件下重跑的专家解。Claude Opus 5.5 和 GPT-6.1 Sol 平均 39.6 和 38.2，专家是 24.4，在每个领域分别有 86% 和 81% 的任务胜过专家，平均两小时内就超过专家。智能体现在只要有检查器和时间，就能改进专家的研究代码——稀缺的输入是可核验的任务，不是模型。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.34646",
+      "zh": "https://arxiv.org/pdf/2611.34646"
+    },
+    {
+      "original": "Distilled summary: ReeScientificResearchEntranceExamForAiAgents",
+      "zh": "精炼摘要：ReeScientificResearchEntranceExamForAiAgents"
+    },
+    {
+      "original": "Training, architecture, and models",
+      "zh": "训练、架构与模型"
+    },
+    {
+      "original": "Model Carving: Training Transformers That Optimize Their Own Topology",
+      "zh": "Model Carving：训练会优化自身拓扑的 Transformer"
+    },
+    {
+      "original": "Most models are a fixed shape decided before training; Model Carving starts bigger than needed and lets training switch off the parts not earning their cost. A learnable gate sits on every attention and MLP sublayer, each open sublayer carries a pressure derived from the run's own learning curve — what its compute would buy as extra training tokens — and a gate penalty removes sublayers whose loss contribution falls below their pressure, recompiling the graph periodically and spending the freed FLOPs on more tokens. Across 140M–2.7B models, the run leaves a smaller, faster, heterogeneous Transformer that runs on standard kernels. Shape search stops being an architecture decision and becomes part of training.",
+      "zh": "多数模型是训练前就定好的固定形状；Model Carving 从比需要更大的地方起步，让训练关掉那些挣不回成本的部分。每个注意力和 MLP 子层上坐着一个可学习的门，每个开着的子层带着从这次运行自己的学习曲线导出的压力——它的计算若拿去买额外训练 token 能换到什么——门惩罚会去掉损失贡献掉到压力以下的子层，周期性地重编译图，并把省下的 FLOPs 花在更多 token 上。在 140M–2.7B 模型上，这次运行留下一个更小、更快、异构、跑在标准内核上的 Transformer。形状搜索不再是架构决策，而变成训练的一部分。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2611.27962",
+      "zh": "https://arxiv.org/abs/2611.27962"
+    },
+    {
+      "original": "Distilled summary: ModelCarving",
+      "zh": "精炼摘要：ModelCarving"
+    },
+    {
+      "original": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "zh": "PocketRL：在一块 RTX 5090 上用强化学习训练 7B 语言模型"
+    },
+    {
+      "original": "RL with verifiable rewards for a 7B model on one gaming GPU, no CPU offloading. ActGRA projects each layer's gradient and optimizer state onto a small basis fitted to the layer's input activations; 16-bit training weights shared with inference plus a 4-bit rounding remainder preserve small updates. Persistent memory falls 84%, from 113 GiB to 18 GiB (optimizer state 56.74 GiB → 0.61 GiB), and PocketRL-7B reaches accuracy comparable to released 7B RL models for $4.71 in 7.3 hours — under 9% of their cost. RL training just became a desktop experiment.",
+      "zh": "在一块游戏 GPU 上、不做 CPU 卸载，用可核验奖励给 7B 模型做 RL。ActGRA 把每层的梯度和优化器状态投影到拟合该层输入激活的小基底上；与推理共享的 16 位训练权重，外加 4 位舍入余量，保住小更新。常驻内存下降 84%，从 113 GiB 到 18 GiB（优化器状态 56.74 GiB → 0.61 GiB），PocketRL-7B 用 4.71 美元、7.3 小时达到与已发布 7B RL 模型相当的准确率——不到它们成本的 9%。RL 训练刚刚变成桌面实验。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.37942",
+      "zh": "https://arxiv.org/pdf/2611.37942"
+    },
+    {
+      "original": "Distilled summary: PocketRL",
+      "zh": "精炼摘要：PocketRL"
+    },
+    {
+      "original": "Training Reasoning Models in Simulation to Natively Use Real Robots (RURL / PEAR)",
+      "zh": "在仿真中训练推理模型，使之原生使用真实机器人（RURL / PEAR）"
+    },
+    {
+      "original": "A reasoning model becomes a robot agent with no demonstrations, perception tools, planners or skill libraries: Qwen3.8-27B observes camera frames and arm state, reasons in a chain of thought, and outputs the next end-effector pose — trained entirely in simulation. LIBERO success rises from 1.6% to 74.4%, approaching GPT-6 Astra and GPT-6.1 Sol at maximum reasoning effort, while general capability barely moves (−0.15 points mean across nine benchmarks). The model then transfers zero-shot to unseen tasks, new simulators, new robots and the real world (60%, 18 of 30). Sim-to-real works for robot-use the way it works for everything else: enough simulated practice and the skill arrives native.",
+      "zh": "一个推理模型在没有示范、感知工具、规划器或技能库的情况下变成机器人智能体：Qwen3.8-27B 观察相机帧和手臂状态，用思维链推理，输出下一个末端执行器位姿——完全在仿真中训练。LIBERO 成功率从 1.6% 升到 74.4%，接近最大推理力度下的 GPT-6 Astra 和 GPT-6.1 Sol，而通用能力几乎不动（九个基准均值 −0.15 分）。模型随后零样本迁到未见过的任务、新仿真器、新机器人和真实世界（60%，30 次里 18 次）。仿真到真实对「用机器人」管用，方式和对其它一切管用一样：够多的仿真练习，技能就会原生到来。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.18562v1",
+      "zh": "https://arxiv.org/pdf/2611.18562v1"
+    },
+    {
+      "original": "Distilled summary: TrainingReasoningModelsInSimulationToNativelyUseRealRobots",
+      "zh": "精炼摘要：TrainingReasoningModelsInSimulationToNativelyUseRealRobots"
+    },
+    {
+      "original": "Do We Still Need Reinforcement Learning When We Can Read the World Model?",
+      "zh": "既然能读世界模型，我们还需要强化学习吗？"
+    },
+    {
+      "original": "PS-RWM: an autonomous coding agent reads the environment's source code as an explicit world model, writes an executable control program, and revises it with limited rollouts or fixed offline data — no task-specific RL training. With Codex (gpt-6-astra) on SMAC, MPE, MiniGrid, Box2D, D4RL and BabyAI, the synthesized programs match or beat model-free and model-based RL baselines in most settings using far less interaction, some solved with no trial and error at all. The programs encode inspectable decision rules, improve through feedback-driven revision, and lose much of their edge when source-code access is removed. When the world is readable, write the policy instead of learning it.",
+      "zh": "PS-RWM：一个自主编码智能体把环境的源代码当成显式世界模型来读，写出可执行的控制程序，并用有限次 rollout 或固定离线数据修订它——没有任务特定的 RL 训练。用 Codex（gpt-6-astra）在 SMAC、MPE、MiniGrid、Box2D、D4RL 和 BabyAI 上，合成程序在多数设置里追平或超过无模型和有模型的 RL 基线，交互少得多，有的完全不用试错就解了。程序编码的是可检查的决策规则，通过反馈驱动的修订变好，源码访问被拿掉时优势会掉一大截。世界可读时，去写策略，而不是去学它。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.34656",
+      "zh": "https://arxiv.org/pdf/2611.34656"
+    },
+    {
+      "original": "Distilled summary: DoWeStillNeedReinforcementLearningWhenWeCanReadTheWorldModel",
+      "zh": "精炼摘要：DoWeStillNeedReinforcementLearningWhenWeCanReadTheWorldModel"
+    },
+    {
+      "original": "Mixture-of-Loops Transformer",
+      "zh": "Mixture-of-Loops Transformer：循环混合 Transformer"
+    },
+    {
+      "original": "What should a model carry with it when it passes over the same text more than once to think harder? MoLT uses keys and values as memory for selective reuse across depths and loops: MoLT-R keeps the residual stream and reads current and preceding loop key-values; MoLT-KV restarts each loop from embeddings and reads only strictly-earlier memory key-values, removing same-position cross-loop dependence and — with loop forcing that supervises every loop — enabling single-traversal decoding beyond the training loop horizon. The design question is not how many passes to run, but what each pass is allowed to remember from the last.",
+      "zh": "模型为了想得更用力而多次扫过同一段文本时，该随身带着什么？MoLT 用键和值当作跨深度和循环选择性复用的记忆：MoLT-R 保留残差流，并读取当前和前一循环的键值；MoLT-KV 每次循环从嵌入重新开始，只读严格更早的记忆键值，去掉同位置跨循环依赖，并且——配合监督每一个循环的 loop forcing——能在超出训练循环视界后做单次遍历解码。设计问题不是要跑多少遍，而是每一遍被允许从上一遍记住什么。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2611.34923v1",
+      "zh": "https://arxiv.org/pdf/2611.34923v1"
+    },
+    {
+      "original": "Distilled summary: MixtureOfLoopsTransformer",
+      "zh": "精炼摘要：MixtureOfLoopsTransformer"
+    },
+    {
+      "original": "Understanding Transformers and Attention Mechanisms: An Introduction for Applied Mathematicians",
+      "zh": "理解 Transformer 与注意力机制：写给应用数学家的入门"
+    },
+    {
+      "original": "The read to send anyone asking \"what is actually happening inside these models\": tokenization and learned embeddings, the general query-key-value attention with the scaled-exponential kernel and softmax, multi-head attention, the full encoder-decoder stack, and the BERT/GPT variants — then the inference story: how KV caching turns cubic generation into quadratic total cost at a real memory price, and how Grouped Query, Multi-Query and Multi-Head Latent Attention cut that price through shared heads or a low-rank latent cache. Rigorous where the popular explainers hand-wave.",
+      "zh": "可以扔给任何在问「这些模型里面到底在发生什么」的人读的那一篇：分词与学习到的嵌入、带缩放指数核和 softmax 的一般 query-key-value 注意力、多头注意力、完整的编码器-解码器栈，以及 BERT/GPT 变体——然后是推理故事：KV caching 如何把立方级生成变成二次总代价、却换来真实的内存账单，以及 Grouped Query、Multi-Query 和 Multi-Head Latent Attention 如何通过共享头或低秩潜在缓存把这笔账单砍下来。通俗讲解挥手的地方，这里写得严格。"
+    },
+    {
+      "original": "https://arxiv.org/pdf/2604.00965",
+      "zh": "https://arxiv.org/pdf/2604.00965"
+    },
+    {
+      "original": "Distilled summary: UnderstandingTransformersAndAttentionMechanisms",
+      "zh": "精炼摘要：UnderstandingTransformersAndAttentionMechanisms"
+    },
+    {
+      "original": "Do Language Models Still Need the Compiler? Direct Editing of Executables and the Decoding Bottleneck",
+      "zh": "语言模型还需要编译器吗？直接编辑可执行文件与解码瓶颈"
+    },
+    {
+      "original": "Can a model patch machine code without ever seeing source? Six models get a ~1.5 KB stripped AArch64 executable as raw bits plus a one-line change request, and must answer once with search-and-replace byte edits, scored by hidden tests — 6,000 runs over 100 tasks. Claude Opus 5.5 solves 491/500 from bits alone and 498/500 with an objdump listing; DeepSeek-V4.1-Flash leaps from 238/500 to 490/500 with the listing, while the other four models stay below 38% even with it. The failures split cleanly into two bottlenecks — decoding bits into instructions, and writing a correct patch once decoded. For builders: models are close to bypassing the decompiler for routine edits, but only the strongest pass the decoding bottleneck at all.",
+      "zh": "模型能不能在从未见过源码的情况下打补丁改机器码？六个模型拿到一份约 1.5 KB、剥过符号的 AArch64 可执行文件当原始比特，外加一行改动请求，必须一次性用查找替换的字节编辑作答，由隐藏测试打分——100 个任务上 6,000 次运行。Claude Opus 5.5 只凭比特解出 491/500，有 objdump 列表则 498/500；DeepSeek-V4.1-Flash 有了列表从 238/500 跳到 490/500，另外四个模型即使有列表也停在 38% 以下。失败干净地分成两个瓶颈——把比特解码成指令，以及解码之后写出正确补丁。给构建者：模型已经接近为常规编辑绕过反编译器，但只有最强的那些根本过得了解码瓶颈。"
+    },
+    {
+      "original": "https://www.alphaxiv.org/pdf/2611.35246",
+      "zh": "https://www.alphaxiv.org/pdf/2611.35246"
+    },
+    {
+      "original": "Distilled summary: DirectEditingExecutablesDecodingBottleneck",
+      "zh": "精炼摘要：DirectEditingExecutablesDecodingBottleneck"
+    },
+    {
+      "original": "OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights",
+      "zh": "OpenEmbed：一组前沿多模态嵌入模型，开放数据、代码和权重"
+    },
+    {
+      "original": "A 0.8B–9B multimodal embedding family on Qwen3.5 backbones, trained over 122 datasets with every example reformatted into one unified query–target retrieval pair with explicit negatives, task instructions and per-record provenance. Two-stage training — contrastive learning plus decoupled distillation — reaches 81.1 on 36 MMEB-V2 image tasks at 9B (97.6 grounding, 82.4 on 24 visual-document tasks), with OpenEmbed-2B exceeding the prior strongest fully open model, matching leading proprietary systems while releasing all post-training data, code and weights. For retrieval stacks that have been paying proprietary embedding prices, the open option just arrived at parity.",
+      "zh": "建立在 Qwen3.5 骨干上的 0.8B–9B 多模态嵌入家族，在 122 个数据集上训练，每条样本都重排成统一的 query–target 检索对，带显式负例、任务指令和每条记录的出处。两阶段训练——对比学习加解耦蒸馏——在 9B 上 36 项 MMEB-V2 图像任务达到 81.1（grounding 97.6，24 项视觉文档任务 82.4），OpenEmbed-2B 超过此前最强的完全开源模型，追平领先的专有系统，同时放出全部后训练数据、代码和权重。对一直在付专有嵌入价格的检索栈来说，开源选项刚刚到了同等水平。"
+    },
+    {
+      "original": "https://arxiv.org/abs/2612.02432",
+      "zh": "https://arxiv.org/abs/2612.02432"
+    },
+    {
+      "original": "Distilled summary: OpenEmbed",
+      "zh": "精炼摘要：OpenEmbed"
+    }
+  ]
+}

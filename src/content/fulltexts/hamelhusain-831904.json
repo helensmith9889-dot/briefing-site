@@ -1,0 +1,14 @@
+{
+  "slug": "hamelhusain-831904",
+  "canonicalUrl": "https://x.com/HamelHusain/status/2128680354659831904",
+  "pairs": [
+    {
+      "original": "It's important to look at least one trace before relying on an AI benchmark, because it always reveals important information.",
+      "zh": "在依赖某个 AI 基准之前，至少看一条 trace 很重要，因为它总会揭示重要信息。"
+    },
+    {
+      "original": "Here, @xeophon and I show a real trace from DeepSWE, and how it radically changed our understanding of the benchmark.",
+      "zh": "这里，我和 @xeophon 展示了一条来自 DeepSWE 的真实 trace，以及它如何彻底改变了我们对这个基准的理解。"
+    }
+  ]
+}

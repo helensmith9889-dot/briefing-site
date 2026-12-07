@@ -1,0 +1,18 @@
+{
+  "slug": "poteto-898836",
+  "canonicalUrl": "https://x.com/poteto/status/2128593148456898836",
+  "pairs": [
+    {
+      "original": "increasingly feel like most if not all of the unstructured text you have in your codebase is a liability",
+      "zh": "越来越觉得，代码库里那些非结构化文本，即便不是全部，也大多是负债"
+    },
+    {
+      "original": "if you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance",
+      "zh": "如果你认真对待，就该跑评测。你可能会惊讶地发现它会伤害模型表现"
+    },
+    {
+      "original": "much better to make it obvious in code so no text is needed",
+      "zh": "更好的做法是在代码里写明白，这样就不用文字了"
+    }
+  ]
+}

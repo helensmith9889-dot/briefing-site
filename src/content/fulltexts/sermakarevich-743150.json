@@ -1,0 +1,882 @@
+{
+  "slug": "sermakarevich-743150",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2126400244627743150",
+  "pairs": [
+    {
+      "original": "How tools reach agents, where they live, and what holds up at scale",
+      "zh": "工具如何到达智能体、它们住在哪里，以及什么在规模化时仍然站得住"
+    },
+    {
+      "original": "Quick grasp",
+      "zh": "快速把握"
+    },
+    {
+      "original": "What. A tool is a typed capability an agent can invoke: a function with a name, a description, and a JSON Schema for its inputs, plus a runner that executes it and returns an observation. Tool usage is the loop around it: the model emits a call request, something runs it, the result re-enters the prompt, the model continues. Tool exposure is how the model learns the tool exists. Tool management is everything after that: where the list lives, how the right five are chosen out of five thousand, and who is allowed to run what.",
+      "zh": "是什么。工具是智能体可以调用的一类带类型的能力：带名称、描述和输入 JSON Schema 的函数，外加真正执行并返回观察结果的 runner。工具使用是围着它转的循环：模型发出一次调用请求，有东西去执行，结果再进入 prompt，模型继续。工具暴露是模型如何得知工具存在。工具管理是这之后的一切：清单放在哪里、如何从五千个里选出对的五个，以及谁被允许运行什么。"
+    },
+    {
+      "original": "Why it exists. A language model alone can only write text. Every action on the world, reading a ticket, refunding an order, querying a warehouse, goes through a tool. The model never executes code itself. It only emits a structured request, and the surrounding software honors it. That split is the whole security and reliability story of agents: the model proposes, the harness disposes.",
+      "zh": "为何存在。语言模型单独只能写文本。对世界的每一个动作——读工单、退一笔订单、查仓库——都要经过工具。模型自己从不执行代码。它只发出结构化请求，由周围的软件兑现。这一拆分就是智能体安全与可靠性的全部故事：模型提议，运行架拍板。"
+    },
+    {
+      "original": "How, in five steps.",
+      "zh": "怎么做，五步。"
+    },
+    {
+      "original": "Describe each tool as data: name, description, input schema, and where it runs.",
+      "zh": "把每个工具写成数据：名称、描述、输入 schema，以及它在哪里运行。"
+    },
+    {
+      "original": "Put the descriptions where the model can see them: inline in the request, behind a registry protocol, or inside a sandbox it can import.",
+      "zh": "把描述放到模型能看见的地方：内联进请求、通过注册表协议，或放进它能导入的沙箱。"
+    },
+    {
+      "original": "Let the model emit a call: a function name plus arguments, possibly several in parallel.",
+      "zh": "让模型发出一次调用：函数名加参数，可能一次并行发出多个。"
+    },
+    {
+      "original": "Execute outside the model, validate the arguments, enforce policy, and return the result as text.",
+      "zh": "在模型外执行，校验参数，落实策略，把结果作为文本返回。"
+    },
+    {
+      "original": "When the list grows past a few dozen, stop showing all of it: retrieve a shortlist, route over a graph, or let the model search for tools on demand.",
+      "zh": "清单超过几十个时，就不要再全部展示：检索出一个短名单、在图上路由，或让模型按需搜索工具。"
+    },
+    {
+      "original": "When to care. The moment a second team asks to \"add their API to the agent\", or one agent must serve two departments with different permissions. Five tools fit in the prompt forever. Fifty tools need curation. Five hundred need machinery.",
+      "zh": "何时需要关心。一旦第二个团队要求「把他们的 API 加进智能体」，或同一个智能体必须服务两个权限不同的部门。五个工具可以永远塞进 prompt。五十个需要策展。五百个需要机制。"
+    },
+    {
+      "original": "Important: Fewer visible tools beats more visible tools, past a small threshold.",
+      "zh": "重要：过了一个不大的阈值之后，看得见的工具更少，反而比更多更好。"
+    },
+    {
+      "original": "What it means for us: Cap what the model sees per turn at a handful of candidates, chosen by retrieval or search, no matter how large the catalog behind them grows.",
+      "zh": "对我们意味着什么：每轮把模型看见的内容限制在少数几个候选上，用检索或搜索选出，无论背后的目录长到多大。"
+    },
+    {
+      "original": "Why it matters: Selection accuracy falls as the visible set grows, measured at 7% to 85% degradation as tool count rises, and a short adaptive list has been shown to beat a fixed list of 50 on coverage with about 7 tools on average.",
+      "zh": "为何重要：选择准确率随可见集合增大而下降，测得工具数量上升时退化 7% 到 85%；而且已有证据表明，短的自适应名单在覆盖率上胜过固定 50 个的名单，平均大约 7 个工具。"
+    },
+    {
+      "original": "The level tree",
+      "zh": "层级树"
+    },
+    {
+      "original": "Level 1: exposure. The four ways a tool reaches a model, and what each one costs.",
+      "zh": "第 1 层：暴露。工具到达模型的四种方式，以及各自的代价。"
+    },
+    {
+      "original": "Level 2: the catalog. Where the tool list lives when it stops fitting in the prompt.",
+      "zh": "第 2 层：目录。工具清单塞不进 prompt 时，它住在哪里。"
+    },
+    {
+      "original": "Level 3: what breaks at scale. The measured degradation and its three causes.",
+      "zh": "第 3 层：规模化时什么会坏。测到的退化及其三个原因。"
+    },
+    {
+      "original": "Level 4: the fixes compared. Retrieval, graph routing, search on demand, and partitioning.",
+      "zh": "第 4 层：修复办法对照。检索、图路由、按需搜索，以及分区。"
+    },
+    {
+      "original": "Level 5: making tools selectable and safe. Names, schemas, verification, and governance.",
+      "zh": "第 5 层：让工具可被选中且安全。名称、schema、校验，以及治理。"
+    },
+    {
+      "original": "Tool landscape, decision guide, takeaways, references.",
+      "zh": "工具图景、决策指南、要点、参考文献。"
+    },
+    {
+      "original": "Level 1: Exposure, the four ways a tool reaches a model",
+      "zh": "第 1 层：暴露，工具到达模型的四种方式"
+    },
+    {
+      "original": "This level answers: by what mechanism does the model learn a tool exists and invoke it?",
+      "zh": "这一层回答：模型靠什么机制得知工具存在并调用它？"
+    },
+    {
+      "original": "Every approach below implements the same loop, first written down in the ReAct paper: the model thinks, acts through a tool, and observes the result before the next step. The approaches differ only in how the action space is delivered and where execution happens.",
+      "zh": "下面每一种做法实现的都是同一个循环，最早写在 ReAct 论文里：模型思考，通过工具行动，观察结果，再进入下一步。各做法的差别只在于动作空间如何送达、执行发生在哪里。"
+    },
+    {
+      "original": "Watch it once at the smallest size. A customer writes: \"I was charged twice for order 481.\" The agent thinks: need the order, then the charges, then a refund decision. It calls get_order with id 481 and observes two charge lines. It thinks: duplicate confirmed, refund one. It calls refund_charge with the second charge id and observes a refund id. It thinks: done, but the refund needs a sanity check. It calls get_order again and observes one charge plus one refund. Three calls, three observations, one answer to the customer. Every pattern below is this loop with different plumbing: what the agent saw before call one, and what ran call two.",
+      "zh": "先用最小规模看一遍。顾客写道：「订单 481 被扣了两次。」智能体想：先要订单，再要扣费，再决定退款。它用 id 481 调用 get_order，观察到两条扣费。它想：重复已确认，退一笔。它用第二笔扣费 id 调用 refund_charge，观察到一个退款 id。它想：做完了，但退款需要核对。它再调用 get_order，观察到一笔扣费加一笔退款。三次调用、三次观察、给顾客一个答复。下面每一种模式都是这个循环，只是管道不同：第一次调用前智能体看见了什么，以及第二次调用是谁跑的。"
+    },
+    {
+      "original": "One: inline function calling, the default up to a few dozen tools. The application sends tool descriptions as JSON Schemas inside the model request. The model answers with a structured call, name plus arguments. The application validates, executes, and returns the output as a message. Then the loop repeats.",
+      "zh": "其一：内联函数调用，几十个工具以内的默认做法。应用把工具描述作为 JSON Schema 放进模型请求。模型用结构化调用回答，名称加参数。应用校验、执行，把输出作为一条消息返回。然后循环重复。"
+    },
+    {
+      "original": "OpenAI's guide recommends aiming for fewer than 20 functions available at the start of a turn.",
+      "zh": "OpenAI 的指南建议：一轮开始时可用函数争取少于 20 个。"
+    },
+    {
+      "original": "Parallel calls are the default: the model may emit several calls per turn; setting parallel calls off enforces zero or one.",
+      "zh": "并行调用是默认：模型每轮可以发出多次调用；关掉并行调用则强制为零次或一次。"
+    },
+    {
+      "original": "Strict mode pins the schema down: no extra properties, every property required, so the call validates mechanically.",
+      "zh": "严格模式把 schema 钉死：不许有额外属性，每个属性都必填，于是调用可以机械校验。"
+    },
+    {
+      "original": "The model never runs code. It only emits a typed request. The application is the executor.",
+      "zh": "模型从不跑代码。它只发出带类型的请求。应用才是执行者。"
+    },
+    {
+      "original": "Inline calling is the simplest contract and the one every benchmark tests. The Berkeley function-calling leaderboard scores exactly this shape: schema in, typed call out, checked by abstract syntax comparison plus execution. Its weakness is arithmetic: every tool description is billed on every turn, whether used or not.",
+      "zh": "内联调用是最简单的契约，也是每个基准都测的那种。Berkeley 函数调用排行榜打的正是这个形状：schema 进，带类型的调用出，用抽象语法比较再加执行来检查。它的弱点是算术：每个工具描述每轮都计费，用不用都一样。"
+    },
+    {
+      "original": "Two: the Model Context Protocol, tools as a discoverable service. MCP standardizes what inline calling leaves ad hoc. A server exposes its tools over a fixed interface, and any host can consume them without custom glue.",
+      "zh": "其二：Model Context Protocol，把工具做成可发现的服务。MCP 把内联调用里临时拼凑的部分标准化。服务器通过固定接口暴露工具，任何宿主都能消费，不必写定制胶水。"
+    },
+    {
+      "original": "Discovery uses a tools/list request; invocation uses a tools/call request; changes push through a list-changed notification.",
+      "zh": "发现用 tools/list 请求；调用用 tools/call 请求；变更通过 list-changed 通知推送。"
+    },
+    {
+      "original": "Each tool carries a JSON Schema for inputs and an optional schema for outputs.",
+      "zh": "每个工具带一份输入的 JSON Schema，以及一份可选的输出 schema。"
+    },
+    {
+      "original": "Results distinguish textual content from structured content, and protocol errors from execution errors, so the agent can tell \"the call was malformed\" from \"the tool ran and failed\".",
+      "zh": "结果把文本内容和结构化内容分开，也把协议错误和执行错误分开，于是智能体能分清「调用格式坏了」和「工具跑了但失败了」。"
+    },
+    {
+      "original": "MCP does not change the loop. It changes who writes the integration: once per server instead of once per agent. The agent connects to a server it has never seen and lists what it offers. That is what makes registries and stores possible at all.",
+      "zh": "MCP 不改变循环。它改变的是谁来写集成：每个服务器写一次，而不是每个智能体写一次。智能体连上一个从未见过的服务器，列出它提供什么。这才让注册表和存储成为可能。"
+    },
+    {
+      "original": "Three: code execution, the sandbox pattern for large tool counts. When hundreds of tool definitions would drown the prompt, the agent is given a code environment with the tools importable as libraries or files, plus one execution tool. It writes a small program that loads only what it needs, filters and joins data in code, and returns a short answer.",
+      "zh": "其三：代码执行，应对大量工具的沙箱模式。当几百份工具定义会淹没 prompt 时，给智能体一个代码环境，工具可作为库或文件导入，再加一个执行工具。它写一个小程序，只加载需要的东西，在代码里过滤和连接数据，返回一个短答案。"
+    },
+    {
+      "original": "Anthropic's engineering report on this pattern names the two scaling pains directly: definition bloat in the prompt, and intermediate results passing through the model one round trip at a time.",
+      "zh": "Anthropic 关于这一模式的工程报告直接点出两个规模化痛点：prompt 里的定义膨胀，以及中间结果一轮一趟地穿过模型。"
+    },
+    {
+      "original": "On a file-discovery task, loading a file tree through code cut token use from 150,000 to 2,000, a 98.7% reduction.",
+      "zh": "在文件发现任务上，用代码加载文件树把 token 用量从 150,000 降到 2,000，减少 98.7%。"
+    },
+    {
+      "original": "On a 10,000-row sheet, filtering in code meant the agent saw five rows instead of 10,000.",
+      "zh": "在一张 10,000 行的表上，在代码里过滤意味着智能体看见五行，而不是 10,000 行。"
+    },
+    {
+      "original": "A two-hour meeting transcript re-read twice would otherwise add about 50,000 tokens of intermediate results; code keeps that inside the sandbox.",
+      "zh": "一份两小时会议记录若被重读两遍，本来会多出大约 50,000 token 的中间结果；代码把这些留在沙箱里。"
+    },
+    {
+      "original": "Code execution trades call-by-call visibility for density: loops, conditions, and filtering happen without a model round trip per item, and sensitive rows never enter the prompt. The cost is a sandbox to operate and outputs to verify, since a program can be wrong in ways a single call cannot.",
+      "zh": "代码执行用密度换掉逐次调用的可见性：循环、条件和过滤不必每条都跟模型往返一轮，敏感行也从不进入 prompt。代价是要运营沙箱、要校验输出，因为程序可以错在单次调用不可能错的地方。"
+    },
+    {
+      "original": "Four: hosted and trained-in tools, execution on the vendor's side. Some tools run on the vendor's servers, not the application's. Search, fetch, code execution, file editing, browser and computer use ship with the model already knowing their shape. The application enables them and receives results, sometimes with the loop pausing and resuming around server-side work.",
+      "zh": "其四：托管和内置训练过的工具，执行在供应商一侧。有些工具跑在供应商的服务器上，而不是应用里。搜索、抓取、代码执行、文件编辑、浏览器和电脑使用随模型一起交付，模型已经知道它们的形状。应用打开它们并接收结果，有时循环会围绕服务端工作暂停再恢复。"
+    },
+    {
+      "original": "The decision that matters here is execution location: custom logic stays client-run, standard development and desktop actions reuse trained-in schemas, hosted capabilities stay server-run. Mixing them up means re-teaching the model something it already knows, or taking responsibility for something the vendor already secures.",
+      "zh": "这里真正要紧的决定是执行位置：定制逻辑留在客户端跑，标准开发和桌面动作复用内置训练过的 schema，托管能力留在服务端跑。搞混了，就是把模型已经知道的东西再教一遍，或把供应商已经兜住安全的事自己扛下来。"
+    },
+    {
+      "original": "Frameworks add one normalization layer above all four. A decorated Python function with type hints becomes a tool object; an OpenAPI endpoint becomes the same object; an MCP server imports as a set of the same objects through an adapter. The agent loop then sees one uniform list no matter where each tool came from. Uniformity is convenient and slightly dangerous: a file read and a refund look identical in the list, so the framework's middleware, approval hooks, and per-tool filters carry the safety weight the list itself cannot express.",
+      "zh": "框架在这四种之上再加一层归一化。带类型注解的 Python 装饰函数变成一个工具对象；一个 OpenAPI 端点变成同一个对象；一个 MCP 服务器通过适配器导入为一组同样的对象。智能体循环于是看见一份统一清单，不管每个工具从哪来。统一很方便，也有一点危险：读文件和退款在清单里看起来一样，于是框架的中间件、审批钩子和按工具过滤，要承担清单本身表达不了的安全重量。"
+    },
+    {
+      "original": "Important: The model proposes, the harness disposes, in all four patterns.",
+      "zh": "重要：四种模式里都是模型提议，运行架拍板。"
+    },
+    {
+      "original": "What it means for us: Validate arguments, enforce policy, and execute outside the model, even when the tool looks built in.",
+      "zh": "对我们意味着什么：校验参数、落实策略、在模型外执行，哪怕工具看起来像内置的。"
+    },
+    {
+      "original": "Why it matters: Every prompt-injection and tool-confusion failure crosses this boundary; the executor is the last place a bad call can be stopped.",
+      "zh": "为何重要：每一次 prompt 注入和工具混淆失败都会穿过这条边界；执行器是拦住一次坏调用的最后一处。"
+    },
+    {
+      "original": "Carry forward:",
+      "zh": "带走："
+    },
+    {
+      "original": "Inline calling is the baseline: schemas in the request, typed call out, application executes.",
+      "zh": "内联调用是基线：schema 进请求，带类型的调用出来，应用执行。"
+    },
+    {
+      "original": "MCP adds discovery: list, call, and change notifications over one interface, so integrations are written once.",
+      "zh": "MCP 加上发现：在同一接口上列出、调用和变更通知，于是集成只写一次。"
+    },
+    {
+      "original": "Code execution adds density: the agent programs against tools in a sandbox instead of calling them one by one.",
+      "zh": "代码执行加上密度：智能体在沙箱里对着工具写程序，而不是一个一个调用。"
+    },
+    {
+      "original": "Hosted tools move execution to the vendor, and the choice of location is the design decision.",
+      "zh": "托管工具把执行移到供应商，位置选择才是设计决策。"
+    },
+    {
+      "original": "All four share one loop, think, act, observe, and one bill: visible descriptions cost tokens every turn.",
+      "zh": "四种共享同一个循环——思考、行动、观察——以及同一张账单：可见的描述每轮都消耗 token。"
+    },
+    {
+      "original": "Level 2: The catalog, where the tool list lives",
+      "zh": "第 2 层：目录，工具清单住在哪里"
+    },
+    {
+      "original": "This level answers: when the list no longer fits in the prompt, what stores it and serves the right slice?",
+      "zh": "这一层回答：清单再也塞不进 prompt 时，什么来存储它并送出正确的切片？"
+    },
+    {
+      "original": "Follow one support assistant through a year. It starts with five tools: look up an order, look up a customer, issue a refund, search the help center, escalate to a human. Each is a function the team wrote, described inline. Then billing wants proration, logistics wants tracking, the warehouse wants stock checks, and each brings its own API with its own auth. At fifty tools the prompt is mostly schemas. At five hundred, nobody can say which tools exist, who owns them, or which version the agent saw. The catalog is the answer to that: a persistent, versioned home for tools outside any single prompt.",
+      "zh": "跟着一个客服助手过一年。它起步五个工具：查订单、查客户、发退款、搜帮助中心、升级给人类。每个都是团队写的函数，内联描述。然后账单要按比例分摊，物流要追踪，仓库要查库存，各自带着自己的 API 和自己的认证。五十个工具时，prompt 多半是 schema。五百个时，没人说得清有哪些工具、谁拥有它们、智能体看见的是哪个版本。目录就是这个问题的答案：一个持久、带版本的工具家园，在任何单次 prompt 之外。"
+    },
+    {
+      "original": "Concretely, the assistant's first year looks like this:",
+      "zh": "具体来说，这个助手的第一年是这样的："
+    },
+    {
+      "original": "Launch: 5 tools, one team, inline definitions. get_order, get_customer, issue_refund, search_help, escalate. Everyone knows all five.",
+      "zh": "上线：5 个工具，一个团队，内联定义。get_order、get_customer、issue_refund、search_help、escalate。人人都认识这五个。"
+    },
+    {
+      "original": "Quarter two: 20 tools. Billing adds proration and invoice lookup, logistics adds tracking and address change, each with its own credentials. Descriptions start colliding: two tools both called \"search\".",
+      "zh": "第二季度：20 个工具。账单加上按比例分摊和发票查询，物流加上追踪和改地址，各自带着自己的凭证。描述开始撞车：两个工具都叫「search」。"
+    },
+    {
+      "original": "Quarter three: 50 tools. The prompt is mostly schemas, selection errors appear, and the first fix is category hints plus stricter names.",
+      "zh": "第三季度：50 个工具。prompt 多半是 schema，选择错误出现，第一次修复是类别提示加上更严的命名。"
+    },
+    {
+      "original": "Year end: 500 tools across departments. No prompt holds them. A registry records what exists, a gateway holds credentials and audit, and the model sees at most five per turn through retrieval or search.",
+      "zh": "年底：跨部门 500 个工具。没有 prompt 装得下。注册表记录存在什么，网关拿着凭证和审计，模型每轮通过检索或搜索最多看见五个。"
+    },
+    {
+      "original": "Catalogs come in three shapes, oldest first.",
+      "zh": "目录有三种形态，最老的在前。"
+    },
+    {
+      "original": "Shape one: the API marketplace, tools before agents existed. Public API hubs predate agent frameworks by a decade. Teams found an API, got a key, and wrote glue code. Agents reuse them through wrappers and adapters rather than by attaching code directly.",
+      "zh": "形态一：API 市场，智能体出现之前的工具。公开 API 枢纽比智能体框架早十年。团队找到一个 API，拿到密钥，写胶水代码。智能体通过包装器和适配器复用它们，而不是直接贴代码。"
+    },
+    {
+      "original": "RapidAPI Hub lists on the order of 40,000 public APIs with key management, testing, and subscription in one place.",
+      "zh": "RapidAPI Hub 列出大约 40,000 个公开 API，密钥管理、测试和订阅在一处。"
+    },
+    {
+      "original": "Research datasets for tool-using models were built the same way: the ToolLLM project collected 16,464 real REST APIs across 49 categories from RapidAPI and generated single-step and multi-step tasks over them.",
+      "zh": "给会用工具的模型做的研究数据集也是同一路：ToolLLM 项目从 RapidAPI 收集了 49 个类别里 16,464 个真实 REST API，并在其上生成了单步和多步任务。"
+    },
+    {
+      "original": "Marketplaces solve discovery for humans. Agents still need a machine-readable slice at call time, which is where the next two shapes come in.",
+      "zh": "市场解决的是给人用的发现。智能体在调用时仍需要一块机器可读的切片，这就是后两种形态出场的地方。"
+    },
+    {
+      "original": "Shape two: MCP registries, the phone book for servers. A registry records which servers exist, who publishes them, and which version is current. Agents and installers resolve from it instead of hard-coding endpoints.",
+      "zh": "形态二：MCP 注册表，服务器的电话簿。注册表记录有哪些服务器、谁发布它们、当前是哪个版本。智能体和安装器从它解析，而不是把端点写死。"
+    },
+    {
+      "original": "The official MCP Registry is the canonical metadata source, maintained with the protocol's stewards.",
+      "zh": "官方 MCP Registry 是权威元数据源，与协议的托管方一起维护。"
+    },
+    {
+      "original": "Smithery lists on the order of 27,000 MCP servers with search and install configuration, and now focuses on discovery after its hosting operation wound down following an acquisition.",
+      "zh": "Smithery 列出大约 27,000 个 MCP 服务器，带搜索和安装配置；被收购后托管业务收掉，现在专注发现。"
+    },
+    {
+      "original": "A registry tells the agent what could be installed. It does not run anything, hold credentials, or enforce policy. Runtime is someone else's job.",
+      "zh": "注册表告诉智能体什么可以被安装。它不跑任何东西、不持有凭证、不落实策略。运行时是别人的工作。"
+    },
+    {
+      "original": "Shape three: managed platforms, catalog plus runtime plus policy. These sell the missing half: hosting, per-user authentication, spending and permission policy, audit logs, and a retrieval layer so the agent never sees the whole catalog.",
+      "zh": "形态三：托管平台，目录加运行时加策略。它们卖的是缺的那一半：托管、按用户认证、花费和权限策略、审计日志，以及一层检索，让智能体永远看不见整个目录。"
+    },
+    {
+      "original": "Composio offers on the order of 2,000 managed app toolkits with hosted MCP, a router for dynamic discovery, managed OAuth, and compliance attestations.",
+      "zh": "Composio 提供大约 2,000 个托管应用工具包，带托管 MCP、用于动态发现的路由器、托管 OAuth，以及合规证明。"
+    },
+    {
+      "original": "Arcade operates as an enterprise gateway with on the order of 8,000 prebuilt tools, per-user authorization, policy enforcement, audit logs, and a recommendation step that fetches relevant tools without loading everything into context. It acquired Smithery, joining discovery to runtime.",
+      "zh": "Arcade 作为企业网关运营，大约有 8,000 个预置工具、按用户授权、策略落实、审计日志，以及一步推荐，拉取相关工具而不把全部装进上下文。它收购了 Smithery，把发现接到运行时。"
+    },
+    {
+      "original": "The academic blueprint for the same idea is ScaleMCP: treat MCP servers as the single source of truth, synchronize tool definitions into a store by content hash, and let the agent self-retrieve through a dedicated retrieval tool. Its evaluation ran against 5,000 servers.",
+      "zh": "同一想法的学术蓝图是 ScaleMCP：把 MCP 服务器当作唯一真相源，按内容哈希把工具定义同步进存储，让智能体通过专用检索工具自己取回。其评估对着 5,000 个服务器跑。"
+    },
+    {
+      "original": "Important: A registry answers what exists; a platform answers who may run what, under whose credentials, with what trace.",
+      "zh": "重要：注册表回答存在什么；平台回答谁可以跑什么、用谁的凭证、带着什么痕迹。"
+    },
+    {
+      "original": "What it means for us: Use a registry to find tools, a managed platform or an internal store to serve them, and never confuse the two budgets: discovery is a search problem, execution is a governance problem.",
+      "zh": "对我们意味着什么：用注册表找工具，用托管平台或内部存储来提供它们，永远不要把两笔预算搞混：发现是搜索问题，执行是治理问题。"
+    },
+    {
+      "original": "Why it matters: The incident reports that end agent pilots are almost never \"the model picked badly\" but \"the model ran the right tool with the wrong person's permissions and nobody can reconstruct it\".",
+      "zh": "为何重要：让智能体试点收场的事故报告几乎从来不是「模型选错了」，而是「模型用错了人的权限跑对了工具，而且没人能复原」。"
+    },
+    {
+      "original": "Carry forward:",
+      "zh": "带走："
+    },
+    {
+      "original": "Marketplaces predate agents and remain a source of real APIs, reached through wrappers.",
+      "zh": "市场早于智能体，至今仍是真实 API 的来源，通过包装器到达。"
+    },
+    {
+      "original": "Registries version and index servers; they do not execute or authorize.",
+      "zh": "注册表给服务器做版本和索引；它们不执行、不授权。"
+    },
+    {
+      "original": "Managed platforms bundle catalog, auth, policy, audit, and retrieval.",
+      "zh": "托管平台把目录、认证、策略、审计和检索捆在一起。"
+    },
+    {
+      "original": "The store pattern, sync once and retrieve per turn, is the same in vendor products and in the research blueprint.",
+      "zh": "存储模式——同步一次、每轮检索——在供应商产品和在研究蓝图里是一样的。"
+    },
+    {
+      "original": "Level 3: What breaks at scale",
+      "zh": "第 3 层：规模化时什么会坏"
+    },
+    {
+      "original": "This level answers: what exactly degrades when the tool count grows, and why?",
+      "zh": "这一层回答：工具数量增长时，到底什么在退化，以及为什么？"
+    },
+    {
+      "original": "Three independent studies, plus two vendor guides, now agree on the shape of the failure. The headline numbers first.",
+      "zh": "三项独立研究，加上两份供应商指南，现在对失败的形状意见一致。先看头条数字。"
+    },
+    {
+      "original": "LongFuncEval, an IBM study built by pooling function-calling tests up to very large prompt sizes, reports performance drops of 7% to 85% as the number of tools increases.",
+      "zh": "LongFuncEval 是 IBM 的研究，把函数调用测试汇到非常大的 prompt 规模，报告随着工具数量增加，性能下降 7% 到 85%。"
+    },
+    {
+      "original": "The same study reports 7% to 91% degradation as tool responses grow longer, and 13% to 40% as multi-turn history lengthens. All three axes hurt; the tool-count axis is the steepest.",
+      "zh": "同一研究还报告：工具响应变长时退化 7% 到 91%，多轮历史变长时退化 13% 到 40%。三条轴都伤；工具数量这条最陡。"
+    },
+    {
+      "original": "A Meta study on shortlist depth finds that a learned per-query policy matches the coverage of a fixed 50-tool shortlist with about 7 tools on average, and that downstream choice accuracy rises when the agent sees the shorter list: 93.1% against 87.1% on easy queries, 76.8% against 60.9% on medium ones.",
+      "zh": "Meta 关于短名单深度的研究发现：按查询学到的策略，平均大约 7 个工具就能匹配固定 50 工具短名单的覆盖率；而且智能体看见更短名单时，下游选择准确率上升：简单查询 93.1% 对 87.1%，中等查询 76.8% 对 60.9%。"
+    },
+    {
+      "original": "Anthropic's production guide states that selection accuracy degrades past 30 to 50 loaded tools, and that 50 tools cost 10,000 to 20,000 tokens of context before the user request is even read.",
+      "zh": "Anthropic 的生产指南写明：加载工具超过 30 到 50 个，选择准确率就会退化；50 个工具在用户请求被读到之前就要消耗 10,000 到 20,000 token 的上下文。"
+    },
+    {
+      "original": "An RAG-for-tools study reports cutting prompt tokens by over half while more than tripling selection accuracy, from 13.62% to 43.13%, by retrieving before selecting.",
+      "zh": "一项面向工具的 RAG 研究报告：先检索再选择，prompt token 砍掉一半以上，同时选择准确率从 13.62% 升到 43.13%，超过三倍。"
+    },
+    {
+      "original": "Three causes share the blame, and each points at a different fix.",
+      "zh": "三个原因共同负责，每个指向不同的修复。"
+    },
+    {
+      "original": "Cause one: definitions crowd out the task. Schemas are billed every turn. At hundreds of tools the prompt is hundreds of thousands of tokens of description before the first user word, which the code-execution report quotes directly: an agent connected to thousands of tools must process hundreds of thousands of tokens before reading the request. Long-context models also use the middle of a long prompt worse than its ends, so the right tool in the middle of the list is effectively invisible. Fix: show less per turn.",
+      "zh": "原因一：定义把任务挤出去。schema 每轮都计费。到几百个工具时，prompt 在用户第一个字之前就是几十万 token 的描述，代码执行报告直接引用了这一点：连着几千个工具的智能体，必须在读请求之前处理几十万 token。长上下文模型对长 prompt 中间的利用也差于两端，于是清单中间的正确工具实际上看不见。修复：每轮少展示。"
+    },
+    {
+      "original": "Cause two: similar tools blur together. At scale every shortlist contains near-duplicates: three refund tools, four search tools, two overlapping CRM lookups. The model must discriminate on fine description wording under time pressure, and small phrasing differences decide. Retrieved-then-selected pipelines inherit the retriever's blind spots: single-target retrievers collapse on queries needing four or more tools. Placement adds its own tax: pooled-catalog studies vary where the correct tool sits and find position effects, with models favoring recent entries and occasionally inventing tool names outright at large catalog sizes. Fix: better retrieval and routing, not a bigger window.",
+      "zh": "原因二：相似工具糊成一团。规模化时每个短名单都有近重复：三个退款工具、四个搜索工具、两个重叠的 CRM 查询。模型必须在时间压力下靠描述的细微措辞来分辨，小小的说法差别就能定输赢。先检索再选择的流水线会继承检索器的盲点：单目标检索器在需要四个或更多工具的查询上会垮。位置还有自己的税：汇集目录的研究会变动正确工具所在位置，发现位置效应，模型偏向最近的条目，在大目录规模下偶尔还会凭空发明工具名。修复：更好的检索和路由，而不是更大的窗口。"
+    },
+    {
+      "original": "Cause three: observations drown the selection. Long tool outputs, transcript re-reads, 10,000-row sheets, push the decision-relevant text far apart. The agent re-reads or guesses. The 50,000-token transcript example and the five-rows-instead-of-10,000 example from Level 1 are both this cause. Fix: filter in code before the model reads.",
+      "zh": "原因三：观察结果把选择淹死。长工具输出、记录重读、10,000 行的表，把与决策相关的文本推得很远。智能体重读或猜测。第 1 层里 50,000 token 会议记录的例子，以及五行而不是 10,000 行的例子，都是这个原因。修复：模型读之前先在代码里过滤。"
+    },
+    {
+      "original": "Important: The binding constraint past roughly a hundred tools is retrieval saturation, not context length.",
+      "zh": "重要：大约过了一百个工具之后，真正卡住的约束是检索饱和，不是上下文长度。"
+    },
+    {
+      "original": "What it means for us: A larger window postpones the failure by one order of magnitude; a retriever or router removes it by changing what the model sees.",
+      "zh": "对我们意味着什么：更大的窗口把失败推迟一个数量级；检索器或路由器通过改变模型看见的内容把它去掉。"
+    },
+    {
+      "original": "Why it matters: Teams that buy a bigger window to fix tool selection pay more per turn for the same accuracy drop, one release later.",
+      "zh": "为何重要：靠买更大窗口来修工具选择的团队，会在晚一个版本时，为同样的准确率下降每轮多付钱。"
+    },
+    {
+      "original": "Carry forward:",
+      "zh": "带走："
+    },
+    {
+      "original": "Accuracy falls 7% to 85% with tool count; response length and history length multiply the damage.",
+      "zh": "准确率随工具数量下降 7% 到 85%；响应长度和历史长度把伤害相乘。"
+    },
+    {
+      "original": "Short adaptive lists beat long fixed lists on both coverage and choice accuracy.",
+      "zh": "短的自适应名单在覆盖率和选择准确率上都胜过长的固定名单。"
+    },
+    {
+      "original": "The three causes are crowded definitions, blurred candidates, and drowned observations, each with its own fix.",
+      "zh": "三个原因是挤在一起的定义、糊在一起的候选、被淹死的观察，各自有各自的修复。"
+    },
+    {
+      "original": "Level 4: The fixes compared",
+      "zh": "第 4 层：修复办法对照"
+    },
+    {
+      "original": "This level answers: given the three causes, which machinery restores accuracy and what does each cost?",
+      "zh": "这一层回答：给定这三个原因，哪套机制能把准确率找回来，各自代价是什么？"
+    },
+    {
+      "original": "Four families of fixes recur across papers and production guides. They compose: most serious deployments use at least two.",
+      "zh": "四类修复在论文和生产指南里反复出现。它们可以组合：认真的部署至少会用两类。"
+    },
+    {
+      "original": "Fix one: retrieve, then select. A retriever narrows thousands of tools to a top-K shortlist; the model picks from the shortlist. This is the standard pattern and the cheapest to add.",
+      "zh": "修复一：先检索，再选择。检索器把几千个工具收成 top-K 短名单；模型从短名单里挑。这是标准模式，也最便宜加上去。"
+    },
+    {
+      "original": "MassTool, a representative retrieval framework, splits the job into detecting whether a tool is needed at all and retrieving which ones, and shows that understanding the query beats tuning tool embeddings alone.",
+      "zh": "MassTool 是有代表性的检索框架，把工作拆成检测到底要不要工具、以及检索哪些，并表明理解查询胜过只调工具嵌入。"
+    },
+    {
+      "original": "RAG-MCP evaluates the pattern from 1 to over 11,000 tools and reports the headline from Level 3: over half the tokens gone, accuracy more than tripled.",
+      "zh": "RAG-MCP 从 1 个到超过 11,000 个工具评估这一模式，报告的就是第 3 层的头条：token 少了一半以上，准确率超过三倍。"
+    },
+    {
+      "original": "The Meta adaptive-depth study is the refinement: learn the shortlist size per query instead of fixing K, keeping coverage with about 7 tools on average.",
+      "zh": "Meta 的自适应深度研究是精修：按查询学习短名单大小，而不是把 K 写死，平均大约 7 个工具保持覆盖率。"
+    },
+    {
+      "original": "Cost: a retriever to train or tune, plus descriptions good enough to retrieve on. Failure mode: the retriever's miss is final, the model never sees the right tool.",
+      "zh": "代价：要训练或调一个检索器，外加好到能被检索到的描述。失败模式：检索器漏了就是终局，模型永远看不见正确的工具。"
+    },
+    {
+      "original": "Fix two: route over a graph. Organize tools as a directed graph of transitions and let the agent walk it: start at an entry node, see only successors, pick the next step. ToolNet is the canonical example, reporting scaling to thousands of tools with only moderate token growth.",
+      "zh": "修复二：在图上路由。把工具组织成转移的有向图，让智能体走：从入口节点开始，只看见后继，挑下一步。ToolNet 是典型例子，报告能扩到几千个工具，token 增长只是中等。"
+    },
+    {
+      "original": "Cost: the graph must be built and maintained as tools change. Failure mode: a missing edge strands the agent; resilience to tool failure has to be designed in, which ToolNet explicitly tests.",
+      "zh": "代价：工具一变，图就要建、就要维护。失败模式：缺一条边就把智能体困住；对工具失败的韧性必须设计进去，ToolNet 明确测了这一点。"
+    },
+    {
+      "original": "Fix three: search on demand. Withhold all schemas and give the model a compact catalog plus one search tool. The model searches when it needs a capability and loads at most a few full definitions.",
+      "zh": "修复三：按需搜索。把全部 schema 藏起来，给模型一份紧凑目录加一个搜索工具。模型需要某种能力时再搜，最多加载少数几份完整定义。"
+    },
+    {
+      "original": "Anthropic's guide supports up to 10,000 tools in the catalog, returns up to five per search by default, and exempts a few always-loaded tools from hiding.",
+      "zh": "Anthropic 的指南支持目录里最多 10,000 个工具，默认每次搜索最多返回五个，并让少数始终加载的工具免于隐藏。"
+    },
+    {
+      "original": "Its rule of thumb: below about 10 tools, loading everything upfront is faster than searching; above 30 to 50 loaded tools, accuracy degrades, so search pays.",
+      "zh": "它的经验法则：大约 10 个工具以下，一次性全部加载比搜索更快；加载超过 30 到 50 个，准确率退化，于是搜索划算。"
+    },
+    {
+      "original": "OpenAI's docs carry the same advice in miniature: start a turn with fewer than 20 functions, and use its own tool-search mechanism on newer models for larger sets.",
+      "zh": "OpenAI 的文档用缩微版讲了同一条建议：一轮开始时函数少于 20 个，更大的集合在较新模型上用它自己的工具搜索机制。"
+    },
+    {
+      "original": "Cost: an extra search round trip per novel need, and a catalog whose names and descriptions are written for searchability. Failure mode: the agent that never searches, or searches with the wrong words.",
+      "zh": "代价：每个新需求多一次搜索往返，以及一份为可搜索性写好名称和描述的目录。失败模式：智能体从不搜索，或用错词搜索。"
+    },
+    {
+      "original": "Fix four: partition across subagents. Split the tool set by domain and give each slice to a dedicated subagent or a separate session: billing tools to one, logistics to another. The coordinator sees reports, never raw schemas.",
+      "zh": "修复四：跨子智能体分区。按领域拆开工具集，把每块交给专用子智能体或单独会话：账单工具给一个，物流给另一个。协调者看见报告，从不看见原始 schema。"
+    },
+    {
+      "original": "Cost: orchestration overhead and hand-off loss; the coordinator only knows what the report says. Failure mode: the task that genuinely spans slices pays the hand-off tax twice.",
+      "zh": "代价：编排开销和交接损失；协调者只知道报告说了什么。失败模式：真正跨切片的任务要付两次交接税。"
+    },
+    {
+      "original": "In practice the combinations are predictable: retrieval plus partitioning for multi-department assistants, search on demand plus code execution for data-heavy tools, graph routing where multi-step tool chains repeat. No study shows one family winning everywhere; every head-to-head is decided by where the errors concentrate: retriever misses, graph gaps, unsearched needs, or lost hand-offs.",
+      "zh": "实践中组合是可预期的：多部门助手用检索加分区，数据很重的工具用按需搜索加代码执行，多步工具链会重复的地方用图路由。没有研究显示某一类处处赢；每一次头对头都由错误集中在哪决定：检索器漏掉、图上缺口、该搜没搜，或交接丢失。"
+    },
+    {
+      "original": "Side by side, for the same support assistant at 500 tools:",
+      "zh": "并排放，同一个客服助手在 500 个工具时："
+    },
+    {
+      "original": "Important: Every fix moves the error, none removes it.",
+      "zh": "重要：每一种修复都是把错误挪走，没有一种把它去掉。"
+    },
+    {
+      "original": "What it means for us: Instrument which stage failed, retriever miss, wrong choice from a good shortlist, bad arguments, or bad use of a good observation, before changing machinery.",
+      "zh": "对我们意味着什么：在改机制之前，先测量是哪一阶段失败了——检索器漏掉、从好短名单里选错、参数坏了，还是好观察结果用坏了。"
+    },
+    {
+      "original": "Why it matters: Adding a second fix on top of an undiagnosed first doubles cost and halves debuggability; the Berkeley leaderboard's execution-based scoring exists precisely to separate choice errors from argument errors.",
+      "zh": "为何重要：在未诊断的第一种修复上再加第二种，成本翻倍、可调试性减半；Berkeley 排行榜基于执行的打分，正是为了把选择错误和参数错误分开。"
+    },
+    {
+      "original": "Carry forward:",
+      "zh": "带走："
+    },
+    {
+      "original": "Retrieve-then-select is the default; adaptive shortlist depth is its best-known refinement.",
+      "zh": "先检索再选择是默认；自适应短名单深度是其最知名的精修。"
+    },
+    {
+      "original": "Graph routing fits repeating multi-step chains; search on demand fits broad catalogs with bursty needs.",
+      "zh": "图路由适合会重复的多步链；按需搜索适合需求一阵一阵的宽目录。"
+    },
+    {
+      "original": "Partitioning fits organizational boundaries and permission regimes.",
+      "zh": "分区适合组织边界和权限体制。"
+    },
+    {
+      "original": "Diagnose the failing stage first; the fix follows the diagnosis.",
+      "zh": "先诊断失败阶段；修复跟着诊断走。"
+    },
+    {
+      "original": "Level 5: Making tools selectable and safe",
+      "zh": "第 5 层：让工具可被选中且安全"
+    },
+    {
+      "original": "This level answers: once the machinery is chosen, what makes each tool findable, callable, and governable?",
+      "zh": "这一层回答：机制选定之后，什么让每个工具可被找到、可被调用、可被治理？"
+    },
+    {
+      "original": "Write descriptions for retrieval, not for humans. The name and description are the retrieval index and the selection prompt at once. Successful patterns from the guides and papers: verbs first, disambiguate near-duplicates explicitly (\"refunds a paid order\" against \"quotes a refund amount without issuing it\"), state side effects and required permissions in the description, and keep one canonical example of arguments. Anthropic's guide makes this mechanical: searchable names, category hints in the system prompt, and exemptions for the few tools that must always load.",
+      "zh": "为检索写描述，不是为人写。名称和描述既是检索索引，也是选择 prompt。指南和论文里成功的模式：动词在前，近重复要显式消歧（「给已付款订单退款」对「只报退款金额并不实际发出」），在描述里写明副作用和所需权限，并保留一个规范的参数示例。Anthropic 的指南把这变成机械规则：可搜索的名称、系统 prompt 里的类别提示，以及少数必须始终加载的工具的豁免。"
+    },
+    {
+      "original": "A rewrite from the support assistant shows the difference. Before: two tools named search and search_v2, described as \"searches records\". Neither retrieves reliably and the model guesses. After: search_orders_by_customer(\"returns order ids and charge lines for one customer id; read-only\") against search_help_articles (\"returns help-center passages for a text query; read-only, no customer data\"). Same capabilities, different findability: the retriever separates them on the first words, and the permission note tells the gateway what each may touch.",
+      "zh": "客服助手的一次改写能看出差别。之前：两个工具名叫 search 和 search_v2，描述都是「搜索记录」。哪个都检索不稳，模型靠猜。之后：search_orders_by_customer（「按一个客户 id 返回订单 id 和扣费行；只读」）对 search_help_articles（「按文本查询返回帮助中心段落；只读，无客户数据」）。能力一样，可发现性不同：检索器靠开头几个词就把它们分开，权限备注告诉网关各自可以碰什么。"
+    },
+    {
+      "original": "Constrain the call shape. Strict schemas, required properties, no extras, plus argument validation in the executor, turn a third of mysterious failures into clean rejections the agent can repair. Parallel-call and tool-choice controls decide how much freedom the model gets per turn: free choice by default, forced single call where the workflow demands it.",
+      "zh": "约束调用形状。严格 schema、必填属性、不许额外字段，再加上执行器里的参数校验，能把三分之一莫名失败变成智能体能修好的干净拒绝。并行调用和 tool-choice 控制决定模型每轮有多少自由：默认自由选择，工作流要求时强制单次调用。"
+    },
+    {
+      "original": "Verify outputs, not just calls. Execution-based scoring in the Berkeley leaderboard exists because a well-formed call can still be wrong. The same applies in production: check postconditions (refund issued, row updated), return structured results the agent can test, and treat a tool error as an observation to recover from, not a crash.",
+      "zh": "校验输出，不只校验调用。Berkeley 排行榜基于执行的打分之所以存在，是因为形状正确的调用仍可能是错的。生产里同样适用：检查后置条件（退款已发出、行已更新），返回智能体能测试的结构化结果，把工具错误当成要恢复的观察，而不是崩溃。"
+    },
+    {
+      "original": "Govern the runtime. Managed platforms exist because the last three paragraphs are operational work: per-user OAuth so the agent acts with the requester's permissions, policy rules for destructive tools, and audit logs that reconstruct who ran what with whose credentials. The store holds versions; the gateway holds the trace.",
+      "zh": "治理运行时。托管平台之所以存在，是因为前三段都是运营工作：按用户 OAuth，让智能体以请求者的权限行动；对破坏性工具的策略规则；以及能复原谁用谁的凭证跑了什么的审计日志。存储拿着版本；网关拿着痕迹。"
+    },
+    {
+      "original": "Tier destructive tools explicitly. Read-only tools run freely; state-changing but reversible tools, like issuing a refund, require the requester's own credentials and leave an audit row; irreversible tools, like deleting data or sending customer-facing messages, require an approval step or a policy rule before execution. The model sees the same list shape in all three tiers. The gateway, not the prompt, enforces the difference.",
+      "zh": "把破坏性工具显式分档。只读工具自由跑；改状态但可逆的工具，比如发退款，要求请求者自己的凭证并留下一条审计；不可逆工具，比如删数据或发面向客户的消息，执行前要审批步骤或策略规则。三档里模型看见的清单形状相同。差别由网关落实，不是 prompt。"
+    },
+    {
+      "original": "Below about 10 tools, inline definitions with careful descriptions are enough.",
+      "zh": "大约 10 个工具以下，带仔细描述的内联定义就够。"
+    },
+    {
+      "original": "From roughly 10 to 50, add strict schemas, verification, and a shortlist or category hints.",
+      "zh": "大约 10 到 50，加上严格 schema、校验，以及短名单或类别提示。"
+    },
+    {
+      "original": "Past roughly 50 visible tools, add retrieval, search on demand, or partitioning; past hundreds, add code execution for data-heavy tools and a gateway for auth and audit.",
+      "zh": "可见工具大约超过 50 个，加上检索、按需搜索或分区；过了几百，给数据很重的工具加上代码执行，给认证和审计加上网关。"
+    },
+    {
+      "original": "Important: Selectability is a documentation problem, safety is an operations problem, and neither is solved by the model.",
+      "zh": "重要：可被选中是文档问题，安全是运营问题，两者都不是模型能解决的。"
+    },
+    {
+      "original": "What it means for us: Budget writer time for descriptions and operator time for credentials and logs with the same seriousness as model choice.",
+      "zh": "对我们意味着什么：给描述预算写作者时间，给凭证和日志预算运营者时间，认真程度要和选模型一样。"
+    },
+    {
+      "original": "Why it matters: In every scaling report, the model upgrade helped less than the description rewrite and the permission fix.",
+      "zh": "为何重要：在每一份规模化报告里，升级模型的帮助都小于改写描述和修好权限。"
+    },
+    {
+      "original": "Carry forward:",
+      "zh": "带走："
+    },
+    {
+      "original": "Descriptions are the index; write them to be retrieved and discriminated.",
+      "zh": "描述就是索引；写成能被检索、能被分辨的。"
+    },
+    {
+      "original": "Schemas constrain, verification confirms, and both belong outside the model.",
+      "zh": "schema 约束，校验确认，两者都属于模型之外。"
+    },
+    {
+      "original": "Permissions and audit are not features of the tool but of the gateway in front of it.",
+      "zh": "权限和审计不是工具的功能，而是它前面那层网关的功能。"
+    },
+    {
+      "original": "The tool landscape, as observed",
+      "zh": "工具图景，按观察到的来写"
+    },
+    {
+      "original": "Papers and benchmarks, one per bullet:",
+      "zh": "论文和基准，每条一则："
+    },
+    {
+      "original": "ReAct Venue: ICLR 2023. About: think-act-observe loop. Numbers to quote: the founding pattern behind every agent loop below.",
+      "zh": "ReAct 发表于：ICLR 2023。关于：思考-行动-观察循环。可引用数字：下面每一种智能体循环背后的奠基模式。"
+    },
+    {
+      "original": "Toolformer Venue: NeurIPS 2023. About: self-supervised tool-use training. Limit: five fixed tool types; the template matters more than the toolset.",
+      "zh": "Toolformer 发表于：NeurIPS 2023。关于：自监督工具使用训练。限度：五种固定工具类型；模板比工具集更要紧。"
+    },
+    {
+      "original": "Gorilla Venue: Berkeley 2023, with APIBench. About: retrieval-grounded API calls. Lesson: grounding in docs beats stuffing schemas.",
+      "zh": "Gorilla 发表于：Berkeley 2023，带 APIBench。关于：检索接地的 API 调用。教训：用文档接地胜过把 schema 塞进去。"
+    },
+    {
+      "original": "ToolLLM / ToolBench Venue: ICLR 2024. About: 16,464 APIs plus retriever, planner, and evaluator. Lesson: the standard multi-tool training and test substrate.",
+      "zh": "ToolLLM / ToolBench 发表于：ICLR 2024。关于：16,464 个 API，外加检索器、规划器和评估器。教训：标准的多工具训练与测试底盘。"
+    },
+    {
+      "original": "BFCL Venue: ICML 2025, live leaderboard. About: executable multi-turn function-calling tests with syntax plus execution scoring. Limit: scores the call, not the catalog machinery around it.",
+      "zh": "BFCL 发表于：ICML 2025，实时排行榜。关于：可执行的多轮函数调用测试，语法加执行打分。限度：打的是调用，不是周围的目录机制。"
+    },
+    {
+      "original": "ToolNet Venue: 2024 preprint. About: tool graph routing to thousands of tools. Limit: the graph is a maintained artifact.",
+      "zh": "ToolNet 发表于：2024 预印本。关于：工具图路由到几千个工具。限度：图是需要维护的产物。"
+    },
+    {
+      "original": "LongFuncEval Venue: IBM 2025. About: three-axis scaling study. Numbers: 7% to 85% drop with tool count; 7% to 91% with response length; 13% to 40% with history.",
+      "zh": "LongFuncEval 发表于：IBM 2025。关于：三轴规模化研究。数字：随工具数量下降 7% 到 85%；随响应长度 7% 到 91%；随历史 13% 到 40%。"
+    },
+    {
+      "original": "Adaptive shortlist (Meta) Venue: 2026 preprint. About: learned per-query shortlist depth. Numbers: about 7 tools average matching fixed-50 coverage; choice accuracy 93.1% vs 87.1% easy, 76.8% vs 60.9% medium.",
+      "zh": "Adaptive shortlist（Meta）发表于：2026 预印本。关于：按查询学到的短名单深度。数字：平均大约 7 个工具匹配固定 50 的覆盖率；选择准确率简单查询 93.1% 对 87.1%，中等 76.8% 对 60.9%。"
+    },
+    {
+      "original": "MassTool Venue: 2025. About: two-tower tool retrieval. Lesson: query understanding beats tool-embedding tuning.",
+      "zh": "MassTool 发表于：2025。关于：双塔工具检索。教训：理解查询胜过调工具嵌入。"
+    },
+    {
+      "original": "RAG-MCP Venue: 2025. About: retrieval pre-filter over MCP scale. Numbers: tokens cut by over half; accuracy 13.62% to 43.13%; tested past 11,000 tools.",
+      "zh": "RAG-MCP 发表于：2025。关于：在 MCP 规模上做检索预过滤。数字：token 砍掉一半以上；准确率 13.62% 到 43.13%；测过超过 11,000 个工具。"
+    },
+    {
+      "original": "ScaleMCP Venue: 2025. About: auto-synchronized tool store over MCP. Numbers: evaluated on 5,000 servers. Lesson: the store blueprint.",
+      "zh": "ScaleMCP 发表于：2025。关于：MCP 上自动同步的工具存储。数字：在 5,000 个服务器上评估。教训：存储蓝图。"
+    },
+    {
+      "original": "Official exposure and scaling guides, one per bullet:",
+      "zh": "官方暴露与规模化指南，每条一则："
+    },
+    {
+      "original": "MCP Tools specification Source: protocol docs. Provides: tools/list, tools/call, list-changed notifications, input and output schemas.",
+      "zh": "MCP Tools specification 来源：协议文档。提供：tools/list、tools/call、list-changed 通知、输入和输出 schema。"
+    },
+    {
+      "original": "OpenAI function-calling guide Source: vendor docs. Provides: strict mode, parallel calls, tool choice controls,ewer-than-20 guidance, tool search on newer models.",
+      "zh": "OpenAI function-calling guide 来源：供应商文档。提供：严格模式、并行调用、tool choice 控制、少于 20 的指引、较新模型上的工具搜索。"
+    },
+    {
+      "original": "Anthropic tool-use guide Source: vendor docs. Provides: client vs trained-in vs server tool split, typed contract, pause-and-resume server loop.",
+      "zh": "Anthropic tool-use guide 来源：供应商文档。提供：客户端 vs 内置训练 vs 服务端工具划分、带类型的契约、暂停再恢复的服务端循环。"
+    },
+    {
+      "original": "Anthropic tool-search guide Source: vendor docs. Numbers: degrades past 30 to 50 loaded tools; 50 tools cost 10,000 to 20,000 tokens; up to 10,000 in catalog; up to 5 per search; below about 10, load everything.",
+      "zh": "Anthropic tool-search guide 来源：供应商文档。数字：加载超过 30 到 50 个工具会退化；50 个工具花费 10,000 到 20,000 token；目录最多 10,000；每次搜索最多 5 个；大约 10 个以下，全部加载。"
+    },
+    {
+      "original": "Anthropic code-execution report Source: vendor research. Numbers: thousands of tools mean hundreds of thousands of tokens before the request; file-tree loading 150,000 to 2,000 tokens; 10,000 rows to 5 seen.",
+      "zh": "Anthropic code-execution report 来源：供应商研究。数字：几千个工具意味着请求之前就要几十万 token；文件树加载从 150,000 到 2,000 token；10,000 行只看见 5 行。"
+    },
+    {
+      "original": "Stores and platforms, one per bullet:",
+      "zh": "存储和平台，每条一则："
+    },
+    {
+      "original": "Official MCP Registry Type: canonical metadata registry. Role: what exists, versioned, by verified publisher.",
+      "zh": "Official MCP Registry 类型：权威元数据注册表。角色：存在什么、带版本、由已验证发布者。"
+    },
+    {
+      "original": "Smithery Type: directory of about 27,000 MCP servers. Role: discovery and install config; hosting wound down after acquisition.",
+      "zh": "Smithery 类型：大约 27,000 个 MCP 服务器的目录。角色：发现和安装配置；被收购后托管收掉。"
+    },
+    {
+      "original": "Composio Type: managed platform, about 2,000 toolkits. Role: catalog plus hosted runtime, router, managed OAuth.",
+      "zh": "Composio 类型：托管平台，大约 2,000 个工具包。角色：目录加托管运行时、路由器、托管 OAuth。"
+    },
+    {
+      "original": "Arcade Type: enterprise gateway, about 8,000 prebuilt tools. Role: catalog plus per-user auth, policy, audit, recommendation.",
+      "zh": "Arcade 类型：企业网关，大约 8,000 个预置工具。角色：目录加按用户认证、策略、审计、推荐。"
+    },
+    {
+      "original": "RapidAPI Hub Type: pre-agent API marketplace, about 40,000 APIs. Role: human discovery source, reached by agents through wrappers.",
+      "zh": "RapidAPI Hub 类型：智能体出现之前的 API 市场，大约 40,000 个 API。角色：给人用的发现源，智能体通过包装器到达。"
+    },
+    {
+      "original": "Decision guide",
+      "zh": "决策指南"
+    },
+    {
+      "original": "Starting out with a handful of tools. Use: inline function calling with strict schemas and validated execution. Then check: the leaderboard score for the chosen model on the call shapes used.",
+      "zh": "起步只有少数几个工具。用：带严格 schema 和校验执行的内联函数调用。然后检查：所选模型在所用调用形状上的排行榜分数。"
+    },
+    {
+      "original": "Adding a second team's API. Use: MCP servers plus a registry entry, one server per owner. Then check: who versions the server and who rotates its credentials.",
+      "zh": "加上第二个团队的 API。用：MCP 服务器加一条注册表条目，每个所有者一个服务器。然后检查：谁给服务器做版本，谁轮换它的凭证。"
+    },
+    {
+      "original": "Passing roughly 50 tools, or accuracy slipping. Use: a retriever or search-on-demand in front of the model, cap visible tools at about five per decision. Then check: retriever miss rate separately from choice accuracy.",
+      "zh": "大约过了 50 个工具，或准确率在滑。用：模型前面加检索器或按需搜索，每次决策可见工具限制在大约五个。然后检查：把检索器漏检率与选择准确率分开看。"
+    },
+    {
+      "original": "Data-heavy tools, sheets, logs, transcripts. Use: code execution in a sandbox; filter and join in code, return short answers. Then check: token spend per task and which rows entered the prompt.",
+      "zh": "数据很重的工具、表、日志、记录。用：沙箱里的代码执行；在代码里过滤和连接，返回短答案。然后检查：每个任务的 token 花费，以及哪些行进了 prompt。"
+    },
+    {
+      "original": "Multiple departments or permission regimes. Use: partition tools across subagents or gateways with per-user auth. Then check: hand-off loss and the audit trail for one cross-slice task.",
+      "zh": "多个部门或权限体制。用：把工具分区到子智能体或带按用户认证的网关。然后检查：交接损失，以及一个跨切片任务的审计轨迹。"
+    },
+    {
+      "original": "Buying instead of building. Use: a managed platform for catalog, auth, policy, and audit. Then check: recommendation quality at the catalog size, and export for the day the contract ends.",
+      "zh": "买而不是自己建。用：托管平台来做目录、认证、策略和审计。然后检查：在该目录规模上的推荐质量，以及合同结束那天的导出。"
+    },
+    {
+      "original": "Proving a change helped. Use: the public leaderboard for the call shape, plus a fixed set of the team's own past failures replayed before and after. Then check: retriever miss rate and choice accuracy separately, not one blended score.",
+      "zh": "证明一次改动有帮助。用：公开排行榜测调用形状，外加一组固定的团队自己过去失败、改前改后回放。然后检查：检索器漏检率和选择准确率分开看，不要一个混在一起的分数。"
+    },
+    {
+      "original": "Takeaways",
+      "zh": "要点"
+    },
+    {
+      "original": "The model never executes. It emits a typed call request; the surrounding software validates and runs it.",
+      "zh": "模型从不执行。它发出带类型的调用请求；周围的软件校验并跑它。"
+    },
+    {
+      "original": "Inline function calling is the baseline to about 20 tools per turn; past that, showing more costs tokens and accuracy.",
+      "zh": "内联函数调用是每轮大约 20 个工具的基线；过了这个数，再多展示会同时消耗 token 和准确率。"
+    },
+    {
+      "original": "MCP standardizes discovery and invocation, which is what lets registries and stores exist.",
+      "zh": "MCP 把发现和调用标准化，这才让注册表和存储能够存在。"
+    },
+    {
+      "original": "Code execution in a sandbox is the density fix: program against the tools instead of calling them one by one.",
+      "zh": "沙箱里的代码执行是密度修复：对着工具写程序，而不是一个一个调用。"
+    },
+    {
+      "original": "Registries answer what exists; platforms answer who may run what with whose credentials.",
+      "zh": "注册表回答存在什么；平台回答谁可以用谁的凭证跑什么。"
+    },
+    {
+      "original": "Accuracy falls 7% to 85% as tool count grows; response length and history length multiply the damage.",
+      "zh": "准确率随工具数量增长下降 7% 到 85%；响应长度和历史长度把伤害相乘。"
+    },
+    {
+      "original": "About 7 well-retrieved tools beat a fixed 50 on coverage and on choice accuracy.",
+      "zh": "大约 7 个检索得好的工具，在覆盖率和选择准确率上都胜过固定的 50 个。"
+    },
+    {
+      "original": "Retrieve-then-select is the default fix; adaptive shortlist depth is its best refinement.",
+      "zh": "先检索再选择是默认修复；自适应短名单深度是它最好的精修。"
+    },
+    {
+      "original": "Graph routing fits repeating multi-step chains; search on demand fits broad catalogs with bursty needs.",
+      "zh": "图路由适合会重复的多步链；按需搜索适合需求一阵一阵的宽目录。"
+    },
+    {
+      "original": "Partitioning fits organizational and permission boundaries, at the price of hand-off loss.",
+      "zh": "分区适合组织和权限边界，代价是交接损失。"
+    },
+    {
+      "original": "Descriptions are the retrieval index; near-duplicates must be disambiguated in words.",
+      "zh": "描述就是检索索引；近重复必须用文字消歧。"
+    },
+    {
+      "original": "Strict schemas plus executor-side validation turn silent failures into repairable rejections.",
+      "zh": "严格 schema 加上执行器侧校验，把沉默失败变成可修复的拒绝。"
+    },
+    {
+      "original": "Every fix moves the error; instrument retriever miss vs wrong choice vs bad arguments before adding machinery.",
+      "zh": "每一种修复都是把错误挪走；在加机制之前，先测量检索器漏掉 vs 选错 vs 参数坏了。"
+    },
+    {
+      "original": "Permissions, per-user auth, and audit logs are gateway work, not model work, and they decide whether a pilot survives contact with production.",
+      "zh": "权限、按用户认证和审计日志是网关的工作，不是模型的工作，它们决定试点能不能扛住和生产接触。"
+    },
+    {
+      "original": "The cheapest upgrade order is: rewrite descriptions, cap visible tools, add retrieval or search, then sandbox data-heavy tools, then buy or build the gateway.",
+      "zh": "最便宜的升级顺序是：改写描述，限制可见工具，加上检索或搜索，然后给数据很重的工具加沙箱，然后买或建网关。"
+    },
+    {
+      "original": "References",
+      "zh": "参考文献"
+    },
+    {
+      "original": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023. https://arxiv.org/abs/2210.03629",
+      "zh": "Yao 等，ReAct: Synergizing Reasoning and Acting in Language Models（在语言模型中协同推理与行动），ICLR 2023。https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "original": "Schick et al., Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS 2023. https://arxiv.org/abs/2302.04761",
+      "zh": "Schick 等，Toolformer: Language Models Can Teach Themselves to Use Tools（语言模型能自学使用工具），NeurIPS 2023。https://arxiv.org/abs/2302.04761"
+    },
+    {
+      "original": "Patil et al., Gorilla: Large Language Model Connected with Massive APIs, 2023. https://arxiv.org/abs/2305.15334",
+      "zh": "Patil 等，Gorilla: Large Language Model Connected with Massive APIs（连接海量 API 的大语言模型），2023。https://arxiv.org/abs/2305.15334"
+    },
+    {
+      "original": "Qin et al., ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs, ICLR 2024. https://arxiv.org/abs/2307.16789",
+      "zh": "Qin 等，ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs（帮助大语言模型掌握 16000+ 真实世界 API），ICLR 2024。https://arxiv.org/abs/2307.16789"
+    },
+    {
+      "original": "Patil et al., Berkeley Function Calling Leaderboard, ICML 2025. https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "zh": "Patil 等，Berkeley Function Calling Leaderboard（Berkeley 函数调用排行榜），ICML 2025。https://gorilla.cs.berkeley.edu/leaderboard.html"
+    },
+    {
+      "original": "Liu et al., ToolNet: Connecting LLMs with Massive Tools via Tool Graph, 2024. https://arxiv.org/abs/2403.00839",
+      "zh": "Liu 等，ToolNet: Connecting LLMs with Massive Tools via Tool Graph（通过工具图把 LLM 接到海量工具），2024。https://arxiv.org/abs/2403.00839"
+    },
+    {
+      "original": "IBM Research, LongFuncEval: Measuring the effectiveness of long context models for function calling, 2025. https://arxiv.org/abs/2505.10570",
+      "zh": "IBM Research，LongFuncEval: Measuring the effectiveness of long context models for function calling（衡量长上下文模型做函数调用的效果），2025。https://arxiv.org/abs/2505.10570"
+    },
+    {
+      "original": "Repantis et al., How Many Tools Should an LLM Agent See?, Meta 2026. https://arxiv.org/abs/2605.24660",
+      "zh": "Repantis 等，How Many Tools Should an LLM Agent See?（LLM 智能体该看见多少工具？），Meta 2026。https://arxiv.org/abs/2605.24660"
+    },
+    {
+      "original": "MassTool: A Multi-Task Search-Based Tool Retrieval Framework, 2025. https://arxiv.org/abs/2507.00487",
+      "zh": "MassTool: A Multi-Task Search-Based Tool Retrieval Framework（基于搜索的多任务工具检索框架），2025。https://arxiv.org/abs/2507.00487"
+    },
+    {
+      "original": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation, 2025. https://arxiv.org/abs/2505.03275",
+      "zh": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation（用检索增强生成缓解 LLM 工具选择中的 prompt 膨胀），2025。https://arxiv.org/abs/2505.03275"
+    },
+    {
+      "original": "ScaleMCP: Dynamic and Auto-Synchronizing MCP Tools, 2025. https://arxiv.org/html/2505.06416v1",
+      "zh": "ScaleMCP: Dynamic and Auto-Synchronizing MCP Tools（动态自动同步的 MCP 工具），2025。https://arxiv.org/html/2505.06416v1"
+    },
+    {
+      "original": "Model Context Protocol, Tools specification. https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+      "zh": "Model Context Protocol，Tools specification（工具规范）。https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+    },
+    {
+      "original": "OpenAI, Function calling guide. https://platform.openai.com/docs/guides/function-calling",
+      "zh": "OpenAI，Function calling guide（函数调用指南）。https://platform.openai.com/docs/guides/function-calling"
+    },
+    {
+      "original": "Anthropic, How tool use works. https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/how-tool-use-works",
+      "zh": "Anthropic，How tool use works（工具使用如何工作）。https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "original": "Anthropic, Scale to many tools with Tool Search. https://docs.anthropic.com/docs/en/agent-sdk/tool-search",
+      "zh": "Anthropic，Scale to many tools with Tool Search（用 Tool Search 扩到大量工具）。https://docs.anthropic.com/docs/en/agent-sdk/tool-search"
+    },
+    {
+      "original": "Anthropic Research, Code execution with MCP: Building more efficient agents. https://www.anthropic.com/research/code-execution-with-mcp",
+      "zh": "Anthropic Research，Code execution with MCP: Building more efficient agents（用 MCP 做代码执行：构建更高效的智能体）。https://www.anthropic.com/research/code-execution-with-mcp"
+    },
+    {
+      "original": "LangChain, Tools documentation. https://docs.langchain.com/oss/python/langchain/tools",
+      "zh": "LangChain，Tools documentation（工具文档）。https://docs.langchain.com/oss/python/langchain/tools"
+    },
+    {
+      "original": "Official MCP Registry. https://registry.modelcontextprotocol.io/",
+      "zh": "Official MCP Registry（官方 MCP 注册表）。https://registry.modelcontextprotocol.io/"
+    },
+    {
+      "original": "Smithery. https://smithery.ai/",
+      "zh": "Smithery（MCP 服务器目录）。https://smithery.ai/"
+    },
+    {
+      "original": "Composio. https://composio.dev/",
+      "zh": "Composio（托管工具平台）。https://composio.dev/"
+    },
+    {
+      "original": "Arcade. https://www.arcade.dev/",
+      "zh": "Arcade（企业工具网关）。https://www.arcade.dev/"
+    },
+    {
+      "original": "RapidAPI Hub. https://rapidapi.com/hub",
+      "zh": "RapidAPI Hub（API 市场）。https://rapidapi.com/hub"
+    }
+  ]
+}

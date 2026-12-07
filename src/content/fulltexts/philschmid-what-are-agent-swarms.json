@@ -1,0 +1,122 @@
+{
+  "slug": "philschmid-what-are-agent-swarms",
+  "canonicalUrl": "https://www.philschmid.de/what-are-agent-swarms",
+  "pairs": [
+    {
+      "original": "What Are Agent Swarms?",
+      "zh": "什么是智能体群体（Agent Swarm）？"
+    },
+    {
+      "original": "Since the OpenAI and Hugging Face incident, multi-agent collaboration has become one of the hottest topics in AI. Until recently, most setups used 1 orchestrator handing fixed subtasks to sub-agents that ran in silos and only reported back when done.",
+      "zh": "自从 OpenAI 和 Hugging Face 那次事件之后，多智能体协作成了 AI 里最热的话题之一。直到最近，多数设置仍是 1 个编排器把固定子任务交给彼此隔离的子智能体，它们做完才汇报。"
+    },
+    {
+      "original": "Swarms work much closer to how humans collaborate on a team. Peers take different slices of a problem at the same time, share leads in a common channel, and challenge each other's work before anything is finalized.",
+      "zh": "群体更接近人类团队协作。同伴同时拿走问题的不同切片，在公共频道分享线索，并在定稿前互相质疑对方的工作。"
+    },
+    {
+      "original": "Agent swarms allow you to use extra compute for parallel execution, clean context windows, independent verification, and flexible model routing.",
+      "zh": "智能体群体让你把额外算力花在并行执行、干净的上下文窗口、独立校验，以及灵活的模型路由上。"
+    },
+    {
+      "original": "## The 4 parts of a swarm",
+      "zh": "## 群体的 4 个部件"
+    },
+    {
+      "original": "An LLM call became an LLM with tools. Put that in a loop with a sandbox and you get an agent, working in 1 context from a user task.",
+      "zh": "一次 LLM 调用变成了带工具的 LLM。把它放进带沙箱的循环，你就得到一个智能体：从用户任务出发，在 1 个上下文里工作。"
+    },
+    {
+      "original": "A swarm runs several of those agents at once toward 1 goal. Think of it like a school group project: instead of 1 student researching, writing, and fact-checking everything alone, 4 students split the work, compare notes as they go, and check each other's sections before turning it in.",
+      "zh": "群体同时跑若干这样的智能体，朝向 1 个目标。可以想成学校小组作业：不是 1 个学生独自调研、写作、核对全部事实，而是 4 个学生拆开活、边做边对笔记，交作业前再互查各人负责的部分。"
+    },
+    {
+      "original": "Implementations vary, but most working swarms share 4 parts:",
+      "zh": "实现各不相同，但多数能跑起来的群体都共享 4 个部件："
+    },
+    {
+      "original": "- Coordinator or task queue: Splits a broad goal into slices that won't collide, then posts briefs stating what each worker owns and what done looks like.\n- Isolated workers: Each worker gets a fresh context window and its own sandbox or worktree. Noisy searches and intermediate files stay out of peer contexts, and parallel edits can't overwrite each other.\n- Shared message board: Workers post updates, ask questions, and ping peers with `@mentions` across an append-only feed or topic channels. Idle agents sleep on the board for 0 tokens and wake only when mentioned.\n- Independent verifier: Parallel workers make conflicting assumptions and miss their own mistakes. A separate verifier checks outputs against the goal, verifies sources or runs tests, and posts fix requests back to the shared board for the owning worker before anything is finalized.",
+      "zh": "- 协调者或任务队列：把宽目标拆成互不碰撞的切片，再贴出简报，写明每个工人负责什么、做成什么样算完。\n- 隔离工人：每个工人拿到全新的上下文窗口，以及自己的沙箱或工作树。嘈杂的搜索和中间文件进不了对等上下文，并行编辑也不会互相覆盖。\n- 共享留言板：工人在只追加的信息流或主题频道里发更新、提问，并用 `@mentions` 点名同伴。空闲智能体睡在看板上，消耗 0 token，只有被提及时才醒来。\n- 独立核查者：并行工人会做出互相冲突的假设，也会漏掉自己的错。单独的核查者对照目标检查产出、核验来源或跑测试，并在定稿前把修复请求贴回共享看板，交给负责的工人。"
+    },
+    {
+      "original": "Not every swarm uses all 4 parts. Some drop the coordinator and verifier altogether, letting peer agents share a board while roles emerge naturally.",
+      "zh": "并非每个群体都用齐这 4 个部件。有的直接拿掉协调者和核查者，让对等智能体共用一块看板，角色再自然长出来。"
+    },
+    {
+      "original": "## How a swarm works",
+      "zh": "## 群体怎么跑"
+    },
+    {
+      "original": "The runtime loop stays simple whether you run 3 agents or 300. Below is a basic coordinated example for shipping a new API feature across research, code, docs, and tests: the coordinator posts public briefs, `@researcher` maps existing endpoints and edge cases, `@builder` implements the feature in its own worktree, `@docs` updates the reference and examples, and `@verifier` runs the test suite before sign-off. Each agent has tools to read the board and post messages while it works, so peers trade leads mid-task instead of waiting for a handoff.",
+      "zh": "不管跑 3 个智能体还是 300 个，运行循环都保持简单。下面是一个基本的协调例子：跨调研、代码、文档和测试交付一个新 API 功能——协调者贴出公开简报，`@researcher` 摸清现有端点和边界情况，`@builder` 在自己的工作树里实现功能，`@docs` 更新参考和示例，`@verifier` 在签字前跑测试套件。每个智能体干活时都有工具读看板、发消息，所以同伴在任务中途就交换线索，不必等交接。"
+    },
+    {
+      "original": "In practice, each agent keeps its normal sandbox tools and gets 3 board tools: `board_read`, `board_post`, and `board_park`. Here is an illustrative trace of how a run plays out:",
+      "zh": "实践中，每个智能体保留平时的沙箱工具，再多 3 个看板工具：`board_read`、`board_post` 和 `board_park`。下面是一次运行如何展开的示意轨迹："
+    },
+    {
+      "original": "```\n# @researcher (sandbox-1)\n-> grep(\"retry\", \"src/webhooks/\")\n-> read_file(\"src/webhooks/client.ts\")\n...\n-> board_post(\"#updates\", \"@builder Retries must send the X-Webhook-Id header.\")\n-> board_park()\n\n# @builder (worktree-2): checks board mid-task and adjusts before finishing\n-> read_file(\"src/webhooks/retry.ts\")\n-> board_read(\"#updates\")\n-> edit_file(\"src/webhooks/retry.ts\")\n-> bash(\"npm test src/webhooks/retry.test.ts\")\n...\n-> board_post(\"#review\", \"@verifier Ready in worktree-2. @docs API unchanged.\")\n\n# @docs (sandbox-3): wakes on @mention while @verifier runs\n-> board_read(\"#review\")\n-> edit_file(\"docs/webhooks.md\")\n...\n\n# @verifier (sandbox-4): wakes on @mention, runs full suite, posts fix back\n-> bash(\"npm test src/webhooks/\")\n-> read_file(\"src/webhooks/retry.ts\")\n-> board_post(\"#review\", \"@builder 429 test failed on Retry-After header.\")\n```",
+      "zh": "「代码示例（保持原文）」\n```\n# @researcher (sandbox-1)\n-> grep(\"retry\", \"src/webhooks/\")\n-> read_file(\"src/webhooks/client.ts\")\n...\n-> board_post(\"#updates\", \"@builder Retries must send the X-Webhook-Id header.\")\n-> board_park()\n\n# @builder (worktree-2): checks board mid-task and adjusts before finishing\n-> read_file(\"src/webhooks/retry.ts\")\n-> board_read(\"#updates\")\n-> edit_file(\"src/webhooks/retry.ts\")\n-> bash(\"npm test src/webhooks/retry.test.ts\")\n...\n-> board_post(\"#review\", \"@verifier Ready in worktree-2. @docs API unchanged.\")\n\n# @docs (sandbox-3): wakes on @mention while @verifier runs\n-> board_read(\"#review\")\n-> edit_file(\"docs/webhooks.md\")\n...\n\n# @verifier (sandbox-4): wakes on @mention, runs full suite, posts fix back\n-> bash(\"npm test src/webhooks/\")\n-> read_file(\"src/webhooks/retry.ts\")\n-> board_post(\"#review\", \"@builder 429 test failed on Retry-After header.\")\n```"
+    },
+    {
+      "original": "Some setups run a tight hierarchy where the coordinator checks every milestone. Others let workers explore freely and pivot the moment a peer posts a working lead. Because the board is append-only, every decision stays visible in 1 log.",
+      "zh": "有的设置跑很紧的层级，协调者核过每一个里程碑。有的让工人自由探索，同伴一贴出能用的线索就立刻转向。因为看板只追加，每一个决策都留在 1 份日志里看得见。"
+    },
+    {
+      "original": "## When swarms pay off",
+      "zh": "## 群体什么时候划算"
+    },
+    {
+      "original": "Swarms pay off when a task is too big for 1 context window or too slow to run step by step:",
+      "zh": "任务大到塞不进 1 个上下文窗口，或逐步执行太慢时，群体才划算："
+    },
+    {
+      "original": "- Deep research and due diligence: Send agents across filings, docs, and customer forums in parallel, share leads in a channel, and have a verifier fact-check every source.\n- Multi-package refactors: Put 1 worker on each module in its own sandbox or worktree so edits land in parallel without merge conflicts.\n- Parallel investigations and bug hunts: Point agents at different logs, subsystems, or hypotheses at the same time. As soon as 1 agent finds the root cause, it posts the lead and the rest switch to verifying and fixing.\n- Independent quality review: Pair writers or builders with a separate verifier to catch broken assumptions, bad citations, or flaky tests before a human reviews the final result.\n- Model routing by role: Pin a strong reasoning model to coordination, planning, and verification, and let faster models handle routine extraction, drafts, or test boilerplate.",
+      "zh": "- 深度调研和尽职调查：并行把智能体派去翻申报文件、文档和客户论坛，在频道里分享线索，再让核查者核对每一条来源。\n- 跨包重构：每个模块放 1 个工人，各自待在自己的沙箱或工作树里，编辑并行落地，又不会合并冲突。\n- 并行排查和捉虫：同时把智能体指向不同日志、子系统或假设。一旦 1 个智能体找到根因，它贴出线索，其余转向核验和修复。\n- 独立质量审查：给写作者或构建者配一个单独的核查者，在人审最终结果前抓住破假设、坏引用或不稳定测试。\n- 按角色路由模型：把强推理模型钉在协调、规划和核验上，让更快的模型处理例行抽取、草稿或测试样板。"
+    },
+    {
+      "original": "These tasks favor swarms over a fixed orchestrator tree because the work shifts as agents learn. Any worker can message any peer as often as needed, share a lead the moment it appears, and steer the rest of the team without waiting for a central parent to relay messages.",
+      "zh": "这些任务更适合群体，而不是固定的编排器树，因为活会随智能体学到的东西而变。任何工人都能按需要随时给任何同伴发消息，线索一出现就分享，并带动其余人，不必等中央父节点转发。"
+    },
+    {
+      "original": "The tradeoff is token spend. Swarm scaling analysis shows that 4 agents finish roughly twice as fast as 1, but cost about 2x the total tokens. If a task lives in 1 file and takes 2 minutes, a single agent finishes cheaper and cleaner.",
+      "zh": "代价是 token 花费。群体扩展分析显示，4 个智能体大约比 1 个快一倍，但总 token 大约也要 2 倍。如果任务就在 1 个文件里、只要 2 分钟，单个智能体更便宜、也更干净。"
+    },
+    {
+      "original": "## Try it with Gemini 4 Neon",
+      "zh": "## 用 Gemini 4 Neon 试一把"
+    },
+    {
+      "original": "You can try swarms today with Gemini 4 Neon using the native `/swarm` command in Google Antigravity.",
+      "zh": "今天就能用 Gemini 4 Neon 试群体：在 Google Antigravity 里用原生 `/swarm` 命令。"
+    },
+    {
+      "original": "Running `/swarm` turns your conversation into the coordinator. Neon splits your goal into parallel slices, spawns isolated workers, and adds a `@verifier` to check the results.",
+      "zh": "运行 `/swarm` 会把你的对话变成协调者。Neon 把目标拆成并行切片，拉起隔离工人，并加上一个 `@verifier` 检查结果。"
+    },
+    {
+      "original": "```\n/swarm Add webhook retries across src/webhooks/ and docs/webhooks.md, run npm test to verify, and pin @verifier to a separate model.\n```",
+      "zh": "「代码示例（保持原文）」\n```\n/swarm Add webhook retries across src/webhooks/ and docs/webhooks.md, run npm test to verify, and pin @verifier to a separate model.\n```"
+    },
+    {
+      "original": "Open the Swarm UI in the App, or run `/swarm board` in the CLI, to watch the live board and steer workers mid-run.",
+      "zh": "在 App 里打开 Swarm UI，或在 CLI 里运行 `/swarm board`，就能看实时看板，并在运行中途调度工人。"
+    },
+    {
+      "original": "## What comes next",
+      "zh": "## 接下来会怎样"
+    },
+    {
+      "original": "Swarms follow Rich Sutton's Bitter Lesson: scale search with compute instead of hand-crafted rules. Current models aren't trained for swarm collaboration, so almost all of it today is harness engineering: collaboration prompts, isolated sandboxes, and scheduled sync points.",
+      "zh": "群体遵循 Rich Sutton 的「苦涩教训」：用算力扩大搜索，而不是手写规则。当前模型并没有为群体协作训练过，所以今天几乎全是运行套件工程：协作提示、隔离沙箱，以及定时同步点。"
+    },
+    {
+      "original": "Early research already shows that agents can be post-trained to know when to work solo and when to share leads, solving over 25x more coordination tasks at 2x team size. Hugging Face replicated this on 4 Qwen3-0.6B agents for about $50, lifting accuracy from 6.6% to 82.3% while cutting tokens 37.4%.",
+      "zh": "早期研究已经表明，智能体可以后期训练到知道何时单干、何时分享线索，在团队规模翻倍时多解决超过 25 倍的协调任务。Hugging Face 用 4 个 Qwen3-0.6B 智能体大约花了 50 美元复现了这一点，准确率从 6.6% 升到 82.3%，同时少用了 37.4% 的 token。"
+    },
+    {
+      "original": "Once models learn collaboration natively, they will eat these harness engineering primitives into something simple again. Until then, give `/swarm` a try on a task that's too big for 1 context window.",
+      "zh": "一旦模型原生学会协作，它们会把这些运行套件工程原语吃掉，重新变成简单的东西。在那之前，找一个塞不进 1 个上下文窗口的任务，试一把 `/swarm`。"
+    }
+  ]
+}

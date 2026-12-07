@@ -1,0 +1,162 @@
+{
+  "slug": "philschmid-gemini-4-neon-context-engineering",
+  "canonicalUrl": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+  "pairs": [
+    {
+      "original": "How my context engineering changed for Gemini 4 Neon",
+      "zh": "我给 Gemini 4 Neon 做的上下文工程，改了哪些地方"
+    },
+    {
+      "original": "When you use a coding agent every day, your prompt is only a small part of what the model sees. System instructions, repo files, tool definitions, skills, and past turns fill the rest of the context window. Unlike a single prompt, those persistent files run across every future request, so overly specific rules eventually clash with what you actually ask for.",
+      "zh": "当你每天都在用编程智能体时，提示词只是模型所见内容的一小部分。系统指令、仓库文件、工具定义、技能以及过往对话轮次，填满了上下文窗口的其余部分。和一次性提示不同，这些持久文件会跟着每一次后续请求一起跑，所以过于具体的规则，最终会和你当下真正想要的东西打架。"
+    },
+    {
+      "original": "After weeks of running evals and building daily with Gemini 4 Neon, I realized that many of the guardrails, skills, and rules I wrote for older models were slowing it down or making it fail edge cases it can solve on its own.",
+      "zh": "在用 Gemini 4 Neon 连续做评测和日常开发几周后，我意识到：许多为旧模型写的护栏、技能和规则，反而拖慢了它，或让它在本可自行解决的边界情况下失败。"
+    },
+    {
+      "original": "Moving to Gemini 4 Neon meant taking a step back. Here are 5 things I changed.",
+      "zh": "换到 Gemini 4 Neon，意味着先往后退一步。下面是我改过的 5 件事。"
+    },
+    {
+      "original": "## Remove strict rules",
+      "zh": "## 删掉过严的规则"
+    },
+    {
+      "original": "My system instructions and rules grew over time. I added one rule when an older model wrote noisy comments, then another to block edits I did not ask for. Later, my user rules, project rules, and current request started to contradict each other. For example, a blanket ban on comments clashes the moment I ask the agent to document a public function.",
+      "zh": "我的系统指令和规则是一点点堆起来的。旧模型写了啰嗦的注释，我就加一条规则；它擅自改我不想改的地方，我再加一条。后来，用户规则、项目规则和当前请求开始互相矛盾。比如，一律禁止注释，一到我让智能体给公开函数写文档，就会撞上。"
+    },
+    {
+      "original": "When instructions conflict, Gemini 4 Neon spends extra thinking tokens trying to resolve them and often follows the older rule instead of my current request. I deleted rigid code-style bans and replaced them with simple judgment cues, such as asking the model to match the surrounding codebase style, naming, and comment density. That cut wasted thinking and raised accuracy.",
+      "zh": "指令冲突时，Gemini 4 Neon 会多花思考 token 去调和它们，而且经常跟着旧规则走，而不是听我当前的请求。我删掉了死板的代码风格禁令，换成简单的判断提示，比如让模型对齐周围代码的风格、命名和注释密度。这样少了无效思考，准确度也上去了。"
+    },
+    {
+      "original": "Now my user-level GEMINI.md fits on one screen. I keep only a few habits that apply to every session: hard safety limits around approvals, source verification, and long jobs, plus short formatting preferences for how the agent writes replies to me. Everything task-specific lives in skills instead.",
+      "zh": "现在我用户级的 GEMINI.md 一屏就能看完。我只保留少数每场会话都适用的习惯：审批、来源核验和长任务上的硬安全限制，再加上智能体给我写回复时的简短格式偏好。所有任务相关的内容，都放到技能里。"
+    },
+    {
+      "original": "```\n<!-- Excerpt from my user-level GEMINI.md -->\n- Draft locally and show diffs or commands before pushing, deploying, opening PRs, or editing shared docs.\n- Verify claims, numbers, quotes, and URLs against primary sources or raw outputs instead of guessing.\n- Set a monitoring timer with progress updates for long evals or background jobs.\n- Front-load answers in Simplified Technical English using short sentences, active voice, and honest phrasing.\n- Avoid inline backticks, bold text, em dashes, horizontal dividers, and parenthetical clutter in prose.\n```",
+      "zh": "「代码示例（保持原文）」\n```\n<!-- Excerpt from my user-level GEMINI.md -->\n- Draft locally and show diffs or commands before pushing, deploying, opening PRs, or editing shared docs.\n- Verify claims, numbers, quotes, and URLs against primary sources or raw outputs instead of guessing.\n- Set a monitoring timer with progress updates for long evals or background jobs.\n- Front-load answers in Simplified Technical English using short sentences, active voice, and honest phrasing.\n- Avoid inline backticks, bold text, em dashes, horizontal dividers, and parenthetical clutter in prose.\n```"
+    },
+    {
+      "original": "In my tests, bloated ban lists did not always help older models stay read-only during debugging. They just added conflicting instructions and extra thinking tokens. With Gemini 4 Neon, removing long lists of bans keeps edits cleanly within scope.",
+      "zh": "在我的测试里，臃肿的禁令清单并不总能让旧模型在调试时保持只读。它们只是多了互相冲突的指令，以及额外的思考 token。换成 Gemini 4 Neon 后，拿掉长长的禁令清单，编辑就能干净地落在范围内。"
+    },
+    {
+      "original": "## State tool rules once in clear interfaces",
+      "zh": "## 把工具规则只写一遍，写进清晰的接口"
+    },
+    {
+      "original": "In previous model generations, I had to explain tools twice. I wrote a description inside the tool definition, then repeated rules on how and when to call them inside the system instructions. I also added few-shot examples to show valid arguments.",
+      "zh": "在更早几代模型上，我不得不把工具解释两遍。先在工具定义里写描述，再在系统指令里重复何时、如何调用它们。我还会加少样本示例，展示合法参数。"
+    },
+    {
+      "original": "```\n# Previous setup: duplicated rules in system instructions + tool descriptions\n# System instruction:\n#   - For code edits, always call edit_file on small sections instead of rewriting whole files.\n#   - Always update your plan with update_plan before editing, keeping one step in_progress.\n#\n# Tool description (repeated again):\n#   - edit_file: \"Edit a file. Prefer small targeted edits over full rewrites.\"\n#   - update_plan: \"Track steps. Keep one item in_progress. Example: [...]\"\n```",
+      "zh": "「代码示例（保持原文）」\n```\n# Previous setup: duplicated rules in system instructions + tool descriptions\n# System instruction:\n#   - For code edits, always call edit_file on small sections instead of rewriting whole files.\n#   - Always update your plan with update_plan before editing, keeping one step in_progress.\n#\n# Tool description (repeated again):\n#   - edit_file: \"Edit a file. Prefer small targeted edits over full rewrites.\"\n#   - update_plan: \"Track steps. Keep one item in_progress. Example: [...]\"\n```"
+    },
+    {
+      "original": "With Gemini 4 Neon, I removed the repeated tool rules from my system instructions and deleted the few-shot examples. Few-shot examples work on common inputs, but they narrow how the model handles edge cases. When a task differs from the example, the model copies extra fields or the wrong argument shape from the example and sends invalid calls.",
+      "zh": "换成 Gemini 4 Neon 后，我从系统指令里拿掉了重复的工具规则，也删了少样本示例。少样本示例在常见输入上管用，但会收窄模型处理边界情况的方式。任务和示例不一样时，模型会从示例里抄来多余字段或错误的参数形状，发出无效调用。"
+    },
+    {
+      "original": "Instead, I put the usage rule once inside an expressive interface. If you build custom agents on the Gemini API, put clear parameter types, enums, and required fields directly into the tool JSON schema:",
+      "zh": "取而代之，我把用法规则只写一遍，写进表达力强的接口。如果你在 Gemini API 上自建智能体，就把清晰的参数类型、枚举和必填字段直接放进工具的 JSON schema："
+    },
+    {
+      "original": "```\n{\n  \"name\": \"update_plan\",\n  \"description\": \"Update the task checklist. Keep only one step in_progress at a time.\",\n  \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"steps\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"title\": { \"type\": \"string\" },\n            \"status\": {\n              \"type\": \"string\",\n              \"enum\": [\"pending\", \"in_progress\", \"done\", \"skipped\"]\n            }\n          },\n          \"required\": [\"title\", \"status\"],\n          \"additionalProperties\": false\n        }\n      }\n    },\n    \"required\": [\"steps\"],\n    \"additionalProperties\": false\n  }\n}\n```",
+      "zh": "「代码示例（保持原文）」\n```\n{\n  \"name\": \"update_plan\",\n  \"description\": \"Update the task checklist. Keep only one step in_progress at a time.\",\n  \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"steps\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"title\": { \"type\": \"string\" },\n            \"status\": {\n              \"type\": \"string\",\n              \"enum\": [\"pending\", \"in_progress\", \"done\", \"skipped\"]\n            }\n          },\n          \"required\": [\"title\", \"status\"],\n          \"additionalProperties\": false\n        }\n      }\n    },\n    \"required\": [\"steps\"],\n    \"additionalProperties\": false\n  }\n}\n```"
+    },
+    {
+      "original": "If you use a coding agent every day, apply the same idea to repo helper scripts and CLI tools. Clear flags, strict options, and direct error messages guide the model better than paragraphs of usage examples.",
+      "zh": "如果你每天都在用编程智能体，把同样的思路用到仓库辅助脚本和 CLI 工具上。清晰的开关、严格的选项、直接的错误信息，比大段用法示例更能引导模型。"
+    },
+    {
+      "original": "Keep the tool surface small and the outputs bounded too. Removing overlapping search tools and writing long command logs to a file instead of dumping huge stdout blocks into context keeps every turn focused.",
+      "zh": "工具暴露面也要小，输出也要有界。拿掉互相重叠的搜索工具，把长命令日志写进文件，而不是把巨大的 stdout 块倒进上下文，每一轮就能保持聚焦。"
+    },
+    {
+      "original": "Gemini 4 Neon follows a rule written once inside the tool schema even in long sessions. Dropping duplicate system rules cuts context clutter without losing tool discipline.",
+      "zh": "即便在长会话里，Gemini 4 Neon 也会遵守写在工具 schema 里、只出现一次的规则。拿掉重复的系统规则，能减少上下文杂讯，又不会丢掉工具纪律。"
+    },
+    {
+      "original": "## Load skills only when needed",
+      "zh": "## 技能只在需要时加载"
+    },
+    {
+      "original": "I deleted almost every project-level AGENTS.md and GEMINI.md I had. Most of those files repeated directory layouts the model can see by reading the repo, or turned into append-only memory logs that went stale.",
+      "zh": "我几乎删掉了所有项目级的 AGENTS.md 和 GEMINI.md。那些文件大多在重复模型读仓库就能看到的目录结构，或者变成只追加、然后过时的记忆日志。"
+    },
+    {
+      "original": "Now I keep a project instruction file short: a brief summary of what the repo does, plus real gotchas the model cannot infer from code, such as a non-standard test command or a single file where all shared types must live. I moved domain workflows like long-form editing, UI guidelines, API reviews, and CLI guides into skills with a 1-line description in an index.",
+      "zh": "现在我把项目指令文件写得很短：仓库做什么的简短摘要，再加上模型从代码里推不出来的真正坑点，比如非标准测试命令，或所有共享类型必须放在同一个文件里。我把长文编辑、UI 规范、API 评审、CLI 指南这类领域工作流挪进技能，并在索引里只留一行描述。"
+    },
+    {
+      "original": "Keep skills lightweight too. Use them for team conventions and required checks instead of scripting every edge case. For longer skills, split details into a small tree of linked files so the agent reads only the part it needs.",
+      "zh": "技能本身也要轻。用它们写团队约定和必做检查，而不是把每个边界情况都脚本化。更长的技能，把细节拆成一小棵互相链接的文件树，让智能体只读它需要的那一块。"
+    },
+    {
+      "original": "Skills pay off most on fast-moving CLIs, SDKs, and internal APIs. Loading a current guide on demand stops the model from guessing outdated flags or deprecated endpoints, which cuts trial-and-error turns and lowers total token usage even on tasks that load the skill.",
+      "zh": "技能在变化很快的 CLI、SDK 和内部 API 上最划算。按需加载一份最新指南，能拦住模型去猜过时的开关或已废弃的端点，从而减少试错轮次；即便在会加载该技能的任务上，总 token 用量也会下降。"
+    },
+    {
+      "original": "Gemini 4 Neon finds and loads skills and deferred tools reliably. It reads only the files and tool definitions that match the task and skips the rest, cutting unused turn-1 context with almost no false triggers.",
+      "zh": "Gemini 4 Neon 能可靠地找到并加载技能和延迟工具。它只读匹配当前任务的文件和工具定义，其余跳过，几乎不会误触发，却能砍掉第一轮里用不上的上下文。"
+    },
+    {
+      "original": "## Verify and guide with images and video",
+      "zh": "## 用图像和视频来核验、来引导"
+    },
+    {
+      "original": "For normal backend code edits, a short text request works fine. When UI layout, diagrams, or motion matter, text descriptions leave too much room for error.",
+      "zh": "普通后端代码改动，一句短文本请求就够。但 UI 布局、图示或动效要紧时，文字描述留下的出错空间太大。"
+    },
+    {
+      "original": "With Gemini 4 Neon, I now use images and video much more as both references and verification checks. Instead of writing two paragraphs of CSS rules for a page or diagram, I drop a reference screenshot or short screen recording to show the exact style and spacing I want.",
+      "zh": "用 Gemini 4 Neon 时，我现在更常把图像和视频既当参考、也当核验。与其给页面或图示写两段 CSS 规则，我直接丢一张参考截图或一小段屏幕录像，把我想要的风格和间距原样亮出来。"
+    },
+    {
+      "original": "Then I make the agent check its own output visually: render the page, diagram, or video frames, open the actual PNG or clip, and inspect it before saying it's done. Looking at one rendered image catches clipped text, wrapped labels, and broken alignment that text logs never show.",
+      "zh": "然后我让智能体用眼睛检查自己的产出：渲染页面、图示或视频帧，打开真正的 PNG 或片段，看过再宣称做完。看一张渲染图，就能抓住文字日志永远显示不出来的裁切文字、折行标签和错位对齐。"
+    },
+    {
+      "original": "## Hand off context instead of compacting",
+      "zh": "## 交接上下文，而不是压缩它"
+    },
+    {
+      "original": "Even with a 1M token context window, long coding sessions still get noisy, slow down, and eventually need compaction. Compaction always hurts. When an agent summarizes a session mid-task, it breaks the prompt cache, drops line-level details, and forces the model to spend its next turns re-reading files it already opened.",
+      "zh": "即便有 100 万 token 的上下文窗口，长编程会话仍会变吵、变慢，最终需要压缩。压缩总是有损的。智能体在任务做到一半去总结会话时，会打断提示缓存、丢掉行级细节，并迫使模型在后续轮次里重读它已经打开过的文件。"
+    },
+    {
+      "original": "Because compaction is lossy, I now split work deliberately instead of letting one thread grow forever. When a task changes phase, I ask the agent to write a short handoff file with the goal, verified decisions, and exact file paths, then start a new session from that file.",
+      "zh": "正因为压缩有损，我现在会有意拆开工作，而不是让一条线程无限长下去。任务换阶段时，我让智能体写一份短交接文件，写上目标、已核实的决策和精确文件路径，然后从那份文件开一场新会话。"
+    },
+    {
+      "original": "When I notice mid-session that I want to work on a second thing in parallel, I fork the session right there instead of pushing both tasks through one thread sequentially. For example, after running an eval suite and checking failure logs in one thread, I write a handoff file and start a fresh session for the write-up. At the same time, I fork the eval thread to generate and inspect the visuals from the loaded results.",
+      "zh": "如果会话做到一半，我发现想并行做第二件事，我会当场分叉会话，而不是把两件事挤在同一条线程里串行推进。比如，在一条线程里跑完评测套件、看过失败日志后，我写一份交接文件，另开一场新会话去做写稿。与此同时，我分叉评测线程，根据已加载的结果生成并检查可视化。"
+    },
+    {
+      "original": "If you build your own agent loop and keep automatic compaction as a fallback, do not trigger it early. Around 500k tokens is a good target for me before compacting. Letting the window grow avoids early cache resets and file re-reads, and pinning active file paths plus verified decisions inside the summary preserves what the model needs to keep moving.",
+      "zh": "如果你自建智能体循环，并把自动压缩留作兜底，不要过早触发。对我来说，大约 50 万 token 才是适合开始压缩的目标。让窗口先长起来，能避免过早重置缓存和重读文件；在摘要里钉住当前活动文件路径和已核实决策，能保住模型继续往前走所需的东西。"
+    },
+    {
+      "original": "## Putting your setup together",
+      "zh": "## 把你的配置拼起来"
+    },
+    {
+      "original": "When you update an agent setup for Gemini 4 Neon, simplify each context layer one by one:",
+      "zh": "为 Gemini 4 Neon 更新智能体配置时，一层一层把上下文简化："
+    },
+    {
+      "original": "- User-level rules: keep your global GEMINI.md short. Stick to universal safety habits and reply preferences, and replace code-style bans with judgment cues.\n- Tool and script interfaces: if you build custom agents, put each tool rule once inside its JSON schema with typed parameters and enums, and delete few-shot examples and repeated system rules. For daily coding agents, design clear CLI flags and helper scripts the same way.\n- Project files and skills: delete bloated project-level AGENTS.md and GEMINI.md files, keep only genuine codebase gotchas, and move domain workflows into lightweight skills split into linked files when they grow long.\n- Visual references and checks: pass reference screenshots or short screen recordings for visual work, and make the agent inspect its rendered outputs directly before finishing.\n- Session handoffs: avoid mid-task compaction by writing a short handoff file between phases or forking the session when a second track branches off.",
+      "zh": "- 用户级规则：把全局 GEMINI.md 写短。只留通用安全习惯和回复偏好，把代码风格禁令换成判断提示。\n- 工具和脚本接口：如果自建智能体，把每条工具规则只写一遍，放进带类型参数和枚举的 JSON schema，并删掉少样本示例和重复的系统规则。日常编程智能体也一样，把 CLI 开关和辅助脚本设计清楚。\n- 项目文件和技能：删掉臃肿的项目级 AGENTS.md 和 GEMINI.md，只留代码库里真正的坑点，并把领域工作流挪进轻量技能；技能变长时再拆成互相链接的文件。\n- 视觉参考和检查：视觉工作传入参考截图或短屏幕录像，并让智能体在收工前直接检查自己渲染出的结果。\n- 会话交接：任务做到一半不要压缩，阶段之间写一份短交接文件；第二条线分叉出去时，直接分叉会话。"
+    },
+    {
+      "original": "Most long agent prompts are old workarounds for weaker models. Remove conflicting instructions and duplicated tool rules so Gemini 4 Neon spends its thinking tokens on the actual task.",
+      "zh": "多数冗长的智能体提示，都是给更弱模型准备的旧权宜之计。拿掉互相冲突的指令和重复的工具规则，让 Gemini 4 Neon 把思考 token 花在真正的任务上。"
+    },
+    {
+      "original": "Thanks for reading!",
+      "zh": "感谢阅读！"
+    }
+  ]
+}

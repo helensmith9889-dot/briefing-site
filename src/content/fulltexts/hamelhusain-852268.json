@@ -1,0 +1,22 @@
+{
+  "slug": "hamelhusain-852268",
+  "canonicalUrl": "https://x.com/HamelHusain/status/2128552523883852268",
+  "pairs": [
+    {
+      "original": "The most common errors in AI Benchmarks @xeophon found after 10k+ hours auditing them.  (These have been recently found in popular benchmarks)",
+      "zh": "@xeophon 在审计了 1 万+小时后发现的 AI 基准最常见错误。（这些最近也在热门基准里被发现了）"
+    },
+    {
+      "original": "1. Grader not properly sandboxed from model to prevent cheating like overwriting the grader.",
+      "zh": "1. 评分器没有跟模型正确隔离，没法防止像覆盖评分器这种作弊。"
+    },
+    {
+      "original": "2. Using a neutered harness or harness inappropriate for a model.",
+      "zh": "2. 用了阉割过的 harness，或不适合该模型的 harness。"
+    },
+    {
+      "original": "3. Locked down / constrained internet access to prevent looking up the answer.",
+      "zh": "3. 锁死/限制网络访问，以防止去查答案。"
+    }
+  ]
+}

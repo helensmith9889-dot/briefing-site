@@ -1,0 +1,18 @@
+{
+  "slug": "hamelhusain-474147",
+  "canonicalUrl": "https://x.com/HamelHusain/status/2126371481609474147",
+  "pairs": [
+    {
+      "original": "1. Don't make decisions based on benchmarks.  They have too many flaws.",
+      "zh": "1. 别根据基准测试做决策。它们缺陷太多。"
+    },
+    {
+      "original": "2. Use your own evals",
+      "zh": "2. 用你自己的评测"
+    },
+    {
+      "original": "3. If you must use benchmarks, look at the data.  Looking at just one failed task is often enough to uncover major issues.  TBH, you'll be convinced not to trust benchmarks if you do this",
+      "zh": "3. 如果非要用基准，去看数据。往往只看一个失败任务就足以发现大问题。说实话，你这么做之后就会确信不该信基准了"
+    }
+  ]
+}

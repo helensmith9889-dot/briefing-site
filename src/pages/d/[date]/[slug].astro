@@ -1,0 +1,70 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getAllItemPaths, getFulltextBySlug, itemHref } from '../../../lib/briefs';
+
+export async function getStaticPaths() {
+  const paths = await getAllItemPaths();
+  return paths.map(({ date, slug, item }) => ({
+    params: { date, slug },
+    props: { item, date },
+  }));
+}
+
+const { item, date } = Astro.props;
+const fulltext = await getFulltextBySlug(item.slug);
+const pairs = fulltext?.data.pairs ?? [];
+const images = item.images ?? [];
+---
+<Base title={`全文翻译 · ${item.theme}`} description={`${item.sourceName}：清洗全文与中文逐行对照翻译。`}>
+  <p class="meta">
+    <a href={`/d/${date}`}>← {date} 概览</a>
+  </p>
+  <h1>{item.theme}</h1>
+  <p class="muted">清洗全文 + 中文对照翻译 · 非概览摘录</p>
+  <p class="meta">
+    <a href={`/sources/${item.sourceId}`}>{item.sourceName}</a>
+    · <a href={`/d/${date}`}>{date}</a>
+    · <a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">原文链接</a>
+  </p>
+
+  {images.length > 0 && (
+    <div class="item-images">
+      {images.map((img) => (
+        <figure class="item-figure">
+          <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
+            <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+          </a>
+          <figcaption class="meta">
+            图片版权归原作者 · <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+
+  {pairs.length === 0 ? (
+    <div class="empty">
+      <p>这条尚未写入对照全文。请以原文为准。</p>
+      <p class="meta"><a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">打开原文</a></p>
+    </div>
+  ) : (
+    <section class="parallel" aria-label="逐行对照翻译">
+      <div class="pair pair-head" aria-hidden="true">
+        <div class="orig"><strong>原文</strong></div>
+        <div class="zh"><strong>译文</strong></div>
+      </div>
+      {pairs.map((pair) => (
+        <div class="pair">
+          <div class="orig"><pre>{pair.original}</pre></div>
+          <div class="zh"><pre>{pair.zh}</pre></div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <p class="meta" style="margin-top:1.5rem">
+    <a href={`/d/${date}`}>返回 {date} 概览</a>
+    · <a href={itemHref(item)} aria-current="page">本页</a>
+    · <a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a>
+  </p>
+</Base>

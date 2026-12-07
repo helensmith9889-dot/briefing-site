@@ -1,10 +1,12 @@
 # briefing-site
 
-固定名单「X/站早报」的公开归档站：一日一刊，按日期 / 来源浏览。内容为**短摘录 + 中文译文 + 结构化摘要**，不放整篇外文原文；版权归原作者，请以原文为准。
+固定名单「X/站早报」的公开归档站：一日一刊，按日期 / 来源浏览。内容在列表页为**短摘录 + 中文译文 + 结构化摘要**；每条另有「查看全文翻译」页，展示清洗全文与中文逐行对照。版权归原作者，请以原文为准。
 
 技术栈：Astro（Content Collections）+ pnpm。可部署到 Cloudflare Pages 免费档（`*.pages.dev`）。**域名需另购**；Pages 免费托管不含域名费。
 
 ## 本地开发
+
+需要 Node `>=22.23.4`（Astro 7.4 要求）。Cloudflare Pages 的 `NODE_VERSION` 需与此一致。
 
 ```bash
 pnpm install
@@ -18,7 +20,8 @@ pnpm preview      # http://127.0.0.1:4321
 | 路径 | 说明 |
 | --- | --- |
 | `/` | 最新一期 + 最近日期列表；切换到「按来源」 |
-| `/d/YYYY-MM-DD` | 该日一刊；可用 `?source=<id>` 筛选 |
+| `/d/YYYY-MM-DD` | 该日一刊（概览）；可用 `?source=<id>` 筛选 |
+| `/d/YYYY-MM-DD/<slug>` | 该条清洗全文 + 中文逐行对照 |
 | `/sources` | 13 个来源索引 |
 | `/sources/:id` | 该来源跨日条目（倒序）；可用 `?date=YYYY-MM-DD` |
 | `/about` | 范围与版权 |
@@ -27,11 +30,12 @@ pnpm preview      # http://127.0.0.1:4321
 ## 内容添加约定
 
 1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
-2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`theme`、`excerpt`、`excerptZh`、`summary`。
-3. `sourceId` 必须属于固定 13 源（见 `src/lib/sources.ts`）。名单外条目不要写入。
-4. 摘录硬上限：≤140 字或原文前 2–3 句（较短者）。不要写入整帖/整文原文。
-5. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
-6. 内部原始 DIGEST 可放在仓库外的 `briefing-site-import/raw/`（若使用导入流水线），不要把未改写的全文 DIGEST 当公开 collection。
+2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`。
+3. 全文对照写在 `src/content/fulltexts/<slug>.json`（`pairs[].original` / `pairs[].zh`），由 `slug` 接到条目；不要把全文写进概览页。
+4. `sourceId` 必须属于固定 13 源（见 `src/lib/sources.ts`）。名单外条目不要写入。
+5. 摘录硬上限：≤140 字或原文前 2–3 句（较短者）。不要把整帖/整文写进概览 collection。
+6. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
+7. 内部原始 DIGEST 可放在仓库外的 `briefing-site-import/raw/`（若使用导入流水线），不要把未改写的全文 DIGEST 当公开 collection。
 
 ### 后续自动化（仅预留）
 

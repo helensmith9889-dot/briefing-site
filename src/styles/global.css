@@ -64,3 +64,58 @@ ul.clean { padding-left: 1.1rem; margin: 0.4rem 0; }
   border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 80%, var(--line));
 }
 .item-figure figcaption { margin-top: 0.35rem; font-size: 0.85rem; }
+
+.card-actions { margin: 0.85rem 0 0.35rem; }
+.btn-full {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-full:hover { opacity: 0.9; }
+
+.parallel {
+  margin: 1rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.pair:last-child { border-bottom: 0; }
+.pair-head {
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pair .orig, .pair .zh {
+  padding: 0.75rem 0.9rem;
+  min-width: 0;
+}
+.pair .zh {
+  background: color-mix(in srgb, var(--accent-soft) 28%, transparent);
+  border-left: 1px solid var(--line);
+}
+.pair pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+@media (max-width: 720px) {
+  .pair { grid-template-columns: 1fr; }
+  .pair .zh { border-left: 0; border-top: 1px solid var(--line); }
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "theo-832313",
+  "canonicalUrl": "https://x.com/theo/status/2128958902129832313",
+  "pairs": [
+    {
+      "original": "Be careful using gpt-6.2-sol as a reviewer with Gemini 4 Neon",
+      "zh": "小心把 gpt-6.2-sol 当审查者配 Gemini 4 Neon 用"
+    },
+    {
+      "original": "Neon just took a 400 loc hotkey change and made it 5,000 lines of slop in order to appease sol. Entirely ignored my \"don't let reviews cause scope creep\" instruction.",
+      "zh": "Neon 刚把一个 400 行的快捷键改动搞成了 5,000 行 slop，就为了讨好 sol。完全无视了我「别让审查导致范围蔓延」的指令。"
+    }
+  ]
+}

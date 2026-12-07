@@ -1,0 +1,10 @@
+{
+  "slug": "simonw-114041",
+  "canonicalUrl": "https://x.com/simonw/status/2125007029442114041",
+  "pairs": [
+    {
+      "original": "I built (with a lot of help from Fable 5.2) a new datasette-charts plugin, which is my best attempt yet at having Datasette automatically pick credible visualizations for any data you might throw at it https://simonwillison.net/2026/Nov/23/datasette-charts/",
+      "zh": "我（在 Fable 5.2 的大量帮助下）做了一个新的 datasette-charts 插件，这是我目前最好的一次尝试：让 Datasette 对你扔给它的任何数据自动挑出靠谱的可视化 https://simonwillison.net/2026/Nov/23/datasette-charts/"
+    }
+  ]
+}

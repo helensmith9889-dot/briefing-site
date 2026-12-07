@@ -1,0 +1,70 @@
+{
+  "slug": "theo-494211",
+  "canonicalUrl": "https://x.com/theo/status/2125332390239494211",
+  "pairs": [
+    {
+      "original": "Okay, let's have an honest conversation about the telemetry data in T3 Code. I'm going to do something that, afaik, has never been done by an open source project before, so read on for a fun drop at the end.",
+      "zh": "好，咱们开诚布公地聊聊 T3 Code 里的遥测数据。我要做一件据我所知开源项目从来没做过的事，所以往下看，结尾有个好玩的爆料。"
+    },
+    {
+      "original": "First and foremost, we just merged a change to remove all usage of your Claude and Codex json files to identify unique users. We initially did this because it was hard to detect a \"user\" with multiple devices, which caused our user metrics to be insanely inflated (like literally 3 million + users if I counted without this). We moved to a model where connections \"paint\" an installation, so we can more easily know, roughly, how many users we have.",
+      "zh": "首先，我们刚合入了一项改动，不再用你的 Claude 和 Codex json 文件来识别唯一用户。一开始这么做是因为很难识别跨多设备的「用户」，导致用户指标被疯狂夸大（如果不这么做，字面意义上会算出 300 万+用户）。我们改成了连接给安装「打标」的模型，这样能更轻松地大致知道有多少用户。"
+    },
+    {
+      "original": "The change above just merged & I cut a nightly release, should be out by the time you see this post. The stable release will be out in a few hours.",
+      "zh": "上面这项改动刚合入，我打了一个 nightly 版本，你看到这条帖子时应该已经出来了。稳定版几小时后发布。"
+    },
+    {
+      "original": "To be clear:",
+      "zh": "说清楚："
+    },
+    {
+      "original": "- We NEVER uploaded ANY files from a user's device",
+      "zh": "- 我们从未从用户设备上传过任何文件"
+    },
+    {
+      "original": "- We NEVER received ANY user data, such as prompts, requests/responses, files, file paths, etc",
+      "zh": "- 我们从未收到过任何用户数据，比如提示词、请求/响应、文件、文件路径等等"
+    },
+    {
+      "original": "- We ONLY used the auth files to create a unique hash to identify a user (and for Claude these hashes were broken!)",
+      "zh": "- 我们只用认证文件生成一个唯一哈希来识别用户（而且 Claude 这边这些哈希还是坏的！）"
+    },
+    {
+      "original": "- We ONLY collect basic metadata about which models and harnesses are used in T3 Code",
+      "zh": "- 我们只收集 T3 Code 里用了哪些模型和 harness 的基本元数据"
+    },
+    {
+      "original": "- We ALWAYS allowed you to hard-disable telemetry in T3 Code with env vars, which are the best way to preemptively disable across all environments",
+      "zh": "- 我们一直允许你用环境变量硬关掉 T3 Code 的遥测，这是在所有环境里预先禁用的最佳方式"
+    },
+    {
+      "original": "- We recently added managed policy provisioning, to allow even easier app-wide disabling of telementry",
+      "zh": "- 我们最近加了托管策略配置，让全应用禁用遥测更简单"
+    },
+    {
+      "original": "- We have published the vast majority of this data on Slopalytics(.)com for awhile now",
+      "zh": "- 我们已经在 Slopalytics(.)com 上公开了其中绝大部分数据好一阵子了"
+    },
+    {
+      "original": "In efforts to show just how transparent we are here, I'm going to publish a link in the first reply. This link is to all 95,789 of my own events published from T3 Code. This is the entirety of my own analytics data for my real world usage. That's over 100mb of my own data.",
+      "zh": "为了证明我们有多透明，我会在第一条回复里发一个链接。这个链接是我自己从 T3 Code 发出的全部 95,789 条事件。这是我真实使用的全部分析数据。超过 100mb 我自己的数据。"
+    },
+    {
+      "original": "I encourage you to read through it. Go through all my events. Seriously. If there's anything in here that's identifiable, overly detailed, or otherwise sketchy, tell me. We're happy to adjust accordingly.",
+      "zh": "我鼓励你通读一遍。把我所有事件都过一遍。认真的。如果里面有任何可识别、过于详细、或看起来不对劲的东西，告诉我。我们很乐意相应调整。"
+    },
+    {
+      "original": "As far as I know, no open source CEO has published 100% of their own data before. I hope this helps show just how far we're going to make T3 Code a transparent, high quality, world class open source experience.",
+      "zh": "据我所知，还没有开源 CEO 公开过自己 100% 的数据。我希望这能说明我们为了让 T3 Code 成为一个透明、高质量、世界级的开源体验，愿意走多远。"
+    },
+    {
+      "original": "Here's a dump of 100% of my own events (had to generate the hash on my own machine to even identify myself lol):",
+      "zh": "这是我自己 100% 事件的 dump（我还得在自己机器上生成哈希才能认出自己 lol）："
+    },
+    {
+      "original": "https://files.tslop.org/2026/11/t3code-telemetry-events-jsonl-a4896cdc.gz",
+      "zh": "https://files.tslop.org/2026/11/t3code-telemetry-events-jsonl-a4896cdc.gz"
+    }
+  ]
+}

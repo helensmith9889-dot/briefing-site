@@ -1,0 +1,22 @@
+{
+  "slug": "poteto-645003",
+  "canonicalUrl": "https://x.com/poteto/status/2127474814063645003",
+  "pairs": [
+    {
+      "original": "we rewrote cursor from scratch! @paulr_co had the crazy idea to do this and quickly spun up a swarm of agents in Projects to singlehandedly build a proof of concept a few months ago.",
+      "zh": "我们从零重写了 cursor！@paulr_co 几个月前突发这个疯想法，在 Projects 里迅速拉起一群 agent，单枪匹马做出了概念验证。"
+    },
+    {
+      "original": "it reuses the same client framework grok bot is built on (dune), so agents were able to make quick work of rewriting it all on top of great agent foundations. it took roughly 6 weeks from inception to full parity, with the rest of the team jumping in via multiplayer Projects to get to parity and a high degree of polish.",
+      "zh": "它复用了 grok bot 所基于的同一套客户端框架（dune），所以 agent 能在很好的 agent 基础上迅速把整套重写完。从发想到功能对等大约 6 周，之后团队其他人通过多人 Projects 加入，做到对等和很高的完成度。"
+    },
+    {
+      "original": "once the team saw how high fidelity and performant the rewrite was, it was clear we needed to ship this.",
+      "zh": "团队看到这次重写有多高保真、多高性能之后，很明显我们必须发这个。"
+    },
+    {
+      "original": "huge congrats to the grok @build team!",
+      "zh": "狠狠恭喜 grok @build 团队！"
+    }
+  ]
+}

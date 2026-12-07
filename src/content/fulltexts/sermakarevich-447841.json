@@ -1,0 +1,54 @@
+{
+  "slug": "sermakarevich-447841",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2128178924727447841",
+  "pairs": [
+    {
+      "original": "Interesting paper on faster understanding codebase with AI:",
+      "zh": "一篇关于用 AI 更快理解代码库的有趣论文："
+    },
+    {
+      "original": "https://arxiv.org/pdf/2504.04553. They interviewed code auditors first.",
+      "zh": "https://arxiv.org/pdf/2504.04553。他们先采访了代码审计员。"
+    },
+    {
+      "original": "The core ideas",
+      "zh": "核心想法"
+    },
+    {
+      "original": "1. Experts understand code in a fixed flow: global → local → details. First the big picture (modules, business logic, dependencies), then individual components and key variables, then specific lines/execution paths for verification. An LLM tool should follow this same flow instead of answering arbitrary questions.",
+      "zh": "1. 专家按固定流程理解代码：全局 → 局部 → 细节。先看大局（模块、业务逻辑、依赖），再看单个组件和关键变量，然后看具体行/执行路径来核验。LLM 工具应该跟这个流程走，而不是回答任意问题。"
+    },
+    {
+      "original": "2. Four things an LLM system should do for you: automatically extract information at each level; break the project into meaningful components matching how humans think about it; represent how those components connect across levels; and remove the burden of writing good prompts (offer ready-made questions instead).",
+      "zh": "2. LLM 系统该为你做的四件事：在每一层自动抽取信息；把项目拆成符合人类思考方式的有意义组件；表示这些组件如何跨层连接；以及去掉写好提示词的负担（改成提供现成问题）。"
+    },
+    {
+      "original": "3. CodeMap — the prototype they built. A web app where you upload a repo and get:",
+      "zh": "3. CodeMap —— 他们做的原型。一个网页应用，你上传仓库就能得到："
+    },
+    {
+      "original": "- a global \"business map\": components as nodes, with connections described in plain English (e.g. \"A manages data for B\");",
+      "zh": "- 一张全局「业务地图」：组件是节点，连接用白话描述（比如「A 为 B 管理数据」）；"
+    },
+    {
+      "original": "- local maps: how functions and variables relate inside one file/module;",
+      "zh": "- 局部地图：一个文件/模块里函数和变量如何关联；"
+    },
+    {
+      "original": "- click-to-zoom navigation between these levels (like Google Maps for a codebase), instead of a linear chat;",
+      "zh": "- 在这些层级之间点选缩放导航（像代码库的 Google Maps），而不是线性聊天；"
+    },
+    {
+      "original": "- an in-context chatbot: when you click something and ask a question, it automatically attaches the relevant module/file context, so the answer isn't generic.",
+      "zh": "- 一个上下文内聊天机器人：你点中某样东西再提问时，它会自动附上相关模块/文件上下文，这样答案就不会泛泛而谈。"
+    },
+    {
+      "original": "Under the hood: GPT-4o + RAG (vector search over code chunks), prompts that generate Graphviz graphs + JSON overviews, and a self-correction loop — the map is regenerated several times, each round fixing the previous one, since the LLM makes mistakes.",
+      "zh": "底层：GPT-4o + RAG（对代码块做向量搜索），生成 Graphviz 图 + JSON 概览的提示词，以及一个自我校正循环——地图会重新生成好几轮，每轮修上一轮，因为 LLM 会出错。"
+    },
+    {
+      "original": "4. \"Understanding as human–AI collaboration\" — the AI's job isn't to answer questions, it's to reorganize information to fit how humans comprehend; the human steers and interprets.",
+      "zh": "4. 「理解为人类–AI 协作」——AI 的工作不是回答问题，而是把信息重组得符合人类的理解方式；人来掌舵和解读。"
+    }
+  ]
+}

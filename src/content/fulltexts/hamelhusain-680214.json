@@ -1,0 +1,22 @@
+{
+  "slug": "hamelhusain-680214",
+  "canonicalUrl": "https://x.com/HamelHusain/status/2125701624320680214",
+  "pairs": [
+    {
+      "original": "Looking at the decision index benchmarks and wow pervasive overfitting of models!!!",
+      "zh": "看着 decision index 基准测试，哇模型过拟合太普遍了！！！"
+    },
+    {
+      "original": "I'm more likely to use a model that has a high & consistent public + private score vs. those with a huge drift",
+      "zh": "我更愿意用公开分和私有分都高且一致的模型，而不是那些漂移巨大的"
+    },
+    {
+      "original": "Also, beware - the models are sorted by public scores in the individual benchmark cards",
+      "zh": "另外注意——各基准卡片里模型是按公开分数排序的"
+    },
+    {
+      "original": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+      "zh": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+    }
+  ]
+}
