@@ -5,6 +5,12 @@ const dateString = z.union([z.string(), z.date()]).transform((v) =>
   typeof v === 'string' ? v : v.toISOString().slice(0, 10)
 );
 
+const imageSchema = z.object({
+  src: z.string(),
+  alt: z.string().default(''),
+  canonicalUrl: z.string().url(),
+});
+
 const itemSchema = z.object({
   date: dateString,
   sourceId: z.string(),
@@ -12,9 +18,11 @@ const itemSchema = z.object({
   sourceUrl: z.string().url(),
   canonicalUrl: z.string().url(),
   theme: z.string(),
-  excerpt: z.string().max(220),
-  excerptZh: z.string().max(220),
+  // 2–3 sentence excerpts (not full posts/articles). Soft cap keeps schema honest.
+  excerpt: z.string().max(900),
+  excerptZh: z.string().max(900),
   summary: z.array(z.string()),
+  images: z.array(imageSchema).optional().default([]),
 });
 
 const briefs = defineCollection({
