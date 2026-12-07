@@ -1,0 +1,558 @@
+{
+  "slug": "addyosmani-978917",
+  "canonicalUrl": "https://x.com/addyosmani/status/2125492213903978917",
+  "pairs": [
+    {
+      "original": "A practical guide to shipping with Claude Code",
+      "zh": "用 Claude Code 交付的实用指南"
+    },
+    {
+      "original": "We just launched Claude Ship which can review your pull requests, work on fixes and approve the ones your team's policy allows. You may have a custom skill or workflow for these steps, but we wanted to offer an alternative. This guide walks through them based on my experience on the Claude Code team.",
+      "zh": "我们刚发布了 Claude Ship：它可以审你的拉取请求、着手修复，并按团队策略批准那些允许自动通过的 PR。你也许已有自定义 skill 或工作流来做这些步骤，但我们想提供另一种选择。这份指南按我在 Claude Code 团队的经验，把它们走一遍。"
+    },
+    {
+      "original": "When you open a pull request, there's usually a bunch of follow-up work to be done:",
+      "zh": "当你开出一个拉取请求后，通常还有一堆后续工作要做："
+    },
+    {
+      "original": "CI fails",
+      "zh": "CI 失败了"
+    },
+    {
+      "original": "A review comes back with six comments",
+      "zh": "审查回来，带着六条评论"
+    },
+    {
+      "original": "A main merge creates a conflict",
+      "zh": "一次 main 合入造成了冲突"
+    },
+    {
+      "original": "They're all tiny little tasks, but each one takes you off your focus work.",
+      "zh": "它们都是很小的任务，但每一件都会把你从专注的工作上拽走。"
+    },
+    {
+      "original": "On our team an agent commonly does this follow-up work. For example, it can pick up an issue a reviewer found, so when the author gets back, the PR has already been updated once.",
+      "zh": "在我们团队，这类后续工作常常由智能体来做。例如，它可以接过审查者发现的问题，等作者回来时，PR 已经被更新过一轮。"
+    },
+    {
+      "original": "In my experience this is a more productive and enjoyable way to code. It minimizes context switching and keeps me in a flow state.",
+      "zh": "以我的经验，这是一种更高效、也更愉快的编码方式。它把上下文切换降到最低，让我保持在心流里。"
+    },
+    {
+      "original": "We've talked about the process the Claude Code team uses for code review here, and about the verification process underneath it here.",
+      "zh": "我们在这里讲过 Claude Code 团队做代码审查的流程，也在这里讲过其底层的核对流程。"
+    },
+    {
+      "original": "Claude Ship is for a developer or tech lead whose team works on GitHub and who doesn't have admin privileges. You can start on your own right now by running a few commands, and save what you learn to files in your repo for the team to review. Admins only need to get involved if your team wants agents doing this automatically on the team's PRs.",
+      "zh": "Claude Ship 面向的是团队在 GitHub 上工作、自己没有管理员权限的开发者或技术负责人。你现在就可以自己动手，跑几条命令开始，把学到的东西存进仓库里的文件，供团队审阅。只有当团队希望智能体在团队的 PR 上自动做这些事时，才需要管理员介入。"
+    },
+    {
+      "original": "You're still the architect of the process, so you're defining what to build, how to build it, and what the bar for merging is.",
+      "zh": "你仍然是这套流程的架构师，所以是你在定义要做什么、怎么做，以及合入的标准是什么。"
+    },
+    {
+      "original": "The post-PR process",
+      "zh": "PR 提交之后的流程"
+    },
+    {
+      "original": "After you've opened a PR, you want to find issues, address issues, and make a final decision on if the change can be merged.",
+      "zh": "开出 PR 之后，你要发现问题、处理问题，并最终决定这次改动能不能合入。"
+    },
+    {
+      "original": "Claude Ship is three agents that tackle this work: Code Review, PR Steward (beta), and Claude Approvals (beta).",
+      "zh": "Claude Ship 是三个来处理这项工作的智能体：Code Review、PR Steward（beta）和 Claude Approvals（beta）。"
+    },
+    {
+      "original": "Code Review does an in-depth review of pull requests against the codebase through multiple lenses. It collects findings, adversarially verifies them, categorizes them and posts them to a PR.",
+      "zh": "Code Review 从多个视角，对照代码库对拉取请求做深入审查。它收集发现、对抗式地核对它们、分类，然后发到 PR 上。"
+    },
+    {
+      "original": "PR Steward works to keep a PR green, but is designed not to approve or merge pull requests. It jumps in on failing CI checks, merge conflicts and review feedback from Code Review, other review tools, or team members. After every push, it comments with what it changed and how to undo it.",
+      "zh": "PR Steward 的工作是让 PR 保持绿灯，但被设计成不批准、不合入拉取请求。它会介入失败的 CI 检查、合并冲突，以及来自 Code Review、其他审查工具或团队成员的审查反馈。每次推送之后，它会评论改了什么、以及如何撤销。"
+    },
+    {
+      "original": "From there, Claude Approvals applies an approval policy that the team writes as a file in the repository. Claude can approve routine changes on its own if the policy allows it, or can require deeper human sign-off for certain scenarios. It works like a smarter CODEOWNERS file. Teams can have Claude Approvals consider a variety of signals in its decision-making process, including Code Review findings or their own classifiers.",
+      "zh": "再往后，Claude Approvals 应用团队作为仓库里一份文件写下的批准策略。如果策略允许，Claude 可以自行批准常规改动；也可以在某些场景要求更深的人工签字。它的工作方式像一份更聪明的 CODEOWNERS 文件。团队可以让 Claude Approvals 在决策过程中考虑多种信号，包括 Code Review 的发现，或他们自己的分类器。"
+    },
+    {
+      "original": "Code Review is generally available, and the other two are in beta. /ship is a command you run yourself in Claude Code to try Claude Ship on your own pull requests. It comes with the latest version of Claude Code, and it works even before an admin has turned on any of the agents.",
+      "zh": "Code Review 已正式可用，另外两个处于 beta。/ship 是你自己在 Claude Code 里运行的命令，用来在自己的拉取请求上试用 Claude Ship。它随最新版 Claude Code 一起提供，即使管理员还没打开任何一个智能体，它也能用。"
+    },
+    {
+      "original": "You can partially automate the first two steps today. The last step is a decision that you set in your branch protections and (if your team adopts one) your policy file. Here is how it breaks down using the three agents that are part of Claude Ship:",
+      "zh": "今天你可以部分自动化前两步。最后一步是你在分支保护里设定的决定，以及（如果团队采用的话）你的策略文件。下面是用构成 Claude Ship 的三个智能体来拆开看："
+    },
+    {
+      "original": "On your own PRs",
+      "zh": "在你自己的 PR 上"
+    },
+    {
+      "original": "Getting started today with /code-review",
+      "zh": "今天就用 /code-review 开始"
+    },
+    {
+      "original": "If you only do one thing from this post, review your branch before you push it. Any bugs you catch at this point are less likely to come back later as review comments or failed checks that pull you off of your next task. At the Claude Code prompt, enter this command:",
+      "zh": "如果这篇里你只做一件事，那就在推送之前先审查你的分支。你在这个节点抓住的任何缺陷，都不太会在后面以审查评论或失败检查的形式回来，把你从下一件事上拽走。在 Claude Code 提示符下输入这条命令："
+    },
+    {
+      "original": "It reviews the commits on your branch and your uncommitted changes for correctness bugs. A few variations to keep in mind:",
+      "zh": "它会审查你分支上的提交以及未提交的改动，查找正确性缺陷。几点变化需要记住："
+    },
+    {
+      "original": "The effort range goes from low to max, with low returning only the findings the review is most sure about and higher levels giving you a broader set (including some it's less sure about). The command remembers your last effort, so enter a new one if the risk level changes.",
+      "zh": "effort 范围从 low 到 max：low 只返回审查最有把握的发现，更高档给你更宽的集合（包括一些它不太有把握的）。这条命令会记住你上次的 effort，所以如果风险水平变了，请输入一个新的。"
+    },
+    {
+      "original": "A few caveats:",
+      "zh": "几点提醒："
+    },
+    {
+      "original": "You will want to take extra care when using the ultra setting, which runs in the cloud, needs a login at claude.ai, and can be billed separately from your plan. Read the ultrareview docs before trying it.",
+      "zh": "使用 ultra 设置时要格外小心：它在云端运行，需要登录 claude.ai，并且可能与你的套餐分开计费。试用前请先读 ultrareview 文档。"
+    },
+    {
+      "original": "Edits made by --fix during a background review may not be caught by /rewind. Commit first if you want an easy way back.",
+      "zh": "后台审查期间由 --fix 做出的编辑，可能不会被 /rewind 捕获。如果你想有一条容易退回的路，先提交。"
+    },
+    {
+      "original": "Local /code-review reads your CLAUDE.md files, but not REVIEW.md. This matters later.",
+      "zh": "本地 /code-review 会读你的 CLAUDE.md 文件，但不读 REVIEW.md。这一点后面会用到。"
+    },
+    {
+      "original": "The first thing you should do is run /code-review a few times to understand what it catches and where it gets things wrong. You'll use this later.",
+      "zh": "你该做的第一件事，是把 /code-review 跑几次，搞清它能抓住什么、会在哪里搞错。你后面会用到这些。"
+    },
+    {
+      "original": "Run /ship for your next PR",
+      "zh": "下一次 PR 跑 /ship"
+    },
+    {
+      "original": "Once you're ready, type:",
+      "zh": "准备好之后，输入："
+    },
+    {
+      "original": "If you don't have a PR for your branch yet, /ship will:",
+      "zh": "如果你的分支还没有 PR，/ship 会："
+    },
+    {
+      "original": "Commit your pending changes. It behaves as if you had run git add -A, so it will respect your .gitignore. It will create a branch if necessary, and it will use your session to write the commit message. You will be notified of this before the commit, and can abort by hitting Esc.",
+      "zh": "提交你待处理的改动。它的行为就像你跑了 git add -A，因此会尊重你的 .gitignore。必要时它会创建分支，并用你的会话来写提交说明。提交前会通知你，按 Esc 可以中止。"
+    },
+    {
+      "original": "Push and create the PR as you.",
+      "zh": "以你的身份推送并创建 PR。"
+    },
+    {
+      "original": "Perform a code review using /code-review, unless the commit has already been reviewed by Code Review. If the code review reports any issues, it will fix the ones it judges as valid for you.",
+      "zh": "用 /code-review 做一次代码审查，除非这次提交已经被 Code Review 审过。如果代码审查报告了任何问题，它会替你修复它判断为有效的那些。"
+    },
+    {
+      "original": "Watch the PR for up to seven days. It will work on failing checks, conflicts, and review comments, and will exit if the PR is merged or closed.",
+      "zh": "最多值守这个 PR 七天。它会处理失败的检查、冲突和审查评论；如果 PR 被合入或关闭，它会退出。"
+    },
+    {
+      "original": "The first step, where /ship commits your pending changes as if you had run git add -A, sometimes catches people by surprise, so be sure to run git status before running /ship.",
+      "zh": "第一步——/ship 像你跑了 git add -A 那样提交待处理改动——有时会让人措手不及，所以在跑 /ship 之前一定要先跑 git status。"
+    },
+    {
+      "original": "The command will not commit changes that touch files with names that look like secrets, or files that set rules, like CLAUDE.md, REVIEW.md, or anything in the .claude/ or .github/ directories. You will need to make these commits manually beforehand.",
+      "zh": "这条命令不会提交触及名字看起来像密钥的文件，或设定规则的文件，例如 CLAUDE.md、REVIEW.md，以及 .claude/ 或 .github/ 目录里的任何东西。这些提交你需要事先手动做。"
+    },
+    {
+      "original": "Also, if you are working in a public repository, the command will not commit any changes for you. You will need to commit any pending changes manually before you can proceed, and if the PR already exists, it won't include your pending changes.",
+      "zh": "另外，如果你在公共仓库里工作，这条命令不会替你提交任何改动。你需要在继续之前手动提交所有待处理改动；如果 PR 已经存在，它也不会把你的待处理改动包含进去。"
+    },
+    {
+      "original": "Optional: specifying effort level, PR, or bot",
+      "zh": "可选：指定 effort 级别、PR 或机器人"
+    },
+    {
+      "original": "The command will by default read comments by you, people with write access, and the Claude GitHub App. You can specify additional bots in the form +name. If that bot comments, it will be treated as an assertion to check against the code.",
+      "zh": "这条命令默认会读你的评论、有写权限的人的评论，以及 Claude GitHub App 的评论。你可以用 +name 的形式指定额外的机器人。如果那个机器人发表评论，它会被当作一条要对代码核对的断言。"
+    },
+    {
+      "original": "Letting Claude watch the PR",
+      "zh": "让 Claude 值守 PR"
+    },
+    {
+      "original": "Claude watches the PR as you, on your machine, and uses your quota. Closing your laptop stops it, so keep the session open and the machine awake. You'll also need to be logged in to the GitHub CLI (run gh auth login first), and it only watches a PR that you opened.",
+      "zh": "Claude 以你的身份、在你的机器上值守 PR，并占用你的配额。合上笔记本就会停，所以保持会话打开、机器不休眠。你还需要登录 GitHub CLI（先跑 gh auth login），而且它只值守你自己开出的 PR。"
+    },
+    {
+      "original": "For anything other than auto mode, the watch stops at every prompt and requires your response. It won't watch in bypass-permissions mode. Note that on Windows, /ship opens the PR and reviews, but the watch doesn't start.",
+      "zh": "除了 auto 模式以外，值守会在每一个提示处停下，并需要你的回应。它不会在 bypass-permissions 模式下值守。注意：在 Windows 上，/ship 会打开 PR 并做审查，但值守不会启动。"
+    },
+    {
+      "original": "Ensure that the watch has its own checkout. You need to leave the branch checked out. If you're just going to jump straight into your next task, then make sure to use a separate worktree for one of them.",
+      "zh": "确保值守有自己的 checkout。你需要让这个分支保持检出。如果你马上要跳进下一件事，那就确保其中一件用单独的 worktree。"
+    },
+    {
+      "original": "If the watch fails to start, Claude will explain why but still review the PR. For example, you can't run a watch if you have a PreToolUse or PermissionRequest hook on Bash in the .claude/settings.json of your repo.",
+      "zh": "如果值守启动失败，Claude 会解释原因，但仍会审查这个 PR。例如，如果你的仓库 .claude/settings.json 里对 Bash 有 PreToolUse 或 PermissionRequest 钩子，就不能跑值守。"
+    },
+    {
+      "original": "Additionally, the watch uses up model turns while you're away, so it counts against your plan usage or API bill. The first time you use it, it's a good idea to be near your machine to make sure usage is within your expectations.",
+      "zh": "另外，值守会在你不在时消耗模型回合，因此会计入你的套餐用量或 API 账单。第一次用时，最好人在机器附近，确认用量符合预期。"
+    },
+    {
+      "original": "Only run the watch on repos you trust",
+      "zh": "只在你信任的仓库上跑值守"
+    },
+    {
+      "original": "The watch will merge the base branch into yours when necessary and then run commands like your tests. In other words, anyone who has the ability to land changes on the base branch has the ability to run commands on your machine during the watch. Only run the watch locally on a repo where you trust everyone who can land changes on the base branch.",
+      "zh": "值守必要时会把基线分支合并进你的分支，然后跑像测试这样的命令。换句话说，任何有能力把改动落到基线分支的人，都有能力在值守期间在你的机器上跑命令。只在你信任每一个能往基线分支落地改动的人的仓库上，本地跑值守。"
+    },
+    {
+      "original": "Claude is told never to merge the PR, and Claude Code also constrains the gh and git commands it can run during an unattended turn, preventing direct merging or force-pushing. The watch's own commits also leave out the files that set the rules: .github/, CODEOWNERS, CLAUDE.md, .claude/, git hooks, etc.",
+      "zh": "Claude 被要求永远不要合入 PR，Claude Code 也会约束它在无人值守回合里能跑的 gh 和 git 命令，防止直接合入或强制推送。值守自己的提交也会略过设定规则的文件：.github/、CODEOWNERS、CLAUDE.md、.claude/、git hooks 等。"
+    },
+    {
+      "original": "However, this doesn't protect against all vectors. For example, the test script also runs under your credentials, and if you type a message during a turn, that will allow the constraints to be lifted for that turn. Additionally, if auto-merge is enabled, a fix from the watch could end up being what allows GitHub to merge.",
+      "zh": "不过，这并不能防住所有途径。例如，测试脚本也会在你的凭证下运行；如果你在某一回合中输入一条消息，那一回合的约束就会被解除。另外，如果开启了自动合并，值守做出的一次修复，最终可能就是让 GitHub 得以合入的那一下。"
+    },
+    {
+      "original": "Furthermore, the commits and pushes made by Claude during the watch are not affected by git hooks in your repo, so make sure any checks that need to be present are added to CI and branch rules.",
+      "zh": "此外，Claude 在值守期间做出的提交和推送，不受你仓库里 git hooks 的影响，所以务必把需要存在的检查加到 CI 和分支规则里。"
+    },
+    {
+      "original": "For the full terms of the watch, run /ship terms in the product before your first time using it.",
+      "zh": "值守的完整条款，请在第一次使用前于产品里跑 /ship terms。"
+    },
+    {
+      "original": "/steward for existing PRs",
+      "zh": "给已有 PR 用 /steward"
+    },
+    {
+      "original": "Many PRs don't need another review, but need someone to see them through to merge. If you have such a PR, check out the branch and run:",
+      "zh": "许多 PR 并不需要再审一轮，但需要有人把它们跟到合入。如果你有这样的 PR，检出该分支并运行："
+    },
+    {
+      "original": "It will run just the watch component of /ship. It will watch the PR you opened and work on things like failing checks, conflicts, and comments, without reviewing it first.",
+      "zh": "它只会跑 /ship 的值守部分。它会值守你开出的 PR，处理失败的检查、冲突和评论之类的事，而不会先做审查。"
+    },
+    {
+      "original": "If you don't specify a PR number, it will watch the PR for the current branch. It will take the same +name bots, and the same caveats as before apply.",
+      "zh": "如果你不指定 PR 号，它会值守当前分支对应的 PR。它接受同样的 +name 机器人，前面那些提醒同样适用。"
+    },
+    {
+      "original": "However, if a PR is already labeled Steward, it will not run the local watch. And if it is unable to run a watch, /steward will not do anything.",
+      "zh": "不过，如果一个 PR 已经被标上 Steward，它不会跑本地值守。而如果它无法跑值守，/steward 什么也不会做。"
+    },
+    {
+      "original": "If you want to stop the watch, you can use either /steward stop or /ship stop. Since a session can only run one watch at a time, starting a new one will terminate the previous one.",
+      "zh": "若要停止值守，可以用 /steward stop 或 /ship stop。因为一个会话一次只能跑一个值守，启动新的会终止上一个。"
+    },
+    {
+      "original": "Don't confuse /steward with PR Steward, which is a team service that runs as claude[bot] after being enabled by an admin. The /steward command runs as you, in your session.",
+      "zh": "不要把 /steward 和 PR Steward 搞混：后者是管理员启用后以 claude[bot] 身份运行的团队服务。/steward 命令以你的身份、在你的会话里运行。"
+    },
+    {
+      "original": "A PR that has red checks is a good place to start. A PR that gets stuck in a conflict loop is also a good candidate. On the flip side, a PR that's in the middle of a design debate is a bad one because that's your debate to settle.",
+      "zh": "有红灯检查的 PR 是很好的起点。卡在冲突循环里的 PR 也是好候选。反过来，正处在设计争论中的 PR 就不好，因为那是该由你来了结的争论。"
+    },
+    {
+      "original": "Claude escalates bigger calls to you",
+      "zh": "更大的决定，Claude 会升级给你"
+    },
+    {
+      "original": "As part of the watch, Claude is told to make small changes and elevate the bigger ones. Things like:",
+      "zh": "作为值守的一部分，Claude 被要求做小改动，并把更大的那些升级上来。例如："
+    },
+    {
+      "original": "A request to redesign something, like a new API or a bigger scope",
+      "zh": "要求重新设计某样东西，比如新 API 或更大的范围"
+    },
+    {
+      "original": "A security issue it wasn't able to resolve",
+      "zh": "它未能解决的安全问题"
+    },
+    {
+      "original": "It also pushes at most 3 times for a given issue, and then reports the attempted solutions.",
+      "zh": "对同一个问题，它最多推送 3 次，然后报告尝试过的方案。"
+    },
+    {
+      "original": "That's roughly equivalent to our claim in the verification blog post: if we keep running the same check and it keeps failing after three rounds, then the approach is probably wrong.",
+      "zh": "这大致相当于我们在核对博文里的主张：如果同一项检查连跑三轮都失败，那这条路大概是错的。"
+    },
+    {
+      "original": "At this point, it escalates to the author of the code.",
+      "zh": "到这一步，它会升级给代码的作者。"
+    },
+    {
+      "original": "In your repo",
+      "zh": "在你的仓库里"
+    },
+    {
+      "original": "As you get a few PRs under your belt, you'll start to notice patterns. For instance:",
+      "zh": "等你手里有了几个 PR，你会开始注意到一些模式。例如："
+    },
+    {
+      "original": "The same comment from the same reviewer",
+      "zh": "同一位审查者反复留下同一条评论"
+    },
+    {
+      "original": "A setup instruction that Claude has to figure out",
+      "zh": "一条 Claude 得自己摸索的启动说明"
+    },
+    {
+      "original": "A flaky check",
+      "zh": "一项会偶发失败的检查"
+    },
+    {
+      "original": "You can start to write these down for your team, in one of a few files, depending on which tool needs to read it:",
+      "zh": "你可以开始把这些写下来给团队，写进少数几个文件之一，取决于哪种工具需要读它："
+    },
+    {
+      "original": "Repeat comments become review rules",
+      "zh": "反复出现的评论，变成审查规则"
+    },
+    {
+      "original": "Let's say you get asked by a peer twice to make sure a new query contains a tenant check. If you use local review, you can write this down in CLAUDE.md, since /ship uses /code-review to review. And if you have Code Review on your repository, the review-only rules can go in the root REVIEW.md:",
+      "zh": "假设有同事两次要求你确保新查询包含租户检查。如果你用本地审查，可以写进 CLAUDE.md，因为 /ship 用 /code-review 来审查。如果你的仓库开了 Code Review，仅审查用的规则可以放进根目录的 REVIEW.md："
+    },
+    {
+      "original": "Code Review won't read the REVIEW.md file from the PR being reviewed. It will also only respect some instructions, like excluding paths and limiting nits, when the default branch is protected.",
+      "zh": "Code Review 不会去读正在被审的那个 PR 里的 REVIEW.md 文件。而且只有在默认分支受保护时，它才会遵守某些指令，例如排除路径和限制吹毛求疵。"
+    },
+    {
+      "original": "Not every comment should be elevated. On our team, we have a principle that a pattern has to be repeated on at least 2 PRs to be considered for a rule. A person then approves the PR that adds the rule. That's a good bar to adopt. You should also be deleting rules as needed.",
+      "zh": "不是每条评论都该被升级成规则。在我们团队，有一条原则：一种模式至少要在 2 个 PR 上重复出现，才考虑写成规则。然后由一个人批准那个加入规则的 PR。这是一条值得采用的门槛。你也应当按需删除规则。"
+    },
+    {
+      "original": "Repeat setup becomes verify skills",
+      "zh": "反复出现的启动步骤，变成 verify skills"
+    },
+    {
+      "original": "If you find yourself constantly telling Claude how to boot up the app and navigate to specific pages, you should just write it down. Create .claude/skills/verify/SKILL.md. This can be in the root or in the directory of the code.",
+      "zh": "如果你发现自己不断告诉 Claude 如何启动应用、如何导航到特定页面，那就该写下来。创建 .claude/skills/verify/SKILL.md。它可以放在根目录，也可以放在那段代码所在的目录。"
+    },
+    {
+      "original": "1. Start the stack with npm run dev:stack.",
+      "zh": "1. 用 npm run dev:stack 启动技术栈。"
+    },
+    {
+      "original": "2. Wait for /healthz on port 3000 to return 200.",
+      "zh": "2. 等待 3000 端口上的 /healthz 返回 200。"
+    },
+    {
+      "original": "3. Sign in with the seeded test account.",
+      "zh": "3. 用预置的测试账号登录。"
+    },
+    {
+      "original": "4. Exercise the changed flow in the browser and take a screenshot.",
+      "zh": "4. 在浏览器里走一遍改动过的流程，并截一张图。"
+    },
+    {
+      "original": "5. Report the steps you ran and what you saw. Don't report success without them.",
+      "zh": "5. 报告你跑过的步骤以及看到了什么。没有这些，就不要报告成功。"
+    },
+    {
+      "original": "Be sure to customize the commands.",
+      "zh": "务必要按实际情况改这些命令。"
+    },
+    {
+      "original": "Have Claude run it a few times, and fix any flaky behaviors. People ignore verification they don't trust.",
+      "zh": "让 Claude 跑几次，并修好任何会偶发失败的行为。人们会无视他们不信任的核对。"
+    },
+    {
+      "original": "Repeat PR maintenance becomes steward rules",
+      "zh": "反复出现的 PR 维护，变成 steward 规则"
+    },
+    {
+      "original": "This one can be easy to miss. The local watch reads the .claude/skills/steward/SKILL.md file from your working directory, whereas PR Steward, which runs in Anthropic's cloud, reads it from the default branch. Here's an example:",
+      "zh": "这一条很容易漏掉。本地值守从你的工作目录读取 .claude/skills/steward/SKILL.md，而在 Anthropic 云端运行的 PR Steward 则从默认分支读取它。下面是一个例子："
+    },
+    {
+      "original": "- Regenerate the lockfile with npm install; don't edit it by hand.",
+      "zh": "- 用 npm install 重新生成 lockfile；不要手改。"
+    },
+    {
+      "original": "- `e2e-nightly` is flaky. Re-run it once before looking for a cause.",
+      "zh": "- `e2e-nightly` 会偶发失败。先再跑一次，再去找原因。"
+    },
+    {
+      "original": "- Run npm test and npm run lint before pushing a fix.",
+      "zh": "- 推送修复之前先跑 npm test 和 npm run lint。"
+    },
+    {
+      "original": "- Leave comments about API design to the author.",
+      "zh": "- 把关于 API 设计的评论留给作者。"
+    },
+    {
+      "original": "In that example, the two settings at the top keep it out of the / menu and out of the skills that Claude picks on its own.",
+      "zh": "在那个例子里，顶部的两项设置让它不出现在 / 菜单里，也不进入 Claude 自行挑选的 skills。"
+    },
+    {
+      "original": "The steward file can't change the watch's restrictions. However, anyone who can merge to the repository can edit the file, so review changes to it as carefully as you would review any changes to CI.",
+      "zh": "steward 文件改不了值守的限制。不过，任何能合入该仓库的人都能编辑这个文件，所以审它的改动时，要像审 CI 的任何改动一样仔细。"
+    },
+    {
+      "original": "If your team turns on PR Steward later, those guidelines will apply in Anthropic's cloud once they're on the default branch.",
+      "zh": "如果团队稍后打开 PR Steward，一旦这些指南在默认分支上，就会在 Anthropic 的云端生效。"
+    },
+    {
+      "original": "Across your team's PRs",
+      "zh": "覆盖团队的 PR"
+    },
+    {
+      "original": "Standardizing the post-PR process",
+      "zh": "把 PR 提交之后的流程标准化"
+    },
+    {
+      "original": "Once you've run /ship on a few of your own PRs, you'll have a good sense of what Claude Ship could do across your team's PRs. The rest of this post is for when you have that conversation with your admins, so it covers what you should ask them for, and how to roll it out safely.",
+      "zh": "一旦你在自己的几个 PR 上跑过 /ship，就会对 Claude Ship 能在团队 PR 上做什么有很好的感觉。这篇文章剩下的部分，是为你和管理员谈这件事时准备的，所以它覆盖你该向他们要什么，以及如何安全地铺开。"
+    },
+    {
+      "original": "To get started, you'll need to ask your administrators for a single repository, a few volunteers, and a limited amount of time to test Claude Ship on your own pull requests.",
+      "zh": "要开始，你需要向管理员要一个仓库、几位志愿者，以及一段有限的时间，在你自己的拉取请求上测试 Claude Ship。"
+    },
+    {
+      "original": "Agree on your budget constraints ahead of time.",
+      "zh": "事先就预算约束达成一致。"
+    },
+    {
+      "original": "Protect the default branch of the repository. A repository admin can set up this requirement, ensuring that any updates require a PR with an approval on the latest push, and that the Claude GitHub App is not on the bypass list.",
+      "zh": "保护该仓库的默认分支。仓库管理员可以设置这项要求，确保任何更新都需要一份带有对最新推送之批准的 PR，并且 Claude GitHub App 不在绕过名单上。"
+    },
+    {
+      "original": "Enable Code Review for this repository. An Owner, the admin role in your Claude organization, can enable Code Review.",
+      "zh": "为这个仓库启用 Code Review。Owner（你 Claude 组织里的管理员角色）可以启用 Code Review。"
+    },
+    {
+      "original": "Enable PR Steward in Manual mode. The same Owner can enable PR Steward to kick in when a user with write access comments @claude steward, or when authors opt in for it to kick in automatically. Comment @claude stop to stop Steward.",
+      "zh": "以 Manual 模式启用 PR Steward。同一位 Owner 可以启用 PR Steward，使其在有写权限的用户评论 @claude steward 时介入，或在作者选择自动介入时启动。评论 @claude stop 可停止 Steward。"
+    },
+    {
+      "original": "Create an observe mode approval policy. This file acts like any other file; you can create it in your own PR, but since merging this file enables Approvals for the repository, clear it with an Owner first.",
+      "zh": "创建一份观察模式的批准策略。这个文件和其他文件一样；你可以在自己的 PR 里创建它，但因为合入这个文件会为仓库启用 Approvals，先和一位 Owner 说清楚。"
+    },
+    {
+      "original": "PR Steward is designed not to approve or merge pull requests, so make sure you use branch protection to require the approvals you want before merging.",
+      "zh": "PR Steward 被设计成不批准、不合入拉取请求，所以务必用分支保护，在合入前要求你想要的那些批准。"
+    },
+    {
+      "original": "PR Steward reads the comments from reviewers and performs some actions based on them. Like any text-parsing agent, it can be fooled by what people say. Make sure you use it only in repositories with trusted collaborators, and check the changes made by PR Steward on comments from untrusted users.",
+      "zh": "PR Steward 会读审查者的评论，并据此执行一些动作。和任何解析文本的智能体一样，它可能被人们说的话骗到。务必只在有可信协作者的仓库里用它，并检查 PR Steward 针对不可信用户评论所做的改动。"
+    },
+    {
+      "original": "Configure your first approval policy",
+      "zh": "配置你的第一份批准策略"
+    },
+    {
+      "original": "For approval policies, Claude Approvals reads from the .claude/approvals.yml file on the default branch. A simple first policy could be:",
+      "zh": "对于批准策略，Claude Approvals 从默认分支上的 .claude/approvals.yml 文件读取。一份简单的第一份策略可以是："
+    },
+    {
+      "original": "seats is the number of people who have to approve, and the author can take one of those seats.",
+      "zh": "seats 是必须批准的人数，作者可以占用其中一席。"
+    },
+    {
+      "original": "There's one catch here, which is that after the watch has merged the base branch, the most recent commit will be a merge commit, and nobody sits in the author's seat for it. So the PR author should comment @claude approve.",
+      "zh": "这里有一个陷阱：值守把基线分支合并进来之后，最新提交会是一次合并提交，没有人坐在作者那一席上。所以 PR 作者应当评论 @claude approve。"
+    },
+    {
+      "original": "When a rule's verdict is claude: comments, Claude won't approve. If more than one rule matches, the strictest one wins. In observe mode, the check will print the outcome but not approve.",
+      "zh": "当一条规则的裁决是 claude: comments 时，Claude 不会批准。如果不止一条规则匹配，最严格的那条胜出。在观察模式下，检查会打印结果但不会批准。"
+    },
+    {
+      "original": "Make sure to keep the advisory line. Once the policy file is on the default branch, Code Review will only start automatically on PRs that match a rule that names it, so without that line your automatic reviews stop. Advisory reviews don't affect the verdict, and they run according to your existing settings. A policy that names Code Review can start billed reviews, even where Code Review is turned off.",
+      "zh": "务必保留那条 advisory 行。一旦策略文件在默认分支上，Code Review 只会在匹配到一条点名它的规则的 PR 上自动启动，所以没有那一行，你的自动审查就会停。咨询性审查不影响裁决，并按你现有设置运行。一份点名 Code Review 的策略可以启动计费审查，即使 Code Review 是关闭的。"
+    },
+    {
+      "original": "To see where a passing Claude review could lower what a path needs, you can swap the advisory line for an override and update the rule's purpose to match (for example, \"When Claude's review passes, one is enough and Claude approves.\").",
+      "zh": "要看一次通过的 Claude 审查能在哪些路径上降低所需条件，你可以把 advisory 行换成 override，并更新该规则的 purpose 以匹配（例如：「当 Claude 的审查通过时，一席就够了，并且 Claude 批准。」）。"
+    },
+    {
+      "original": "Because the override also names Code Review, automatic review will still be triggered for those pull requests. When the review passes, the override takes the rule's decision and replaces it with one seat plus Claude's approval. The author can fill that one seat, so the check can now report that Claude would have approved. But text in a pull request can sway Claude's review, and when it does, this override lowers what that pull request needs.",
+      "zh": "因为这条 override 也点名了 Code Review，那些拉取请求仍会触发自动审查。审查通过时，override 拿走该规则的决定，替换成一席加上 Claude 的批准。作者可以填那一席，于是检查现在可以报告 Claude 本会批准。但拉取请求里的文字可能左右 Claude 的审查；一旦发生，这条 override 就会降低该拉取请求所需的条件。"
+    },
+    {
+      "original": "If there are some paths that need to always require a human, put them in a rule without an override (next section, step 1). Tell the budget owner before you merge this, as a policy configured like this will start billed Code Reviews, even in observe mode, whenever you push, regardless of your Code Review settings.",
+      "zh": "如果有些路径必须始终要求真人，把它们放进一条没有 override 的规则里（下一节，第 1 步）。合入之前告诉预算负责人，因为这样配置的策略会在你每次推送时启动计费的 Code Review——即便在观察模式下，也无论你的 Code Review 设置如何。"
+    },
+    {
+      "original": "You can also build your own classifiers for questions like \"is this PR related to a migration?\" Custom classifiers live in .claude/classifiers/<name>/def.yml on the default branch, and each run is billed, even in observe mode. Start out by focusing on paths and the Code Review result.",
+      "zh": "你也可以为自己的问题构建分类器，例如「这个 PR 是否与一次迁移有关？」自定义分类器放在默认分支上的 .claude/classifiers/<name>/def.yml，每一次运行都会计费，即便在观察模式下。一开始先把重点放在路径和 Code Review 结果上。"
+    },
+    {
+      "original": "Monitoring and transitioning to enforcement",
+      "zh": "监控，并过渡到强制执行"
+    },
+    {
+      "original": "Our team uses the same process as observe mode for our own internal commit gate. It logs the decisions it would have made in observe mode, so we can analyze false positives before making them mandatory. You will see the decisions in the Claude Approvals check and the associated comment.",
+      "zh": "我们团队对自己的内部提交门用的是和观察模式相同的流程。它会记录在观察模式下本会做出的决定，好让我们在把它们变成强制之前分析误报。你会在 Claude Approvals 检查以及相关评论里看到这些决定。"
+    },
+    {
+      "original": "Keep in mind that you only get the value of observe mode if you actually monitor it. After a week or two of having it in place, revisit the merged PRs and see how the decisions compare to your reviewers' behavior.",
+      "zh": "记住，只有你真的去监控，观察模式才有价值。上线一两周后，回看已合入的 PR，看看这些决定和审查者的行为比起来如何。"
+    },
+    {
+      "original": "The first two rows apply once you've added the override.",
+      "zh": "加上 override 之后，前两行才适用。"
+    },
+    {
+      "original": "Go through a few example PRs. How would you have decided? Which rule made the decision? What would you change? Pay the most attention to the second row, and fix those before you relax any rules.",
+      "zh": "过几个示例 PR。你会怎么决定？是哪条规则做的决定？你会改什么？最要盯的是第二行，在放宽任何规则之前先修好那些。"
+    },
+    {
+      "original": "One thing to know before you enforce: Claude's approvals count as real approvals on GitHub. If a ruleset only needs one approval, Claude's can be enough on its own. So read your policy and your branch rules together.",
+      "zh": "强制执行之前要知道一件事：Claude 的批准在 GitHub 上算真正的批准。如果一套规则只需要一次批准，Claude 的那一次就可以单独够用。所以把你的策略和分支规则放在一起读。"
+    },
+    {
+      "original": "If you use auto-merge, and have policies that only the author can fulfill (like the override above), you can have PRs that get merged without anyone doing anything. Decide explicitly whether that's OK for each path, and write it down.",
+      "zh": "如果你用自动合并，并且有只有作者才能满足的策略（比如上面的 override），就可能出现没有任何人动手、PR 却被合入的情况。对每条路径明确决定这是否可以，并写下来。"
+    },
+    {
+      "original": "Then lock it down in this order:",
+      "zh": "然后按这个顺序锁死："
+    },
+    {
+      "original": "Use a rule without an if or override for paths where you always need a second set of eyes. No classifier result can override it, and nested: inherit carries it into subdirectories that have their own policies.",
+      "zh": "对你始终需要第二双眼睛的路径，用一条没有 if 或 override 的规则。任何分类器结果都不能覆盖它，而 nested: inherit 会把它带进有自己策略的子目录。"
+    },
+    {
+      "original": "Remove mode: observe and merge. Now Claude can approve wherever the rules say it approves.",
+      "zh": "去掉 mode: observe 并合入。现在，规则说 Claude 批准的地方，Claude 就可以批准。"
+    },
+    {
+      "original": "About five minutes later, comment @claude approvals rerun on open PRs, so any stale results get cleaned up. Reruns can charge for classifiers again.",
+      "zh": "大约五分钟后，在未关闭的 PR 上评论 @claude approvals rerun，好让任何过期结果被清掉。重跑可能再次对分类器收费。"
+    },
+    {
+      "original": "Ask a repository admin to make the Claude Approvals check required, and to pick the Claude app as its source. Until then, your PR can get merged regardless of what the check says.",
+      "zh": "请仓库管理员把 Claude Approvals 检查设为必需，并选择 Claude 应用作为其来源。在那之前，无论检查说什么，你的 PR 都可能被合入。"
+    },
+    {
+      "original": "Claude Ship and the local commands use AI, and they can miss bugs, security problems, and other issues, so keep all your existing tests, scanners, and reviewers.",
+      "zh": "Claude Ship 和本地命令使用 AI，它们可能漏掉缺陷、安全问题和其他问题，所以保留你现有的全部测试、扫描器和审查者。"
+    },
+    {
+      "original": "Things to try this week",
+      "zh": "本周可以试的事"
+    },
+    {
+      "original": "I'd like to make it clear that for the Claude Code team, the person who called the agent is responsible for a change. It's as if they typed it themselves.",
+      "zh": "我想说清楚：在 Claude Code 团队，叫来智能体的那个人要对一次改动负责。就好像是他们自己打出来的。"
+    },
+    {
+      "original": "Your team should still be responsible for the PR scope, design, evidence, and rules for when it can merge. With these principles in mind, here is where you can get started:",
+      "zh": "你的团队仍应对 PR 的范围、设计、证据，以及何时可以合入的规则负责。带着这些原则，你可以从这里开始："
+    },
+    {
+      "original": "Today: Run /code-review on your current branch. Make a note of what it got wrong and what it missed.",
+      "zh": "今天：在当前分支上跑 /code-review。记下它哪里搞错了、漏了什么。"
+    },
+    {
+      "original": "Next PR: In a repository where you trust everyone who can merge, try /ship, and stick around. Try /steward on an existing PR, in a different terminal and git checkout.",
+      "zh": "下一次 PR：在一个你信任每一个能合入的人的仓库里，试 /ship，并待在旁边。在另一个终端和 git checkout 上，对一个已有 PR 试 /steward。"
+    },
+    {
+      "original": "By Friday: Create a small PR with the rule you repeated most, in your CLAUDE.md, REVIEW.md, or a skill. Do the commit yourself, since /ship will not commit rule files. Share the PR and the example observe-mode policy with your team.",
+      "zh": "到周五：用你重复得最多的那条规则，在 CLAUDE.md、REVIEW.md 或一个 skill 里开一个小 PR。提交自己做，因为 /ship 不会提交规则文件。把这个 PR 和示例观察模式策略分享给团队。"
+    },
+    {
+      "original": "If you do so, I would love to know which rule file was most impactful, and which tasks you chose to keep doing yourself.",
+      "zh": "如果你这么做了，我很想知道哪一份规则文件最有用，以及哪些任务你选择继续自己做。"
+    }
+  ]
+}

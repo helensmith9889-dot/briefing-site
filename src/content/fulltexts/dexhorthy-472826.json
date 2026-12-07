@@ -1,0 +1,18 @@
+{
+  "slug": "dexhorthy-472826",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2124613833050472826",
+  "pairs": [
+    {
+      "original": "dont blindly use the lab's harness just because. but the tool defs and system prompt are an important part of how they RL'd it so if you depart from those, you're kinda on your own.",
+      "zh": "别因为是实验室的 harness 就盲目照搬。但工具定义和系统提示是他们做 RL 的重要部分，所以你要是偏离这些，基本上就得自己扛了。"
+    },
+    {
+      "original": "there are many parts of the harness you should feel happy/encouraged to own - orchestration, backpressure, forward pressure, toolset, hook impls, memory/context, etc.",
+      "zh": "harness 里有很多部分你应该乐意、甚至被鼓励自己掌控——编排、背压、正向压力、工具集、hook 实现、记忆/上下文，等等。"
+    },
+    {
+      "original": "But the stuff thats super core to the agent loop, i generally try to match what the frontier harness is doing unless very strong counterargument",
+      "zh": "但对 agent 循环里那些超级核心的东西，我一般会尽量对齐前沿 harness 在做的事，除非有非常强的反驳理由"
+    }
+  ]
+}

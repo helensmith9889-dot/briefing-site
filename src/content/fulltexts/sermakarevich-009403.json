@@ -1,0 +1,62 @@
+{
+  "slug": "sermakarevich-009403",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2128941075440009403",
+  "pairs": [
+    {
+      "original": "How do you use AI to understand new codebase faster?",
+      "zh": "你怎么用 AI 更快理解新代码库？"
+    },
+    {
+      "original": "There seems to be not many articles/papers about using AI assistance to understand codebase. Those I found are quite shallow or applicable for small codebases only.",
+      "zh": "关于用 AI 辅助理解代码库的文章/论文好像不多。我找到的那些要么很浅，要么只适用于小代码库。"
+    },
+    {
+      "original": "Where I end up after few iterations - is kind of emulated debug mode with materialisation in html.",
+      "zh": "几轮迭代之后我落到的地方——有点像模拟调试模式，再用 html 物化出来。"
+    },
+    {
+      "original": "Materialisation of answers is absolutely necessary - you would need to go back and forth. html works fine.",
+      "zh": "把答案物化出来绝对必要——你需要来回翻。html 就挺好用。"
+    },
+    {
+      "original": "Flow analysis seems to work best for me. I take an entry point and ask model to follow the path and for every major function / method:",
+      "zh": "流程分析对我最管用。我拿一个入口点，让模型顺着路径走，对每个主要函数/方法："
+    },
+    {
+      "original": "- show input",
+      "zh": "- 展示输入"
+    },
+    {
+      "original": "- explain function",
+      "zh": "- 解释函数"
+    },
+    {
+      "original": "- show output",
+      "zh": "- 展示输出"
+    },
+    {
+      "original": "* input/outputs are showed as json/class.",
+      "zh": "* 输入/输出以 json/class 展示。"
+    },
+    {
+      "original": "So I end up:",
+      "zh": "所以我最后会："
+    },
+    {
+      "original": "- listing all entry point",
+      "zh": "- 列出所有入口点"
+    },
+    {
+      "original": "- building flow analysis for each of them",
+      "zh": "- 给每个做流程分析"
+    },
+    {
+      "original": "- each step in the flow keeps the chain of calls how we get here from the entry point",
+      "zh": "- 流程里每一步都保留从入口点到这里的调用链"
+    },
+    {
+      "original": "- if I did knot know the topic / part of framework well - I asked model to insert additional tutorial and link them into flow step",
+      "zh": "- 如果我对某个主题/框架某部分不太熟——我会让模型插入额外教程，并链到流程步骤上"
+    }
+  ]
+}

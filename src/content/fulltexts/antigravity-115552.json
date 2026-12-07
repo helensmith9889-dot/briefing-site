@@ -1,0 +1,18 @@
+{
+  "slug": "antigravity-115552",
+  "canonicalUrl": "https://x.com/antigravity/status/2128651542769115552",
+  "pairs": [
+    {
+      "original": "Our team at @GoogleDeepMind built new tools in the Scientific Literature plugin for Antigravity to turn messy PDFs, figures, and Excel supplements into clean tables you can verify. Every cell links back to its exact source, and citations are checked against available full texts to confirm they back up the claim.",
+      "zh": "我们 @GoogleDeepMind 的团队在 Antigravity 的 Scientific Literature 插件里做了新工具，把乱七八糟的 PDF、图表和 Excel 补充材料变成你可以核验的干净表格。每个单元格都能链回精确来源，引用会对照可用全文检查，确认它们真的支撑该论断。"
+    },
+    {
+      "original": "Dataset curation was evaluated across 1,036 papers without LLM auto-raters. At The Sainsbury Laboratory, it helped expand a plant immunity database by 85% in under a week. The original database took a year to build by hand.",
+      "zh": "数据集整理在 1,036 篇论文上做了评估，没有用 LLM 自动评分器。在 The Sainsbury Laboratory，它在不到一周内把植物免疫数据库扩大了 85%。原来的数据库手工建了一年。"
+    },
+    {
+      "original": "Find the Scientific Literature plugin in the marketplace, or read more: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "zh": "在 marketplace 里找 Scientific Literature 插件，或阅读更多：https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+    }
+  ]
+}

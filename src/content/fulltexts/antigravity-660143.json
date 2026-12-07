@@ -1,0 +1,14 @@
+{
+  "slug": "antigravity-660143",
+  "canonicalUrl": "https://x.com/antigravity/status/2126722791189660143",
+  "pairs": [
+    {
+      "original": "You can now customize how Orchestrator splits the work in Google Antigravity.",
+      "zh": "你现在可以自定义 Google Antigravity 里 Orchestrator 如何拆分工作。"
+    },
+    {
+      "original": "Head to Settings > Models > Orchestrator Settings to pair your models. Pick a top-tier Orchestrator like Gemini 4 Neon (or Carbon) to plan, architect, and review, and pair it with a faster, cheaper Executor like Gemini 4 Hydrogen for searches, edits, builds, and tests.",
+      "zh": "前往 Settings > Models > Orchestrator Settings 来配对你的模型。选一个顶级 Orchestrator，比如 Gemini 4 Neon（或 Carbon）来规划、架构和审查，再配一个更快更便宜的 Executor，比如 Gemini 4 Hydrogen，负责搜索、编辑、构建和测试。"
+    }
+  ]
+}

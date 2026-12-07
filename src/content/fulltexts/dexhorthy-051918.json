@@ -1,0 +1,10 @@
+{
+  "slug": "dexhorthy-051918",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2127825058257051918",
+  "pairs": [
+    {
+      "original": "10k lines of code used to mean a sizeable project and weeks or months of effort. One interesting takeaway from the SlopCodeBench results on Astra, Opus 5.5, recent Fable and Sol releases, is that even in a 10-20k project, there's clear dimensions in which these models start to struggle after shipping 5-10 large features",
+      "zh": "以前 1 万行代码意味着一个不小的项目、好几周或好几个月的功夫。SlopCodeBench 在 Astra、Opus 5.5、最近的 Fable 和 Sol 版本上的一个有趣结论是：即便在 1–2 万行的项目里，这些模型在交付 5–10 个大功能之后，某些维度上就开始吃力了"
+    }
+  ]
+}

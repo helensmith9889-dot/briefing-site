@@ -1,0 +1,30 @@
+{
+  "slug": "antigravity-216483",
+  "canonicalUrl": "https://x.com/antigravity/status/2125315892695216483",
+  "pairs": [
+    {
+      "original": "MCP Apps are now supported in Google Antigravity. Generate interactive charts, sandboxes, release boards & custom file viewers right into your workspace.",
+      "zh": "Google Antigravity 现已支持 MCP Apps。直接在工作区里生成交互式图表、沙盒、发布看板和自定义文件查看器。"
+    },
+    {
+      "original": "The CodeRabbit Antigravity Plugin now supports MCP Apps. Review and secure your code right where you write it, bringing interactive code review straight into your agent's workflow.",
+      "zh": "CodeRabbit 的 Antigravity 插件现已支持 MCP Apps。在你写代码的地方直接审查和加固代码，把交互式代码审查带进 agent 的工作流。"
+    },
+    {
+      "original": "Powered by MCP Apps, the Datadog Antigravity plugin puts live, interactive Datadog graphs right in the chat. Investigate errors, scrub timelines, inspect spikes, and flip between timeseries, top lists, pie charts, tables, and more without needing to switch tabs.",
+      "zh": "由 MCP Apps 驱动，Datadog 的 Antigravity 插件把实时、可交互的 Datadog 图表直接放进聊天。调查错误、拖动时间线、检查尖峰，在时序图、排行榜、饼图、表格等之间切换，不用切标签页。"
+    },
+    {
+      "original": "With the Monday.com Antigravity Plugin MCP Apps you can seamlessly view live boards, status battery widgets, and item updates right within your workspace context.",
+      "zh": "借助 Monday.com 的 Antigravity 插件 MCP Apps，你可以在工作区上下文里无缝查看实时看板、status battery 组件和条目更新。"
+    },
+    {
+      "original": "With the Qodo plugin MCP App in Google Antigravity developers can go from an agent's summary to the changed files and review findings, all in the same conversation.",
+      "zh": "借助 Google Antigravity 里的 Qodo 插件 MCP App，开发者可以从 agent 的摘要跳到改动的文件和审查发现，全都在同一段对话里。"
+    },
+    {
+      "original": "The Vercel plugin for Antigravity now supports MCP Apps. Build and deploy to Vercel, check deployment status, and open live sandbox desktops to watch your agent work within the chat.",
+      "zh": "Antigravity 的 Vercel 插件现已支持 MCP Apps。构建并部署到 Vercel、查看部署状态，并打开实时沙盒桌面，在聊天里看着你的 agent 干活。"
+    }
+  ]
+}

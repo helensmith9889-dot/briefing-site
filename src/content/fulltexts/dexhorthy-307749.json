@@ -1,0 +1,50 @@
+{
+  "slug": "dexhorthy-307749",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2126798286883307749",
+  "pairs": [
+    {
+      "original": "we used to mail git patches around on mailing lists. (i know linus and team maybe still do this)",
+      "zh": "我们以前会在邮件列表里传来传去 git patch。（我知道 linus 和团队可能还在这么干）"
+    },
+    {
+      "original": "but most of us now use github for source control. the protocol is distributed but we have a centralized source of truth",
+      "zh": "但我们大多数人现在用 github 做源码管理。协议是分布式的，但我们有一个中心化的真相源"
+    },
+    {
+      "original": "the ai version of this \"mailing list chaos\" is:",
+      "zh": "这个「邮件列表混乱」的 AI 版本是："
+    },
+    {
+      "original": "1. i am talking to my agent",
+      "zh": "1. 我在跟我的 agent 聊天"
+    },
+    {
+      "original": "2. i get a response that i need peer input on",
+      "zh": "2. 我拿到一个需要同事意见的回复"
+    },
+    {
+      "original": "3. i paste it into slack",
+      "zh": "3. 我把它贴到 slack"
+    },
+    {
+      "original": "4. my coworker picks it up and pastes it into their agent",
+      "zh": "4. 同事拿去贴进他们的 agent"
+    },
+    {
+      "original": "5. they copy the answer back into slack",
+      "zh": "5. 他们把答案再复制回 slack"
+    },
+    {
+      "original": "6. i paste that into my agent",
+      "zh": "6. 我再贴回我的 agent"
+    },
+    {
+      "original": "7. hopefully we only have to do one round of that",
+      "zh": "7. 但愿我们只用这么一轮"
+    },
+    {
+      "original": "the software forge of the future will unify chat sessions, artifacts+plans, decisions+designs, and the commit records themselves",
+      "zh": "未来的软件 forge 会把聊天会话、产物+计划、决策+设计，以及提交记录本身统一起来"
+    }
+  ]
+}

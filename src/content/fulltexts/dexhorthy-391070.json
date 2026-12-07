@@ -1,0 +1,18 @@
+{
+  "slug": "dexhorthy-391070",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2127130475567391070",
+  "pairs": [
+    {
+      "original": "cool finding from @GOrlanski 's new LibraryBench (same lab that did SlopCodeBench)",
+      "zh": "来自 @GOrlanski 新 LibraryBench 的酷发现（就是做 SlopCodeBench 的那个实验室）"
+    },
+    {
+      "original": "- Agents often prefer to reinvent functionality than install libraries",
+      "zh": "- Agent 往往宁愿重造功能，也不愿安装库"
+    },
+    {
+      "original": "- when they do, they roughly reproduce mainstream libraries with custom implementations, without adding much to the impl",
+      "zh": "- 当真这么干时，它们会用自定义实现大致复刻主流库，实现上没加什么新东西"
+    }
+  ]
+}

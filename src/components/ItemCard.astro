@@ -1,8 +1,10 @@
 ---
 import type { BriefItem } from '../lib/briefs';
+import { itemHref } from '../lib/briefs';
 interface Props { item: BriefItem; showDate?: boolean }
 const { item, showDate = false } = Astro.props;
 const images = item.images ?? [];
+const detailHref = itemHref(item);
 ---
 <article class="card">
   <h3>{item.theme}</h3>
@@ -40,5 +42,8 @@ const images = item.images ?? [];
       </ul>
     </>
   )}
+  <p class="card-actions">
+    <a class="btn-full" href={detailHref}>查看全文翻译</a>
+  </p>
   <p class="meta"><a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a> · <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">来源主页</a></p>
 </article>

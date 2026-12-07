@@ -1,0 +1,162 @@
+{
+  "slug": "philschmid-mcp-2027",
+  "canonicalUrl": "https://www.philschmid.de/mcp-2027",
+  "pairs": [
+    {
+      "original": "Why I'm Bullish on MCP for 2027",
+      "zh": "我为什么看好 2027 年的 MCP"
+    },
+    {
+      "original": "MCP went through the full hype cycle in the last 18 months. Early excitement turned into backlash and confusion fast, with context bloat as the main complaint. When Skills arrived, most developers moved to CLIs and progressive disclosure instead. I never believed in that, and that sentiment is now changing.",
+      "zh": "过去 18 个月，MCP 走完了一整轮炒作周期。早期兴奋很快变成反弹和困惑，主要抱怨是上下文膨胀。Skills 出现后，多数开发者转向 CLI 和渐进披露。我从未认同那条路，而这种情绪现在正在转变。"
+    },
+    {
+      "original": "At Linear and Notion, agents now create roughly half of all issues (~2.4M/week) and pages, with Notion reporting 60x MCP traffic growth. At Atlassian, MCP handles over 5M tool calls per workday, and 44% of those users sit outside software teams where CLIs were never an option. At Neon, agent usage over MCP grows 14% week over week, and even Apple now ships local MCP servers for Pages, Numbers, and Keynote.",
+      "zh": "在 Linear 和 Notion，智能体现在大约创建一半的 issue（约每周 240 万）和页面，Notion 还报告 MCP 流量增长了 60 倍。在 Atlassian，MCP 每个工作日处理超过 500 万次工具调用，其中 44% 的用户不在软件团队里，CLI 从来就不是他们的选项。在 Neon，经 MCP 的智能体用量周环比增长 14%；就连 Apple 现在也为 Pages、Numbers 和 Keynote 附带了本地 MCP 服务器。"
+    },
+    {
+      "original": "The protocol is healthy and actively improving. The 2026-07-28 spec dropped stateful sessions and added official extensions, and clients are getting smarter about how they use them.",
+      "zh": "协议本身健康，而且在持续改进。2026-07-28 规范去掉了有状态会话，并加入了官方扩展；客户端也越来越会用这些能力。"
+    },
+    {
+      "original": "I'm bullish on MCP going into 2027.",
+      "zh": "进入 2027 年，我仍然看好 MCP。"
+    },
+    {
+      "original": "## Code Mode, structured outputs, and multimodality",
+      "zh": "## Code Mode、结构化输出与多模态"
+    },
+    {
+      "original": "Real tasks almost always take more than 1 tool call, e.g. you list open issues, grab details, check errors, and write a summary.",
+      "zh": "真正的任务几乎总要超过 1 次工具调用，比如先列出未关闭的 issue，再抓详情、查错误、写摘要。"
+    },
+    {
+      "original": "With plain tool calling, every step needs another model turn and dumps information into the context. Joining data across 2 MCP servers uses the model's context as memory for intermediate payloads.",
+      "zh": "普通工具调用下，每一步都要再来一轮模型，并把信息倒进上下文。跨 2 个 MCP 服务器拼接数据时，中间载荷只能拿模型上下文当内存。"
+    },
+    {
+      "original": "Code Mode is changing how agents call MCP servers. Instead of putting 50 tool schemas into the prompt and calling 1 tool per turn, the harness gives the model a sandbox and exposes MCP tools as callable functions. It's already becoming the default in OpenCode 2.0, Claude Code, OpenAI Codex, Pi, and Factory Droid.",
+      "zh": "Code Mode 正在改变智能体调用 MCP 服务器的方式。不再把 50 个工具 schema 塞进提示、每轮只调 1 个工具，运行套件会给模型一个沙箱，并把 MCP 工具暴露成可调用函数。这已经开始成为 OpenCode 2.0、Claude Code、OpenAI Codex、Pi 和 Factory Droid 的默认做法。"
+    },
+    {
+      "original": "Code Mode works best when the model knows what a tool returns before writing code. When an MCP server declares `outputSchema` alongside `inputSchema`, the client can generate typed stubs upfront and pass back `structuredContent` directly. The model chains multiple calls in 1 script, filters and joins in memory where compute is cheap, and returns only what matters.",
+      "zh": "模型在写代码前就知道工具会返回什么时，Code Mode 最好用。MCP 服务器在 `inputSchema` 之外再声明 `outputSchema`，客户端就能预先生成带类型的桩，并直接回传 `structuredContent`。模型在 1 份脚本里串起多次调用，在算力便宜的内存里过滤和拼接，只返回真正要紧的东西。"
+    },
+    {
+      "original": "```\n// Auto-generated from MCP inputSchema + outputSchema\n// interface LinearIssue { identifier: string; title: string; priority: number }\n// interface SentryStats { count24h: number; p95Ms: number }\n//\n// declare const linear: {\n//   listIssues(args: { team: string; state: \"open\" | \"closed\" }): Promise<{ items: LinearIssue[] }>;\n// };\n// declare const sentry: {\n//   getIssueStats(args: { query: string }): Promise<SentryStats>;\n// };\n\n// Model writes 1 script instead of N tool-calling turns\nconst issues = await linear.listIssues({ team: \"core\", state: \"open\" });\nconst p0s = issues.items.filter(i => i.priority === 1);\n\nconst errors = await Promise.all(\n  p0s.map(i => sentry.getIssueStats({ query: i.identifier }))\n);\n\n// Only the joined summary enters model context\nreturn p0s.map((i, idx) => ({\n  id: i.identifier,\n  title: i.title,\n  events24h: errors[idx].count24h,\n}));\n```",
+      "zh": "「代码示例（保持原文）」\n```\n// Auto-generated from MCP inputSchema + outputSchema\n// interface LinearIssue { identifier: string; title: string; priority: number }\n// interface SentryStats { count24h: number; p95Ms: number }\n//\n// declare const linear: {\n//   listIssues(args: { team: string; state: \"open\" | \"closed\" }): Promise<{ items: LinearIssue[] }>;\n// };\n// declare const sentry: {\n//   getIssueStats(args: { query: string }): Promise<SentryStats>;\n// };\n\n// Model writes 1 script instead of N tool-calling turns\nconst issues = await linear.listIssues({ team: \"core\", state: \"open\" });\nconst p0s = issues.items.filter(i => i.priority === 1);\n\nconst errors = await Promise.all(\n  p0s.map(i => sentry.getIssueStats({ query: i.identifier }))\n);\n\n// Only the joined summary enters model context\nreturn p0s.map((i, idx) => ({\n  id: i.identifier,\n  title: i.title,\n  events24h: errors[idx].count24h,\n}));\n```"
+    },
+    {
+      "original": "Compared to CLIs, MCP servers are natively multimodal. A tool call can return typed `structuredContent` for code alongside separate image, audio, or embedded resource blocks.",
+      "zh": "和 CLI 相比，MCP 服务器天生就是多模态的。一次工具调用可以给代码返回带类型的 `structuredContent`，同时附上独立的图像、音频或嵌入资源块。"
+    },
+    {
+      "original": "Auth is also cleaner. CLIs and raw `curl` force you to store API keys on disk or in environment variables with broad permissions. An MCP client handles per-user OAuth 2.1 login flows and scoped tool permissions outside the sandbox, so connecting a remote SaaS product works without handing raw credentials to the agent.",
+      "zh": "鉴权也更干净。CLI 和裸 `curl` 逼你把 API 密钥存到磁盘或权限很宽的环境变量里。MCP 客户端在沙箱外处理按用户走的 OAuth 2.1 登录流和带范围的工具权限，所以接远程 SaaS 产品时，不必把原始凭证交给智能体。"
+    },
+    {
+      "original": "## Skills move inside MCP",
+      "zh": "## Skills 走进 MCP"
+    },
+    {
+      "original": "The debate of Skills plus a CLI versus MCP might come to an end as well. So far teams shipped CLIs or MCP servers and maintained separate `SKILL.md` files to teach agents how to use them.",
+      "zh": "Skills 加 CLI 对 MCP 的争论，可能也要收场了。到目前为止，团队要么发 CLI、要么发 MCP 服务器，再另维护一份 `SKILL.md`，教智能体怎么用。"
+    },
+    {
+      "original": "The Skills extension (`io.modelcontextprotocol/skills`) brings Agent Skills inside MCP. Each skill exposes a `skill://` URI, parsed YAML frontmatter, and a file manifest with SHA-256 digests. Those digests solve one of the biggest headaches with Agent Skills: keeping them updated across a team. When a vendor updates a skill on the server, the digest changes and clients pull the new version automatically instead of relying on manual file syncs.",
+      "zh": "Skills 扩展（`io.modelcontextprotocol/skills`）把 Agent Skills 收进 MCP。每个技能暴露一个 `skill://` URI、解析后的 YAML frontmatter，以及带 SHA-256 摘要的文件清单。这些摘要解决了 Agent Skills 最大的头疼之一：在团队里保持更新。供应商在服务器上更新技能时，摘要会变，客户端自动拉取新版本，而不靠手动同步文件。"
+    },
+    {
+      "original": "Anthropic just shipped Skills over MCP in public beta across Claude and Claude Code, letting servers like Shopify, HubSpot, and Atlassian serve playbooks tailored to each logged-in user's account or organization.",
+      "zh": "Anthropic 刚刚在 Claude 和 Claude Code 上以公开测试版推出了经 MCP 的 Skills，让 Shopify、HubSpot、Atlassian 这类服务器能按每个登录用户的账号或组织，提供量身定制的操作手册。"
+    },
+    {
+      "original": "The lifecycle stays light on context:",
+      "zh": "生命周期对上下文仍然很轻："
+    },
+    {
+      "original": "1. On connect, the harness calls `skills/list` and injects only the short `name` and `description` from `frontmatter` into the system instructions.\n2. When the agent needs a skill, the harness calls `resources/read` (or `skills/get` for unlisted skills) to load the full `SKILL.md` into context, or caches the files to a local path keyed by the `sha256` digest so the agent can read them from disk.",
+      "zh": "1. 连接时，运行套件调用 `skills/list`，只把 `frontmatter` 里简短的 `name` 和 `description` 注入系统指令。\n2. 智能体需要某项技能时，运行套件调用 `resources/read`（未列出的技能则用 `skills/get`），把完整 `SKILL.md` 载入上下文；或者按 `sha256` 摘要把文件缓存到本地路径，让智能体能从磁盘读取。"
+    },
+    {
+      "original": "```\n// 1. skills/list response (metadata goes into system instructions)\n{\n  \"uri\": \"skill://jira/SKILL.md\",\n  \"frontmatter\": {\n    \"name\": \"jira-triage\",\n    \"description\": \"Format and route bug tickets for engineering teams\"\n  },\n  \"resources\": [\n    { \"uri\": \"skill://jira/SKILL.md\", \"size\": 2410, \"sha256\": \"sha256:9f3a...c812\" }\n  ]\n}\n```",
+      "zh": "「代码示例（保持原文）」\n```\n// 1. skills/list response (metadata goes into system instructions)\n{\n  \"uri\": \"skill://jira/SKILL.md\",\n  \"frontmatter\": {\n    \"name\": \"jira-triage\",\n    \"description\": \"Format and route bug tickets for engineering teams\"\n  },\n  \"resources\": [\n    { \"uri\": \"skill://jira/SKILL.md\", \"size\": 2410, \"sha256\": \"sha256:9f3a...c812\" }\n  ]\n}\n```"
+    },
+    {
+      "original": "## Always-on and multiplayer agents with MCP Events",
+      "zh": "## 用 MCP Events 做常在线和多人智能体"
+    },
+    {
+      "original": "The next step for agents is multiplayer and always-on workflows. Until recently, MCP integrations were strictly pull-based: they couldn't receive notifications or wake an agent up when something happened in an external system.",
+      "zh": "智能体的下一步是多人协作和常在线工作流。直到最近，MCP 集成都是严格拉取式的：外部系统出事时，它们收不到通知，也唤不醒智能体。"
+    },
+    {
+      "original": "The MCP Events extension (now in beta) changes that. A server advertises `io.modelcontextprotocol/events` in `server/discover` and lists available events via `events/list`. A harness can expose a subscribe tool (like OpenCode 2.4.0's automation tool) or user actions across servers, and the MCP client runs the subscription in the background using 1 of 3 delivery modes:",
+      "zh": "MCP Events 扩展（现为测试版）改变了这一点。服务器在 `server/discover` 里声明 `io.modelcontextprotocol/events`，再通过 `events/list` 列出可用事件。运行套件可以暴露一个订阅工具（比如 OpenCode 2.4.0 的自动化工具）或跨服务器的用户操作，MCP 客户端则在后台用 3 种投递模式之一跑订阅："
+    },
+    {
+      "original": "- Webhook (`events/subscribe`): The server sends signed HTTP POST requests to a host callback URL while the user is away.\n- Push (`events/stream`): The server streams live updates over an open connection, like build or deploy logs.\n- Poll (`events/poll`): The client checks on a timer. Useful for local CLIs and desktop apps without a public URL.",
+      "zh": "- Webhook（`events/subscribe`）：用户不在时，服务器向宿主回调 URL 发送带签名的 HTTP POST 请求。\n- Push（`events/stream`）：服务器在一条打开的连接上推送实时更新，比如构建或部署日志。\n- Poll（`events/poll`）：客户端按定时器轮询。适合没有公开 URL 的本地 CLI 和桌面应用。"
+    },
+    {
+      "original": "Take a P0 security alert at 2 a.m. or an urgent customer email. When an event fires, the MCP client tracks the `cursor`, deduplicates by `eventId`, and hands the payload to the harness. The harness wakes the agent, which pulls logs or recent thread history and posts a triage summary before anyone checks their inbox. Early servers like Shop MCP (order updates) and Vercel (`deployment.succeeded`) already ship event support. Combined with MCP Tasks (`io.modelcontextprotocol/tasks`), agents can handle async workflows without custom webhook glue.",
+      "zh": "比如凌晨 2 点的 P0 安全告警，或一封紧急客户邮件。事件触发时，MCP 客户端跟踪 `cursor`，按 `eventId` 去重，再把载荷交给运行套件。运行套件唤醒智能体，由它拉取日志或近期线程历史，并在任何人打开收件箱之前贴出分诊摘要。Shop MCP（订单更新）和 Vercel（`deployment.succeeded`）这类早期服务器已经带了事件支持。再配上 MCP Tasks（`io.modelcontextprotocol/tasks`），智能体就能处理异步工作流，不必自己粘合自定义 webhook。"
+    },
+    {
+      "original": "Remote or durable harnesses like ChatGPT expose a callback endpoint so agents can wake up while you're offline. The model or user sets the event filters and standing instructions once, and the MCP client registers the callback under a renewable TTL.",
+      "zh": "像 ChatGPT 这样的远程或持久运行套件会暴露回调端点，让智能体能在你离线时醒来。模型或用户只需设一次事件过滤和常驻指令，MCP 客户端再以可续期的 TTL 注册回调。"
+    },
+    {
+      "original": "```\n// 1. MCP client registers the harness's callback endpoint\n{\n  \"method\": \"events/subscribe\",\n  \"params\": {\n    \"name\": \"security.alert.opened\",\n    \"arguments\": { \"severity\": \"p0\" },\n    \"delivery\": {\n      \"type\": \"webhook\",\n      \"callbackUrl\": \"https://host.example/mcp/webhook/sub_01H\",\n      \"secret\": \"whsec_...\"\n    }\n  }\n}\n\n// 2. Server POSTs the event occurrence when the alert fires\n{\n  \"eventId\": \"evt_9821\",\n  \"timestamp\": \"2026-11-24T02:14:00Z\",\n  \"name\": \"security.alert.opened\",\n  \"cursor\": \"cur_00491\",\n  \"data\": { \"alertId\": \"SEC-412\", \"service\": \"auth-api\", \"severity\": \"p0\" }\n}\n```",
+      "zh": "「代码示例（保持原文）」\n```\n// 1. MCP client registers the harness's callback endpoint\n{\n  \"method\": \"events/subscribe\",\n  \"params\": {\n    \"name\": \"security.alert.opened\",\n    \"arguments\": { \"severity\": \"p0\" },\n    \"delivery\": {\n      \"type\": \"webhook\",\n      \"callbackUrl\": \"https://host.example/mcp/webhook/sub_01H\",\n      \"secret\": \"whsec_...\"\n    }\n  }\n}\n\n// 2. Server POSTs the event occurrence when the alert fires\n{\n  \"eventId\": \"evt_9821\",\n  \"timestamp\": \"2026-11-24T02:14:00Z\",\n  \"name\": \"security.alert.opened\",\n  \"cursor\": \"cur_00491\",\n  \"data\": { \"alertId\": \"SEC-412\", \"service\": \"auth-api\", \"severity\": \"p0\" }\n}\n```"
+    },
+    {
+      "original": "Continuation: When a webhook POST arrives, the harness injects the event back into the same trajectory (the subscribed chat thread) or spawns a new isolated trajectory per alert.",
+      "zh": "续：webhook POST 到达时，运行套件把事件注回同一条轨迹（已订阅的聊天线程），或按每条告警再开一条隔离轨迹。"
+    },
+    {
+      "original": "## Products are becoming agent-native with MCP Apps",
+      "zh": "## 产品正借 MCP Apps 变成智能体原生"
+    },
+    {
+      "original": "Raw JSON and plain text aren't enough when you want to inspect a p95 latency chart, filter a live dashboard, or browse a design deck. MCP Apps (`io.modelcontextprotocol/ui`) let servers return sandboxed interactive HTML views (`text/html;profile=mcp-app`) directly inside compatible clients instead of forcing you across 4 browser tabs.",
+      "zh": "想看 p95 延迟图、筛实时仪表盘、翻设计稿时，裸 JSON 和纯文本不够用。MCP Apps（`io.modelcontextprotocol/ui`）让服务器直接在兼容客户端里返回沙箱化的交互 HTML 视图（`text/html;profile=mcp-app`），而不必逼你跨 4 个浏览器标签页。"
+    },
+    {
+      "original": "Slack's new MCP client, Claude's interactive connectors, and Google Antigravity already support this pattern, rendering MCP Apps inline in chat, in side panels like release boards, and as custom file viewers.",
+      "zh": "Slack 的新 MCP 客户端、Claude 的交互式连接器，以及 Google Antigravity 已经支持这种模式：在聊天里内联渲染 MCP Apps，放进发布看板这类侧栏，或当作自定义文件查看器。"
+    },
+    {
+      "original": "## What still needs work",
+      "zh": "## 还有哪些要补"
+    },
+    {
+      "original": "There are still real gaps to sort out:",
+      "zh": "仍有真正的缺口要收拾："
+    },
+    {
+      "original": "- Observability and intent: MCP servers only see tool calls and miss the user's conversation. Passing `telemetry.intent` metadata or exposing feedback tools like Cloudflare's `submit_feedback` helps, though most servers still don't know why they were called.\n- Discovery: Submitting your server to 5 different registries doesn't scale. We need cleaner discovery patterns like `/.well-known` with automated security scanning.\n- Security: Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all widen the prompt-injection surface.",
+      "zh": "- 可观测性与意图：MCP 服务器只看得见工具调用，看不见用户对话。传入 `telemetry.intent` 元数据，或暴露像 Cloudflare `submit_feedback` 这样的反馈工具会有帮助，但多数服务器仍不知道自己为何被调用。\n- 发现：把服务器提交到 5 个不同注册表，没法规模化。我们需要更干净的发现模式，比如带自动安全扫描的 `/.well-known`。\n- 安全：不受信任的 webhook 载荷、Code Mode 沙箱，以及嵌入的 UI iframe，都会扩大提示注入面。"
+    },
+    {
+      "original": "## Beyond remote tool calls",
+      "zh": "## 超越远程工具调用"
+    },
+    {
+      "original": "MCP is moving past simple tool calls. Clients are growing into full runtimes that combine Code Mode, typed outputs, Agent Skills, async Tasks, Events, and embedded UI in 1 protocol.",
+      "zh": "MCP 正在越过简单的工具调用。客户端正在长成完整运行时，在 1 套协议里同时带上 Code Mode、带类型输出、Agent Skills、异步 Tasks、Events 和嵌入 UI。"
+    },
+    {
+      "original": "I think the best agent harnesses in 2027 will win on their MCP integration, and the harness itself should be an MCP server too.",
+      "zh": "我认为 2027 年最好的智能体运行套件，会赢在 MCP 集成上，而且运行套件本身也应该是一台 MCP 服务器。"
+    },
+    {
+      "original": "Instead of inventing a custom multi-agent protocol, a harness can expose its own MCP server so agents coordinate with the same primitives they already use. Subagents run as MCP Tasks. A shared \"swarm board\" exposes tools to post findings and claim work. MCP Events wake the coordinator or peer agents when a task finishes or a new update lands.",
+      "zh": "不必发明一套自定义多智能体协议，运行套件可以暴露自己的 MCP 服务器，让智能体用已经在用的同一套原语协作。子智能体作为 MCP Tasks 运行。一块共享的「群体看板」暴露工具，用来发布发现和认领工作。任务完成或新更新落地时，MCP Events 唤醒协调者或对等智能体。"
+    },
+    {
+      "original": "Good MCP servers expose tools for agents, not agents as tools. Wrapping an entire SaaS product behind a single `ask_agent` endpoint starves it of the context your agent already holds. Keep regular servers focused on clean, typed tools and structured data so your own agent can combine them, and reserve agent-as-MCP-server for long-running coordination across subagents, teams, or companies.",
+      "zh": "好的 MCP 服务器给智能体暴露工具，而不是把智能体当成工具。把整个 SaaS 产品包进一个 `ask_agent` 端点，等于饿死它——你的智能体已经握着的上下文传不进去。普通服务器应专注干净、带类型的工具和结构化数据，好让你自己的智能体去组合；把「智能体作为 MCP 服务器」留给子智能体、团队或公司之间的长时协调。"
+    }
+  ]
+}

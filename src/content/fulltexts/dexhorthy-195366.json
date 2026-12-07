@@ -1,0 +1,46 @@
+{
+  "slug": "dexhorthy-195366",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2127507969290195366",
+  "pairs": [
+    {
+      "original": "super fun 🦄 AI That Works episode with @vaibcode - how we've changed our agentic coding workflows in the GPT 6-series and Opus-5.5 era",
+      "zh": "超好玩的 🦄 AI That Works 一期，嘉宾 @vaibcode——我们在 GPT 6 系列和 Opus-5.5 时代怎么改了 agentic 编码工作流"
+    },
+    {
+      "original": "lots of good stuff on",
+      "zh": "很多干货，关于"
+    },
+    {
+      "original": "- using 3-tier agent hierarchies with an orchestrator over swarms",
+      "zh": "- 用三层 agent 层级，orchestrator 管着 swarms"
+    },
+    {
+      "original": "- how we think about chucking/rewriting skill files and agents.md for each new generation of models",
+      "zh": "- 每代新模型我们怎么考虑扔掉/重写 skill 文件和 agents.md"
+    },
+    {
+      "original": "- optimizing output templates for human understanding",
+      "zh": "- 为人类理解优化输出模板"
+    },
+    {
+      "original": "- the next-gen version of the `/rpi` skill for qrspi / research / planning / etc (npx skills add humanlayer/skills --skill rpi)",
+      "zh": "- `/rpi` skill 的下一代版本，用于 qrspi / 研究 / 规划 / 等等（npx skills add humanlayer/skills --skill rpi）"
+    },
+    {
+      "original": "- why I'm moving away from skill packs to monolithic instruction bundles",
+      "zh": "- 我为什么从 skill packs 转向单体指令包"
+    },
+    {
+      "original": "- some very fun new @factory multiplayer features and how I've been collaborating with agents *and* teammates on complex builds on a larger team",
+      "zh": "- 一些超好玩的新 @factory 多人功能，以及我怎么在更大团队里跟 agent *和* 队友一起搞复杂构建"
+    },
+    {
+      "original": "- vaibhav is back on his markdown engineering kick, obsidian all the way down",
+      "zh": "- vaibhav 又开始他的 markdown 工程狂热了，一路 obsidian 到底"
+    },
+    {
+      "original": "enjoy 🫡",
+      "zh": "享受 🫡"
+    }
+  ]
+}

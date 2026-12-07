@@ -1,0 +1,962 @@
+{
+  "slug": "sermakarevich-607793",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2124467826643607793",
+  "pairs": [
+    {
+      "original": "AI ecosystem guide 2026",
+      "zh": "AI 生态指南 2026"
+    },
+    {
+      "original": "For engineers who build with language models and want to pick the right tool at each step, and for managers who need to understand what each step changes in cost and risk. This guide covers text-based assistants; voice and video pipelines are named as a boundary at the end, not built here. All examples come from public documentation and releases.",
+      "zh": "写给用语言模型做产品、想在每一步选对工具的工程师，以及需要理解各步如何改变成本与风险的管理者。本指南覆盖文本助手；语音与视频流水线只在文末作为边界点名，不在此展开。所有例子均来自公开文档与发布材料。"
+    },
+    {
+      "original": "Quick grasp",
+      "zh": "快速把握"
+    },
+    {
+      "original": "What. The LLM ecosystem is the chain of tools that turns raw text into an assistant you can trust. It has five jobs: get data and compute, adapt a model, run it fast with controlled outputs, give it knowledge, and check that it works in real use.",
+      "zh": "是什么。LLM 生态是把原始文本变成你能信任的助手的那条工具链。它有五项工作：拿到数据与算力、适配模型、以受控输出快速运行、给它知识、并检查它在真实使用中是否管用。"
+    },
+    {
+      "original": "Why it exists. No single tool covers the whole chain. Parsing a PDF fails differently than serving a model, and testing a base model needs different software than testing your assistant. The ecosystem is split because each step fails in a different way.",
+      "zh": "为何存在。没有单一工具能覆盖整条链。解析 PDF 的失败方式和提供模型服务不同，测基座模型和测你的助手也需要不同软件。生态之所以拆开，是因为每一步以不同方式失败。"
+    },
+    {
+      "original": "How, in six steps.",
+      "zh": "怎么做，分六步。"
+    },
+    {
+      "original": "Step 1. Get text, clean it, and rent computers that can process it.",
+      "zh": "第 1 步。拿到文本、清洗它，并租用能处理它的计算机。"
+    },
+    {
+      "original": "Step 2. Adapt an existing model to your task with examples and feedback, then shrink it so it is cheap to run.",
+      "zh": "第 2 步。用示例和反馈把现有模型适配到你的任务，再压缩它，让运行更便宜。"
+    },
+    {
+      "original": "Step 3. Serve it behind an engine that handles many users at once, with forced output shapes and a gateway for cache and failover.",
+      "zh": "第 3 步。把它放到能同时服务许多用户的引擎后面，强制输出形状，再用网关做缓存与故障转移。"
+    },
+    {
+      "original": "Step 4. Parse your documents, convert them to vectors, retrieve the right passages, and rerank them before answering.",
+      "zh": "第 4 步。解析文档、转成向量、检索正确段落，回答前先重排序。"
+    },
+    {
+      "original": "Step 5. Measure the base model on standard tests and your assistant on your own tasks, watch it in production, and keep memory that updates over time.",
+      "zh": "第 5 步。用标准测试衡量基座模型，用你自己的任务衡量助手，在生产中观察它，并保留会随时间更新的记忆。"
+    },
+    {
+      "original": "Step 6. Let the model call tools through a standard protocol inside isolated sandboxes, with identity checks and safety rails around every risky action.",
+      "zh": "第 6 步。让模型通过标准协议在隔离沙箱里调用工具，每次有风险的动作都配身份检查和安全护栏。"
+    },
+    {
+      "original": "When to use what. If you build a new product, you mostly live in adapt, serve, retrieve, and measure. Early training from zero matters only when no existing model fits your language, domain, or cost limit.",
+      "zh": "何时用什么。如果你在做新产品，大部分时间活在适配、服务、检索和衡量里。从零预训练只在没有现成模型符合你的语言、领域或成本上限时才重要。"
+    },
+    {
+      "original": "The levels",
+      "zh": "层级"
+    },
+    {
+      "original": "Level 1. Compute: where do training and serving run",
+      "zh": "第 1 层。算力：训练与服务跑在哪里"
+    },
+    {
+      "original": "Level 2. Data: what does the model learn from",
+      "zh": "第 2 层。数据：模型从什么中学习"
+    },
+    {
+      "original": "Level 3. Pre-training frameworks: how do you train from zero",
+      "zh": "第 3 层。预训练框架：如何从零训练"
+    },
+    {
+      "original": "Level 4. Fine-tuning and alignment: how do you adapt a model to your task",
+      "zh": "第 4 层。微调与对齐：如何把模型适配到你的任务"
+    },
+    {
+      "original": "Level 5. Compression: how do you make a model smaller and cheaper",
+      "zh": "第 5 层。压缩：如何让模型更小、更便宜"
+    },
+    {
+      "original": "Level 6. Inference serving: how do you run a model fast in production",
+      "zh": "第 6 层。推理服务：如何在生产中快速运行模型"
+    },
+    {
+      "original": "Level 7. Structured outputs: how do you force valid JSON and tool calls",
+      "zh": "第 7 层。结构化输出：如何强制有效的 JSON 和工具调用"
+    },
+    {
+      "original": "Level 8. Gateways: how do you cache, route, and survive provider outages",
+      "zh": "第 8 层。网关：如何缓存、路由，并熬过提供商宕机"
+    },
+    {
+      "original": "Level 9. Benchmarks: how do you compare base models",
+      "zh": "第 9 层。基准测试：如何比较基座模型"
+    },
+    {
+      "original": "Level 10. App evals: how do you know your assistant works",
+      "zh": "第 10 层。应用评估：如何知道你的助手管用"
+    },
+    {
+      "original": "Level 11. Ingestion and embeddings: how do you turn messy docs into vectors",
+      "zh": "第 11 层。摄入与嵌入：如何把杂乱文档变成向量"
+    },
+    {
+      "original": "Level 12. Stores and RAG frameworks: where do vectors live and how are they used",
+      "zh": "第 12 层。存储与 RAG 框架：向量存在哪里、如何被使用"
+    },
+    {
+      "original": "Level 13. Memory: how do you remember the user across sessions",
+      "zh": "第 13 层。记忆：如何跨会话记住用户"
+    },
+    {
+      "original": "Level 14. Observability: how do you see what happened in production",
+      "zh": "第 14 层。可观测性：如何看到生产中发生了什么"
+    },
+    {
+      "original": "Level 15. Agents, tools, and sandboxes: how do you let a model act safely",
+      "zh": "第 15 层。智能体、工具与沙箱：如何让模型安全地行动"
+    },
+    {
+      "original": "Level 16. Guardrails and security: how do you stop harmful actions",
+      "zh": "第 16 层。护栏与安全：如何阻止有害动作"
+    },
+    {
+      "original": "Level 17. Prompt and context ops: how do you version and improve prompts",
+      "zh": "第 17 层。提示词与上下文运维：如何给提示词做版本并改进"
+    },
+    {
+      "original": "Level 18. Release and reliability: how do you ship changes without breaking users",
+      "zh": "第 18 层。发布与可靠性：如何上线变更而不弄坏用户体验"
+    },
+    {
+      "original": "Decision guide",
+      "zh": "决策指南"
+    },
+    {
+      "original": "Takeaways",
+      "zh": "要点"
+    },
+    {
+      "original": "References",
+      "zh": "参考文献"
+    },
+    {
+      "original": "Level 1. Compute",
+      "zh": "第 1 层。算力"
+    },
+    {
+      "original": "This level answers: where do training and serving run when you skip generic clouds?",
+      "zh": "这一层回答：跳过通用云时，训练与服务跑在哪里？"
+    },
+    {
+      "original": "Compute is rented graphics processors plus the scheduler that keeps them busy. This article skips generic clouds on purpose and lists only AI-focused clouds that teams pick for capacity and price.",
+      "zh": "算力是租来的图形处理器，外加让它们保持忙碌的调度器。本文有意跳过通用云，只列出团队为容量和价格而选的、面向 AI 的云。"
+    },
+    {
+      "original": "CoreWeave (https://www.coreweave.com) — Rents large clusters with fast networking for AI work. It solves getting capacity for big runs, and its advantage is focus on AI workloads and a large backlog of hardware.",
+      "zh": "CoreWeave (https://www.coreweave.com) — 租用带高速网络的大型集群，用于 AI 工作。它解决的是大任务拿得到容量，优势是专注 AI 负载，以及大量待交付硬件。"
+    },
+    {
+      "original": "Nebius (https://nebius.com) — AI cloud with non-virtualized hardware and fast links between machines. It solves price and performance for steady training, and its advantage is lower cost for the same class of hardware.",
+      "zh": "Nebius (https://nebius.com) — 面向 AI 的云，使用非虚拟化硬件和机器间高速互联。它解决的是稳态训练的价格与性能，优势是同档硬件成本更低。"
+    },
+    {
+      "original": "Lambda Labs (https://lambdalabs.com) — Self-serve machines billed by the minute with no extra transfer fees. It solves quick experiments without paperwork, and its advantage is simple start and clear pricing.",
+      "zh": "Lambda Labs (https://lambdalabs.com) — 自助机器按分钟计费，没有额外传输费。它解决的是无需手续就能快速实验，优势是起步简单、定价清楚。"
+    },
+    {
+      "original": "Crusoe (https://crusoe.ai) — Builds data centers with own power supply for AI work. It solves scaling training with energy control, and its advantage is large clusters outside crowded regions.",
+      "zh": "Crusoe (https://crusoe.ai) — 为 AI 工作自建带电源的数据中心。它解决的是在能源可控的前提下扩大训练，优势是集群大、且不在拥挤区域。"
+    },
+    {
+      "original": "Modal (https://modal.com) — Serverless platform for running jobs on graphics processors. It solves burst work without managing machines, and its advantage is code-first scaling from laptop to cluster.",
+      "zh": "Modal (https://modal.com) — 在图形处理器上跑任务的无服务器平台。它解决的是突发任务而不用管机器，优势是从笔记本到集群都以代码为先做扩缩。"
+    },
+    {
+      "original": "GroqCloud (https://groq.com) — Cloud for fast inference on dedicated language chips. It solves low delay for real-time assistants, and its advantage is very high speed per request for serving, not for training.",
+      "zh": "GroqCloud (https://groq.com) — 在专用语言芯片上做快速推理的云。它解决的是实时助手的低延迟，优势是每次请求的服务速度极高，而不是训练。"
+    },
+    {
+      "original": "SkyPilot (https://skypilot.readthedocs.io) — Open broker that launches jobs on any cloud or cluster. It solves spot preemptions and queueing across providers, and its advantage is automatic recovery without rewriting setup.",
+      "zh": "SkyPilot (https://skypilot.readthedocs.io) — 开源经纪，可在任意云或集群上启动任务。它解决的是抢占式实例被收回，以及跨提供商排队，优势是自动恢复而无需改写配置。"
+    },
+    {
+      "original": "Ray (https://docs.ray.io) — Framework for scheduling data and compute across many machines. It solves multi-node training and serving orchestration, and its advantage is one system from data prep to deployment.",
+      "zh": "Ray (https://docs.ray.io) — 在多机上调度数据与算力的框架。它解决的是多节点训练与服务编排，优势是从数据准备到部署只用一套系统。"
+    },
+    {
+      "original": "Level 2. Data",
+      "zh": "第 2 层。数据"
+    },
+    {
+      "original": "This level answers: what does the model learn from, and how do you get text worth learning?",
+      "zh": "这一层回答：模型从什么中学习，以及如何拿到值得学习的文本？"
+    },
+    {
+      "original": "Data decides what the model knows. For most teams this means collecting examples, labelling answers, cleaning web text, and tracking versions.",
+      "zh": "数据决定模型知道什么。对大多数团队来说，这意味着收集例子、标注答案、清洗网页文本，并跟踪版本。"
+    },
+    {
+      "original": "Scale AI (https://scale.com) — Service for labelling and evaluating data at scale. It solves getting large human-labelled sets fast, and its advantage is an established labelling workforce.",
+      "zh": "Scale AI (https://scale.com) — 大规模标注与评估数据的服务。它解决的是快速拿到大批人工标注集，优势是已有成熟的标注人力。"
+    },
+    {
+      "original": "Argilla (https://argilla.io) — Open tool for reviewing and correcting model outputs. It solves building small high-quality sets with your own team, and its advantage is tight feedback between review and training.",
+      "zh": "Argilla (https://argilla.io) — 开源工具，用于审阅和修正模型输出。它解决的是用自己的团队做出小而高质量的数据集，优势是审阅与训练之间反馈紧密。"
+    },
+    {
+      "original": "Hugging Face Datasets (https://huggingface.co/docs/datasets) — Shared library for loading and sharing text sets. It solves finding standard data and loading it in one call, and its advantage is the large public catalogue.",
+      "zh": "Hugging Face Datasets (https://huggingface.co/docs/datasets) — 用于加载和共享文本集的公共库。它解决的是找到标准数据并一次调用加载，优势是庞大的公开目录。"
+    },
+    {
+      "original": "Distilabel (https://distilabel.argilla.io) — Open framework for synthetic data and model feedback. It solves creating examples when humans are too slow, and its advantage is scripted generation with filtering.",
+      "zh": "Distilabel (https://distilabel.argilla.io) — 用于合成数据与模型反馈的开源框架。它解决的是人太慢时仍能造出例子，优势是可脚本化生成并过滤。"
+    },
+    {
+      "original": "Cleanlab (https://cleanlab.ai) — Tool for finding label errors automatically. It solves cleaning noisy sets before training, and its advantage is catching mistakes humans miss.",
+      "zh": "Cleanlab (https://cleanlab.ai) — 自动发现标注错误的工具。它解决的是训练前清洗嘈杂数据集，优势是能抓住人会漏掉的错误。"
+    },
+    {
+      "original": "Snorkel AI (https://snorkel.ai) — Platform for programmatic labelling. It solves labelling large volumes with rules instead of hand labels, and its advantage is scaling weak supervision.",
+      "zh": "Snorkel AI (https://snorkel.ai) — 程序化标注平台。它解决的是用规则而不是手工标注来标大量数据，优势是弱监督可以规模化。"
+    },
+    {
+      "original": "Prodigy (https://prodi.gy) — Scriptable annotation tool for text and more. It solves engineer-driven labelling inside existing pipelines, and its advantage is a command-first workflow that plugs into common libraries.",
+      "zh": "Prodigy (https://prodi.gy) — 可脚本化的标注工具，覆盖文本等。它解决的是工程师在现有流水线里主导标注，优势是以命令为先、能接入常见库的工作流。"
+    },
+    {
+      "original": "Level 3. Pre-training frameworks",
+      "zh": "第 3 层。预训练框架"
+    },
+    {
+      "original": "This level answers: how do you train a model from zero, and what handles many machines at once?",
+      "zh": "这一层回答：如何从零训练模型，以及什么能同时调度许多机器？"
+    },
+    {
+      "original": "Pre-training reads huge text and learns to predict the next piece. Frameworks split the model and data across many machines and keep them in sync.",
+      "zh": "预训练阅读海量文本，学习预测下一块。框架把模型和数据拆到许多机器上，并保持同步。"
+    },
+    {
+      "original": "PyTorch with sharded training (https://pytorch.org) — Main library for building models with split memory across cards. It solves expressing new ideas and fitting large models, and its advantage is the largest community and model support.",
+      "zh": "PyTorch with sharded training (https://pytorch.org) — 构建模型的主力库，可把显存拆到多张卡上。它解决的是表达新想法并塞进大模型，优势是社区最大、模型支持最广。"
+    },
+    {
+      "original": "TorchTitan (https://pytorch.org/torchtitan) — Official PyTorch platform for large-scale pre-training. It solves combining several kinds of parallelism in one place, and its advantage is speed on modern hardware with native support.",
+      "zh": "TorchTitan (https://pytorch.org/torchtitan) — 官方 PyTorch 大规模预训练平台。它解决的是把多种并行方式合到一处，优势是在现代硬件上速度快，且有原生支持。"
+    },
+    {
+      "original": "DeepSpeed (https://www.deepspeed.ai) — Microsoft library for memory and compute splitting. It solves fitting very large models that do not fit on one card, and its advantage is proven memory-saving strategies.",
+      "zh": "DeepSpeed (https://www.deepspeed.ai) — 微软用于拆分显存与算力的库。它解决的是塞进一张卡放不下的超大模型，优势是经过验证的省显存策略。"
+    },
+    {
+      "original": "Megatron-Core (https://github.com/NVIDIA/Megatron-LM) — NVIDIA library for transformer training. It solves maximum speed on NVIDIA clusters, and its advantage is close hardware tuning.",
+      "zh": "Megatron-Core (https://github.com/NVIDIA/Megatron-LM) — NVIDIA 的 Transformer 训练库。它解决的是在 NVIDIA 集群上把速度拉到最高，优势是贴近硬件的调优。"
+    },
+    {
+      "original": "MaxText (https://github.com/google/maxtext) — Google framework for large runs on accelerators. It solves training with clean parallel code at scale, and its advantage is strength on certain hardware shapes.",
+      "zh": "MaxText (https://github.com/google/maxtext) — 谷歌在加速器上做大规模训练的框架。它解决的是用干净的并行代码做规模化训练，优势是在某些硬件形态上更强。"
+    },
+    {
+      "original": "NVIDIA NeMo (https://docs.nvidia.com/nemo) — Toolkit for training and adapting large models. It solves the full path from data to served model on NVIDIA systems, and its advantage is tested recipes for speech and language together.",
+      "zh": "NVIDIA NeMo (https://docs.nvidia.com/nemo) — 训练与适配大模型的工具包。它解决的是在 NVIDIA 系统上走完从数据到已上线模型的全路径，优势是语音与语言一起用的配方经过验证。"
+    },
+    {
+      "original": "Level 4. Fine-tuning and alignment",
+      "zh": "第 4 层。微调与对齐"
+    },
+    {
+      "original": "This level answers: how do you adapt a model to your task without retraining it?",
+      "zh": "这一层回答：如何在不重新训练的情况下，把模型适配到你的任务？"
+    },
+    {
+      "original": "Fine-tuning shows the model examples of desired behaviour. Alignment adds feedback about which answer was better. Both are cheap compared with pre-training and change style more than facts.",
+      "zh": "微调给模型看期望行为的例子。对齐再加上哪条答案更好的反馈。两者都比预训练便宜，改的是风格多于事实。"
+    },
+    {
+      "original": "Hugging Face PEFT (https://huggingface.co/docs/peft) — Library for training small adapter layers such as LoRA. It solves adapting large models on one machine, and its advantage is tiny trainable files instead of full copies.",
+      "zh": "Hugging Face PEFT (https://huggingface.co/docs/peft) — 训练 LoRA 这类小适配器层的库。它解决的是在一台机器上适配大模型，优势是可训练文件极小，而不是整份拷贝。"
+    },
+    {
+      "original": "Hugging Face TRL (https://huggingface.co/docs/trl) — Library for supervised tuning and preference methods. It solves running common recipes in a standard way, and its advantage is tested implementations of widely used methods.",
+      "zh": "Hugging Face TRL (https://huggingface.co/docs/trl) — 监督微调与偏好方法的库。它解决的是用标准方式跑常见配方，优势是广泛使用的方法有经过验证的实现。"
+    },
+    {
+      "original": "Unsloth (https://docs.unsloth.ai) — Optimized trainer for fast tuning on modest hardware. It solves long training times on small cards, and its advantage is speed and low memory use.",
+      "zh": "Unsloth (https://docs.unsloth.ai) — 针对一般硬件的快速微调优化训练器。它解决的是小卡上训练时间过长，优势是速度快、显存占用低。"
+    },
+    {
+      "original": "Axolotl (https://axolotl.ai/docs) — Config-driven trainer for many model types. It solves repeating experiments from a file, and its advantage is reproducibility across runs.",
+      "zh": "Axolotl (https://axolotl.ai/docs) — 配置驱动、覆盖多种模型的训练器。它解决的是从文件重复实验，优势是跨次运行可复现。"
+    },
+    {
+      "original": "Liger Kernel (https://github.com/linkedin/Liger-Kernel) — Efficient kernels that drop into training. It solves cutting memory and time without changing the recipe, and its advantage is easy adoption inside existing code.",
+      "zh": "Liger Kernel (https://github.com/linkedin/Liger-Kernel) — 可直接插入训练的高效内核。它解决的是不改配方就能砍显存和时间，优势是容易接到现有代码里。"
+    },
+    {
+      "original": "OpenRLHF (https://github.com/OpenRLHF/OpenRLHF) — Open toolkit for feedback-based training at scale. It solves running preference methods across many machines, and its advantage is support for distributed setups.",
+      "zh": "OpenRLHF (https://github.com/OpenRLHF/OpenRLHF) — 大规模基于反馈训练的开源工具包。它解决的是在多机上跑偏好方法，优势是支持分布式布置。"
+    },
+    {
+      "original": "Level 5. Compression",
+      "zh": "第 5 层。压缩"
+    },
+    {
+      "original": "This level answers: how do you make a model smaller and cheaper without losing what matters?",
+      "zh": "这一层回答：如何让模型更小、更便宜，同时不丢掉真正重要的东西？"
+    },
+    {
+      "original": "Compression lowers memory and speed cost. Common ways are fewer bits per number and formats that run on smaller hardware. Training a small model to mimic a large one, called distillation, is a separate path with the same goal and its own recipes.",
+      "zh": "压缩降低显存和速度成本。常见做法是每个数字用更少比特，以及能在更小硬件上跑的格式。训练小模型去模仿大模型，称为蒸馏，是目标相同、配方不同的另一条路。"
+    },
+    {
+      "original": "AWQ (https://github.com/casper-hansen/AutoAWQ) — Method that protects important weights during shrinking. It solves keeping quality at small sizes, and its advantage is steadier results than naive rounding.",
+      "zh": "AWQ (https://github.com/casper-hansen/AutoAWQ) — 在缩小过程中保护重要权重的方法。它解决的是小尺寸下仍保持质量，优势是结果比天真取整更稳。"
+    },
+    {
+      "original": "GPTQ (https://github.com/AutoGPTQ/AutoGPTQ) — Method that corrects error layer by layer during shrinking. It solves wide support for existing models, and its advantage is broad tooling and checkpoints.",
+      "zh": "GPTQ (https://github.com/AutoGPTQ/AutoGPTQ) — 在缩小过程中逐层纠正误差的方法。它解决的是对现有模型的广泛支持，优势是工具链和检查点覆盖面广。"
+    },
+    {
+      "original": "GGUF (https://github.com/ggerganov/ggml/blob/master/docs/gguf.md) — Open format for storing shrunk models from tiny to large bit counts. It solves sharing one file that many local runners can read, and its advantage is wide support across machines.",
+      "zh": "GGUF (https://github.com/ggerganov/ggml/blob/master/docs/gguf.md) — 存储压缩模型的开放格式，从极低到较高比特数都覆盖。它解决的是共享一个许多本地运行器都能读的文件，优势是跨机器支持面广。"
+    },
+    {
+      "original": "bitsandbytes (https://github.com/bitsandbytes-foundation/bitsandbytes) — Library for loading models in fewer bits. It solves trying large models on small cards, and its advantage is easy drop-in use.",
+      "zh": "bitsandbytes (https://github.com/bitsandbytes-foundation/bitsandbytes) — 用更少比特加载模型的库。它解决的是在小卡上试大模型，优势是容易即插即用。"
+    },
+    {
+      "original": "HQQ (https://github.com/mobiusml/hqq) — Method for very low-bit shrinking. It solves extreme sizes where other methods break, and its advantage is stability at tiny bit counts.",
+      "zh": "HQQ (https://github.com/mobiusml/hqq) — 极低比特压缩方法。它解决的是其他方法会垮掉的极端尺寸，优势是在极低比特数下仍稳定。"
+    },
+    {
+      "original": "Quanto (https://github.com/huggingface/quanto) — PyTorch-native shrinking toolkit. It solves simple export for serving inside PyTorch code, and its advantage is smooth fit with training tools.",
+      "zh": "Quanto (https://github.com/huggingface/quanto) — 原生 PyTorch 的压缩工具包。它解决的是在 PyTorch 代码里简单导出以供服务，优势是与训练工具衔接顺畅。"
+    },
+    {
+      "original": "Level 6. Inference serving",
+      "zh": "第 6 层。推理服务"
+    },
+    {
+      "original": "This level answers: how do you run a model fast for many users at once?",
+      "zh": "这一层回答：如何为许多用户同时快速运行模型？"
+    },
+    {
+      "original": "A serving engine batches requests, reuses work, and manages memory. The engine often decides cost more than the model size. Under the hood, fast engines guess several tokens with a small draft model and verify them with the large one, which is why the same model can serve much faster in one engine than another.",
+      "zh": "服务引擎会把请求打成批次、复用已做的工作，并管理显存。往往是引擎比模型尺寸更能决定成本。在底层，快速引擎用小草稿模型猜若干词元，再用大模型校验，所以同一模型在一个引擎里可以比在另一个里快得多。"
+    },
+    {
+      "original": "vLLM (https://docs.vllm.ai) — Open server for fast batched serving. It solves high throughput with low code change, and its advantage is memory handling that fits more users per card.",
+      "zh": "vLLM (https://docs.vllm.ai) — 面向快速批处理服务的开源服务器。它解决的是高吞吐且几乎不用改代码，优势是显存管理能让每张卡塞进更多用户。"
+    },
+    {
+      "original": "SGLang (https://docs.sglang.ai) — Open server with fast handling of repeated prompts. It solves chat and agent workloads with shared prefixes, and its advantage is reuse of past work.",
+      "zh": "SGLang (https://docs.sglang.ai) — 开源服务器，能快速处理重复提示词。它解决的是带共享前缀的聊天与智能体负载，优势是复用已做过的工作。"
+    },
+    {
+      "original": "TensorRT-LLM (https://nvidia.github.io/TensorRT-LLM) — NVIDIA toolkit for maximum speed on its cards. It solves squeezing the most from fixed hardware, and its advantage is top throughput after careful setup.",
+      "zh": "TensorRT-LLM (https://nvidia.github.io/TensorRT-LLM) — NVIDIA 在其加速卡上把速度拉到最高的工具包。它解决的是从固定硬件里挤出最多性能，优势是仔细配置后吞吐顶尖。"
+    },
+    {
+      "original": "LMDeploy (https://lmdeploy.readthedocs.io) — Open toolkit with broad quant support. It solves serving many model families with flexible formats, and its advantage is strength on widely shared open models.",
+      "zh": "LMDeploy (https://lmdeploy.readthedocs.io) — 开源工具包，量化格式支持面广。它解决的是用灵活格式服务许多模型家族，优势是在广泛流传的开源模型上更强。"
+    },
+    {
+      "original": "llama.cpp (https://github.com/ggerganov/llama.cpp) — Local runner for CPUs and small GPUs. It solves running without server hardware, and its advantage is portability and low setup.",
+      "zh": "llama.cpp (https://github.com/ggerganov/llama.cpp) — 面向 CPU 和小 GPU 的本地运行器。它解决的是没有服务器硬件也能跑，优势是可移植、起步成本低。"
+    },
+    {
+      "original": "Level 7. Structured outputs",
+      "zh": "第 7 层。结构化输出"
+    },
+    {
+      "original": "This level answers: how do you force valid JSON and tool calls instead of raw prose?",
+      "zh": "这一层回答：如何强制有效的 JSON 和工具调用，而不是原始散文？"
+    },
+    {
+      "original": "Production assistants emit data that code must parse. Constrained decoding forces tokens to follow a schema or grammar at inference time, so parsing stops failing.",
+      "zh": "生产助手要吐出代码必须能解析的数据。约束解码在推理时强迫 token 遵循模式或语法，解析就不会再失败。"
+    },
+    {
+      "original": "Outlines (https://dottxt-ai.github.io/outlines) — Library for schema-guided generation. It solves emitting JSON that always parses, and its advantage is tight integration with serving engines.",
+      "zh": "Outlines (https://dottxt-ai.github.io/outlines) — 按模式引导生成的库。它解决的是发出总能解析的 JSON，优势是与服务引擎紧密集成。"
+    },
+    {
+      "original": "XGrammar (https://xgrammar.mlc.ai) — Fast grammar engine behind several servers. It solves strict schemas with low delay, and its advantage is speed at high throughput.",
+      "zh": "XGrammar (https://xgrammar.mlc.ai) — 多个服务器背后的高速语法引擎。它解决的是严格模式且延迟低，优势是高吞吐下仍然快。"
+    },
+    {
+      "original": "Instructor (https://python.useinstructor.com) — Library for typed responses with retries. It solves mapping model output to code objects, and its advantage is simple validation and repair.",
+      "zh": "Instructor (https://python.useinstructor.com) — 带重试的类型化响应库。它解决的是把模型输出映射成代码对象，优势是校验和修复简单。"
+    },
+    {
+      "original": "Native engine decoding (https://docs.vllm.ai/en/latest/features/structured_outputs.html) — Built-in JSON and tool modes in vLLM and SGLang. It solves schema following without extra libraries, and its advantage is one less moving part in production.",
+      "zh": "Native engine decoding (https://docs.vllm.ai/en/latest/features/structured_outputs.html) — vLLM 和 SGLang 内置的 JSON 与工具模式。它解决的是不额外加库也能遵循模式，优势是生产里少一个活动部件。"
+    },
+    {
+      "original": "Level 8. Gateways",
+      "zh": "第 8 层。网关"
+    },
+    {
+      "original": "This level answers: how do you cache, route, and survive provider outages?",
+      "zh": "这一层回答：如何缓存、路由，并熬过提供商宕机？"
+    },
+    {
+      "original": "A gateway sits between your app and model providers. It handles retries, failover, key control, semantic caching of similar questions, and cost tracking in one place.",
+      "zh": "网关夹在你的应用和模型提供商之间。重试、故障转移、密钥管控、相似问题的语义缓存，以及成本跟踪，都集中在一处。"
+    },
+    {
+      "original": "LiteLLM (https://docs.litellm.ai) — Open gateway speaking one API to many providers. It solves routing and fallbacks with one interface, and its advantage is broad provider coverage.",
+      "zh": "LiteLLM (https://docs.litellm.ai) — 开源网关，用一套 API 对接许多提供商。它解决的是用同一接口做路由和回退，优势是提供商覆盖面广。"
+    },
+    {
+      "original": "Portkey (https://portkey.ai/docs) — Hosted gateway with caching and controls. It solves rate limits and spend tracking per key, and its advantage is production controls without building them.",
+      "zh": "Portkey (https://portkey.ai/docs) — 带缓存与管控的托管网关。它解决的是按密钥做速率限制和花费跟踪，优势是生产级管控不用自己造。"
+    },
+    {
+      "original": "Bifrost (https://github.com/maximhq/bifrost) — Open gateway for requests and tool runs. It solves running checks on both prompts and tool calls, and its advantage is extensible rules close to the call.",
+      "zh": "Bifrost (https://github.com/maximhq/bifrost) — 面向请求与工具运行的开源网关。它解决的是对提示词和工具调用都做检查，优势是规则可扩展、且贴近调用点。"
+    },
+    {
+      "original": "Cloudflare AI Gateway (https://developers.cloudflare.com/ai-gateway) — Edge gateway in front of providers. It solves caching and analytics near users, and its advantage is global presence and simple setup.",
+      "zh": "Cloudflare AI Gateway (https://developers.cloudflare.com/ai-gateway) — 挡在提供商前面的边缘网关。它解决的是靠近用户做缓存与分析，优势是全球覆盖、起步简单。"
+    },
+    {
+      "original": "Kong AI Gateway (https://docs.konghq.com/gateway/latest/ai-gateway/) — Gateway plugin for existing API setups. It solves adding models behind current infrastructure, and its advantage is fit for teams already on Kong.",
+      "zh": "Kong AI Gateway (https://docs.konghq.com/gateway/latest/ai-gateway/) — 给现有 API 布置用的网关插件。它解决的是把模型接到当前基础设施后面，优势是已经在用 Kong 的团队能对上。"
+    },
+    {
+      "original": "OpenRouter (https://openrouter.ai/docs) — Aggregator routing to many model providers. It solves trying and switching models through one key, and its advantage is fast comparison with built-in fallback.",
+      "zh": "OpenRouter (https://openrouter.ai/docs) — 把请求路由到许多模型提供商的聚合器。它解决的是用一把密钥试用和切换模型，优势是比较快，并带内置回退。"
+    },
+    {
+      "original": "Level 9. Benchmarks",
+      "zh": "第 9 层。基准测试"
+    },
+    {
+      "original": "This level answers: how do you compare base models before picking one?",
+      "zh": "这一层回答：如何在选定之前比较基座模型？"
+    },
+    {
+      "original": "Benchmarks are fixed tests with known answers. Harnesses run them the same way for every model so scores can be compared.",
+      "zh": "基准测试是有已知答案的固定测验。评测套件对每个模型用同一方式跑，分数才可比。"
+    },
+    {
+      "original": "LM Evaluation Harness (https://github.com/EleutherAI/lm-evaluation-harness) — Open runner for many standard tests. It solves running the same suite across models, and its advantage is wide adoption and shared configs.",
+      "zh": "LM Evaluation Harness (https://github.com/EleutherAI/lm-evaluation-harness) — 跑许多标准测试的开源运行器。它解决的是跨模型跑同一套测试，优势是采用面广、配置可共享。"
+    },
+    {
+      "original": "Inspect with inspect_evals (https://inspect.aisi.org.uk) — Safety institute toolkit with ready checks. It solves custom tests with audit trails, and its advantage is strength on agent tasks.",
+      "zh": "Inspect with inspect_evals (https://inspect.aisi.org.uk) — 安全研究所的工具包，带现成检查。它解决的是带审计轨迹的自定义测试，优势是在智能体任务上更强。"
+    },
+    {
+      "original": "Lighteval (https://github.com/huggingface/lighteval) — Hugging Face harness for modern suites. It solves fast runs with clean setup, and its advantage is close fit with public models.",
+      "zh": "Lighteval (https://github.com/huggingface/lighteval) — Hugging Face 面向现代套件的评测框架。它解决的是设置干净、跑得快，优势是与公开模型贴合。"
+    },
+    {
+      "original": "LiveBench (https://github.com/LiveBench/LiveBench) — Suite with fresh questions. It solves the leakage worry of old tests, and its advantage is harder contamination.",
+      "zh": "LiveBench (https://github.com/LiveBench/LiveBench) — 带新鲜题目的套件。它解决的是旧测试题目泄漏的担忧，优势是更难被污染。"
+    },
+    {
+      "original": "SWE-bench Verified (https://github.com/SWE-bench/SWE-bench) — Test of fixing real software issues. It solves measuring work on existing code, and its advantage is closeness to developer practice.",
+      "zh": "SWE-bench Verified (https://github.com/SWE-bench/SWE-bench) — 修复真实软件问题的测试。它解决的是衡量在现有代码上的工作，优势是贴近开发者实践。"
+    },
+    {
+      "original": "IFEval (https://github.com/google-research/google-research/tree/master/ifeval) — Test of following formatting instructions. It solves checking rule adherence, and its advantage is automatic grading.",
+      "zh": "IFEval (https://github.com/google-research/google-research/tree/master/ifeval) — 遵循格式指令的测试。它解决的是检查是否守规则，优势是可自动打分。"
+    },
+    {
+      "original": "Level 10. App evals",
+      "zh": "第 10 层。应用评估"
+    },
+    {
+      "original": "This level answers: how do you know your assistant works on your tasks, not only on public tests?",
+      "zh": "这一层回答：如何知道助手在你的任务上管用，而不只是在公开测试上？"
+    },
+    {
+      "original": "App evals grade answers to your questions with code rules, model judges, or people. They run in development and in production samples.",
+      "zh": "应用评估用代码规则、模型裁判或人，给你的问题打分。它们跑在开发中，也跑在生产抽样上。"
+    },
+    {
+      "original": "DeepEval (https://deepeval.com) — Open framework that tests like unit tests. It solves adding checks to normal development, and its advantage is familiar workflow for engineers.",
+      "zh": "DeepEval (https://deepeval.com) — 像单元测试那样测的开源框架。它解决的是把检查加进日常开发，优势是工程师熟悉这套工作流。"
+    },
+    {
+      "original": "Ragas (https://docs.ragas.io) — Open metrics for retrieval-based answers. It solves grading whether the answer used the retrieved text, and its advantage is focus on grounding.",
+      "zh": "Ragas (https://docs.ragas.io) — 面向检索式回答的开源指标。它解决的是给「答案是否用了检索到的文本」打分，优势是聚焦依据。"
+    },
+    {
+      "original": "Promptfoo (https://promptfoo.dev) — Open tool for comparing prompts and watching for attacks. It solves catching regressions when prompts change, and its advantage is simple files and broad model support.",
+      "zh": "Promptfoo (https://promptfoo.dev) — 比较提示词并盯防攻击的开源工具。它解决的是提示词改动时抓住回归，优势是文件简单、模型支持面广。"
+    },
+    {
+      "original": "Braintrust (https://braintrust.dev/docs) — Hosted platform for datasets and human review. It solves keeping cases and scores in one place, and its advantage is collaboration around failures.",
+      "zh": "Braintrust (https://braintrust.dev/docs) — 面向数据集与人工审阅的托管平台。它解决的是把案例和分数放在一处，优势是围绕失败点协作。"
+    },
+    {
+      "original": "Opik (https://www.comet.com/docs/opik) — Open tracing and evaluation platform. It solves self-hosted eval loops, and its advantage is control plus hosted option.",
+      "zh": "Opik (https://www.comet.com/docs/opik) — 开源追踪与评估平台。它解决的是自托管评估循环，优势是可控，也有托管选项。"
+    },
+    {
+      "original": "LangSmith evals (https://docs.smith.langchain.com) — Tracing plus scoring for chains and agents. It solves seeing which step failed, and its advantage is close fit with common frameworks.",
+      "zh": "LangSmith evals (https://docs.smith.langchain.com) — 为链和智能体做追踪加打分。它解决的是看清哪一步失败，优势是与常见框架贴合。"
+    },
+    {
+      "original": "Level 11. Ingestion and embeddings",
+      "zh": "第 11 层。摄入与嵌入"
+    },
+    {
+      "original": "This level answers: how do you turn messy docs into vectors worth retrieving?",
+      "zh": "这一层回答：如何把杂乱文档变成值得检索的向量？"
+    },
+    {
+      "original": "Before any database, messy files must become clean chunks, chunks must become vectors, and top results must be rescored. This stage often decides quality more than the database brand.",
+      "zh": "在任何数据库之前，杂乱文件必须变成干净分块，分块必须变成向量，靠前结果必须再打分。这一阶段对质量的决定，往往大于数据库品牌。"
+    },
+    {
+      "original": "Docling (https://docling-project.github.io/docling) — IBM tool for layout-aware document conversion. It solves turning PDFs and tables into clean markdown, and its advantage is strong handling of complex layouts.",
+      "zh": "Docling (https://docling-project.github.io/docling) — IBM 的版面感知文档转换工具。它解决的是把 PDF 和表格变成干净的 Markdown，优势是复杂版面处理强。"
+    },
+    {
+      "original": "LlamaParse (https://docs.cloud.llamaindex.ai/llamaparse) — Hosted parser tied to the LlamaIndex stack. It solves accurate tables and embedded images, and its advantage is retrieval-ready output.",
+      "zh": "LlamaParse (https://docs.cloud.llamaindex.ai/llamaparse) — 绑在 LlamaIndex 栈上的托管解析器。它解决的是准确的表格和内嵌图像，优势是输出可直接用于检索。"
+    },
+    {
+      "original": "Unstructured (https://docs.unstructured.io) — Toolkit for partitioning many file types. It solves mixed HTML, mail, and office docs, and its advantage is broad format coverage.",
+      "zh": "Unstructured (https://docs.unstructured.io) — 切分多种文件类型的工具包。它解决的是混杂的 HTML、邮件和办公文档，优势是格式覆盖面广。"
+    },
+    {
+      "original": "Chonkie (https://github.com/chonkie-ai/chonkie) — Newer open chunking library. It solves splitting text with structure in mind, and its advantage is modern chunk strategies, though it is less proven than parsers above.",
+      "zh": "Chonkie (https://github.com/chonkie-ai/chonkie) — 较新的开源分块库。它解决的是按结构拆文本，优势是分块策略较新，不过不如上面的解析器那么经过验证。"
+    },
+    {
+      "original": "Cohere Embed (https://docs.cohere.com/docs/cohere-embed) — Hosted embedding models. It solves turning text into quality vectors, and its advantage is strong multilingual coverage.",
+      "zh": "Cohere Embed (https://docs.cohere.com/docs/cohere-embed) — 托管嵌入模型。它解决的是把文本变成高质量向量，优势是多语言覆盖强。"
+    },
+    {
+      "original": "Voyage (https://docs.voyageai.com) — Embedding models now part of MongoDB. It solves high-quality retrieval vectors, and its advantage is strength on code and long docs.",
+      "zh": "Voyage (https://docs.voyageai.com) — 现已并入 MongoDB 的嵌入模型。它解决的是高质量检索向量，优势是在代码和长文档上更强。"
+    },
+    {
+      "original": "BGE (https://github.com/FlagOpen/FlagEmbedding) — Open embedding family. It solves self-hosted vectors without fees, and its advantage is open weights and wide use.",
+      "zh": "BGE (https://github.com/FlagOpen/FlagEmbedding) — 开源嵌入家族。它解决的是自托管向量且无费用，优势是开放权重、使用面广。"
+    },
+    {
+      "original": "Nomic Embed (https://docs.nomic.ai) — Open-weight embedding models. It solves self-hosted vectors with flexible sizes, and its advantage is open weights with strong long-context handling.",
+      "zh": "Nomic Embed (https://docs.nomic.ai) — 开放权重嵌入模型。它解决的是自托管向量且尺寸灵活，优势是开放权重，长上下文处理强。"
+    },
+    {
+      "original": "Qwen3-Embedding (https://github.com/QwenLM/Qwen3-Embedding) — Open embedding family with wide language coverage. It solves multilingual retrieval without fees, and its advantage is strong quality with adjustable vector sizes.",
+      "zh": "Qwen3-Embedding (https://github.com/QwenLM/Qwen3-Embedding) — 语言覆盖面广的开源嵌入家族。它解决的是无费用的多语言检索，优势是质量强，向量尺寸可调。"
+    },
+    {
+      "original": "Cohere Rerank (https://docs.cohere.com/docs/rerank) — Hosted rescoring of top passages. It solves pushing the best passage to the top, and its advantage is clear gains on messy corpora.",
+      "zh": "Cohere Rerank (https://docs.cohere.com/docs/rerank) — 对靠前段落再打分的托管服务。它解决的是把最好的段落推到最前，优势是在杂乱语料上收益清楚。"
+    },
+    {
+      "original": "FlashRank (https://github.com/PrithivirajDamodaran/FlashRank) — Tiny local reranker. It solves fast rescoring without a service, and its advantage is low delay and simple deploy.",
+      "zh": "FlashRank (https://github.com/PrithivirajDamodaran/FlashRank) — 很小的本地重排序器。它解决的是不依赖服务也能快速再打分，优势是延迟低、部署简单。"
+    },
+    {
+      "original": "Level 12. Stores and RAG frameworks",
+      "zh": "第 12 层。存储与 RAG 框架"
+    },
+    {
+      "original": "This level answers: where do vectors live and how are they used in answers?",
+      "zh": "这一层回答：向量存在哪里，以及它们如何被用于回答？"
+    },
+    {
+      "original": "Vector stores hold passages for fast similarity search. Frameworks connect indexing, retrieval, and generation into one pipeline and tune it from examples.",
+      "zh": "向量库保存段落，便于快速相似检索。框架把索引、检索和生成连成一条流水线，并从例子中调优。"
+    },
+    {
+      "original": "Qdrant (https://qdrant.tech/documentation) — Vector database you can host or rent. It solves filtering plus similarity in one store, and its advantage is control and flexible deployment.",
+      "zh": "Qdrant (https://qdrant.tech/documentation) — 可自托管或租用的向量数据库。它解决的是在同一库里做过滤加相似检索，优势是可控、部署灵活。"
+    },
+    {
+      "original": "Milvus (https://milvus.io/docs) — Open database for very large collections. It solves billion-scale search, and its advantage is scaling experience.",
+      "zh": "Milvus (https://milvus.io/docs) — 面向超大集合的开源数据库。它解决的是十亿级检索，优势是有规模化经验。"
+    },
+    {
+      "original": "Weaviate (https://weaviate.io/developers/weaviate) — Open database for vectors and keywords together. It solves hybrid search without two systems, and its advantage is combined ranking.",
+      "zh": "Weaviate (https://weaviate.io/developers/weaviate) — 同时处理向量和关键词的开源数据库。它解决的是混合检索而不用两套系统，优势是合并排序。"
+    },
+    {
+      "original": "Pinecone (https://docs.pinecone.io) — Hosted vector search service. It solves finding similar passages fast at scale, and its advantage is managed operations.",
+      "zh": "Pinecone (https://docs.pinecone.io) — 托管向量检索服务。它解决的是在规模下快速找到相似段落，优势是运维托管。"
+    },
+    {
+      "original": "pgvector (https://github.com/pgvector/pgvector) — Extension that adds vectors to Postgres. It solves keeping vectors with the rest of your data, and its advantage is one database to operate.",
+      "zh": "pgvector (https://github.com/pgvector/pgvector) — 给 Postgres 加向量的扩展。它解决的是把向量和其余数据放在一起，优势是只需运维一个数据库。"
+    },
+    {
+      "original": "Neo4j (https://neo4j.com/docs) — Graph database with vector support. It solves multi-hop questions across connected entities, and its advantage is traversing relationships that similarity search cannot see.",
+      "zh": "Neo4j (https://neo4j.com/docs) — 带向量支持的图数据库。它解决的是跨关联实体的多跳问题，优势是能遍历相似检索看不见的关系。"
+    },
+    {
+      "original": "LightRAG (https://github.com/HKUDS/LightRAG) — Lightweight graph retrieval framework. It solves building entity graphs from raw text, and its advantage is simple setup next to existing vector stores.",
+      "zh": "LightRAG (https://github.com/HKUDS/LightRAG) — 轻量图检索框架。它解决的是从原始文本构建实体图，优势是可紧挨现有向量库简单搭起来。"
+    },
+    {
+      "original": "LangChain (https://docs.langchain.com) — Library for chaining retrieval and model calls. It solves assembling common patterns fast, and its advantage is many integrations.",
+      "zh": "LangChain (https://docs.langchain.com) — 把检索和模型调用串起来的库。它解决的是快速组装常见模式，优势是集成多。"
+    },
+    {
+      "original": "LlamaIndex (https://docs.llamaindex.ai) — Library focused on data connection for models. It solves indexing documents for question answering, and its advantage is focus on retrieval quality.",
+      "zh": "LlamaIndex (https://docs.llamaindex.ai) — 专注于把数据接到模型的库。它解决的是为问答索引文档，优势是聚焦检索质量。"
+    },
+    {
+      "original": "DSPy (https://dspy.ai) — Framework for tuning prompts and retrieval together. It solves improving the whole pipeline from examples, and its advantage is optimisation beyond hand-written prompts.",
+      "zh": "DSPy (https://dspy.ai) — 同时调优提示词和检索的框架。它解决的是从例子改进整条流水线，优势是优化超出手写提示词。"
+    },
+    {
+      "original": "Level 13. Memory",
+      "zh": "第 13 层。记忆"
+    },
+    {
+      "original": "This level answers: how do you remember the user across sessions, not just search static docs?",
+      "zh": "这一层回答：如何跨会话记住用户，而不只是搜索静态文档？"
+    },
+    {
+      "original": "Memory extracts facts from chats, updates them over time, and forgets what is stale. Static search finds documents; memory maintains a changing picture of the user.",
+      "zh": "记忆从聊天中抽取事实，随时间更新，并忘掉过时的。静态搜索找文档；记忆维护一幅会变化的用户图景。"
+    },
+    {
+      "original": "Mem0 (https://docs.mem0.ai) — Open layer for extracting and updating facts. It solves keeping user preferences without stuffing every chat into the prompt, and its advantage is simple fact lifecycle.",
+      "zh": "Mem0 (https://docs.mem0.ai) — 抽取和更新事实的开源层。它解决的是保留用户偏好，而不把每次聊天都塞进提示词，优势是事实生命周期简单。"
+    },
+    {
+      "original": "Zep (https://help.getzep.com) — Service for conversation memory with graphs. It solves recalling threads and entities over time, and its advantage is temporal handling of chats.",
+      "zh": "Zep (https://help.getzep.com) — 带图的会话记忆服务。它解决的是随时间回忆线程和实体，优势是对聊天做时间处理。"
+    },
+    {
+      "original": "Letta (https://docs.letta.com) — Framework from the MemGPT line for stateful agents. It solves managing memory inside the agent loop, and its advantage is research roots in long-lived agents.",
+      "zh": "Letta (https://docs.letta.com) — 来自 MemGPT 一脉、面向有状态智能体的框架。它解决的是在智能体循环内部管理记忆，优势是扎根于长寿命智能体研究。"
+    },
+    {
+      "original": "Level 14. Observability",
+      "zh": "第 14 层。可观测性"
+    },
+    {
+      "original": "This level answers: how do you see what happened in production, and what it cost?",
+      "zh": "这一层回答：如何看到生产中发生了什么，以及花了多少钱？"
+    },
+    {
+      "original": "Observability records prompts, retrieved passages, tool calls, scores, and bills per request. Without it, debugging is guessing.",
+      "zh": "可观测性记录提示词、检索到的段落、工具调用、分数，以及每次请求的账单。没有它，调试就是猜。"
+    },
+    {
+      "original": "Langfuse (https://langfuse.com/docs) — Open tracing and prompt management you can host. It solves keeping traces on your own systems, and its advantage is control plus hosted option.",
+      "zh": "Langfuse (https://langfuse.com/docs) — 可自托管的开源追踪与提示词管理。它解决的是把追踪留在自己的系统上，优势是可控，也有托管选项。"
+    },
+    {
+      "original": "LangSmith (https://docs.smith.langchain.com) — Hosted tracing for chains and agents. It solves seeing each step and its cost, and its advantage is close fit with common frameworks.",
+      "zh": "LangSmith (https://docs.smith.langchain.com) — 面向链和智能体的托管追踪。它解决的是看清每一步及其成本，优势是与常见框架贴合。"
+    },
+    {
+      "original": "Helicone (https://docs.helicone.ai) — Proxy that logs model calls and cost. It solves adding visibility without code change, and its advantage is quick setup.",
+      "zh": "Helicone (https://docs.helicone.ai) — 记录模型调用和成本的代理。它解决的是不用改代码就能增加可见性，优势是起步快。"
+    },
+    {
+      "original": "Arize Phoenix (https://docs.arize.com/phoenix) — Open tool for tracing and inspecting runs. It solves exploring failures interactively, and its advantage is strong visualisation.",
+      "zh": "Arize Phoenix (https://docs.arize.com/phoenix) — 追踪并检查运行的开源工具。它解决的是交互式排查失败，优势是可视化强。"
+    },
+    {
+      "original": "Braintrust (https://braintrust.dev/docs) — Platform that links traces to evals. It solves release checks from production samples, and its advantage is datasets built from real traffic.",
+      "zh": "Braintrust (https://braintrust.dev/docs) — 把追踪连到评估的平台。它解决的是用生产抽样做发布检查，优势是数据集来自真实流量。"
+    },
+    {
+      "original": "Opik (https://www.comet.com/docs/opik) — Open observability with evals. It solves self-hosted tracing with scoring, and its advantage is openness and simple SDK.",
+      "zh": "Opik (https://www.comet.com/docs/opik) — 带评估的开源可观测性。它解决的是自托管追踪并打分，优势是开放、SDK 简单。"
+    },
+    {
+      "original": "OpenInference (https://github.com/Arize-ai/openinference) — OpenTelemetry conventions for model traces. It solves emitting traces once and routing them anywhere, and its advantage is no lock-in to one backend.",
+      "zh": "OpenInference (https://github.com/Arize-ai/openinference) — 模型追踪的 OpenTelemetry 约定。它解决的是追踪发一次、路由到任何地方，优势是不锁定到一个后端。"
+    },
+    {
+      "original": "OpenLLMetry (https://github.com/traceloop/openllmetry) — OpenTelemetry extensions for language-model calls. It solves standard spans across providers, and its advantage is vendor-neutral instrumentation.",
+      "zh": "OpenLLMetry (https://github.com/traceloop/openllmetry) — 面向语言模型调用的 OpenTelemetry 扩展。它解决的是跨提供商的标准追踪片段，优势是厂商中立的埋点。"
+    },
+    {
+      "original": "Level 15. Agents, tools, and sandboxes",
+      "zh": "第 15 层。智能体、工具与沙箱"
+    },
+    {
+      "original": "This level answers: how do you let a model call tools without custom glue or host risk?",
+      "zh": "这一层回答：如何让模型调用工具，而不用自定义胶水代码，也不把风险留给宿主机？"
+    },
+    {
+      "original": "Agents call tools in a loop. A standard protocol avoids per-framework glue, and isolated sandboxes contain generated code and browsing.",
+      "zh": "智能体在循环里调用工具。标准协议避免按框架写胶水代码，隔离沙箱则圈住生成代码和浏览。"
+    },
+    {
+      "original": "LangGraph (https://langchain-ai.github.io/langgraph) — Library for building loops with state. It solves controlling multi-step work with branches, and its advantage is explicit state and restarts.",
+      "zh": "LangGraph (https://langchain-ai.github.io/langgraph) — 构建带状态循环的库。它解决的是用分支控制多步工作，优势是状态显式、可重启。"
+    },
+    {
+      "original": "Pydantic AI (https://ai.pydantic.dev) — Typed agent framework from the Pydantic team. It solves building reliable tools with validation, and its advantage is type safety and clean dependency control.",
+      "zh": "Pydantic AI (https://ai.pydantic.dev) — Pydantic 团队的类型化智能体框架。它解决的是用校验做出可靠工具，优势是类型安全、依赖管控干净。"
+    },
+    {
+      "original": "AutoGen (https://microsoft.github.io/autogen) — Framework for teams of models that talk to each other. It solves splitting work across roles, and its advantage is conversation-based coordination.",
+      "zh": "AutoGen (https://microsoft.github.io/autogen) — 让多模型互相交谈的团队框架。它解决的是按角色拆分工作，优势是基于对话的协调。"
+    },
+    {
+      "original": "Model Context Protocol (https://modelcontextprotocol.io/specification) — Open standard for tools and context. It solves discovery and invocation across providers, and its advantage is one contract for many clients.",
+      "zh": "Model Context Protocol (https://modelcontextprotocol.io/specification) — 工具与上下文的开放标准。它解决的是跨提供商的发现与调用，优势是许多客户端共用一份契约。"
+    },
+    {
+      "original": "Composio (https://docs.composio.dev) — Hosted tool integrations for agents. It solves auth and actions for common apps, and its advantage is ready connectors.",
+      "zh": "Composio (https://docs.composio.dev) — 面向智能体的托管工具集成。它解决的是常见应用的鉴权与动作，优势是连接器现成。"
+    },
+    {
+      "original": "E2B (https://e2b.dev/docs) — Ephemeral sandboxes for code and browsing. It solves running generated code off your host, and its advantage is fast isolated sessions.",
+      "zh": "E2B (https://e2b.dev/docs) — 用于代码和浏览的短时沙箱。它解决的是生成代码不在你的宿主机上跑，优势是隔离会话来得快。"
+    },
+    {
+      "original": "Daytona (https://www.daytona.io/docs) — Open environments for agent work. It solves reproducible dev boxes on demand, and its advantage is self-host control.",
+      "zh": "Daytona (https://www.daytona.io/docs) — 面向智能体工作的开源环境。它解决的是按需、可复现的开发箱，优势是可自托管管控。"
+    },
+    {
+      "original": "Stagehand (https://docs.stagehand.dev) — Framework turning pages into agent actions. It solves reliable web navigation and extraction, and its advantage is structured control inside sandboxed browsers.",
+      "zh": "Stagehand (https://docs.stagehand.dev) — 把页面变成智能体动作的框架。它解决的是可靠的网页导航与抽取，优势是在沙箱浏览器里做结构化控制。"
+    },
+    {
+      "original": "Browser-Use (https://docs.browser-use.com) — Open library mapping page trees to agent steps. It solves clicking and reading pages like a user, and its advantage is wide adoption with many model backends.",
+      "zh": "Browser-Use (https://docs.browser-use.com) — 把页面树映射成智能体步骤的开源库。它解决的是像用户一样点击和阅读页面，优势是采用面广、模型后端多。"
+    },
+    {
+      "original": "Level 16. Guardrails and security",
+      "zh": "第 16 层。护栏与安全"
+    },
+    {
+      "original": "This level answers: how do you stop harmful actions when text filters are not enough?",
+      "zh": "这一层回答：文本过滤不够时，如何阻止有害动作？"
+    },
+    {
+      "original": "Text checks catch bad words. Real safety also needs identity control, sandbox limits, and testing with adaptive attacks that learn from your defenses.",
+      "zh": "文本检查能抓住脏话。真正的安全还需要身份管控、沙箱限制，以及会从你的防御中学习的自适应攻击测试。"
+    },
+    {
+      "original": "NeMo Guardrails (https://docs.nvidia.com/nemo/guardrails) — Open toolkit for rule checks around a model. It solves enforcing topic and safety rules, and its advantage is programmable rails.",
+      "zh": "NeMo Guardrails (https://docs.nvidia.com/nemo/guardrails) — 在模型周围做规则检查的开源工具包。它解决的是强制主题与安全规则，优势是护栏可编程。"
+    },
+    {
+      "original": "Llama Guard (https://www.llama.com/docs/model-cards-and-mitigations/llama-guard-4) — Safety classifier family. It solves filtering harmful inputs and outputs, and its advantage is focused classification with low cost.",
+      "zh": "Llama Guard (https://www.llama.com/docs/model-cards-and-mitigations/llama-guard-4) — 安全分类器家族。它解决的是过滤有害输入和输出，优势是分类聚焦、成本低。"
+    },
+    {
+      "original": "Lakera (https://www.lakera.ai) — Service for detecting attacks in prompts. It solves blocking injections without writing rules, and its advantage is maintained detection models.",
+      "zh": "Lakera (https://www.lakera.ai) — 检测提示词攻击的服务。它解决的是不用写规则就能挡住注入，优势是检测模型持续维护。"
+    },
+    {
+      "original": "Giskard (https://docs.giskard.ai) — Scanner for risks and red-team probes. It solves finding failures before attackers do, and its advantage is structured security tests.",
+      "zh": "Giskard (https://docs.giskard.ai) — 风险扫描与红队探测。它解决的是在攻击者之前找到失败点，优势是结构化安全测试。"
+    },
+    {
+      "original": "Presidio (https://microsoft.github.io/presidio) — Microsoft toolkit for finding and redacting personal data. It solves scrubbing names, mails, and IDs before prompts leave your network, and its advantage is open patterns you can run inside your own pipeline.",
+      "zh": "Presidio (https://microsoft.github.io/presidio) — 微软用于发现并打码个人数据的工具包。它解决的是在提示词离开你的网络之前清洗姓名、邮件和 ID，优势是开放模式，可在自己的流水线里跑。"
+    },
+    {
+      "original": "Arcade (https://docs.arcade.dev) — Integration layer with scoped user auth. It solves acting with the invoking user's permissions, and its advantage is short-lived tokens instead of shared keys.",
+      "zh": "Arcade (https://docs.arcade.dev) — 带范围用户鉴权的集成层。它解决的是用发起者的权限去行动，优势是短时令牌，而不是共享密钥。"
+    },
+    {
+      "original": "Vault (https://developer.hashicorp.com/vault/docs) — Store for secrets with short-lived credentials. It solves keeping keys out of prompts and configs, and its advantage is rotation and audit in one place.",
+      "zh": "Vault (https://developer.hashicorp.com/vault/docs) — 用短时凭证存放密钥。它解决的是不让密钥进提示词和配置，优势是轮换与审计集中在一处。"
+    },
+    {
+      "original": "OPA (https://www.openpolicyagent.org/docs) — Policy engine for allow-or-deny rules. It solves deciding whether this user and agent may touch this resource, and its advantage is versioned policy separate from model text.",
+      "zh": "OPA (https://www.openpolicyagent.org/docs) — 允许或拒绝规则的策略引擎。它解决的是判定这个用户和智能体可否碰这个资源，优势是版本化策略与模型文本分离。"
+    },
+    {
+      "original": "Permission-aware retrieval — Practice, not a product: propagate document access rules into search, filter by user, and honor deletions. It solves leaks where a correct answer goes to the wrong person, and its advantage is that no filter can replace a missing permission check.",
+      "zh": "Permission-aware retrieval — 做法，不是产品：把文档访问规则传到搜索里，按用户过滤，并尊重删除。它解决的是正确答案落到错误的人手里造成的泄漏，优势是缺了权限检查，没有过滤器能代替。"
+    },
+    {
+      "original": "Level 17. Prompt and context ops",
+      "zh": "第 17 层。提示词与上下文运维"
+    },
+    {
+      "original": "This level answers: how do you version and improve prompts instead of editing blindly?",
+      "zh": "这一层回答：如何给提示词做版本并改进，而不是盲目改？"
+    },
+    {
+      "original": "Prompts are code. They need versions, tests, and rollback like any release. Context assembly decides what enters each call: recent chat, retrieved passages, memory facts, and tool results within a fixed budget.",
+      "zh": "提示词就是代码。它们需要版本、测试和回滚，和任何发布一样。上下文组装决定每次调用放进什么：最近聊天、检索段落、记忆事实，以及在固定预算内的工具结果。"
+    },
+    {
+      "original": "Langfuse Prompts (https://langfuse.com/docs/prompt-management) — Versioned prompt store tied to traces you already collect. It solves A/B testing a template change against real traffic, and its advantage is one place from edit to score.",
+      "zh": "Langfuse Prompts (https://langfuse.com/docs/prompt-management) — 版本化提示词仓库，接到你已经在收集的追踪。它解决的是用真实流量对模板改动做 A/B 测试，优势是从编辑到打分都在一处。"
+    },
+    {
+      "original": "PromptLayer (https://docs.promptlayer.com) — Hosted registry for prompt versions and runs. It solves tracking which template produced which answer, and its advantage is simple history and comparison views.",
+      "zh": "PromptLayer (https://docs.promptlayer.com) — 提示词版本与运行的托管注册表。它解决的是跟踪哪份模板产出了哪条答案，优势是历史和对比视图简单。"
+    },
+    {
+      "original": "DSPy (https://dspy.ai) — Optimizer that rewrites prompts and picks examples from scores. It solves squeezing gains without hand-tuning wording, and its advantage is measured search over prompt space.",
+      "zh": "DSPy (https://dspy.ai) — 按分数改写提示词并挑选例子的优化器。它解决的是不用手调措辞也能挤出收益，优势是在提示词空间里做可度量搜索。"
+    },
+    {
+      "original": "Level 18. Release and reliability",
+      "zh": "第 18 层。发布与可靠性"
+    },
+    {
+      "original": "This level answers: how do you ship model and prompt changes without breaking users?",
+      "zh": "这一层回答：如何上线模型和提示词变更，而不弄坏用户体验？"
+    },
+    {
+      "original": "Deploying a new model or prompt is riskier than deploying code. Durable execution survives crashes, staged rollout limits blast radius, and human approval queues hold risky actions until a person confirms.",
+      "zh": "部署新模型或提示词比部署代码风险更大。持久执行能熬过崩溃，分阶段放量限制爆炸半径，人工审批队列则把有风险的动作按住，直到有人确认。"
+    },
+    {
+      "original": "Temporal (https://docs.temporal.io) — Durable workflow engine for long runs. It solves retries, timeouts, and recovery after a crash, and its advantage is proven state handling under failure.",
+      "zh": "Temporal (https://docs.temporal.io) — 面向长任务的持久工作流引擎。它解决的是重试、超时，以及崩溃后恢复，优势是失败下的状态处理经过验证。"
+    },
+    {
+      "original": "Inngest (https://www.inngest.com/docs) — Developer platform for reliable background jobs. It solves queues and retries for agent steps without running your own infra, and its advantage is simple event-driven setup.",
+      "zh": "Inngest (https://www.inngest.com/docs) — 可靠后台任务的开发者平台。它解决的是智能体步骤的队列和重试，而不用自己跑基础设施，优势是事件驱动起步简单。"
+    },
+    {
+      "original": "Weights & Biases (https://docs.wandb.ai) — Tracker for runs, curves, and hardware use. It solves comparing fine-tunes by numbers instead of memory, and its advantage is shared dashboards from laptop to team.",
+      "zh": "Weights & Biases (https://docs.wandb.ai) — 记录运行、曲线和硬件占用的追踪器。它解决的是用数字而不是记忆来比较微调，优势是从笔记本到团队共享仪表盘。"
+    },
+    {
+      "original": "MLflow (https://mlflow.org/docs/latest/registry/) — Registry linking models to data, code, and approvals. It solves promoting an adapter from staging to production with lineage, and its advantage is versioning plus promotion metadata.",
+      "zh": "MLflow (https://mlflow.org/docs/latest/registry/) — 把模型连到数据、代码和审批的注册表。它解决的是带着血缘把适配器从预发推到生产，优势是版本化加上晋升元数据。"
+    },
+    {
+      "original": "HumanLayer (https://humanlayer.dev) — Toolkit routing risky calls to people. It solves sign-off over mail or chat before execution, and its advantage is approvals without building the plumbing.",
+      "zh": "HumanLayer (https://humanlayer.dev) — 把有风险的调用路由给人的工具包。它解决的是执行前经邮件或聊天签字，优势是审批不用自己造管道。"
+    },
+    {
+      "original": "Eval-gated releases — Practice built on tools you already list: GitHub Actions runs DeepEval or Ragas suites on every change, Braintrust or LangSmith checks block promotion on regression. It solves catching a bad fine-tune before users see it, and its advantage is automatic rollback triggers.",
+      "zh": "Eval-gated releases — 建立在你已经列出的工具上的做法：GitHub Actions 在每次变更上跑 DeepEval 或 Ragas 套件，Braintrust 或 LangSmith 检查在回归时挡住晋升。它解决的是在用户看到之前抓住糟糕的微调，优势是自动回滚触发。"
+    },
+    {
+      "original": "Boundary: voice and images",
+      "zh": "边界：语音与图像"
+    },
+    {
+      "original": "This guide stops at text. Voice adds speech transcription, synthesis, turn-taking, and real-time transport. Image work adds OCR and generation with its own evals. If your assistant speaks or sees, treat those as separate pipelines with names such as LiveKit Agents, Pipecat, Deepgram, and ElevenLabs, and measure them on audio tests, not text scores. On-device work is the same kind of boundary: tools such as MLC LLM, OpenVINO, and Core ML compile models for phones, laptops, and edge boxes, and they deserve their own guide with hardware tests, not a bullet here.",
+      "zh": "本指南止于文本。语音还要加上语音转写、合成、轮次切换和实时传输。图像工作还要加上 OCR 和生成，并有自己的评估。如果你的助手能说或能看，把那些当作独立流水线，名字例如 LiveKit Agents、Pipecat、Deepgram 和 ElevenLabs，用音频测试衡量，而不是文本分数。端侧工作是同一类边界：MLC LLM、OpenVINO 和 Core ML 这类工具把模型编译到手机、笔记本和边缘盒子，它们值得另写一份带硬件测试的指南，而不是在这里列一条要点。"
+    },
+    {
+      "original": "Decision guide",
+      "zh": "决策指南"
+    },
+    {
+      "original": "Starting a feature and need speed. Use: hosted model plus hosted retrieval and tracing. Then check: cost per solved task and grounding of answers.",
+      "zh": "要上新功能，又需要速度。用：托管模型，加上托管检索和追踪。然后检查：每个已解决问题的成本，以及答案是否有依据。"
+    },
+    {
+      "original": "PDFs and tables give weak answers. Use: layout parser plus better chunks plus reranker. Then check: citation of the passage used.",
+      "zh": "PDF 和表格给出的答案弱。用：版面解析器，加上更好的分块，再加上重排序器。然后检查：是否引用了所用段落。"
+    },
+    {
+      "original": "Model output breaks your parser. Use: schema decoding with retries. Then check: parse rate on real traffic.",
+      "zh": "模型输出弄坏了你的解析器。用：带重试的模式解码。然后检查：真实流量上的解析成功率。"
+    },
+    {
+      "original": "Bill is too high or providers flake. Use: gateway with cache and failover. Then check: hit rate and fallback success.",
+      "zh": "账单太高，或提供商不稳。用：带缓存和故障转移的网关。然后检查：命中率和回退成功率。"
+    },
+    {
+      "original": "Answers need your private docs. Use: hybrid search with a reranker. Then check: whether the answer cites the passage it used.",
+      "zh": "答案需要你的私有文档。用：带重排序器的混合检索。然后检查：答案是否引用了它用过的段落。"
+    },
+    {
+      "original": "Users repeat themselves across chats. Use: fact memory with expiry. Then check: supersede tests where new facts replace old ones.",
+      "zh": "用户跨对话反复交代同一件事。用：带过期的事实记忆。然后检查：新事实替换旧事实的覆盖测试。"
+    },
+    {
+      "original": "Style or format is wrong but facts are right. Use: small fine-tune on examples. Then check: held-out tasks for regressions.",
+      "zh": "风格或格式不对，但事实是对的。用：在例子上做小微调。然后检查：留出任务上有没有回归。"
+    },
+    {
+      "original": "Need to pick a base model. Use: benchmarks to shortlist two options. Then check: your tasks with your prompts.",
+      "zh": "需要挑选基座模型。用：基准测试筛出两个选项。然后检查：用你的提示词在你的任务上测。"
+    },
+    {
+      "original": "Agents fail halfway. Use: explicit state, standard tool contract, sandbox. Then check: first wrong step, not only final outcome.",
+      "zh": "智能体做到一半失败。用：显式状态、标准工具契约、沙箱。然后检查：第一个出错步骤，而不只是最终结果。"
+    },
+    {
+      "original": "Worried about injections or leaks. Use: least privilege plus output checks plus red-team scans plus PII scrub and ACL filtering. Then check: adaptive attacks and log redaction.",
+      "zh": "担心注入或泄漏。用：最小权限，加上输出检查，加上红队扫描，加上 PII 清洗和 ACL 过滤。然后检查：自适应攻击和日志打码。"
+    },
+    {
+      "original": "Prompts drift without control. Use: versioned templates with gated evals. Then check: A/B result on real traffic before promotion.",
+      "zh": "提示词失控漂移。用：带门禁评估的版本化模板。然后检查：晋升前真实流量上的 A/B 结果。"
+    },
+    {
+      "original": "New model or prompt risks breakage. Use: staged rollout with eval gates and human approvals. Then check: regression suite and rollback path.",
+      "zh": "新模型或提示词有弄坏的风险。用：带评估门禁和人工审批的分阶段放量。然后检查：回归套件和回滚路径。"
+    },
+    {
+      "original": "Takeaways",
+      "zh": "要点"
+    },
+    {
+      "original": "The chain runs from data and computers through adaptation, serving, retrieval, and checking.",
+      "zh": "这条链从数据和计算机出发，经过适配、服务、检索和检查。"
+    },
+    {
+      "original": "Specialist clouds lower the wait for experiments, generic clouds are skipped here on purpose.",
+      "zh": "专业云缩短实验等待，通用云在此有意跳过。"
+    },
+    {
+      "original": "Clean labelled examples matter more than volume for adaptation.",
+      "zh": "对适配来说，干净的标注例子比数量更重要。"
+    },
+    {
+      "original": "Adapters give most tuning gain for least cost.",
+      "zh": "适配器用最低成本给出大部分微调收益。"
+    },
+    {
+      "original": "Compression saves money first, so re-test after shrinking.",
+      "zh": "压缩首先省钱，所以缩小后必须重测。"
+    },
+    {
+      "original": "The serving engine often decides the bill more than model size.",
+      "zh": "服务引擎往往比模型尺寸更能决定账单。"
+    },
+    {
+      "original": "Force output shape at inference time, do not rely on prompting alone.",
+      "zh": "在推理时强制输出形状，不要只靠提示词。"
+    },
+    {
+      "original": "Gateways carry caching, routing, and failover so call sites stay simple.",
+      "zh": "网关承担缓存、路由和故障转移，调用点才能保持简单。"
+    },
+    {
+      "original": "Parse layout and rerank results before blaming the database.",
+      "zh": "先解析版面并重排序结果，再怪数据库。"
+    },
+    {
+      "original": "Memory is updates with expiry, search is static lookup.",
+      "zh": "记忆是带过期的更新，搜索是静态查找。"
+    },
+    {
+      "original": "Benchmarks shortlist models, app evals decide releases.",
+      "zh": "基准测试给出模型短名单，应用评估决定是否发布。"
+    },
+    {
+      "original": "Traces that include cost and retrieved context make failures fixable.",
+      "zh": "包含成本和检索上下文的追踪，让失败可修。"
+    },
+    {
+      "original": "Sandboxes plus standard tool contracts beat custom glue.",
+      "zh": "沙箱加上标准工具契约，胜过自定义胶水代码。"
+    },
+    {
+      "original": "Permissions and approvals stop more harm than text checks alone.",
+      "zh": "权限和审批比单靠文本检查能挡住更多伤害。"
+    },
+    {
+      "original": "Version prompts like code and ship them through eval gates with human approval; scrub personal data and enforce access rules before retrieval.",
+      "zh": "像代码一样给提示词做版本，经评估门禁和人工审批再发布；检索前清洗个人数据并执行访问规则。"
+    }
+  ]
+}

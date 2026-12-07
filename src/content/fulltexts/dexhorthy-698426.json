@@ -1,0 +1,18 @@
+{
+  "slug": "dexhorthy-698426",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2124624191563698426",
+  "pairs": [
+    {
+      "original": "holy shit i just implemented a weird code mode hack in @factory that uses Procedural Tool Calling (PTC) (basically  code mode) to drop a daily linear sweep from",
+      "zh": "我靠我刚在 @factory 里搞了个奇葩的 code mode 黑科技，用 Procedural Tool Calling (PTC)（基本上就是 code mode）把每天的 Linear 扫描从"
+    },
+    {
+      "original": "245k tokens to 23k",
+      "zh": "245k tokens 降到 23k"
+    },
+    {
+      "original": "7 minutes to 36 seconds",
+      "zh": "7 分钟降到 36 秒"
+    }
+  ]
+}
