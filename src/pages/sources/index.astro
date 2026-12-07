@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SOURCES } from '../../lib/sources';
+import { getBriefsSorted } from '../../lib/briefs';
+
+const briefs = await getBriefsSorted();
+const counts = Object.fromEntries(SOURCES.map((s) => [s.id, 0]));
+for (const b of briefs) {
+  for (const it of b.data.items) {
+    if (counts[it.sourceId] != null) counts[it.sourceId] += 1;
+  }
+}
+const dateFilter = Astro.url.searchParams.get('date');
+---
+<Base title="来源索引">
+  <h1>来源索引</h1>
+  <p class="muted">固定名单 13 个来源。点击进入该来源跨日条目。</p>
+  <div class="pillrow">
+    <a class="pill" href="/">按日期</a>
+    <a class="pill active" href="/sources">按来源</a>
+  </div>
+  {dateFilter && (
+    <p class="meta">也可在日期页筛选来源，例如 <a href={`/d/${dateFilter}`}>/d/{dateFilter}</a></p>
+  )}
+  <div class="grid">
+    {SOURCES.map((s) => (
+      <a class="card" href={`/sources/${s.id}`} style="text-decoration:none;color:inherit">
+        <strong>{s.name}</strong>
+        <div class="meta">{s.platform} · <span>{s.id}</span> · 公开条目 {counts[s.id]}</div>
+        <div class="meta">{s.url}</div>
+      </a>
+    ))}
+  </div>
+</Base>
