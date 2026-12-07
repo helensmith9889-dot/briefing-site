@@ -1,1 +1,64 @@
 # briefing-site
+
+固定名单「X/站早报」的公开归档站：一日一刊，按日期 / 来源浏览。内容为**短摘录 + 中文译文 + 结构化摘要**，不放整篇外文原文；版权归原作者，请以原文为准。
+
+技术栈：Astro（Content Collections）+ pnpm。可部署到 Cloudflare Pages 免费档（`*.pages.dev`）。**域名需另购**；Pages 免费托管不含域名费。
+
+## 本地开发
+
+```bash
+pnpm install
+pnpm dev          # http://127.0.0.1:4321
+pnpm build
+pnpm preview      # http://127.0.0.1:4321
+```
+
+## 信息架构
+
+| 路径 | 说明 |
+| --- | --- |
+| `/` | 最新一期 + 最近日期列表；切换到「按来源」 |
+| `/d/YYYY-MM-DD` | 该日一刊；可用 `?source=<id>` 筛选 |
+| `/sources` | 13 个来源索引 |
+| `/sources/:id` | 该来源跨日条目（倒序）；可用 `?date=YYYY-MM-DD` |
+| `/about` | 范围与版权 |
+| 404 | 未找到 |
+
+## 内容添加约定
+
+1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
+2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`theme`、`excerpt`、`excerptZh`、`summary`。
+3. `sourceId` 必须属于固定 13 源（见 `src/lib/sources.ts`）。名单外条目不要写入。
+4. 摘录硬上限：≤140 字或原文前 2–3 句（较短者）。不要写入整帖/整文原文。
+5. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
+6. 内部原始 DIGEST 可放在仓库外的 `briefing-site-import/raw/`（若使用导入流水线），不要把未改写的全文 DIGEST 当公开 collection。
+
+### 后续自动化（仅预留）
+
+- 约定目录：仓库外或本仓 `import/` 放置机器人产出的 raw DIGEST；改写后再写入 `src/content/briefs/`。
+- 本轮**不**接入早报机器人、不停邮件；自动化需另授权。
+
+## Cloudflare Pages（免费档）
+
+建议项目名：`briefing-site`。框架预设：Astro。
+
+- 构建命令：`pnpm build`
+- 输出目录：`dist`
+- 生产分支：`main`（推仓后配置；本 README 不代替部署操作）
+- 首次部署得到 `https://<project>.pages.dev`
+
+### 自定义域名与费用边界
+
+1. 域名需**自行购买**（本项目与 Pages 免费档托管**不含**域名费）。
+2. 在域名注册商处添加 Cloudflare Pages 要求的 DNS 记录（CNAME/TXT，以控制台当前说明为准）。
+3. 在 Pages 项目 Custom domains 绑定该域名并等待证书生效。
+4. 不要在本仓库流程里代购或付款域名。
+
+## 许可
+
+- 代码：MIT（见 `LICENSE`）。
+- 站点展示内容：摘录 + 译文 + 摘要，**版权归原作者**；本站仅作公开归档索引。
+
+## 移除请求
+
+原作者或权利人如需移除某条摘录，请联系站点维护者并提供原文链接与说明，我们会尽快处理。

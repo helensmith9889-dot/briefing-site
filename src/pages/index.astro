@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { getBriefsSorted, groupByTheme } from '../lib/briefs';
+
+const briefs = await getBriefsSorted();
+const latest = briefs[0];
+const mode = Astro.url.searchParams.get('view') === 'sources' ? 'sources' : 'dates';
+---
+<Base title="X/站早报归档">
+  <h1>X/站早报归档</h1>
+  <p class="muted">固定 13 个来源的公开摘录归档（非全网资讯）。可按日期或来源浏览。</p>
+  <div class="pillrow">
+    <a class={`pill ${mode === 'dates' ? 'active' : ''}`} href="/">按日期</a>
+    <a class={`pill ${mode === 'sources' ? 'active' : ''}`} href="/sources">按来源</a>
+  </div>
+
+  {briefs.length === 0 ? (
+    <div class="empty">
+      <p>暂无公开期次。导入真实早报后会出现在这里。</p>
+      <p class="notice">缺期不造假；无新内容不发空刊。</p>
+    </div>
+  ) : (
+    <>
+      <section>
+        <h2>最新一期 · <a href={`/d/${latest.data.date}`}>{latest.data.date}</a></h2>
+        <p class="meta">{latest.data.items.length} 条</p>
+        {groupByTheme(latest.data.items).map(({ theme, items }) => (
+          <div>
+            <h3>{theme}</h3>
+            {items.map((item) => <ItemCard item={item} />)}
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>最近日期</h2>
+        <div class="grid">
+          {briefs.map((b) => (
+            <a class="card" href={`/d/${b.data.date}`} style="text-decoration:none;color:inherit">
+              <strong>{b.data.date}</strong>
+              <div class="meta">{b.data.items.length} 条 · 来源 {Array.from(new Set(b.data.items.map((i) => i.sourceId))).length} 个</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
+</Base>

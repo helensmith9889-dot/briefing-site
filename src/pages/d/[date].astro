@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getBriefsSorted, groupByTheme } from '../../lib/briefs';
+import { SOURCES } from '../../lib/sources';
+
+export async function getStaticPaths() {
+  const briefs = await getBriefsSorted();
+  return briefs.map((b) => ({ params: { date: b.data.date }, props: { brief: b } }));
+}
+
+const { brief } = Astro.props;
+const usedSources = Array.from(new Set(brief.data.items.map((i) => i.sourceId)));
+const groups = groupByTheme(brief.data.items);
+---
+<Base title={`早报 · ${brief.data.date}`}>
+  <p class="meta"><a href="/">← 全部日期</a></p>
+  <h1>早报 · {brief.data.date}</h1>
+  <p class="muted">一日一刊 · {brief.data.items.length} 条公开摘录</p>
+
+  <div class="pillrow" id="source-filters">
+    <a class="pill active" data-filter="" href={`/d/${brief.data.date}`}>全部来源</a>
+    {usedSources.map((id) => {
+      const s = SOURCES.find((x) => x.id === id);
+      return (
+        <a class="pill" data-filter={id} href={`/d/${brief.data.date}?source=${id}`}>
+          {s?.name ?? id}
+        </a>
+      );
+    })}
+  </div>
+
+  <div id="items-root">
+    {groups.map(({ theme, items: group }) => (
+      <section data-theme-group>
+        <h2>{theme}</h2>
+        {group.map((item) => (
+          <div data-source={item.sourceId}>
+            <ItemCard item={item} />
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+  <div class="empty" id="empty-filter" hidden>该筛选下没有条目。</div>
+
+  <script is:inline>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const source = params.get('source') || '';
+      document.querySelectorAll('#source-filters .pill').forEach((el) => {
+        el.classList.toggle('active', (el.getAttribute('data-filter') || '') === source);
+      });
+      let visible = 0;
+      document.querySelectorAll('#items-root [data-source]').forEach((el) => {
+        const show = !source || el.getAttribute('data-source') === source;
+        el.hidden = !show;
+        if (show) visible += 1;
+      });
+      document.querySelectorAll('#items-root [data-theme-group]').forEach((sec) => {
+        const any = [...sec.querySelectorAll('[data-source]')].some((el) => !el.hidden);
+        sec.hidden = !any;
+      });
+      const empty = document.getElementById('empty-filter');
+      if (empty) empty.hidden = visible > 0;
+    })();
+  </script>
+</Base>

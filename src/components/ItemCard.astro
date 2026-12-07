@@ -1,0 +1,44 @@
+---
+import type { BriefItem } from '../lib/briefs';
+interface Props { item: BriefItem; showDate?: boolean }
+const { item, showDate = false } = Astro.props;
+const images = item.images ?? [];
+---
+<article class="card">
+  <h3>{item.theme}</h3>
+  <p class="meta">
+    <a href={`/sources/${item.sourceId}`}>{item.sourceName}</a>
+    {showDate && (
+      <>
+        · <a href={`/d/${item.date}`}>{item.date}</a>
+      </>
+    )}
+  </p>
+  <div class="excerpt">
+    <p><strong>摘录</strong>：{item.excerpt}</p>
+    <p><strong>译文</strong>：{item.excerptZh}</p>
+  </div>
+  {images.length > 0 && (
+    <div class="item-images">
+      {images.map((img) => (
+        <figure class="item-figure">
+          <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
+            <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+          </a>
+          <figcaption class="meta">
+            图片版权归原作者 · <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+  {item.summary?.length > 0 && (
+    <>
+      <p class="meta" style="margin-bottom:0.2rem">要点</p>
+      <ul class="clean">
+        {item.summary.map((s) => <li>{s}</li>)}
+      </ul>
+    </>
+  )}
+  <p class="meta"><a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文</a> · <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">来源主页</a></p>
+</article>
