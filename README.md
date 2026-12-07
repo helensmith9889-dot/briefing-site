@@ -6,6 +6,8 @@
 
 ## 本地开发
 
+需要 Node `>=22.23.4`（Astro 7.4 要求）。Cloudflare Pages 的 `NODE_VERSION` 需与此一致。
+
 ```bash
 pnpm install
 pnpm dev          # http://127.0.0.1:4321
