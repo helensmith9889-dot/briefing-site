@@ -11,7 +11,8 @@
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
-    "astro": "astro"
+    "astro": "astro",
+    "import:digest": "node --disable-warning=ExperimentalWarning scripts/import-digest.ts"
   },
   "dependencies": {
     "astro": "^7.4.14"

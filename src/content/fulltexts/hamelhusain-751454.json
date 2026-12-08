@@ -1,0 +1,34 @@
+{
+  "slug": "hamelhusain-751454",
+  "canonicalUrl": "https://x.com/HamelHusain/status/2130003658280751454",
+  "pairs": [
+    {
+      "original": "Prediction: this will become critical infrastructure for AI evals.",
+      "zh": "预测：这会成为 AI 评测的关键基础设施。"
+    },
+    {
+      "original": "Teams often store their traces in a DB. Since agent traces contain structured and unstructured components (prompts, text, etc.), you need to combine traditional SQL with AI functions to make sense of data at scale.",
+      "zh": "团队常常把轨迹存在数据库里。因为智能体轨迹同时包含结构化部分和非结构化部分（提示、文本等），你需要把传统 SQL 和 AI 函数结合起来，才能在规模上理解这些数据。"
+    },
+    {
+      "original": "For example, traditional SQL can filter for failed tool calls, and an AI function can determine whether an agent message has the right tone. DBs like Snowflake and BigQuery already have AI functions, but these tend to be slow and prohibitively expensive.",
+      "zh": "例如，传统 SQL 可以筛出失败的工具调用，AI 函数可以判断一条智能体消息的语气是否合适。Snowflake 和 BigQuery 这类数据库已经有 AI 函数，但这些往往慢，而且贵得难以承受。"
+    },
+    {
+      "original": "Also, naively asking your coding agent to look at traces becomes expensive and slow at scale.",
+      "zh": "另外，直接让你的编程智能体去看轨迹，规模一大也会变贵、变慢。"
+    },
+    {
+      "original": "@sh_reya and colleagues are building Quail, an open-source SQL engine designed from the ground up to be AI-native. Quail jointly plans SQL queries and model inference to maximize KV cache hits and throughput, resulting in dramatically faster, cost-efficient queries (see graphs below). See",
+      "zh": "@sh_reya 和同事正在做 Quail，一个从底层就按 AI 原生设计的开源 SQL 引擎。Quail 把 SQL 查询和模型推理放在一起规划，以尽量提高 KV cache 命中和吞吐，从而得到快很多、成本更低的查询（见下图）。"
+    },
+    {
+      "original": "I was skeptical at first, but after digging into this, I'm very bullish. Shreya is doing a tutorial Friday, Dec 11 at 8 a.m. PT. Sign up at",
+      "zh": "我一开始是怀疑的，但深入看了之后，我非常看好。Shreya 将在周五 12 月 11 日太平洋时间早上 8 点做教程。"
+    },
+    {
+      "original": "(Recording is sent to to everyone who signs up.)",
+      "zh": "（报名的人都会收到录像。）"
+    }
+  ]
+}
