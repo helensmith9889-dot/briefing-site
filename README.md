@@ -29,18 +29,22 @@ pnpm preview      # http://127.0.0.1:4321
 
 ## 内容添加约定
 
+每日推荐：用仓库内脚本从 DIGEST 导入（详见 [`import/README.md`](import/README.md)），不要手改 production Cron。
+
+```bash
+pnpm import:digest -- /path/to/DIGEST.md
+pnpm build
+```
+
 1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
-2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`。
+2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`，可选 `images`。
 3. 全文对照写在 `src/content/fulltexts/<slug>.json`（`pairs[].original` / `pairs[].zh`），由 `slug` 接到条目；不要把全文写进概览页。
 4. `sourceId` 必须属于固定 13 源（见 `src/lib/sources.ts`）。名单外条目不要写入。
-5. 摘录硬上限：≤140 字或原文前 2–3 句（较短者）。不要把整帖/整文写进概览 collection。
+5. 概览摘录：清洗原文前 2–3 句（schema 上限 900 字）+ 对应中文 + 要点。不要把整帖/整文写进概览 collection。
 6. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
-7. 内部原始 DIGEST 可放在仓库外的 `briefing-site-import/raw/`（若使用导入流水线），不要把未改写的全文 DIGEST 当公开 collection。
+7. 原始 DIGEST 不要当公开 collection。脚本接受 DIGEST 路径或日期目录，**不**假设早报机器人箱子上的 `/workspace/x-digest-…` 布局，也**不**爬 X。
 
-### 后续自动化（仅预留）
-
-- 约定目录：仓库外或本仓 `import/` 放置机器人产出的 raw DIGEST；改写后再写入 `src/content/briefs/`。
-- 本轮**不**接入早报机器人、不停邮件；自动化需另授权。
+采集缺口（转帖/卡片帖/外链长文）见 [`import/CAPTURE-QUALITY.md`](import/CAPTURE-QUALITY.md)。
 
 ## Cloudflare Pages（免费档）
 

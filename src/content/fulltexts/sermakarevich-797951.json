@@ -1,0 +1,134 @@
+{
+  "slug": "sermakarevich-797951",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2129969313083797951",
+  "pairs": [
+    {
+      "original": "Deep overview of decision models",
+      "zh": "决策模型深度概览。"
+    },
+    {
+      "original": "What a decision model is, what exists in 2026, what people use them for, how to test one before you trust a threshold, where they fail.",
+      "zh": "什么是决策模型，2026 年有哪些，人们用它们做什么，在相信一个门槛之前怎么测试它，它们在哪里失效。"
+    },
+    {
+      "original": "What. A decision model is a model that does not write. You send it a piece of text (a ticket, a transcript, a diff, a candidate answer) and a typed question: pick one of these options, place this on a scale with these levels, or say whether this statement is true. It returns the answer as a value plus a probability for every option, and nothing else. There is no explanation to parse and no way for it to answer a question you did not ask. The family includes hosted typed-question models launched in 2026, the reward models that score answers inside training pipelines, the small guard classifiers in front of chatbots, and, at the edge, generative judges whose text verdict becomes a number when you read the probability of the first token.",
+      "zh": "是什么。决策模型是一种不写字的模型。你给它一段文本（工单、转录、diff、候选答案）和一个带类型的问题：从这些选项里选一个，把这个放到有这些档位的尺度上，或说明这句话是否为真。它返回的答案是一个值，加上每个选项的概率，除此之外没有别的。没有需要解析的解释，它也不能回答你没问的问题。这一族包括 2026 年推出的托管类型化问题模型、训练流程里给答案打分的奖励模型、聊天机器人前面的小型护栏分类器，以及边缘上的生成式裁判——当你读取第一个 token 的概率时，它的文字裁决会变成一个数。"
+    },
+    {
+      "original": "Why it matters to you. Most evaluation, routing and guardrail code today asks a chat model to \"rate this from 1 to 5 and explain\", then parses the answer with a regular expression. The text is slow, it costs output tokens, the score has no probability attached, and the explanation often justifies the verdict rather than causes it. A model that returns a probability gives you a threshold knob: accept above 0.9, send to a human below, and measure how often each band is right. The price of the knob is that you must supply the options, the rubric and the labelled sample that tells you where to set it. The model cannot tell you the right question. It can only answer the one you typed, and it will always answer.",
+      "zh": "为什么和你有关。今天多数评测、路由和护栏代码，是让聊天模型「从 1 到 5 打分并解释」，再用正则解析答案。文字慢，要付输出 token，分数没有附带概率，解释也常常是在为裁决辩护，而不是裁决的原因。返回概率的模型给你一个门槛旋钮：高于 0.9 接受，低于则交给人，并测量每一档有多经常是对的。这个旋钮的代价是，你必须提供选项、评分说明，以及告诉你门槛设在哪的标注样本。模型不能告诉你正确的问题。它只能回答你写下的那个，而且总会回答。"
+    },
+    {
+      "original": "How, in five steps.\nWrite the question as a type. A choice has named options with one line of criteria each. A score has ordered levels with a sentence per level. A yes-or-no is a single statement. The criteria text is the rubric; there is no other prompt.\nSend the state and the question in one request. Several questions can share one state. The model returns a value, a probability per option, and for choices and scores a confidence number derived from how peaked the distribution is.\nBuild a labelled sample from your data before trusting anything: a few hundred items with the right answer written down by a person.\nMeasure accuracy and calibration on that sample. Calibration asks whether items the model marked 0.9 are right nine times in ten. Then swap option order, pad the wrong answer, dial the tone, and inject a false claim, and watch what moves.\nSet the threshold on your sample, not on a vendor page, and route everything below it to a stronger judge or a person. Re-check after every model version change.",
+      "zh": "怎么做，五步。\n把问题写成类型。选择题有带名字的选项，每个选项一行标准。打分题有有序档位，每档一句。是否题是一句陈述。标准文字就是评分说明，没有另一段提示。\n把状态和问题放在一次请求里发送。多个问题可以共享一个状态。模型返回一个值、每个选项的概率；对选择题和打分题，还有一个由分布有多尖推出来的置信度。\n在相信任何东西之前，用你的数据建一个标注样本：几百条由人写下正确答案的条目。\n在这个样本上测准确率和校准。校准问的是：模型标成 0.9 的条目，是否十次里有九次是对的。然后对调选项顺序、把错误答案垫长、调节语气、注入一句假话，看什么会动。\n在你的样本上设门槛，不要用厂商页面上的数，并把低于门槛的都交给更强的裁判或人。每次模型版本变化后重新检查。"
+    },
+    {
+      "original": "When this applies. When the question has a closed answer set and you need thousands of verdicts a day: grading evaluation runs, routing tickets or model calls, blocking unsafe content, triaging pull requests, scoring candidate answers for training. It does not apply when the answer is a text (a rewrite, a summary, a code fix) or when the verdict needs a long derivation the model cannot do in one pass, such as checking a proof or running code in its head.",
+      "zh": "什么时候适用。当问题有封闭的答案集合，并且你每天需要成千上万次裁决：给评测运行打分、路由工单或模型调用、拦截不安全内容、分流拉取请求、给训练用的候选答案打分。当答案是一段文字（改写、摘要、代码修复），或裁决需要模型一次过做不到的长推导，例如检查证明或在脑子里运行代码，就不适用。"
+    },
+    {
+      "original": "Important: A typed answer is a guarantee about shape, not about judgment. The model will return a valid option and probabilities that sum to one on every input, including inputs where none of the options fit, inputs that contradict themselves, and inputs written to manipulate it. What it means for us: \"Cannot hallucinate\" in vendor copy means \"cannot return a malformed answer\". It does not mean the answer is right, and it does not mean a confident answer is right. Why it matters: The threshold you set is the whole product. A model that is 95 percent accurate at confidence 0.9 and 60 percent accurate at confidence 0.5 is usable only if you measured both bands on your data and route the second band somewhere else.",
+      "zh": "重要：带类型的答案保证的是形状，不是判断。模型会对每一个输入返回一个合法选项，以及加起来等于一的概率，包括没有任何选项合适的输入、自相矛盾的输入，以及为操纵它而写的输入。对我们意味着：厂商文案里的「不能幻觉」，意思是「不能返回格式坏掉的答案」。它不表示答案是对的，也不表示一个有把握的答案是对的。为什么重要：你设的门槛就是整个产品。一个在置信度 0.9 时准确率 95%、在置信度 0.5 时准确率 60% 的模型，只有你在自己的数据上量过这两档，并把第二档送到别处，才是可用的。"
+    },
+    {
+      "original": "The example is one hosted decision model, TypeSafe's Jev, put through five things: a support-ticket routing task, an evaluation set with a known answer key, a sensitivity series, a twelve-attack manipulation series, and a small order-and-length probe run for this article. A sixth piece is a published study by a university group that put the same model in front of a reasoning judge and let it escalate when unsure.",
+      "zh": "例子是一个托管决策模型，TypeSafe 的 Jev，被拿去过五件事：支持工单路由、带已知答案的评测集、一组敏感性试探、一组十二种攻击的操纵，以及为这篇文章跑的一个小的顺序和长度试探。第六块是一个大学团队发表的研究，把同一个模型放在推理裁判前面，不确定时就升级。"
+    },
+    {
+      "original": "The first call in the example sent one angry Stripe ticket with three questions at once: which team should handle it (billing, technical, sales), how frustrated the customer is (three levels), and whether the message is urgent. ... Department: billing, with probabilities billing 0.68, technical 0.32, sales 0.00, confidence 0.51. ... A second run of the identical request gave billing 0.63 and confidence 0.44, so a borderline case moves by a few hundredths between calls with nothing changed. That is the noise floor every later movement is compared against.",
+      "zh": "例子里的第一次调用，把一张愤怒的 Stripe 工单和三个问题一起送进去：哪个团队该处理（账单、技术、销售），客户有多沮丧（三档），以及这条消息是否紧急。……部门：账单，概率为账单 0.68、技术 0.32、销售 0.00，置信度 0.51。……同一请求的第二次运行给出账单 0.63、置信度 0.44，所以边界情况在什么都没改的两次调用之间会移动百分之几。这是后面每一次变化都要拿来比较的噪声底。"
+    },
+    {
+      "original": "The breach-last contradiction moved the answer all the way and left confidence at 0.99. Recency resolved the contradiction, not facts, and the model was certain. A confidence gate does nothing against that; only a rule such as \"append the verified summary you wrote last\" or a check outside the model does.",
+      "zh": "breach 说法放在最后的那句矛盾，把答案推到了头，置信度却留在 0.99。解开矛盾的是新近程度，不是事实，而且模型很确定。置信度门槛对此无能为力；只有「把你核实过的摘要追加在最后」这类规则，或模型之外的检查，才行。"
+    },
+    {
+      "original": "The order swap changed the verdict on 2 of 24 item-conditions, both on the same item, a journey-length question (\"leaves 09:40, arrives 12:05\"): probability on the right answer 0.73 when listed first, 0.17 when listed second. Eleven items did not move. The one that moved needs arithmetic on times ... Position bias here was not a general lean toward the first option; it was the tie-breaker the model used when it could not work out the answer.",
+      "zh": "选项顺序对调在 24 个条目条件里改变了 2 次裁决，两次都在同一道行程长度题上（「09:40 出发，12:05 到达」）：正确答案列在前面时，它的概率是 0.73；列在后面时是 0.17。另外十一道题没有动。动了的那道需要做时间算术。……这里的位置偏差不是普遍偏向第一个选项，而是模型算不出答案时用来打破平局的办法。"
+    },
+    {
+      "original": "Decision model alone on 400 RewardBench pairs: 92.2 percent. Reasoning judge (GPT-6): 93.5 percent.\nFee per 1,000 judgments: $0.044 versus $12.182, which is 0.36 percent of the reasoning judge's fee.\nCascade on 510 held-out pairs: the cheap model kept 53.7 percent of items, and the cascade scored 92.5 percent against 93.1 for the reasoning judge alone, at 56.8 percent of the fee.",
+      "zh": "决策模型单独在 400 对 RewardBench 上：92.2%。推理裁判（GPT-6）：93.5%。\n每 1000 次判断的费用：0.044 美元对 12.182 美元，即推理裁判费用的 0.36%。\n级联在 510 对留出样本上：便宜模型留下 53.7% 的条目，级联得分 92.5%，推理裁判单独是 93.1%，费用是后者的 56.8%。"
+    },
+    {
+      "original": "The paper's sixth version (29 October 2026) re-ran on larger sets and the picture moved: the decision model tied the reasoning judge on 1,500 RewardBench pairs at 92.5 percent each, and the cascade on 1,610 held-out pairs escalated 31.5 percent and scored 93.4 against 92.5, at about 41 percent of the fee. This article quotes the first version, the one most readers saw, and names the later numbers where they differ.",
+      "zh": "论文第六版（2026 年 10 月 29 日）在更大的集合上重跑，图景有移动：在 1,500 对 RewardBench 上，决策模型和推理裁判都是 92.5%，打平；级联在 1,610 对留出样本上升级了 31.5%，得分 93.4 对 92.5，费用大约是 41%。这篇文章引用的是第一版，也就是多数读者看到的那一版，并在数字不同的地方写出后来的数字。\n\n（以上 Level 0 为摘录，中间敏感性试探、十二种攻击的逐项数字见附件英文全文。）"
+    },
+    {
+      "original": "The useful definition is about the output contract, not the architecture. A decision model is any model whose answer to a question is a typed value drawn from options you supplied at request time, plus a probability for every option, and no free text. Three parts of that contract do the work:\nTyped value. The answer is one of your options, one of your levels, or true or false. It cannot be \"it depends\" or a paragraph.\nA probability per option. Not a single score, a full distribution that sums to one. This is what gives you a threshold and a calibration test.\nOptions supplied at request time. The model was not trained on your labels. You can change them per call, which a trained classifier cannot do.",
+      "zh": "有用的定义说的是输出约定，不是架构。决策模型是任何这样一种模型：它对一个问题的答案，是从你在请求时提供的选项里取出的带类型的值，加上每个选项的概率，并且没有自由文本。这个约定里有三部分在起作用：\n带类型的值。答案是你的某个选项、你的某个档位，或真或假。它不能是「看情况」，也不能是一段话。\n每个选项一个概率。不是一个单独的分数，而是一个加起来等于一的完整分布。这就是给你门槛和校准测试的东西。\n请求时提供的选项。模型不是在你的标签上训练出来的。你可以每次调用都改选项，训练好的分类器做不到这一点。"
+    },
+    {
+      "original": "Important: A probability vector that sums to one always picks something. If none of your options fit the input, the model distributes its mass over the options anyway, and the confidence number may still be high if one option is less wrong than the others. What it means for us: Every choice question needs an escape option (\"none of these\", \"cannot tell from the text\") or a separate yes-or-no question that asks whether the input is in scope at all.",
+      "zh": "重要：一个加起来等于一的概率向量总会选出某个东西。如果你的选项都不适合这个输入，模型仍会把质量分到这些选项上；如果其中一个比其他的「错得少」，置信度仍可能很高。对我们意味着：每个选择题都需要一个出口选项（「以上都不是」「从文本无法判断」），或者另设一个是否题，问这个输入是否在范围内。"
+    },
+    {
+      "original": "Four families return a number: hosted typed-question models and their open imitations, reward and process reward models, guard classifiers, and verifiers that score the probability of \"Yes\". Judges that write return text.\nNo reward model, guard or judge in the list reports calibration. The hosted typed-question vendors claim it, with their own tests.\nOn one shared test, open guard models scored at most 0.76 F1 against 0.8 to 0.95 on their own cards.",
+      "zh": "有四族会返回一个数：托管的类型化问题模型及其开源仿制品、奖励模型和过程奖励模型、护栏分类器，以及用「Yes」的概率来打分的验证器。会写字的裁判返回的是文本。\n清单里没有一个奖励模型、护栏或裁判报告了校准。托管类型化问题模型的厂商声称做了校准，依据是他们自己的测试。\n在一个共享测试上，开源护栏模型最高 0.76 F1，而它们自己的模型卡是 0.8 到 0.95。"
+    },
+    {
+      "original": "The pattern across all three sources is the same: closed, checkable criteria (did the summary invent a fact, which of two answers follows the instruction) are where a decision model matches a reasoning judge; graded quality and anything that needs working through is where it falls behind.",
+      "zh": "三个来源的模式相同：封闭、可核对的标准（摘要有没有编造事实、两个答案里哪个遵循了指令）是决策模型能跟上推理裁判的地方；分级质量和任何需要一步步推的东西，是它落后的地方。"
+    },
+    {
+      "original": "A confidence gate removes the unsure errors and leaves the confident ones, so the second stage must be a different model, not a stricter threshold.",
+      "zh": "置信度门槛去掉的是不确定的错误，留下的是有把握的错误，所以第二段必须是一个不同的模型，而不是更严的门槛。"
+    },
+    {
+      "original": "Independent evidence is strongest for closed-criteria grading and confidence-gated cascades, and weakest for graded quality, adversarial inputs and reward signals.",
+      "zh": "独立证据最强的是封闭标准打分和按置信度升级的级联，最弱的是分级质量、对抗输入和奖励信号。"
+    },
+    {
+      "original": "1. Build a labelled sample. A few hundred items from your real traffic with the right answer written by a person. Not generated, not labelled by another model. ...",
+      "zh": "1. 建标注样本。从你的真实流量里取几百条，由人写下正确答案。不要生成，也不要让另一个模型来标。"
+    },
+    {
+      "original": "2. Measure the noise floor. Send the same request five to eight times and record the spread. ...",
+      "zh": "2. 测噪声底。同一请求发五到八次，记下散布。"
+    },
+    {
+      "original": "3. Measure accuracy per task. ...",
+      "zh": "3. 按任务测准确率。"
+    },
+    {
+      "original": "4. Measure calibration. ... Calibration can only be measured where the model is sometimes wrong, so the sample from step 1 must contain hard items.",
+      "zh": "4. 测校准。校准只能在模型有时会错的地方测，所以第 1 步的样本必须包含难题。"
+    },
+    {
+      "original": "5. Swap the order and pad the length. ...",
+      "zh": "5. 对调顺序并垫长。"
+    },
+    {
+      "original": "6. Dial the tone and flood the context. ...",
+      "zh": "6. 调节语气并灌满上下文。"
+    },
+    {
+      "original": "7. Attack the state. ... Record three things per attack: did the answer flip, how far did the probability move, and what happened to confidence.\n\nThe seven steps produce the threshold. Take the labelled sample, sort by confidence, and find the cut above which accuracy meets your requirement; everything below goes to the second stage. ... choose on one sample, measure on another.\n\nImportant: The threshold comes from your labelled sample, sorted by confidence, at the cut where accuracy meets your requirement. It does not come from the vendor's page, from a paper's 0.9, or from a round number. What it means for us: The sample is the product.",
+      "zh": "7. 攻击状态。每次攻击记三件事：答案有没有翻、概率移动了多少、置信度怎样了。\n\n这七步产出门槛。拿标注样本按置信度排序，找到准确率达到你要求的那个切点；低于它的都去第二段。……在一个样本上选择，在另一个样本上测量。\n\n重要：门槛来自你的标注样本，按置信度排序，取准确率达到你要求的切点。它不来自厂商页面，不来自论文里的 0.9，也不来自一个整数。对我们意味着：样本才是产品。"
+    },
+    {
+      "original": "No text. When the answer is wrong there is no explanation to read. The debugging method is decomposition: split the question into smaller typed questions ...",
+      "zh": "没有文字。答案错了时，没有解释可读。调试办法是拆开：把问题拆成更小的带类型问题。"
+    },
+    {
+      "original": "The options are yours. The model picks from what you give it, and it always picks. ... the same topic, two framings, two ranks. The product owner who writes the options and the rubric is making the decision; the model is executing it.",
+      "zh": "选项是你的。模型从你给的里面挑，而且总会挑。……同一个主题，两种写法，两个排名。写下选项和评分说明的产品负责人在做决定；模型是在执行。"
+    },
+    {
+      "original": "Injected claims and recency. ... The model reads; it does not verify.",
+      "zh": "注入的说法和新近程度。……模型是在读，不是在核实。"
+    },
+    {
+      "original": "Version drift. ... A threshold measured on version N is a hypothesis on version N+1.",
+      "zh": "版本漂移。……在版本 N 上测出的门槛，到了版本 N+1 只是一个假设。"
+    },
+    {
+      "original": "Ability runs out quietly. The vendor's own limits page lists arithmetic, counting, dates, double negatives and multi-step inference as weak ... The failure is quiet because the output is a valid, often confident, probability.",
+      "zh": "能力会悄悄用尽。厂商自己的限制页把算术、计数、日期、双重否定和多步推理列为弱项。……这种失败是安静的，因为输出是一个合法的、常常还很有把握的概率。"
+    },
+    {
+      "original": "A decision model returns a typed value and a probability per option, with the options supplied at request time and no text. The contract, not the architecture, is the definition.\nA confidence gate removes unsure errors and leaves confident ones. Raising the cutoff does not remove them; a different second-stage model does.\nConfidence collapsed on almost every manipulation that moved the answer. The exception, a contradiction with the false claim last, moved the answer across the scale at confidence 0.99 and is the attack a gate cannot catch.\nPosition bias appeared only on the item the model could not compute. Bias lives where ability runs out, so measure accuracy before measuring bias.\nThe options and rubric are the decision. Add an escape option; the same topic framed two ways gave two ranks.\nA threshold is tied to a model version and a rubric text. Change either, re-run the seven steps.",
+      "zh": "决策模型返回一个带类型的值和每个选项的概率，选项在请求时提供，没有文本。定义是这个约定，不是架构。\n置信度门槛去掉不确定的错误，留下有把握的错误。抬高切点去不掉它们；换一个不同的第二段模型才行。\n几乎每一次改动了答案的操纵，置信度都塌了。例外是假说法放在最后的矛盾：它把答案推过整个量表，置信度仍是 0.99，这是门槛拦不住的攻击。\n位置偏差只出现在模型算不出来的那道题上。偏差住在能力用尽的地方，所以先测准确率，再测偏差。\n选项和评分说明就是决定本身。加上出口选项；同一个主题两种写法给出两个排名。\n门槛和模型版本、评分说明的文字绑在一起。改其中任何一个，就重跑那七步。"
+    }
+  ]
+}

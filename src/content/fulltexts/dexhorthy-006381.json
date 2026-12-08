@@ -1,0 +1,26 @@
+{
+  "slug": "dexhorthy-006381",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2129689840921006381",
+  "pairs": [
+    {
+      "original": "some of the most important advice i've given on software factories:",
+      "zh": "这些是我就软件工厂给过的、自认为最重要的一些建议："
+    },
+    {
+      "original": "2) know your enemy - the data suggests models can't maintain a codebase over time, so you should maintain system understanding",
+      "zh": "2）认清对手——已有迹象（原文 the data suggests）表明，模型没法在时间里把一个代码库维持好，所以你应当自己维持对系统的理解"
+    },
+    {
+      "original": "with that in mind:",
+      "zh": "基于这一点："
+    },
+    {
+      "original": "3) plan before you build - 30 minutes up front saves hours during review",
+      "zh": "3）先计划再动手——前面花 30 分钟，能在评审时省下数小时"
+    },
+    {
+      "original": "4) don't over plan - specs etc are great but there are diminishing returns, and certain things can only be decided upon direct contact with the code / problem",
+      "zh": "4）不要计划过头——规格之类是有用的，但收益会递减，有些事情只有直接接触代码或问题之后才能决定\n\n此前看过的约 92 秒剪辑（本轮未再看）：片中从规则 2 开始。口播和幻灯片讲到预期痛苦 = 以后要改的概率 × 改起来有多痛。示意点：两句提示直接开干约 50% 可能返工；手写详细规格约 10%；自己把代码写完记成约 0%。曲线标注前面大约能去掉 80% 的预期痛苦。视频在 “you should probably decide where on this spectrum you…” 处切断。规则 1 未出现。"
+    }
+  ]
+}

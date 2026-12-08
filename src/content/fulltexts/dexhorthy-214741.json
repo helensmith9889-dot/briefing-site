@@ -1,0 +1,34 @@
+{
+  "slug": "dexhorthy-214741",
+  "canonicalUrl": "https://x.com/dexhorthy/status/2130044688296214741",
+  "pairs": [
+    {
+      "original": "more software factories advice - give agents everything you can to hill climb towards and outcome, and eliminate whole classes of",
+      "zh": "更多软件工厂建议——把你能给的都给智能体，让它朝着一个结果向上爬，并消除整类的"
+    },
+    {
+      "original": "6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)",
+      "zh": "6）帮助智能体测试自己的工作（浏览器、仿真、本地栈、iOS 模拟器等）"
+    },
+    {
+      "original": "7) fight slop with deterministic tools. much has been said on this and my favorite takes are from @poteto @GeoffreyHuntley @badlogicgames @dillon_mulroy",
+      "zh": "7）用确定性工具对抗 slop。这件事已经被说了很多，我最喜欢的说法来自 @poteto @GeoffreyHuntley @badlogicgames @dillon_mulroy"
+    },
+    {
+      "original": "8) not all unreviewed output is bad. just like tech debt, slop is a tool. vibe coding is great for prototypes, learning, side projects, feature-flagged previews, etc - use it wiseley",
+      "zh": "8）不是所有未经评审的产出都是坏的。就像技术债一样，slop 是一种工具。vibe coding 对原型、学习、个人项目、用功能开关挡住的预览等很好——要明智地用"
+    },
+    {
+      "original": "9) let models test their work with canaries, feature flags, and good metrics so they can continuously chase user value and biz outcomes",
+      "zh": "9）让模型用金丝雀、功能开关和好的指标来测试自己的工作，这样它们可以持续追逐用户价值和业务结果"
+    },
+    {
+      "original": "更正帖 2130045362329239730 原文：",
+      "zh": "更正：整类的错误和低效*"
+    },
+    {
+      "original": "whole classes of errors and inefficiencies*",
+      "zh": "所附约 52 秒视频未看。续帖 full talk 未看。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "poteto-334977",
+  "canonicalUrl": "https://x.com/poteto/status/2130046873268334977",
+  "pairs": [
+    {
+      "original": "here's the last thing i'll say about \"software factory\" - a term that has been so semantically diffused to become a meaningless weasel word. i really hope that this term dies off soon. it was perhaps useful a couple of months ago, but these days i think it's worth being more concrete and to talk about concrete techniques you can use to actually improve outcomes with agents.\n\nhere's a big (not exhaustive) list of things i extracted from my AIE talk you can ask your agents to research for you and explain. the best part is that you as a software engineer can upgrade your craft and learn about these things and implement it yourself in your codebase.\n\nmost of these techniques push agent judgment into determinism, leading to more predictable results, and much more token efficiency as your codebase governs itself. and it doesn't lock you into any vendor's proprietary products, since it's code you own yourself.\n\nthere is a tiny sliver of things that require agent judgment in the form of rules or skills. these need to be eval-ed so you can rigorously confirm if they actually improve outcomes or not. but you can build an eval suite for this yourself easily with any harness, just ask your agent\n\nthe best \"factories\" are the ones you build and design yourself with your own code!\n\n---",
+      "zh": "这是我最后一次要说的关于 “software factory” 的话——这个词已经被语义稀释成没有意义的套话。我真希望这个词尽快消失。几个月前它也许还有用，但现在我觉得值得更具体，去谈那些你真正能用来改善智能体结果的具体技术。\n\n这是我从自己的 AIE 演讲里抽出的一份很大（并不穷尽）的清单，你可以让你的智能体去研究并解释。最好的部分是，你作为软件工程师可以提升自己的手艺，学习这些东西，并在自己的代码库里实现。\n\n这些技术多数是把智能体的判断推进确定性，带来更可预期的结果，并且因为代码库自己管住自己，token 效率高很多。它也不会把你锁进某家厂商的专有产品，因为那是你自己拥有的代码。\n\n只有很小一块事情，需要以规则或技能形式出现的智能体判断。这些需要被评测，这样你才能严格确认它们是否真的改善了结果。但你可以用任何 harness 很容易地自己建一套评测，让你的智能体去做就行。\n\n最好的「工厂」，是你用自己的代码建造和设计的那些。"
+    },
+    {
+      "original": "1. Codebase shape (the right thing is the easy thing)\n\n• Type systems, making illegal states unrepresentable, refinement types\n• Refactoring, deep modules, clear module boundaries\n• Codemods for repo-wide changes, done with tools that edit the syntax tree instead of find-and-replace\n• Deleting dead code and legacy APIs so agents can't copy the wrong pattern",
+      "zh": "1. 代码库形状（让对的事情成为容易的事情）\n• 类型系统、让非法状态无法表示、细化类型\n• 重构、深模块、清晰的模块边界\n• 用于全仓库改动的 codemod，用编辑语法树的工具，而不是查找替换\n• 删除死代码和旧 API，免得智能体照抄错误模式"
+    },
+    {
+      "original": "2. Static analysis (catches problems before anything runs)\n\n• Type checking, custom lint rules, formatters\n• Architecture and import-boundary checks, dependency rules\n• Dead code and unused-export detection",
+      "zh": "2. 静态分析（在任何东西运行之前抓住问题）\n• 类型检查、自定义 lint 规则、格式化工具\n• 架构和导入边界检查、依赖规则\n• 死代码和未使用导出的检测"
+    },
+    {
+      "original": "3. Testing (checks behavior on examples)\n\n• Integration, and end-to-end tests (less unit tests)\n• Snapshot/expect and golden tests\n• Property-based testing, fuzzing\n• Model-based testing, differential testing (comparing two implementations), contract tests\n• Mutation testing, which checks whether your tests would actually catch a bug",
+      "zh": "3. 测试（在例子上检查行为）\n• 集成测试和端到端测试（少一些单元测试）\n• 快照/expect 和黄金测试\n• 基于性质的测试、模糊测试\n• 基于模型的测试、差异测试（比较两个实现）、契约测试\n• 变异测试，检查你的测试是否真的能抓住一个 bug"
+    },
+    {
+      "original": "4. Formal methods (proves behavior on all inputs)\n\n• Model checking with TLA+\n• Proof assistants like Lean or Coq\n• SMT solvers like Z3, design by contract",
+      "zh": "4. 形式化方法（证明在所有输入上的行为）\n• 用 TLA+ 做模型检查\n• Lean 或 Coq 这类证明助手\n• Z3 这类 SMT 求解器、契约式设计"
+    },
+    {
+      "original": "5. Runtime (checks what actually happens in production)\n\n• Runtime verification, assertions, invariants\n• Deterministic simulation testing (FoundationDB and Antithesis do this), record and replay\n• Observability and tracing, feature flags, canary releases",
+      "zh": "5. 运行时（检查生产里实际发生了什么）\n• 运行时验证、断言、不变量\n• 确定性仿真测试（FoundationDB 和 Antithesis 这样做）、录制和回放\n• 可观测性和追踪、功能开关、金丝雀发布"
+    },
+    {
+      "original": "6. The feedback loop (what makes all of the above usable by agents)\n\n• CI gates, hermetic and reproducible builds, sandboxed environments\n• Fast test loops, evals",
+      "zh": "6. 反馈回路（让上面这些能被智能体用上）\n• CI 门禁、封闭且可复现的构建、沙箱环境\n• 快的测试循环、评测"
+    },
+    {
+      "original": "7. Agent judgment\n\n• Rules, skills, prompts, and code review, only for things no tool above can decide",
+      "zh": "7. 智能体判断\n• 规则、技能、提示和代码评审，只用于上面没有任何工具能决定的事情"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "simonw-779187",
+  "canonicalUrl": "https://x.com/simonw/status/2129697003789779187",
+  "pairs": [
+    {
+      "original": "Here's my video demo of Datasette Apps - think Claude Artifacts for Datasette, it lets you build HTML-JS apps inside Datasette that can run queries against your data\nhttps://www.youtube.com/watch?v=nOL3aDkAjZg",
+      "zh": "这是我演示 Datasette Apps 的视频——可以想成 Datasette 版的 Claude Artifacts，它让你在 Datasette 里做 HTML 和 JavaScript 小应用，这些应用可以对你的数据跑查询。"
+    }
+  ]
+}
