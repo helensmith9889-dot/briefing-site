@@ -1,16 +1,57 @@
 # DIGEST 导入流水线
 
-把「X 早报」机器人写出的 `DIGEST.md` 转成本站公开归档：
+把「X 早报」写出的 `DIGEST.md` 转成本站公开归档。早报**不再靠邮件交付**；**网站是唯一公开出口**。
 
 - `src/content/briefs/YYYY-MM-DD.md`（概览：2–3 句清洗原文 + 中文 + 要点 + 配图）
 - `src/content/fulltexts/<slug>.json`（清洗全文逐段对照，供 `/d/YYYY-MM-DD/<slug>/`）
 - `public/images/briefs/YYYY-MM-DD/`（仅当 DIGEST 里已经写了图片 URL）
 
-**不爬 X。** MVP 只消费 DIGEST（及同目录下 DIGEST 点名的 sidecar `.md`）里已经清洗好的原文/译文。没有 DIGEST 的日子不造刊。
+## 日更路径（网站交付）
 
-## 每日怎么跑
+固定顺序。本仓**不建 Cron**；日更靠下面的命令 + 推 `main`。Cloudflare Pages 沿用现有生产配置，本仓不改 Pages / DNS。
 
-早报机器人把当天 DIGEST 放到你方便的路径即可，不必是箱子上的 `/workspace/x-digest-YYYY-MM-DD/`。然后在本仓根目录：
+1. X 早报产出当天 `DIGEST.md`
+2. 本仓 `pnpm import:digest -- <DIGEST路径>`
+3. `pnpm build` 自检
+4. commit / push `main`
+5. Cloudflare Pages 自动构建
+6. 公开站：https://news.magiczone.fun
+
+本仓不爬 X、不发邮件、不造空日。没有 DIGEST 的日子不写刊。
+
+## 与 X 早报的交接约定
+
+### 输入文件
+
+- 当天 `DIGEST.md`。
+- 若有 sidecar（如 `E*-*.md`），必须与 DIGEST **同目录**，且 DIGEST 正文点名该文件名。脚本才会并入 fulltext。
+
+### 推荐落点
+
+文档约定，**非强制路径**。仓库外任意目录均可，例如：
+
+- `digests/YYYY-MM-DD/DIGEST.md`
+- `x-digest-YYYY-MM-DD/DIGEST.md`
+
+**不**依赖箱子 `/workspace/...`。CLI 用参数传入路径，不假设早报机器人的工作目录。
+
+### DIGEST 必须已含
+
+- 清洗原文、对应中文、要点
+- 有图则写可下载的图片 URL（如 `pbs.twimg.com`）
+- 全文双语优先内联后层；过长时用 sidecar 随包，且 DIGEST 点名文件名
+
+### 本仓明确不做
+
+- 不爬 X
+- 不发邮件
+- 不造空日
+- 不建 Cron
+- 不改 Cloudflare Pages / DNS 生产配置
+
+## 命令
+
+在本仓根目录：
 
 ```bash
 pnpm import:digest -- /path/to/x-digest-2026-12-08/DIGEST.md
@@ -21,13 +62,13 @@ pnpm import:digest -- /path/to/digests --from 2026-12-05 --to 2026-12-08
 
 同一日期默认**幂等覆盖**该日 brief。过滤后 0 条合格 13 源条目则不写空文件。
 
-写完后本地确认：
+写完后本地自检：
 
 ```bash
 pnpm build
 ```
 
-把变更提交、推到 `main`（或开 PR）后，Cloudflare Pages 会按现有生产配置构建。本流水线**不**创建 Cron、不改 Pages/DNS、不发邮件、不动早报机器人。
+然后 commit、push `main`。Pages 会按现有生产配置构建到 https://news.magiczone.fun。
 
 演示样本：`import/samples/2026-12-08/DIGEST.md`。
 
@@ -37,21 +78,21 @@ pnpm import:digest -- import/samples/2026-12-08/DIGEST.md
 
 常用开关：`--dry-run`（只报告不写盘）、`--no-images`、`--no-fulltext`、`--date YYYY-MM-DD`。
 
+## 仍缺、须 X 早报侧补齐的交接项
+
+本仓脚本只消费 DIGEST / sidecar 里已经写好的清洗双语，补不了下面这些（详见 [`CAPTURE-QUALITY.md`](CAPTURE-QUALITY.md)）：
+
+- **固定 DIGEST 落点 / 交接方式**：本仓只约定推荐目录名，不假定箱子路径；需要早报侧固定「DIGEST 放到哪、何时可导入」。
+- **二级页与转帖正文写入 DIGEST**：外链博文、X Article、被引帖正文默认不抓；没有写入 DIGEST 的内容进不了站。
+- **双语 sidecar 随包**：只有英文、没有对应中文的 sidecar 不会机翻进站。
+- **图 URL 写入后层**：DIGEST 没写图片 URL 时不虚构、也不去 X 接口补媒体。
+
+另外仍属早报侧范围：名单外账号与站点、视频画面与未转写截图里的字。
+
 ## 名单与摘录
 
 只写入 `src/lib/sources.ts` 的 13 源。DIGEST 里的 ShopifyEng、ClaudeDevs、Netflix TechBlog 等会被过滤并打印原因。
 
 概览摘录：优先取后层证据里的清洗原文前 2–3 句（不超过 900 字），丢掉 Learn more / t.co 导航。全文对照只进 `fulltexts`，不进概览。
 
-配图：只下载 DIGEST 已给出的 URL（常见为 `pbs.twimg.com`），落库后可点回 canonical，版权仍归原作者。DIGEST 没写图片 URL 时不虚构、也不去 X 接口补媒体。
-
-## 早报机器人仍需提供什么
-
-本仓脚本补不了这些缺口（详见 `import/CAPTURE-QUALITY.md`）：
-
-- 未写入 DIGEST 的 X 长文 / 被引帖 / 外链博文正文
-- 只有英文、没有对应中文的 sidecar（本站 fulltext 需要双语 pair，不会机翻补全）
-- 视频画面、未转写截图里的字
-- 名单外账号与站点
-
-若 DIGEST 只给了标题或卡片摘要，可选的补偿是：把双语全文放进 DIGEST 后层，或把 sidecar 放到 DIGEST 同目录并在正文里点名文件。不要在本脚本里默认抓取 X 或任意外链。
+配图：只下载 DIGEST 已给出的 URL（常见为 `pbs.twimg.com`），落库后可点回 canonical，版权仍归原作者。
