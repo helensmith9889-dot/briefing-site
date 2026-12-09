@@ -1,0 +1,178 @@
+{
+  "slug": "leaddev-ai-onboarding-skips-the-mental-model",
+  "canonicalUrl": "https://leaddev.com/management/ai-onboarding-skips-the-mental-model",
+  "pairs": [
+    {
+      "original": "#### AI onboarding skips the mental model",
+      "zh": "#### AI 入职会跳过心智模型"
+    },
+    {
+      "original": "You’re only new once!",
+      "zh": "你只新一次！"
+    },
+    {
+      "original": "By Vaidehi Joshi",
+      "zh": "作者 Vaidehi Joshi"
+    },
+    {
+      "original": "December 08, 2026",
+      "zh": "2026 年 12 月 8 日"
+    },
+    {
+      "original": "Key takeaways:",
+      "zh": "要点："
+    },
+    {
+      "original": "- Delegating all your thinking to AI while onboarding skips the step where you build your own mental model of the codebase, and you’ll miss AI’s mistakes later.\n- Use AI to speed up the learning itself, with field guides, request traces, and follow-up questions, and escalate to a teammate when its answers fall short.\n- Hand over more work only as your understanding grows, moving from making every change yourself to delegating discrete tasks you can confidently review.",
+      "zh": "- 入职时把全部思考交给 AI，会跳过你自己建立对代码库心智模型的那一步，之后你会漏掉 AI 的错误。\n- 用 AI 加快学习本身：领域指南、请求追踪、追问；它的回答不够时，再升级给同事。\n- 只在理解增长时交出更多工作：从每一处改动都自己做，到交出你有把握审阅的分开的任务。"
+    },
+    {
+      "original": "After taking a long sabbatical, I recently started a new role as an individual contributor. After being an engineering manager for a few years in my last role and then taking time away from the industry, there were a lot of big changes to navigate as a part of this transition back to work.",
+      "zh": "休了很长一段假之后，我最近开始了一个个人贡献者的新岗位。上一份工作里我做了几年工程经理，然后离开行业一段时间，所以这次回到工作，要面对很多大的变化。"
+    },
+    {
+      "original": "I was in a different role, within a different company that had a totally different tech stack than the one I was used to. On top of that, the AI tools I had used less than a year before had become noticeably better and more sophisticated.",
+      "zh": "我换了角色，进了另一家公司，技术栈和我熟悉的完全不同。除此之外，不到一年前我用过的 AI 工具，已经明显更好、更复杂。"
+    },
+    {
+      "original": "Joining a new company, switching roles, or coming back to work after taking time away are all challenges that I have navigated before. This time, however, the big difference was that I could reach for an LLM to help during my onboarding.",
+      "zh": "加入新公司、换角色、离开一段时间再回来，这些挑战我以前都经历过。但这一次，大的不同是，入职期间我可以找大语言模型帮忙。"
+    },
+    {
+      "original": "The big question in my head was how to use AI effectively. Everyone around me was using AI in different ways – some folks were orchestrating multiple agents, while others were strategically pairing with a single agent to explore the codebase and closely reviewing every diff produced by their LLM.",
+      "zh": "我脑子里的大问题是怎样有效地用 AI。周围每个人用 AI 的方式都不一样：有人在编排多个智能体，有人有策略地跟一个智能体结对，去探索代码库，并仔细审阅大语言模型产出的每一份差异。"
+    },
+    {
+      "original": "Onboarding to a new company or codebase is a wildly different experience than it was just two years ago. Models are improving quickly, which means you can move very quickly. However, just because you can move fast doesn’t always mean that you should. In fact, when you’re new to a codebase, a tech stack, or a domain, there are some places where it’s worth slowing down.",
+      "zh": "入职一家新公司或一个新代码库，和仅仅两年前相比，已经是非常不同的体验。模型进步很快，意味着你可以走得很快。但能走得快，不总意味着你应该走得快。事实上，当你对新的代码库、技术栈或领域还不熟时，有些地方值得慢下来。"
+    },
+    {
+      "original": "As with any technology, there are some things that LLMs are very good at, and other areas where they fall short. When you’re brand new, it’s important to know the difference and be aware of when and where to leverage the tool and how to use it strategically.",
+      "zh": "和任何技术一样，大语言模型有很擅长的事，也有不够的地方。当你全新的时候，重要的是知道这个差别，知道何时何地借助这个工具，以及怎样有策略地用它。"
+    },
+    {
+      "original": "Here are some pitfalls that come from moving too fast with AI, as well as some opportunities to help you move faster during your onboarding.",
+      "zh": "下面是用 AI 走得太快带来的一些坑，以及一些能帮你在入职期间走得更快的机会。"
+    },
+    {
+      "original": "#### Losing opportunities to learn",
+      "zh": "#### 失去学习的机会"
+    },
+    {
+      "original": "Engineers all across the industry have been talking about the downsides of AI: feeling disconnected from their work, not understanding what they’re building or why, and the overall sentiment that their engineering skills are atrophying.",
+      "zh": "整个行业的工程师都在谈 AI 的不利之处：感觉和自己的工作断开，不理解自己在建什么、为什么建，以及一种总体的感觉，觉得自己的工程技能在萎缩。"
+    },
+    {
+      "original": "The biggest mistake you can make when you are new is delegating all of your thinking away to an LLM and letting it do everything for you. This is particularly true if you are new to certain tools or technologies in the tech stack, or if you’re like me and haven’t written code in a little bit.",
+      "zh": "你作为新人能犯的最大错误，是把全部思考交给大语言模型，让它替你做所有事。如果你对技术栈里某些工具或技术不熟，或者像我一样有一阵没写代码，尤其如此。"
+    },
+    {
+      "original": "If you use an LLM to move fast without taking the time to go deep, learn, and re-check your understanding, you miss the opportunity to build the important muscle of forming your own mental model.",
+      "zh": "如果你用大语言模型图快，却不花时间往深里走、学习、回头核对理解，你就错过了练出「形成自己心智模型」这块重要肌肉的机会。"
+    },
+    {
+      "original": "Onboarding tasks are generally outside the critical path; no one is putting a brand new engineer onto a high-visibility project with a non-negotiable deadline. There should be less pressure to churn through the work and, instead, more room to explore and peek under the hood to understand how the architecture works.",
+      "zh": "入职任务通常不在关键路径上；没有人会把一个全新的工程师放到高曝光、截止日期不能商量的项目上。这里应该少一些把活赶完的压力，多一些探索、掀开盖子看架构怎么工作的余地。"
+    },
+    {
+      "original": "While you might get immediate satisfaction from setting multiple agents loose on a bunch of bugs or feature tickets and cranking out a ton of pull requests as a result, I’d argue that you’re doing yourself a disservice in the long run. You may feel more productive in the short term, but down the road, when you eventually find yourself taking on a more ambiguous problem with an unclear solution, you will likely find yourself wishing that you had a better foundation.",
+      "zh": "放出多个智能体去处理一堆缺陷或功能票，因此交出很多拉取请求，你也许会马上有满足感。但我认为长期看这是在亏待自己。短期你可能觉得更有效率，但往后，当你终于碰到一个更含糊、解法不清楚的问题时，你很可能会希望自己当时基础更好。"
+    },
+    {
+      "original": "Furthermore, if you don’t take the time to build a mental map of the system you’re working in, you’re much less likely to pick up on LLM-generated output with mistakes or bad design decisions. Long-tenured engineers who worked in the codebase before AI tooling was heavily used day to day already put in the time and effort to build up their own mental model; as a new member of the team, it’s your responsibility to do the same.",
+      "zh": "而且，如果你不花时间给你正在其中工作的系统建一张心智地图，你就更不容易发现大语言模型生成的产出里的错误或坏的设计决定。在 AI 工具被大量日常使用之前，就已经在这个代码库里工作的老员工，已经花了时间和力气建立自己的心智模型；作为团队的新成员，你有责任做同样的事。"
+    },
+    {
+      "original": "#### Faster learning loops",
+      "zh": "#### 更快的学习回路"
+    },
+    {
+      "original": "Just because we need to take the time to learn and understand the system we’re working in doesn’t mean that we can’t use LLMs to help us to do that faster. In the old days, onboarding onto a new codebase meant searching through the code to find the right files, struggling with local development or environment issues, finding the right documentation, and discovering new concepts, patterns, and best practices. LLMs are great at doing all of this, so it makes sense to lean on them to help us do it faster.",
+      "zh": "我们需要花时间学习和理解所在的系统，并不意味着不能用大语言模型帮我们更快做到这一点。从前，入职一个新代码库意味着在代码里翻找对的文件，和本地开发或环境问题较劲，找对的文档，发现新的概念、模式和做法。大语言模型很擅长做这些，所以依靠它们帮我们更快完成，是说得通的。"
+    },
+    {
+      "original": "In my first month of onboarding, I treated my agent as my pair programmer. I leaned into what LLMs are good at and I tailored my interactions with my agent based on that knowledge.",
+      "zh": "入职的第一个月，我把智能体当结对编程的伙伴。我顺着大语言模型擅长的事去用，并据此调整我和智能体的互动。"
+    },
+    {
+      "original": "For example, LLMs are great at generating artifacts and broad explanations. In my first few weeks of onboarding, I had my agent generate a “Frontend Field Guide,” which covered core frontend concepts that were unique to the codebase. Since it had been a while since I had written code, I instructed it to include a refresher on TypeScript and React, too.",
+      "zh": "例如，大语言模型很擅长生成材料和宽泛的解释。入职的头几周，我让智能体生成一份「Frontend Field Guide」，覆盖这个代码库特有的核心前端概念。因为我有一阵没写代码，我也让它带上 TypeScript 和 React 的复习。"
+    },
+    {
+      "original": "Similarly, I had my agent generate an equivalent “Backend Guide,” but gave it the extra context that I had over a decade of experience in a specific backend framework.",
+      "zh": "同样，我让智能体生成一份对应的「Backend Guide」，但多给了它一条上下文：我在某个特定后端框架上有十多年经验。"
+    },
+    {
+      "original": "The LLM generated a document that mapped the backend patterns in the new codebase to the framework concepts that I was already familiar with. In other words, it helped me sketch a rough mental model of the new codebase I was learning about by using the existing mental model I had developed in prior roles.",
+      "zh": "大语言模型生成了一份文档，把新代码库里的后端模式，映射到我已经熟悉的框架概念上。换句话说，它用我在以前岗位里已经形成的心智模型，帮我给正在学的新代码库画了一张粗的心智模型。"
+    },
+    {
+      "original": "In my first few weeks on the job, I had a lot of questions about how different parts of the app fit together and how to safely make changes across the stack. I pressure-tested the AI with lots of questions and pushed back on it when it didn’t explain things in a way that made sense.",
+      "zh": "上班的头几周，我有很多问题，关于应用的不同部分怎么拼在一起，以及怎样安全地跨技术栈改动。我用很多问题去压这个 AI，它解释得不通时我就顶回去。"
+    },
+    {
+      "original": "For example, I wanted to trace how a request flowed from the frontend all the way down to the database layer. I asked it specific, distinct questions and, when the explanation didn’t make sense, I pushed back (“explain that again more simply”), clarified (“here’s my interpretation of what’s happening, confirm my understanding”), or asked for evidence (“point me to another example of this”).",
+      "zh": "例如，我想追踪一个请求怎样从前端一路流到数据库层。我问它具体的、分开的问题，解释不通时，我顶回去（「再简单讲一遍」），澄清（「这是我对正在发生的事的理解，确认一下我的理解」），或者要证据（「再指给我另一个这样的例子」）。"
+    },
+    {
+      "original": "In a few rare cases when I found parts of the LLM’s explanation lacking, I pushed my question up a layer to an actual human and booked time with someone on the team to clarify my understanding.",
+      "zh": "少数几次，我觉得大语言模型的解释有欠缺，我就把问题向上交给一个真人，约了团队里的人来澄清我的理解。"
+    },
+    {
+      "original": "#### Integrating and soliciting feedback",
+      "zh": "#### 消化反馈，也去要反馈"
+    },
+    {
+      "original": "An important part of onboarding is calibration. Everyone comes with their own experiences from past roles and organizations, and there will inevitably be a bit of an adjustment period as you find your footing and learn how to be effective and successful within your new team. LLMs can be quite helpful in integrating the feedback you receive during onboarding.",
+      "zh": "入职的一个重要部分是校准。每个人都带着过去岗位和组织的经验，你站稳脚跟、学会在新团队里有效和成功之前， 难免会有一段调整。大语言模型在消化你入职期间收到的反馈上，可以很有帮助。"
+    },
+    {
+      "original": "For example, you can build an agent skill that summarizes feedback you’ve received in code review for all of your past PRs and have it run before you open a PR to ensure that you review your own code for past issues before opening up your PR for feedback from others.",
+      "zh": "例如，你可以做一个智能体技能，汇总你过去所有拉取请求在代码评审里收到的反馈，并在你打开一个拉取请求之前运行它，确保你在把拉取请求交给别人反馈之前，先按过去的问题审一遍自己的代码。"
+    },
+    {
+      "original": "After I wrote my very first technical spec, I wrote a custom AI skill that took all of the questions and comments on my spec and helped me find common themes and points of confusion in my writing. This not only helped me to internalize places where I could improve, but it also meant that I didn’t have to hold all of this feedback in my head until my next attempt.",
+      "zh": "我写完第一份技术规格之后，写了一个定制的 AI 技能，拿来规格上的所有问题和评论，帮我找出我写作里共同的主题和让人困惑的地方。这不仅帮我消化可以改进的地方，也意味着我不必把所有这些反馈一直放在脑子里，等到下一次尝试。"
+    },
+    {
+      "original": "LLMs can be great tools for helping to break down work into parallel tracks or identifying opportunities for refactoring or tidying code. Leverage them to help you stay organized and use them to help you reduce some of the time spent receiving, internalizing, and integrating the feedback you receive in the first few months of your new role.",
+      "zh": "大语言模型可以是很好的工具，帮你把工作拆成并行的几条，或找出重构、整理代码的机会。用它们帮你保持有条理，也用它们减少你在新岗位头几个月里接收、消化和纳入反馈所花的时间。"
+    },
+    {
+      "original": "Beyond responding to feedback, these tools can help in soliciting feedback, too. It’s easier than ever before to quickly mock up a few visual options to share with your design partners, or to prototype a concept that you want to share with a product manager. AI tooling makes it easy to validate that you’re solving the right problem before you commit to spending the time to implement it correctly.",
+      "zh": "除了回应反馈，这些工具也能帮你去要反馈。比以往任何时候都更容易快速做出几个视觉方案，给设计搭档看，或者做一个你想给产品经理看的概念原型。AI 工具让你在投入时间把它正确实现之前，更容易确认自己在解决对的问题。"
+    },
+    {
+      "original": "Once you’ve solicited the feedback that you need to make a decision, you can then confidently refine the code into something that is robust and scalable.",
+      "zh": "一旦你要到了做决定所需的反馈，你就可以有把握地把代码打磨成稳健、可扩展的东西。"
+    },
+    {
+      "original": "#### You’re only new once",
+      "zh": "#### 你只新一次"
+    },
+    {
+      "original": "The way that you use AI tooling will continue to change and evolve throughout your onboarding. In the first few weeks of my new role, I very intentionally worked through every code change on my own.",
+      "zh": "你使用 AI 工具的方式，会在整个入职过程中继续变化和演进。新岗位的头几周，我非常有意地自己做每一处代码改动。"
+    },
+    {
+      "original": "I used AI to help me find the code, explain what the code was doing and why, and help catch my own mistakes. I had it guide me in making changes, but I made them myself.",
+      "zh": "我用 AI 帮我找代码，解释代码在做什么、为什么这样做，并帮我抓住自己的错误。我让它引导我做改动，但改动是我自己做的。"
+    },
+    {
+      "original": "As I developed a better mental model of certain sections of the codebase or parts of the tech stack, I felt more comfortable handing it discrete, specific tasks (like generating tests), and felt more confident in my own ability to review its output. Eventually, I handed it more complex chunks of work while continuing to oversee and correct it.",
+      "zh": "当我对代码库的某些部分或技术栈的某些部分有了更好的心智模型，我就更愿意交给它分开的、具体的任务（比如生成测试），也更有把握自己能审阅它的产出。最后，我交给它更复杂的一块工作，同时继续看着它、纠正它。"
+    },
+    {
+      "original": "I expect the way I leverage LLMs to continue to change and grow as I take on more scope and ambiguity. Looking back on it now, I’m glad that I took the time to go slow when I was brand new.",
+      "zh": "我预期，随着我接下更多范围和更多含糊，我借助大语言模型的方式会继续变化和生长。现在回头看，我庆幸自己在全新的时候花时间慢了下来。"
+    },
+    {
+      "original": "AI tooling can help you speed up the slowest feedback loops that were once onerous and painful, but it’s important not to speed up things that are crucial in developing fluency in a new codebase.",
+      "zh": "AI 工具可以帮你加快那些曾经又烦又痛的最慢反馈回路，但重要的是，不要加快那些对建立新代码库熟练度至关重要的事。"
+    },
+    {
+      "original": "Use these tools to help you become more confident and move faster without giving up the core opportunities you get early on to learn and go deep. Remember: you’re only new once.",
+      "zh": "用这些工具帮你更有信心、走得更快，同时不要放弃早期学习和往深里走的核心机会。记住：你只新一次。"
+    }
+  ]
+}

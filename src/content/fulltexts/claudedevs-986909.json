@@ -1,0 +1,38 @@
+{
+  "slug": "claudedevs-986909",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2130359349377986909",
+  "pairs": [
+    {
+      "original": "主帖 2130359349377986909",
+      "zh": "主帖"
+    },
+    {
+      "original": "Claude Managed Agents and Claude Tag now support Workload Authorization Grants (WAG) in beta.",
+      "zh": "Claude Managed Agents 和 Claude Tag 现在以测试版支持 Workload Authorization Grants（WAG）。"
+    },
+    {
+      "original": "WAG is an open standard, initiated and co-authored by Anthropic, that lets agents securely access systems with their own identity.",
+      "zh": "WAG 是一项开放标准，由 Anthropic 发起并共同撰写，让智能体用自己的身份安全地访问系统。"
+    },
+    {
+      "original": "作者续帖 2130359352934773075",
+      "zh": "作者续帖"
+    },
+    {
+      "original": "WAG gives each agent its own short-lived credential instead of a shared API key or service account.",
+      "zh": "WAG 给每个智能体一份它自己的短期凭证，而不是一把共用的 API 密钥或服务账号。"
+    },
+    {
+      "original": "Systems can see exactly which agent is calling, trace its actions, and grant only the access it needs.",
+      "zh": "系统能准确看出是哪一个智能体在调用，追踪它的动作，并且只授予它需要的访问。"
+    },
+    {
+      "original": "作者续帖 2130359354142474590",
+      "zh": "作者续帖"
+    },
+    {
+      "original": "WAG is built on OAuth. Any agent platform, MCP server, API or identity provider can adopt it.",
+      "zh": "WAG 建立在 OAuth 上。任何智能体平台、MCP 服务器、API 或身份提供方都可以采用它。\n\n了解更多：https://claude.com/blog/workload-authorization-grant"
+    }
+  ]
+}
