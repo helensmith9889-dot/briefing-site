@@ -1,10 +1,10 @@
 # Design System: X/站早报归档 (Daily Bilingual Briefing)
 
 > **Product Scope & Information Architecture**
-> A daily curated public briefing archive tracking 13 fixed engineering and AI sources (`mattpocockuk`, `antigravity`, `addyosmani`, `sermakarevich`, `poteto`, `simonw`, `theo`, `mitsuhiko`, `HamelHusain`, `dexhorthy`, `philschmid`, `macanderson`, `maclulich`).
+> A daily curated public briefing archive tracking 26 fixed engineering and AI sources: 16 X accounts (`mattpocockuk`, `antigravity`, `addyosmani`, `sermakarevich`, `poteto`, `simonw`, `theo`, `mitsuhiko`, `HamelHusain`, `dexhorthy`, `UberEng`, `ShopifyEng`, `AirbnbEng`, `Meta_Engineers`, `ClaudeDevs`, `GergelyOrosz`) and 10 sites (`philschmid`, `macanderson`, `maclulich`, `netflixtechblog`, `anthropic`, `stripe`, `github`, `linear`, `leaddev`, `martinfowler`).
 > - **Daily Home & Issue Feed** (`/` and `/d/YYYY-MM-DD`): Scannable daily digest grouped by theme, showing Chinese-first bilingual excerpts, concise takeaway bullets, and source filters.
 > - **Interleaved Bilingual Full-Text Reader** (`/d/YYYY-MM-DD/<slug>`): Mobile-first full-text reading stream structured strictly as **one Chinese paragraph followed immediately by its paired English original**, plus deduplicated code blocks and inline media.
-> - **13-Source Directory & Stream** (`/sources` and `/sources/:id`): Cross-day archive per source with reverse-chronological filtering.
+> - **26-Source Directory & Stream** (`/sources` and `/sources/:id`): Cross-day archive per source with reverse-chronological filtering.
 
 ---
 

@@ -58,7 +58,7 @@ export function helpText(): string {
   - x-digest-YYYY-MM-DD/DIGEST.md（若你本地仍用这个文件夹名）
 
 默认对给定日期幂等覆盖 src/content/briefs/YYYY-MM-DD.md。
-无合格 13 源条目时不写空刊。不造缺失日。
+无合格固定源条目时不写空刊。不造缺失日。
 
 本脚本不爬 X。DIGEST 里已有清洗原文 + 译文即可完成 MVP。
 DIGEST 中出现的配图 URL（如 pbs.twimg.com）才会下载进 public/。

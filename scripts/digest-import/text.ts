@@ -141,29 +141,16 @@ export function kebab(input: string): string {
 }
 
 export function slugFor(sourceId: string, canonicalUrl: string): string {
+  const prefix = kebab(sourceId);
   const status = extractStatusId(canonicalUrl);
-  if (status) return `${sourceId.toLowerCase()}-${status.slice(-6)}`;
+  if (status) return `${prefix}-${status.slice(-6)}`;
   try {
     const path = new URL(canonicalUrl).pathname.replace(/\/+$/, '');
     const last = path.split('/').filter(Boolean).pop() || 'item';
-    return `${sourceId.toLowerCase()}-${kebab(last)}`;
+    return `${prefix}-${kebab(last)}`;
   } catch {
-    return `${sourceId.toLowerCase()}-${kebab(canonicalUrl).slice(-12)}`;
+    return `${prefix}-${kebab(canonicalUrl).slice(-12)}`;
   }
-}
-
-export function pickCanonical(urls: string[], sourceId: string): string {
-  const prefer = urls.filter((u) => {
-    const src = sourceId.toLowerCase();
-    if (/^(https?:\/\/(?:www\.)?(?:x|twitter)\.com\/)/i.test(u)) {
-      return new RegExp(`\\.com/${sourceId}(/|$)`, 'i').test(u) && /status\/\d+/i.test(u);
-    }
-    if (src === 'philschmid') return /philschmid\.de/i.test(u);
-    if (src === 'macanderson') return /macanderson\.com/i.test(u);
-    if (src === 'maclulich') return /maclulich\.com/i.test(u);
-    return false;
-  });
-  return (prefer[0] || urls.find((u) => /status\/\d+/i.test(u)) || urls[0] || '').replace(/[).,;]+$/g, '');
 }
 
 export const EXCERPT_CHAR_MAX = EXCERPT_MAX;

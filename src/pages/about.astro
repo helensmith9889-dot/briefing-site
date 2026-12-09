@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getBriefsSorted } from '../lib/briefs';
+import { SITE_SOURCE_COUNT, X_SOURCE_COUNT } from '../lib/sources';
 
 const briefs = await getBriefsSorted();
 const latest = briefs[0];
@@ -14,7 +15,7 @@ const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length}
 
   <div class="prose-block">
     <p>这是<strong>固定名单早报</strong>的公开归档，不是全网资讯聚合。</p>
-    <p>覆盖来源仅限约定的 X 账号 10 个 + 站点 3 个。YouTube 与名单外账号（如 ShopifyEng、AirbnbEng、ClaudeDevs 等）不进入本站。</p>
+    <p>覆盖来源仅限约定的 X 账号 {X_SOURCE_COUNT} 个 + 站点 {SITE_SOURCE_COUNT} 个。YouTube 与名单外账号不进入本站。</p>
     <p>列表、首页与来源页保留<strong>清洗后原文摘录</strong>（2–3 句）、<strong>对应中文译文</strong>与<strong>结构化要点</strong>，必要时附原帖/原文配图，并附来源名、日期与原文链接。</p>
     <p>每条下的「阅读双语全文」进入单独详情页，以手机端友好的<strong>一行中文、一行英文原文</strong>逐段交错展示清洗全文与配图，不发布导航、广告或未清洗的论坛边栏。</p>
     <p class="notice">请以原文为准。摘录、译文与转载配图仅供浏览索引；文字与图片版权均归原作者所有。</p>

@@ -1174,6 +1174,10 @@
     gap: 0.6rem;
   }
 
+  .empty-state[hidden] {
+    display: none;
+  }
+
   .notice {
     font-size: 0.92rem;
     color: var(--danger);

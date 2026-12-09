@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SOURCES } from '../../lib/sources';
+import { SOURCES, SOURCE_COUNT } from '../../lib/sources';
 import { getBriefsSorted } from '../../lib/briefs';
 
 const briefs = await getBriefsSorted();
@@ -31,7 +31,7 @@ for (const b of briefs) {
           </li>
         ))}
       </ul>
-      <p class="rail-note">固定 13 源 · 缺期不造假</p>
+      <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假</p>
     </aside>
 
     <section class="editorial-stream" aria-label="来源目录">

@@ -4,16 +4,17 @@ import {
   BLOCKED_HANDLES,
   isBlockedHandle,
   isBlockedUrl,
+  pickCanonical,
   sourceFromHandle,
   sourceFromUrl,
   SOURCE_BY_ID,
 } from './allowlist.ts';
+import { SOURCE_COUNT } from '../../src/lib/sources.ts';
 import {
   cleanText,
   extractStatusId,
   extractUrls,
   isHeadingLike,
-  pickCanonical,
   slugFor,
   stripChrome,
   takeSentences,
@@ -55,7 +56,8 @@ const SIDECAR_RE = /(?:附件|见附件|另附)\s*`?([A-Za-z0-9._-]+\.md)`?|`((?
 const QUOTE_HEADING_RE = /所引|引用的名单外|引用帖(?!文)|转引/;
 const ORIG_START_RE =
   /^(?:#{1,3}\s+)?(?:实质原文|主帖实质原文|续帖\s*\d*\s*实质原文|原文)(?:[（(][^）)]+[）)])?[：:]?\s*(.*)$/;
-const ZH_START_RE = /^(?:#{1,3}\s+)?(?:对应中文翻译|对应中文译文|对应中文|译文)[：:]?\s*(.*)$/;
+const ZH_START_RE =
+  /^(?:#{1,3}\s+)?(?:对应中文翻译|对应中文译文|对应中文|中文翻译|中文译文|译文)[：:]?\s*(.*)$/;
 
 export function splitFrontEvidence(text: string): { front: string; evidence: string } {
   const markers = [
@@ -273,6 +275,15 @@ function extractChunks(body: string): BilingualChunk[] {
     }
 
     if (sectionHead) {
+      const markdownHead = /^(?:#{1,3}\s+)/.test(line);
+      // DIGEST 后层会在「### 原文」块里写「主帖 123 / 作者续帖 123」。
+      // 这些不是新的双语小节，不能在译文出现前把原文冲掉。
+      if (!markdownHead && (mode === 'orig' || mode === 'zh')) {
+        if (mode === 'orig') orig.push(line);
+        else zh.push(line);
+        if (statusHit) statusId = statusHit[1];
+        continue;
+      }
       if (mode !== 'idle') flush();
       heading = line.replace(/^#{1,3}\s+/, '').trim();
       if (statusHit) statusId = statusHit[1];
@@ -480,7 +491,7 @@ export function buildDayItems(opts: {
       filtered.push({
         date: opts.date,
         title: front.title,
-        reason: '无法映射到 13 源',
+        reason: `无法映射到固定 ${SOURCE_COUNT} 源`,
         urls: extractUrls(blob).slice(0, 4),
       });
       continue;

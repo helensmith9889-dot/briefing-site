@@ -89,13 +89,15 @@ const datesWithItems = briefs
           el.classList.toggle('active', (el.getAttribute('data-filter') || '') === date);
         });
         let visible = 0;
-        document.querySelectorAll('#items-root [data-date]').forEach((el) => {
+        const nodes = document.querySelectorAll('#items-root [data-date]');
+        nodes.forEach((el) => {
           const show = !date || el.getAttribute('data-date') === date;
           el.hidden = !show;
           if (show) visible += 1;
         });
         const empty = document.getElementById('empty-filter');
-        if (empty) empty.hidden = visible > 0;
+        // 该来源本来就 0 条时只显示「暂无公开条目」，不要再揭开日期筛选空态。
+        if (empty) empty.hidden = visible > 0 || nodes.length === 0;
       };
 
       const initial = new URLSearchParams(location.search).get('date') || '';
