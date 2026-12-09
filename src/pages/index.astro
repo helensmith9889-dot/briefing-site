@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import { getBriefsSorted } from '../lib/briefs';
-import { SOURCES } from '../lib/sources';
+import { SOURCES, SOURCE_COUNT } from '../lib/sources';
 
 const briefs = await getBriefsSorted();
 const latest = briefs[0];
@@ -38,17 +38,17 @@ const usedSources = latest
             </li>
           ))}
         </ul>
-        <p class="rail-note">固定 13 源 · 缺期不造假</p>
+        <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假</p>
       </aside>
 
       <section class="editorial-stream" aria-label="最新一期早报">
         <div class="masthead">
           <p class="masthead-eyebrow">
             <span class="live-dot" aria-hidden="true"></span>
-            <span>{latest.data.date} · {latest.data.items.length} 条公开摘录 · 固定 13 源</span>
+            <span>{latest.data.date} · {latest.data.items.length} 条公开摘录 · 固定 {SOURCE_COUNT} 源</span>
           </p>
           <h1>每日工程与 AI 双语早报</h1>
-          <p class="masthead-sub">追踪 13 位固定工程与 AI 一线作者的公开讨论，中文优先、原文对照。</p>
+          <p class="masthead-sub">追踪固定名单里的 X 账号与工程站点，中文优先、原文对照。</p>
         </div>
 
         <div class="pillrow" id="source-filters" aria-label="按来源筛选">
