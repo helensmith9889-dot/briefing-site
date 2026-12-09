@@ -55,7 +55,8 @@ const SIDECAR_RE = /(?:附件|见附件|另附)\s*`?([A-Za-z0-9._-]+\.md)`?|`((?
 const QUOTE_HEADING_RE = /所引|引用的名单外|引用帖(?!文)|转引/;
 const ORIG_START_RE =
   /^(?:#{1,3}\s+)?(?:实质原文|主帖实质原文|续帖\s*\d*\s*实质原文|原文)(?:[（(][^）)]+[）)])?[：:]?\s*(.*)$/;
-const ZH_START_RE = /^(?:#{1,3}\s+)?(?:对应中文翻译|对应中文译文|对应中文|译文)[：:]?\s*(.*)$/;
+const ZH_START_RE =
+  /^(?:#{1,3}\s+)?(?:对应中文翻译|对应中文译文|对应中文|中文翻译|中文译文|译文)[：:]?\s*(.*)$/;
 
 export function splitFrontEvidence(text: string): { front: string; evidence: string } {
   const markers = [
