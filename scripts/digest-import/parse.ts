@@ -190,22 +190,45 @@ export function parseEvidenceBlocks(evidence: string): EvidenceBlock[] {
   return blocks;
 }
 
+const IMAGE_LABEL_RE = /(?:图\s*URL|图片|配图|截图|附图)/i;
+const ANY_HTTP_URL_RE = /https?:\/\/[^\s)\]>'"，）。]+/gi;
+const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|gif)$/i;
+
+function cleanUrl(raw: string): string {
+  return raw.replace(/[).,;，）。]+$/g, '');
+}
+
+/** DIGEST 标明的可下载图：有图扩展名、X 媒体，或 Cloudinary 图片投递。 */
+function isDownloadableImageUrl(url: string): boolean {
+  const pathOnly = url.split('?')[0];
+  if (IMAGE_EXT_RE.test(pathOnly)) return true;
+  if (/^https?:\/\/pbs\.twimg\.com\//i.test(url)) return true;
+  if (/^https?:\/\/res\.cloudinary\.com\/[^/]+\/image\//i.test(url)) return true;
+  return false;
+}
+
 function extractImageUrls(body: string): { url: string; alt: string }[] {
   const out: { url: string; alt: string }[] = [];
   const seen = new Set<string>();
-  const labeled = [...body.matchAll(/(?:图片|配图|截图|附图)[^\n]*?(https?:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+)/gi)];
-  for (const m of labeled) {
-    const url = m[1].replace(/[).,;，）。]+$/g, '');
-    if (seen.has(url)) continue;
+  const add = (url: string, alt: string) => {
+    if (!url || seen.has(url) || !isDownloadableImageUrl(url)) return;
     seen.add(url);
-    out.push({ url, alt: guessAlt(m[0]) });
+    out.push({ url, alt });
+  };
+
+  for (const line of body.split('\n')) {
+    if (!IMAGE_LABEL_RE.test(line)) continue;
+    for (const m of line.matchAll(ANY_HTTP_URL_RE)) {
+      const url = cleanUrl(m[0]);
+      const idx = line.indexOf(m[0]);
+      const ctx = idx >= 0 ? line.slice(Math.max(0, idx - 40), idx + m[0].length) : line;
+      add(url, guessAlt(ctx));
+    }
   }
-  const twimg = [...body.matchAll(/https:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+/g)];
-  for (const m of twimg) {
-    const url = m[0].replace(/[).,;，）。]+$/g, '');
-    if (seen.has(url)) continue;
-    seen.add(url);
-    out.push({ url, alt: '原帖配图' });
+
+  // 无「图 URL」标签时，仍收下后层里的 X 媒体（历史 DIGEST 写法）。
+  for (const m of body.matchAll(/https:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+/g)) {
+    add(cleanUrl(m[0]), '原帖配图');
   }
   return out;
 }
