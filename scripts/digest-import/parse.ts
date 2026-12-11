@@ -190,22 +190,45 @@ export function parseEvidenceBlocks(evidence: string): EvidenceBlock[] {
   return blocks;
 }
 
+const IMAGE_LABEL_RE = /(?:图\s*URL|图片|配图|截图|附图)/i;
+const ANY_HTTP_URL_RE = /https?:\/\/[^\s)\]>'"，）。]+/gi;
+const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|gif)$/i;
+
+function cleanUrl(raw: string): string {
+  return raw.replace(/[).,;，）。]+$/g, '');
+}
+
+/** DIGEST 标明的可下载图：有图扩展名、X 媒体，或 Cloudinary 图片投递。 */
+function isDownloadableImageUrl(url: string): boolean {
+  const pathOnly = url.split('?')[0];
+  if (IMAGE_EXT_RE.test(pathOnly)) return true;
+  if (/^https?:\/\/pbs\.twimg\.com\//i.test(url)) return true;
+  if (/^https?:\/\/res\.cloudinary\.com\/[^/]+\/image\//i.test(url)) return true;
+  return false;
+}
+
 function extractImageUrls(body: string): { url: string; alt: string }[] {
   const out: { url: string; alt: string }[] = [];
   const seen = new Set<string>();
-  const labeled = [...body.matchAll(/(?:图片|配图|截图|附图)[^\n]*?(https?:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+)/gi)];
-  for (const m of labeled) {
-    const url = m[1].replace(/[).,;，）。]+$/g, '');
-    if (seen.has(url)) continue;
+  const add = (url: string, alt: string) => {
+    if (!url || seen.has(url) || !isDownloadableImageUrl(url)) return;
     seen.add(url);
-    out.push({ url, alt: guessAlt(m[0]) });
+    out.push({ url, alt });
+  };
+
+  for (const line of body.split('\n')) {
+    if (!IMAGE_LABEL_RE.test(line)) continue;
+    for (const m of line.matchAll(ANY_HTTP_URL_RE)) {
+      const url = cleanUrl(m[0]);
+      const idx = line.indexOf(m[0]);
+      const ctx = idx >= 0 ? line.slice(Math.max(0, idx - 40), idx + m[0].length) : line;
+      add(url, guessAlt(ctx));
+    }
   }
-  const twimg = [...body.matchAll(/https:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+/g)];
-  for (const m of twimg) {
-    const url = m[0].replace(/[).,;，）。]+$/g, '');
-    if (seen.has(url)) continue;
-    seen.add(url);
-    out.push({ url, alt: '原帖配图' });
+
+  // 无「图 URL」标签时，仍收下后层里的 X 媒体（历史 DIGEST 写法）。
+  for (const m of body.matchAll(/https:\/\/pbs\.twimg\.com\/[^\s)\]>'"，）。]+/g)) {
+    add(cleanUrl(m[0]), '原帖配图');
   }
   return out;
 }
@@ -215,6 +238,19 @@ function guessAlt(context: string): string {
   if (/截图/.test(context)) return '原帖截图';
   if (/封面|cover/i.test(context)) return 'article cover';
   return '原帖配图';
+}
+
+/** DIGEST 结构小节，不是文章正文里的标题。 */
+function isDigestStructureHeading(line: string): boolean {
+  return /^(?:#{1,3}\s+)?(?:附图|续帖|所引|引用的名单外|转写)/.test(line.trim());
+}
+
+/** 后层条目元数据，不是译文正文。 */
+function isDigestMetadataLine(line: string): boolean {
+  const t = line.trim();
+  if (/^(?:-\s*)?(?:原始链接|发布时间|完整度)[：:]/.test(t)) return true;
+  if (/^-\s*来源[：:]/.test(t)) return true;
+  return false;
 }
 
 function extractChunks(body: string): BilingualChunk[] {
@@ -250,8 +286,10 @@ function extractChunks(body: string): BilingualChunk[] {
     const origM = line.match(ORIG_START_RE);
     const zhM = line.match(ZH_START_RE);
     const statusHit = line.match(STATUS_IN_HEADING_RE);
+    const markdownHead = /^(?:#{1,3}\s+)/.test(line);
+    const digestStructureHead = isDigestStructureHeading(line);
     const sectionHead =
-      /^(?:#{1,3}\s+)/.test(line) ||
+      markdownHead ||
       (statusHit && /主帖|续帖|规则|回复|作者/.test(line));
 
     if (origM && !zhM) {
@@ -275,13 +313,18 @@ function extractChunks(body: string): BilingualChunk[] {
     }
 
     if (sectionHead) {
-      const markdownHead = /^(?:#{1,3}\s+)/.test(line);
       // DIGEST 后层会在「### 原文」块里写「主帖 123 / 作者续帖 123」。
       // 这些不是新的双语小节，不能在译文出现前把原文冲掉。
       if (!markdownHead && (mode === 'orig' || mode === 'zh')) {
         if (mode === 'orig') orig.push(line);
         else zh.push(line);
         if (statusHit) statusId = statusHit[1];
+        continue;
+      }
+      // 站点文章正文里的 # / ## / ### 标题（如 LeadDev）不是 DIGEST 小节。
+      if (markdownHead && !digestStructureHead && (mode === 'orig' || mode === 'zh')) {
+        if (mode === 'orig') orig.push(line);
+        else zh.push(line);
         continue;
       }
       if (mode !== 'idle') flush();
@@ -294,11 +337,12 @@ function extractChunks(body: string): BilingualChunk[] {
     if (mode === 'orig') {
       orig.push(line);
     } else if (mode === 'zh') {
-      if (/^(?:原始链接|发布时间|完整度|来源：)/.test(line) && zh.length) {
+      // 只把后层元数据列表当结束，不把译文里的「来源：…」当成截断。
+      if (isDigestMetadataLine(line) && stripChrome(zh.join('\n'))) {
         flush();
         continue;
       }
-      if (/^---+\s*$/.test(line) && zh.length) {
+      if (/^---+\s*$/.test(line) && stripChrome(zh.join('\n'))) {
         flush();
         continue;
       }

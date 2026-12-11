@@ -1,0 +1,234 @@
+{
+  "slug": "leaddev-what-if-ai-goes-dark-tomorrow",
+  "canonicalUrl": "https://leaddev.com/ai/what-if-ai-goes-dark-tomorrow",
+  "pairs": [
+    {
+      "original": "# What if AI goes dark tomorrow?",
+      "zh": "# 如果明天 AI 不能用了？"
+    },
+    {
+      "original": "What do your engineers actually know?",
+      "zh": "你的工程师到底知道什么？"
+    },
+    {
+      "original": "### By Sai Vineela Ganti",
+      "zh": "作者：Sai Vineela Ganti"
+    },
+    {
+      "original": "December 10, 2026",
+      "zh": "2026 年 12 月 10 日"
+    },
+    {
+      "original": "Key takeaways:",
+      "zh": "要点："
+    },
+    {
+      "original": "- AI outages expose what your team doesn’t know. Caps, outages, and vendor changes can cut off access with no warning, and the real loss isn’t syntax but the mental model of the codebase.\n- Use AI in a way that leaves you able to work without it: switch regularly between AI and writing code by hand, and understand code before you accept it.\n- Leaders should make “can explain it” part of done. Watch for PRs getting bigger while reviews get faster and run low-stakes debugging exercises without AI.",
+      "zh": "- AI 中断会暴露团队不知道的东西。额度上限、故障和供应商变化可能毫无预警地切断访问，真正失去的不是语法，而是对代码库的心智图景。\n- 以一种即使没有 AI 也能继续工作的方式使用 AI：定期在使用 AI 和手写代码之间切换，并在接受代码之前理解它。\n- 负责人应把「能讲清楚」作为完成的一部分。留意拉取请求变大而评审变快，并做不借助 AI 的低风险调试练习。"
+    },
+    {
+      "original": "Recently, 37signals announced it has gone “pencils down” on writing code by hand. Agent-generated code is now the default there, and writing code by hand is an exception, mostly used to unstick the agent when it misfires.",
+      "zh": "最近，37signals 宣布已经对亲手写代码「放下铅笔」。在那里，智能体生成的代码成了默认，亲手写代码是例外，主要用于智能体出错时把它解开。"
+    },
+    {
+      "original": "It made me ask a simple question: what happens on the day the agent isn’t there? Not slower, not worse, just gone. What does your team actually know when that happens?",
+      "zh": "这让我问了一个简单的问题：智能体不在的那天会发生什么？不是更慢，不是更差，而是没有了。那时你的团队到底知道什么？"
+    },
+    {
+      "original": "## When AI tools become unavailable",
+      "zh": "## 当 AI 工具变得不可用"
+    },
+    {
+      "original": "The day without AI isn’t hypothetical. On June 2, 2026, Claude was down for more than five and a half hours, cutting off Claude Code mid-task for many developers.",
+      "zh": "没有 AI 的那一天不是假想。2026 年 6 月 2 日，Claude 宕机超过五个半小时，许多开发者的 Claude Code 在任务中途被切断。"
+    },
+    {
+      "original": "Outages aren’t the only way access disappears. In 2025, Windsurf lost nearly all its direct capacity to run Claude 3.x models with less than five days’ notice.",
+      "zh": "故障不是访问消失的唯一方式。2025 年，Windsurf 在不到五天的通知下，失去了几乎全部直接运行 Claude 3.x 模型的容量。"
+    },
+    {
+      "original": "Budgets, usage caps, security policies, and vendor disputes can all switch off a tool your team depends on, with very little warning. It’s worth thinking about the worst case too: the tool gets compromised, or simply disappears for good.",
+      "zh": "预算、用量上限、安全政策和供应商争议，都可以在很少预警的情况下关掉团队依赖的工具。也值得想想最坏的情况：工具被攻破，或者干脆永远消失。"
+    },
+    {
+      "original": "A mid-level developer I know went through exactly this. Their company hit its Copilot usage limit, and because the cap was shared across the whole organization, nobody had access until the monthly reset. They were without it for several days, in the middle of a deadline. They couldn’t pause, so they opened the code and got on with it by hand, slower than usual.",
+      "zh": "我认识的一位中级开发者正好经历了这件事。他们公司碰到了 Copilot 用量上限，而且因为上限是全组织共享的，在月度重置之前谁都没有访问。他们有好几天不能用，而且正赶截止日期。他们不能暂停，于是打开代码，比平时更慢地亲手做下去。"
+    },
+    {
+      "original": "Two things hurt the most. Navigating the codebase was harder than they expected, because they’d gotten used to asking the tool where things lived instead of tracing them themselves. They also kept stopping to look up syntax and API details they’d normally autocomplete without thinking. The more uncomfortable discovery came slowly: they understood some parts of the codebase less well than they’d assumed, especially the areas they had built with heavy AI help.",
+      "zh": "最难受的是两件事。在代码库里找路比他们预想的更难，因为他们已经习惯问工具东西在哪里，而不是自己去追踪。他们也不断停下来查语法和 API 细节，而这些通常不用想就会自动补全。更不舒服的发现是慢慢出现的：他们对代码库某些部分的理解，不如自己以为的那样好，尤其是那些重度借助 AI 建成的部分。"
+    },
+    {
+      "original": "Most of their team kept working fine, and a few switched to Claude Code until the limit reset. Nobody was stuck. In their words, it was frustrating in the moment, but a useful reminder of how much they’d come to lean on the tool without noticing.",
+      "zh": "他们团队的大多数人仍能正常工作，有几个人在上限重置前改用了 Claude Code。没有人卡住。用他们的话说，当时令人沮丧，但也有用地提醒了他们，自己在不知不觉中有多依赖这个工具。"
+    },
+    {
+      "original": "The interruption didn’t create a knowledge gap. It exposed one. The team could still work, but losing access revealed how much code navigation and problem-solving they’d started delegating to the tool.",
+      "zh": "这次中断没有制造知识缺口。它暴露了一个缺口。团队仍然能工作，但失去访问，揭示了他们已经把多少代码导航和问题解决交给了工具。"
+    },
+    {
+      "original": "## How AI-assisted coding creates comprehension debt",
+      "zh": "## AI 辅助编码怎样造成理解债"
+    },
+    {
+      "original": "Syntax is the small part. Looking it up is annoying, but it comes back quickly. What worries me is losing the mental model of the codebase.",
+      "zh": "语法是小的那部分。去查它很烦，但它回来得很快。我担心的是失去对代码库的心智图景。"
+    },
+    {
+      "original": "Engineers need to carry a picture of the code they worked in and the features they built: where things live, why they’re shaped the way they are, and what breaks if you touch them. When an agent writes most of it, and engineers stop digging into the details during reviews and refactoring, that picture can fade. Debugging and working in unfamiliar code can become particularly difficult.",
+      "zh": "工程师需要带着一张自己做过的代码和功能的图景：东西在哪里，为什么是这样的形状，碰了它会坏什么。当智能体写出其中大部分，而工程师在评审和重构时不再深入细节，这张图景可能变淡。调试和在不熟悉的代码里工作，可能变得特别困难。"
+    },
+    {
+      "original": "To be clear, engineers don’t need to write every line themselves, but they do need to be able to reason about what the AI produces, challenge it, and debug it when it breaks. That ability lives in the mental model, and that’s what this article is really about.",
+      "zh": "说清楚一点，工程师不需要自己写每一行，但他们需要能够对 AI 产出的东西进行推理、提出质疑，并在它坏掉时调试。这种能力存在于心智图景里，而这正是这篇文章真正讨论的。"
+    },
+    {
+      "original": "It rarely starts with careless engineers. Under pressure to deliver, people review AI-generated code properly at first. Then the deadlines pile up, the changes get bigger, and slowly they fall out of sync with code that has their name on it. Some end up shipping and owning code they can’t explain.",
+      "zh": "它很少始于粗心的工程师。在交付压力下，人们起初会认真评审 AI 生成的代码。然后截止日期堆起来，改动变大，他们慢慢和署着自己名字的代码脱节。有些人最终交付并拥有自己讲不清楚的代码。"
+    },
+    {
+      "original": "Addy Osmani describes this as comprehension debt: the gap between how much code a system has and how much of it any human actually understands.",
+      "zh": "Addy Osmani 把这称为理解债：一个系统有多少代码，和其中有多少是任何人类真正理解的，这两者之间的差距。"
+    },
+    {
+      "original": "The research points the same way. In a randomized trial published by Anthropic, 52 mostly junior developers learning a new Python library were split into groups working with and without AI assistance. Those using AI averaged 50% on a comprehension quiz immediately after the task, compared with 67% for those who coded by hand. The biggest gap was on debugging questions.",
+      "zh": "研究指向同一方向。在 Anthropic 发表的一项随机试验中，52 名多为初级的开发者学习一个新的 Python 库，被分成使用和不使用 AI 辅助的组。使用 AI 的人在任务之后立刻做理解测验，平均 50%；亲手写代码的人是 67%。差距最大的是调试题。"
+    },
+    {
+      "original": "There’s a second mental model that’s easy to miss: how to debug. Most of us learned it by digging through resources online, reading, trying things, and being wrong for a while. That struggle was annoying, and it was also where the instincts came from. AI can let us skip that part.",
+      "zh": "还有第二张容易忽略的心智图景：怎样调试。我们多数人是靠在网上翻资料、阅读、尝试，并错一段时间学会的。那种挣扎很烦，但它也是直觉形成的地方。AI 可以让我们跳过这一段。"
+    },
+    {
+      "original": "## Why early-career engineers face a different risk",
+      "zh": "## 为什么早期职业工程师面临不同的风险"
+    },
+    {
+      "original": "This doesn’t hit everyone equally. Engineers who built their skills before widespread AI assistance may have a stronger foundation to fall back on, even if some habits have faded.",
+      "zh": "这并不均等地落在每个人身上。在广泛使用 AI 辅助之前就建立起技能的工程师，即使有些习惯淡了，也可能有更强的基础可以依靠。"
+    },
+    {
+      "original": "Early-career engineers face a different risk. If AI routinely handles the difficult parts, they may miss some of the slow, frustrating debugging sessions that help build those foundations in the first place.",
+      "zh": "早期职业工程师面临不同的风险。如果 AI 经常处理困难的部分，他们可能错过一些缓慢、令人沮丧的调试过程，而那些过程本来有助于建立这些基础。"
+    },
+    {
+      "original": "There’s also a difference in what people actually miss. A lot of the “pencils down” debate is about whether engineers will miss writing code. Some will, but I think the bigger loss is something else: no longer living with the problem. Holding it in your head, turning it over, and knowing why things are the way they are.",
+      "zh": "人们实际失去的东西也有差别。许多「放下铅笔」的争论，是关于工程师会不会怀念写代码。有些人会，但我认为更大的损失是另一件事：不再和问题待在一起。把它放在脑子里，反复琢磨，并知道事情为什么是这样。"
+    },
+    {
+      "original": "You can get the typing back relatively quickly. Living with the problem is how the mental model gets built in the first place, and that doesn’t come back on its own.",
+      "zh": "打字可以比较快地找回来。和问题待在一起，才是心智图景最初建立的方式，而它不会自己回来。"
+    },
+    {
+      "original": "## What aviation teaches us about automation",
+      "zh": "## 航空业关于自动化教给我们的"
+    },
+    {
+      "original": "Aviation has dealt with this for decades. A 2016 US Department of Transportation report cited a Federal Aviation Administration (FAA) estimate that pilots rely on automation 90% of the time in flight. So how do they stay good at flying? Partly because they’re required to.",
+      "zh": "航空业已经和这个问题相处了几十年。2016 年美国交通部的一份报告引用联邦航空管理局（FAA）的估计：飞行员在飞行中 90% 的时间依赖自动化。那他们怎样保持会飞？部分原因是他们被要求这样做。"
+    },
+    {
+      "original": "The FAA has warned airlines since 2013 that constant use of automation doesn’t keep manual flying skills sharp, and has encouraged operators to provide opportunities to practice manual flight skills. In the US, airline captains must complete a proficiency check or approved simulator training at least every six months.",
+      "zh": "FAA 自 2013 年起警告航空公司，持续使用自动化并不能让手动飞行技能保持敏锐，并鼓励运营方提供练习手动飞行技能的机会。在美国，航线机长至少每六个月必须完成一次熟练检查或经批准的模拟器训练。"
+    },
+    {
+      "original": "The most interesting finding for us comes from a 2014 simulator study of 16 airline pilots. Their hands were mostly fine. Scanning instruments and controlling the plane held up, even when rarely practiced. What slipped were the thinking parts: keeping track of where the plane was without a map display, knowing what came next, and recognizing when an instrument had failed. The pilots who kept those skills were the ones who stayed actively engaged while the automation flew.",
+      "zh": "对我们最有意思的发现，来自 2014 年一项对 16 名航线飞行员的模拟器研究。他们的手上功夫大体还在。扫视仪表和操纵飞机即使很少练习也保持住了。下滑的是思考的部分：在没有地图显示时跟上飞机在哪里、知道下一步是什么、认出某个仪表已经失效。保持这些技能的飞行员，是那些在自动化飞行时仍主动参与的人。"
+    },
+    {
+      "original": "There’s a useful parallel for engineering. The mechanics of writing code may return quickly. The mental model is harder to recover unless you stay close to the problem while the agent does the work. Without that model, you can’t tell when the agent’s work is wrong. You can only hope it isn’t.",
+      "zh": "这对工程有一个有用的对照。写代码的机械动作可能很快回来。心智图景更难恢复，除非你在智能体做事时仍贴近问题。没有这张图景，你无法判断智能体的工作何时是错的。你只能希望它不是。"
+    },
+    {
+      "original": "## What engineers can do",
+      "zh": "## 工程师可以做什么"
+    },
+    {
+      "original": "None of this means giving up AI tools. It means using them in a way that leaves you able to work without them. Most of it comes down to individual habits, and they apply at every level, from junior to lead.",
+      "zh": "这并不意味着放弃 AI 工具。它意味着以一种即使没有它们也能工作的方式使用它们。多数做法落在个人习惯上，并且适用于从初级到负责人的每一级。"
+    },
+    {
+      "original": "### Switch between AI and hand-written code",
+      "zh": "### 在 AI 和手写代码之间切换"
+    },
+    {
+      "original": "I use AI to design things, then deliberately shift between writing code by hand and going back to AI on a weekly basis. Regularly writing code yourself keeps the muscle working and keeps you close to how the codebase actually fits together.",
+      "zh": "我用 AI 做设计，然后有意按周在亲手写代码和回到 AI 之间切换。定期自己写代码，能让这项能力保持运转，并让你贴近代码库实际怎样拼在一起。"
+    },
+    {
+      "original": "### Brainstorm with AI, but know what’s being written",
+      "zh": "### 用 AI 头脑风暴，但知道正在被写下的是什么"
+    },
+    {
+      "original": "Use the AI to think through the problem, then make sure you understand what’s being produced before it goes in. In Anthropic’s study, developers who used AI to ask follow-up questions and deepen their understanding tended to score better than those who delegated coding and debugging to it. How you use the tool matters more than whether you use it.",
+      "zh": "用 AI 把问题想清楚，然后确保在它进入代码之前，你理解正在产出的东西。在 Anthropic 的研究里，用 AI 追问并加深理解的开发者，往往比把编码和调试交给它的人得分更好。你怎样使用工具，比你是否使用它更重要。"
+    },
+    {
+      "original": "### Understand before you accept",
+      "zh": "### 接受之前先理解"
+    },
+    {
+      "original": "This is what my friend changed after their few days without Copilot. They now understand the code before accepting it, keep their fundamentals sharp, and have a backup tool ready in case the main one goes down. That backup helps with availability, but it doesn’t replace understanding the system.",
+      "zh": "这是我那位朋友在没有 Copilot 的几天之后改变的做法。他们现在在接受代码之前先理解它，保持基础扎实，并准备一个备用工具，以防主工具宕掉。备用工具有助于可用性，但它不能代替对系统的理解。"
+    },
+    {
+      "original": "## How engineering leaders can protect system knowledge",
+      "zh": "## 工程负责人怎样保护系统知识"
+    },
+    {
+      "original": "For anyone responsible for a team, the risk is bigger than one engineer getting rusty. Comprehension debt builds up quietly across the whole team, and it rarely shows up in delivery metrics.",
+      "zh": "对任何负责一个团队的人来说，风险大于某一个工程师变生疏。理解债会在整个团队里悄悄积累，而且很少出现在交付指标里。"
+    },
+    {
+      "original": "### Watch for the early signs",
+      "zh": "### 留意早期信号"
+    },
+    {
+      "original": "One clear sign is pull requests (PRs) getting bigger while reviews get faster. Large changes moving through review increasingly quickly can be a warning sign that understanding isn’t keeping pace. The other sign is harder to measure. If engineers struggle to explain how a part of the system works, why a decision was made, or what might break when it changes, that’s another red flag.",
+      "zh": "一个清楚的信号是拉取请求（PR）变大，而评审变快。很大的改动越来越快地通过评审，可能是理解没有跟上的警告。另一个信号更难度量。如果工程师难以解释系统的某一部分怎样工作、某个决定为什么这样做，或者改动时可能坏什么，那是另一个危险信号。"
+    },
+    {
+      "original": "### Make understanding part of done",
+      "zh": "### 把理解作为完成的一部分"
+    },
+    {
+      "original": "Delivery pressure won’t go away, so understanding has to be built into the work rather than added on top. “Can explain it” can be part of the definition of done.",
+      "zh": "交付压力不会消失，所以理解必须建进工作本身，而不是事后加上。「能讲清楚」可以成为完成定义的一部分。"
+    },
+    {
+      "original": "That doesn’t mean adding another meeting. For larger or riskier changes, ask engineers to explain the decisions behind the implementation, what might break, and how they’d investigate a failure. Smaller changes may need nothing more than a clear PR description. Use existing reviews or occasional walkthroughs to share that understanding, and rotate ownership so knowledge doesn’t sit with one person.",
+      "zh": "这不意味着再加一个会。对更大或风险更高的改动，请工程师解释实现背后的决定、可能坏什么，以及他们会怎样调查一次失败。较小的改动可能只需要清楚的 PR 描述。用现有的评审或偶尔的讲解来分享这种理解，并轮换所有权，让知识不只停在一个人那里。"
+    },
+    {
+      "original": "### Make it feel like learning, not policing",
+      "zh": "### 让它感觉像学习，而不是监督"
+    },
+    {
+      "original": "These practices only work if people want to do them. Start small, make room for curiosity, and adjust the frequency to what works for the team. A few ways to do that:",
+      "zh": "这些做法只有在人们愿意做时才有效。从小处开始，给好奇心留出空间，并按团队适合的频率调整。可以这样做："
+    },
+    {
+      "original": "- Add a short “in your own words” section to the PR template, where the author explains the change.\n- Save live walkthroughs for larger or riskier PRs, not every change, so they don’t become a tax on small work.\n- Hold sessions where someone explains a system they shipped with AI’s help, how it works, and what they learned along the way.\n- Try an occasional low-stakes debugging exercise without AI. Give engineers an issue to investigate using the codebase, logs, and documentation. Pilots have their simulators. This could be ours.",
+      "zh": "- 在 PR 模板里加一段简短的「用你自己的话」，由作者解释这项改动。\n- 把现场讲解留给更大或风险更高的 PR，而不是每一次改动，这样它们不会变成小工作的负担。\n- 举办这样的分享：某人讲解一个借助 AI 交付的系统、它怎样工作，以及沿途学到了什么。\n- 偶尔尝试一次不借助 AI 的低风险调试练习。给工程师一个问题，让他们用代码库、日志和文档去调查。飞行员有他们的模拟器。这可以是我们的。"
+    },
+    {
+      "original": "### Plan for the worst case",
+      "zh": "### 为最坏情况做计划"
+    },
+    {
+      "original": "Usage caps and short outages are the mild version. Ask what would happen if your AI tool were compromised or gone for good. A team that can still explain and debug its own systems will get through that day.",
+      "zh": "用量上限和短暂故障是较轻的版本。问问如果 AI 工具被攻破或永远消失，会发生什么。仍然能够解释和调试自己系统的团队，能度过那一天。"
+    },
+    {
+      "original": "So here’s the question I’d leave every engineering leader with: if AI disappeared tomorrow, could your team confidently explain, debug, and safely modify the code they shipped last week?",
+      "zh": "所以我想留给每位工程负责人的问题是：如果 AI 明天消失，你的团队能否有把握地解释、调试并安全修改他们上周交付的代码？"
+    },
+    {
+      "original": "Pick one AI-assisted change in your next team review and find out.",
+      "zh": "在下一次团队评审里挑一项 AI 辅助的改动，看看答案。"
+    },
+    {
+      "original": "All opinions in this article are my own and don’t represent my employer.",
+      "zh": "本文所有观点均为我本人观点，不代表我的雇主。"
+    }
+  ]
+}

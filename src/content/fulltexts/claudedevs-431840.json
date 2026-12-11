@@ -1,0 +1,14 @@
+{
+  "slug": "claudedevs-431840",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2130819221160431840",
+  "pairs": [
+    {
+      "original": "Auto mode in Claude Managed Agents reviews built-in and MCP tool calls before they run, so you don't have to approve each one.",
+      "zh": "Claude Managed Agents 里的自动模式，会在内置工具和 MCP 工具调用运行之前先审查，这样你不必每一次都批准。"
+    },
+    {
+      "original": "Today we're launching auto mode support for custom tools. Your app gets the result in `evaluated_permission`, so it knows whether to run the call.",
+      "zh": "今天我们为自定义工具推出自动模式支持。你的应用在 `evaluated_permission` 里拿到结果，从而知道该不该运行这次调用。"
+    }
+  ]
+}

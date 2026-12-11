@@ -22,7 +22,7 @@ pnpm preview      # http://127.0.0.1:4321
 | `/` | 最新一期 + 最近日期列表；切换到「按来源」 |
 | `/d/YYYY-MM-DD` | 该日一刊（概览）；可用 `?source=<id>` 筛选 |
 | `/d/YYYY-MM-DD/<slug>` | 该条清洗全文 + 中文逐行对照 |
-| `/sources` | 26 个来源索引（X 16 + 站点 10） |
+| `/sources` | 27 个来源索引（X 17 + 站点 10） |
 | `/sources/:id` | 该来源跨日条目（倒序）；可用 `?date=YYYY-MM-DD` |
 | `/about` | 范围与版权 |
 | 404 | 未找到 |
@@ -39,7 +39,7 @@ pnpm build
 1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
 2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`，可选 `images`。
 3. 全文对照写在 `src/content/fulltexts/<slug>.json`（`pairs[].original` / `pairs[].zh`），由 `slug` 接到条目；不要把全文写进概览页。
-4. `sourceId` 必须属于固定 26 源（见 `src/lib/sources.ts`：X 16 + 站点 10）。名单外条目不要写入。
+4. `sourceId` 必须属于固定 27 源（见 `src/lib/sources.ts`：X 17 + 站点 10）。名单外条目不要写入。
 5. 概览摘录：清洗原文前 2–3 句（schema 上限 900 字）+ 对应中文 + 要点。不要把整帖/整文写进概览 collection。
 6. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
 7. 原始 DIGEST 不要当公开 collection。脚本接受 DIGEST 路径或日期目录，**不**假设早报机器人箱子上的 `/workspace/x-digest-…` 布局，也**不**爬 X。

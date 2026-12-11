@@ -38,7 +38,7 @@
 ### DIGEST 必须已含
 
 - 清洗原文、对应中文、要点
-- 有图则写可下载的图片 URL（如 `pbs.twimg.com`）
+- 有图则写可下载的图片 URL（如 `pbs.twimg.com`，或带 `.png`/`.jpg` 的站点 CDN）
 - 全文双语优先内联后层；过长时用 sidecar 随包，且 DIGEST 点名文件名
 
 ### 本仓明确不做
@@ -91,8 +91,8 @@ pnpm import:digest -- import/samples/2026-12-08/DIGEST.md
 
 ## 名单与摘录
 
-只写入 `src/lib/sources.ts` 的固定源（现行 X 16 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。
+只写入 `src/lib/sources.ts` 的固定源（现行 X 17 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。
 
 概览摘录：优先取后层证据里的清洗原文前 2–3 句（不超过 900 字），丢掉 Learn more / t.co 导航。全文对照只进 `fulltexts`，不进概览。
 
-配图：只下载 DIGEST 已给出的 URL（常见为 `pbs.twimg.com`），落库后可点回 canonical，版权仍归原作者。
+配图：只下载 DIGEST 已给出的可下载图片 URL（`pbs.twimg.com`，或「图 URL / 图片」行里带图扩展名的地址，例如 Cloudinary），落库后可点回 canonical，版权仍归原作者。不限于 X 媒体。
