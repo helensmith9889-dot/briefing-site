@@ -30,7 +30,7 @@
 ## 3. 源侧：卡片/摘要帖 + 未抓的二级文章页
 
 - 例 A：Hamel 2026-12-08 Quail，https://x.com/HamelHusain/status/2130003658280751454  
-  DIGEST 有 note_tweet 全文和图上的 4.7× / $0.07，但写明 `fsdatalab.github.io/blog/ai-extract` **未抓**。数字只存在于配图转写。根因：**源侧**（二级文章未采集）。本仓可下载 DIGEST 里的 `pbs.twimg.com` 图；**默认不抓**该博客。若以后要补，应让机器人抓正文，或由维护者显式提供译文，而不是改生产 Cron。
+  DIGEST 有 note_tweet 全文和图上的 4.7× / $0.07，但写明 `fsdatalab.github.io/blog/ai-extract` **未抓**。数字只存在于配图转写。根因：**源侧**（二级文章未采集）。本仓可下载 DIGEST 里写明的可下载图 URL（`pbs.twimg.com` 或带图扩展名的站点 CDN）；**默认不抓**该博客。若以后要补，应让机器人抓正文，或由维护者显式提供译文，而不是改生产 Cron。
 - 例 B：Simon 2026-11-24 datasette-charts，https://x.com/simonw/status/2125007029442114041  
   推文链到 `simonwillison.net/2026/Nov/23/datasette-charts/`。生产 fulltext 只有这一条推文。`simonwillison.net` 不在固定站点名单里。根因：**源侧**（早报只采 X 正文）+ **名单边界**。本仓不应把任意外链博文默认抓进来。
 - 例 C：Antigravity 2026-12-05 云端能力串，主帖完整，续帖「Learn more」指向 `antigravity.google/docs/remote-agents/`，DIGEST 标明文档页未抓。概览要点里的「链到 ，该文档页未抓」来自源侧，不是导入丢链接。

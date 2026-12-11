@@ -1,0 +1,34 @@
+{
+  "slug": "claudedevs-237504",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2131114528100237504",
+  "pairs": [
+    {
+      "original": "We've had questions about how to set up Claude Approvals (in beta on Team and Enterprise plans).",
+      "zh": "我们收到了一些关于怎样设置 Claude Approvals 的问题（在 Team 和 Enterprise 计划上处于 beta）。"
+    },
+    {
+      "original": "You can start with a policy file that sets which PRs Claude can approve and who signs off. Run it in observe mode to see what it would decide on real PRs before you enforce it.",
+      "zh": "你可以从一份策略文件开始，它规定哪些拉取请求 Claude 可以批准、由谁签字。先在观察模式下运行，看它会对真实的拉取请求作出什么决定，然后再强制执行。"
+    },
+    {
+      "original": "Next, add rules for specific parts of your codebase. Here, PRs need two people, and `payments/` needs someone from that team. Claude comments but can't approve.",
+      "zh": "下一步，为代码库的特定部分加规则。这里，拉取请求需要两个人，而 `payments/` 需要来自该团队的人。Claude 会评论，但不能批准。"
+    },
+    {
+      "original": "If you have a CODEOWNERS file, ask Claude Code to draft a policy from it.\nSetup: https://code.claude.com/docs/en/approvals-setup",
+      "zh": "如果你有 CODEOWNERS 文件，可以让 Claude Code 据此起草一份策略。\n设置：https://code.claude.com/docs/en/approvals-setup"
+    },
+    {
+      "original": "You can also let Claude approve low-risk PRs by adding a classifier, a prompt that rates each PR's risk.",
+      "zh": "你也可以通过加入一个分类器，让 Claude 批准低风险的拉取请求。分类器是一段给每个拉取请求的风险打分的提示。"
+    },
+    {
+      "original": "Here, low-risk PRs that pass Code Review don't need a second person. Payments changes always need two people.",
+      "zh": "这里，低风险且通过 Code Review 的拉取请求不需要第二个人。支付相关改动始终需要两个人。"
+    },
+    {
+      "original": "How Anthropic uses it: https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "zh": "Anthropic 怎样使用它：https://claude.dev/blog/our-prs-doubled-every-45-days/"
+    }
+  ]
+}

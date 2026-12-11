@@ -61,7 +61,7 @@ export function helpText(): string {
 无合格固定源条目时不写空刊。不造缺失日。
 
 本脚本不爬 X。DIGEST 里已有清洗原文 + 译文即可完成 MVP。
-DIGEST 中出现的配图 URL（如 pbs.twimg.com）才会下载进 public/。
+DIGEST 中写明的配图 URL（如 pbs.twimg.com、带图扩展名的站点 CDN）才会下载进 public/。
 `;
 }
 
