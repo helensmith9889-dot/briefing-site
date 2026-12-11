@@ -22,6 +22,7 @@ export const SOURCES: SourceMeta[] = [
   { id: 'Meta_Engineers', name: 'Meta Engineers', platform: 'X', url: 'https://x.com/Meta_Engineers' },
   { id: 'ClaudeDevs', name: 'Claude Developers', platform: 'X', url: 'https://x.com/ClaudeDevs' },
   { id: 'GergelyOrosz', name: 'Gergely Orosz', platform: 'X', url: 'https://x.com/GergelyOrosz' },
+  { id: 'GoogleCloudTech', name: 'Google Cloud Tech', platform: 'X', url: 'https://x.com/GoogleCloudTech' },
   { id: 'philschmid', name: 'Philipp Schmid', platform: '站点', url: 'https://philschmid.de' },
   { id: 'macanderson', name: 'Mac Anderson', platform: '站点', url: 'https://macanderson.com' },
   { id: 'maclulich', name: 'Jason MacLulich', platform: '站点', url: 'https://maclulich.com' },

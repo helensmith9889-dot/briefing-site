@@ -91,7 +91,7 @@ pnpm import:digest -- import/samples/2026-12-08/DIGEST.md
 
 ## 名单与摘录
 
-只写入 `src/lib/sources.ts` 的固定源（现行 X 16 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。
+只写入 `src/lib/sources.ts` 的固定源（现行 X 17 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。
 
 概览摘录：优先取后层证据里的清洗原文前 2–3 句（不超过 900 字），丢掉 Learn more / t.co 导航。全文对照只进 `fulltexts`，不进概览。
 
