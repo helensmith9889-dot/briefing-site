@@ -20,10 +20,11 @@ pnpm preview      # http://127.0.0.1:4321
 | 路径 | 说明 |
 | --- | --- |
 | `/` | 最新一期 + 最近日期列表；切换到「按来源」 |
-| `/d/YYYY-MM-DD` | 该日一刊（概览）；可用 `?source=<id>` 筛选 |
-| `/d/YYYY-MM-DD/<slug>` | 该条清洗全文 + 中文逐行对照 |
+| `/d/YYYY-MM-DD` | 该日早报（概览）；若当天有已验证转 MD，另列一节。可用 `?source=<id>` 筛选早报 |
+| `/d/YYYY-MM-DD/<slug>` | 早报该条清洗全文 + 中文逐行对照 |
+| `/d/YYYY-MM-DD/zhuan/<slug>` | 当天转 MD 原归档正文 + 原链接 |
 | `/sources` | 27 个来源索引（X 17 + 站点 10） |
-| `/sources/:id` | 该来源跨日条目（倒序）；可用 `?date=YYYY-MM-DD` |
+| `/sources/:id` | 该来源跨日早报条目（倒序）；可用 `?date=YYYY-MM-DD` |
 | `/about` | 范围与版权 |
 | 404 | 未找到 |
 
@@ -33,16 +34,17 @@ pnpm preview      # http://127.0.0.1:4321
 
 ```bash
 pnpm import:digest -- /path/to/DIGEST.md
+pnpm import:zhuan-md -- --date YYYY-MM-DD /path/to/zhuan-md-YYYY-MM-DD
 pnpm build
 ```
 
 1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
 2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`，可选 `images`。
 3. 全文对照写在 `src/content/fulltexts/<slug>.json`（`pairs[].original` / `pairs[].zh`），由 `slug` 接到条目；不要把全文写进概览页。
-4. `sourceId` 必须属于固定 27 源（见 `src/lib/sources.ts`：X 17 + 站点 10）。名单外条目不要写入。
-5. 概览摘录：清洗原文前 2–3 句（schema 上限 900 字）+ 对应中文 + 要点。不要把整帖/整文写进概览 collection。
-6. **缺某日不造假；无合格条目不发空刊**（不要提交只有空 `items` 的文件）。
-7. 原始 DIGEST 不要当公开 collection。脚本接受 DIGEST 路径或日期目录，**不**假设早报机器人箱子上的 `/workspace/x-digest-…` 布局，也**不**爬 X。
+4. 早报 `sourceId` 必须属于固定 27 源（见 `src/lib/sources.ts`：X 17 + 站点 10）。名单外条目不要写入早报刊。转 MD 是另一条导入路径，不走这份白名单。
+5. 概览摘录：清洗原文前 2–3 句（schema 上限 900 字）+ 对应中文 + 要点。不要把整帖/整文写进概览 collection。转 MD 详情页展示原归档正文，不要改写成摘要。
+6. **缺某日不造假；无合格早报条目不发空刊**（不要提交只有空 `items` 的文件）。没有当天转 MD 归档时不要生成空的转 MD 区块。
+7. 原始 DIGEST 不要当公开 collection。脚本接受 DIGEST 路径或日期目录，**不**假设早报机器人箱子上的 `/workspace/x-digest-…` 布局，也**不**爬 X。转 MD 只导入指定 `--date` 的已验证 Markdown，不要把历史全部补发。
 
 采集缺口（转帖/卡片帖/外链长文）见 [`import/CAPTURE-QUALITY.md`](import/CAPTURE-QUALITY.md)。
 

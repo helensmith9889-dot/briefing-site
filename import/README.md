@@ -78,6 +78,31 @@ pnpm import:digest -- import/samples/2026-12-08/DIGEST.md
 
 常用开关：`--dry-run`（只报告不写盘）、`--no-images`、`--no-fulltext`、`--date YYYY-MM-DD`。
 
+## 转 MD 日更路径（与早报分开）
+
+把用户自己归档的「链接转 Markdown」接到公开站。按**归档当天**归入当天发布，不改写正文，不走早报固定源白名单。
+
+早报例行（上面 1–6 步）不要改。云盘归档规则、邮件、YouTube 也不在本仓处理。
+
+1. 解压当天已验证归档，得到 `zhuan-md-YYYY-MM-DD/`（内含 `manifest.json` 与每个条目的 Markdown + `media/`）
+2. 本仓 `pnpm import:zhuan-md -- --date YYYY-MM-DD /path/to/zhuan-md-YYYY-MM-DD`
+3. `pnpm build` 自检
+4. commit / push（与早报相同的站点出口）
+
+没有当天归档就不要跑、不要造空日、不要生成空的转 MD 区块。不要把更早日期一并补发。`--date` 必填，只写入这一天。manifest 里其他日期、没有 Markdown（仍在转换）、sha256 对不上的条目会跳过。
+
+```bash
+pnpm import:zhuan-md -- --date 2026-12-11 /path/to/zhuan-md-2026-12-11
+pnpm import:zhuan-md -- --dry-run --date 2026-12-11 /path/to/zhuan-md-2026-12-11
+```
+
+写入：
+
+- `src/content/zhuan-md/YYYY-MM-DD/<slug>.md`（原归档正文 + 站点用的 YAML）
+- `public/images/zhuan-md/YYYY-MM-DD/<slug>/media/`（相对路径 `media/` 改写成 `/images/zhuan-md/...` 以便上线）
+
+站点：`/d/YYYY-MM-DD` 在当天确有转 MD 时多一节；详情 `/d/YYYY-MM-DD/zhuan/<slug>`。该日早报刊保持不动。过滤后 0 篇则不写盘、不删已有该日转 MD。
+
 ## 仍缺、须 X 早报侧补齐的交接项
 
 本仓脚本只消费 DIGEST / sidecar 里已经写好的清洗双语，补不了下面这些（详见 [`CAPTURE-QUALITY.md`](CAPTURE-QUALITY.md)）：
@@ -91,7 +116,7 @@ pnpm import:digest -- import/samples/2026-12-08/DIGEST.md
 
 ## 名单与摘录
 
-只写入 `src/lib/sources.ts` 的固定源（现行 X 17 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。
+只写入 `src/lib/sources.ts` 的固定源（现行 X 17 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。热榜或破圈条目若作者不在源表里，现有导入同样会丢掉（见 `scripts/digest-import/parse.ts` 的 `buildDayItems` / `collectCanonicals`）。转 MD 不走这条白名单。
 
 概览摘录：优先取后层证据里的清洗原文前 2–3 句（不超过 900 字），丢掉 Learn more / t.co 导航。全文对照只进 `fulltexts`，不进概览。
 

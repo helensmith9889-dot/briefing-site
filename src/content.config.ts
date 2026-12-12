@@ -49,4 +49,20 @@ const fulltexts = defineCollection({
   }),
 });
 
-export const collections = { briefs, fulltexts };
+// User-archived 转 MD (full original markdown). Not filtered by the briefing source list.
+const zhuanMd = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/zhuan-md' }),
+  schema: z.object({
+    date: dateString,
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    title: z.string().min(1),
+    canonicalUrl: z.string().url(),
+    authorHandle: z.string().min(1),
+    authorName: z.string().min(1),
+    sourceUrl: z.string().url(),
+    originalFilename: z.string().optional().default(''),
+    classification: z.string().optional().default(''),
+  }),
+});
+
+export const collections = { briefs, fulltexts, zhuanMd };

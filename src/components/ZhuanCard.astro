@@ -1,0 +1,34 @@
+---
+import type { ZhuanEntry } from '../lib/zhuan-md';
+import { zhuanHref } from '../lib/zhuan-md';
+
+interface Props {
+  entry: ZhuanEntry;
+}
+
+const { entry } = Astro.props;
+const href = zhuanHref(entry);
+const { title, authorName, authorHandle, canonicalUrl, date } = entry.data;
+---
+<article class="feed-entry zhuan-entry">
+  <p class="entry-meta">
+    <span>转 MD</span>
+    <span aria-hidden="true">·</span>
+    <a href={entry.data.sourceUrl} rel="noopener noreferrer" target="_blank">
+      {authorName}（@{authorHandle}）
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href={`/d/${date}`}>{date}</a>
+  </p>
+
+  <h3 class="entry-title">
+    <a class="entry-title-link" href={href}>{title}</a>
+  </h3>
+
+  <p class="zhuan-entry-note">用户归档原文，未改写成摘要。名单外作者也会收录。</p>
+
+  <div class="entry-actions">
+    <a class="btn-primary" href={href}>阅读归档正文</a>
+    <a class="link-inline" href={canonicalUrl} rel="noopener noreferrer" target="_blank">查看原文 ↗</a>
+  </div>
+</article>

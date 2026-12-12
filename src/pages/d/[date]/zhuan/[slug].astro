@@ -1,0 +1,93 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getZhuanSorted } from '../../../../lib/zhuan-md';
+
+export async function getStaticPaths() {
+  const all = await getZhuanSorted();
+  return all.map((entry) => ({
+    params: { date: entry.data.date, slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { date, title, canonicalUrl, authorName, authorHandle, sourceUrl } = entry.data;
+---
+<Base
+  title={`${title} · 转 MD 归档`}
+  description={`${authorName}：用户归档的转 MD 原文。版权归原作者。`}
+  variant="reader"
+>
+  <header class="reader-bar" slot="reader-bar">
+    <div class="wrap reader-bar-inner">
+      <div class="reader-bar-left">
+        <a class="reader-brand-desktop" href="/">X/站早报归档</a>
+        <span class="reader-sep-desktop" aria-hidden="true">/</span>
+        <a class="reader-back" href={`/d/${date}`}>← 返回 {date}</a>
+      </div>
+      <div class="reader-controls">
+        <a class="link-inline" href={canonicalUrl} rel="noopener noreferrer" target="_blank">
+          查看原文 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-outline" aria-label="归档信息">
+      <p class="rail-heading">转 MD</p>
+      <dl class="outline-meta">
+        <div class="outline-meta-row">
+          <dt>作者</dt>
+          <dd>
+            <a href={sourceUrl} rel="noopener noreferrer" target="_blank">
+              {authorName}（@{authorHandle}）
+            </a>
+          </dd>
+        </div>
+        <div class="outline-meta-row">
+          <dt>归档日</dt>
+          <dd><a href={`/d/${date}`}>{date}</a></dd>
+        </div>
+        <div class="outline-meta-row">
+          <dt>声明</dt>
+          <dd>版权归原作者</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <article class="reader-article zhuan-article">
+      <header class="article-header">
+        <p class="mono-meta">
+          <span>转 MD</span>
+          <span aria-hidden="true"> · </span>
+          <a href={sourceUrl} rel="noopener noreferrer" target="_blank">@{authorHandle}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`/d/${date}`}>{date}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={canonicalUrl} rel="noopener noreferrer" target="_blank">原文 ↗</a>
+        </p>
+        <h1>{title}</h1>
+        <p class="article-subtitle">归档原文 · 未改写成摘要 · 版权归原作者</p>
+      </header>
+
+      <div class="zhuan-prose">
+        <Content />
+      </div>
+
+      <footer class="article-footer">
+        <div class="entry-actions">
+          <a class="btn-primary" href={`/d/${date}`}>返回 {date}</a>
+          <a class="btn-outline" href={canonicalUrl} rel="noopener noreferrer" target="_blank">
+            查看原文 ↗
+          </a>
+        </div>
+        <p class="article-footer-note">
+          版权归原作者 {authorName}（@{authorHandle}）所有。本站按用户归档日展示转 MD，请以原文为准。
+        </p>
+      </footer>
+    </article>
+  </div>
+</Base>
