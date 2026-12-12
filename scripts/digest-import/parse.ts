@@ -207,6 +207,12 @@ function isDownloadableImageUrl(url: string): boolean {
   return false;
 }
 
+const LIST_ITEM_RE = /^(\s*)(?:[-*+]|\d+\.)\s+(.*)$/;
+
+function urlsOnLine(line: string): string[] {
+  return [...line.matchAll(ANY_HTTP_URL_RE)].map((m) => cleanUrl(m[0]));
+}
+
 function extractImageUrls(body: string): { url: string; alt: string }[] {
   const out: { url: string; alt: string }[] = [];
   const seen = new Set<string>();
@@ -216,13 +222,28 @@ function extractImageUrls(body: string): { url: string; alt: string }[] {
     out.push({ url, alt });
   };
 
-  for (const line of body.split('\n')) {
+  const lines = body.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (!IMAGE_LABEL_RE.test(line)) continue;
-    for (const m of line.matchAll(ANY_HTTP_URL_RE)) {
-      const url = cleanUrl(m[0]);
-      const idx = line.indexOf(m[0]);
-      const ctx = idx >= 0 ? line.slice(Math.max(0, idx - 40), idx + m[0].length) : line;
+    const onLine = urlsOnLine(line);
+    for (const url of onLine) {
+      const idx = line.indexOf(url);
+      const ctx = idx >= 0 ? line.slice(Math.max(0, idx - 40), idx + url.length) : line;
       add(url, guessAlt(ctx));
+    }
+    // 标签单独一行、URL 在下面的列表项里（如 Netflix「图 URL：」+ 缩进的 CDN .png）。
+    // 只在标签行本身没有 URL 时继续；列表一结束或遇到非配图链接就停。
+    if (onLine.length > 0) continue;
+    while (i + 1 < lines.length) {
+      const next = lines[i + 1];
+      if (!next.trim()) break;
+      const item = next.match(LIST_ITEM_RE);
+      if (!item) break;
+      const downloadable = urlsOnLine(item[2]).filter((u) => isDownloadableImageUrl(u));
+      if (downloadable.length === 0) break;
+      for (const url of downloadable) add(url, guessAlt(next));
+      i += 1;
     }
   }
 
