@@ -945,6 +945,8 @@
 
   .article-header h1 {
     margin-block: 0.5rem 0.6rem;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   .article-subtitle {
@@ -1233,6 +1235,16 @@
     line-height: 1.78;
     color: var(--ink);
     max-width: 65ch;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .zhuan-prose > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .zhuan-prose :where(a, code) {
     overflow-wrap: anywhere;
   }
 
@@ -1274,6 +1286,7 @@
   .zhuan-prose :where(pre) {
     margin: 0;
     padding: 1rem;
+    max-width: 100%;
     overflow-x: auto;
     border: 1px solid var(--rule);
     border-radius: var(--radius-md);
