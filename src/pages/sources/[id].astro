@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { SOURCES, SOURCE_BY_ID } from '../../lib/sources';
 import { getItemsBySource, getBriefsSorted } from '../../lib/briefs';
+import { getArchiveDays, dayCountLabel } from '../../lib/archive';
 
 export async function getStaticPaths() {
   return SOURCES.map((s) => ({ params: { id: s.id } }));
@@ -12,8 +13,9 @@ const { id } = Astro.params;
 const source = SOURCE_BY_ID[id!];
 const items = await getItemsBySource(id!);
 const briefs = await getBriefsSorted();
-const latest = briefs[0];
-const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
+const days = await getArchiveDays();
+const latest = days[0];
+const latestBadge = latest ? `${latest.date} · ${dayCountLabel(latest)}` : undefined;
 const datesWithItems = briefs
   .map((b) => b.data.date)
   .filter((d) => items.some((i) => i.date === d));

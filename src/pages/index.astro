@@ -1,20 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { getBriefsSorted } from '../lib/briefs';
+import ZhuanCard from '../components/ZhuanCard.astro';
+import { getArchiveDays, dayCountLabel } from '../lib/archive';
 import { SOURCES, SOURCE_COUNT } from '../lib/sources';
 
-const briefs = await getBriefsSorted();
-const latest = briefs[0];
-const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
-const usedSources = latest
-  ? Array.from(new Set(latest.data.items.map((i) => i.sourceId)))
-  : [];
+const days = await getArchiveDays();
+const latest = days[0];
+const items = latest?.brief?.data.items ?? [];
+const zhuan = latest?.zhuan ?? [];
+const latestBadge = latest ? `${latest.date} · ${dayCountLabel(latest)}` : undefined;
+const usedSources = Array.from(new Set(items.map((i) => i.sourceId)));
 ---
 <Base title="X/站早报归档" activeNav="dates" latestBadge={latestBadge}>
-  {briefs.length === 0 ? (
+  {days.length === 0 ? (
     <div class="empty-state">
-      <p>暂无公开期次。导入真实早报后会出现在这里。</p>
+      <p>暂无公开期次。导入真实早报或当天转 MD 后会出现在这里。</p>
       <p class="notice">缺期不造假；无新内容不发空刊。</p>
     </div>
   ) : (
@@ -26,61 +27,89 @@ const usedSources = latest
         </div>
         <p class="rail-heading">近期期次</p>
         <ul class="archive-list">
-          {briefs.map((b, idx) => (
+          {days.map((d, idx) => (
             <li>
-              <a class={idx === 0 ? 'active' : undefined} href={`/d/${b.data.date}`}>
+              <a class={idx === 0 ? 'active' : undefined} href={`/d/${d.date}`}>
                 <span class="date-label">
                   {idx === 0 && <span class="live-dot" aria-hidden="true"></span>}
-                  <span>{b.data.date}</span>
+                  <span>{d.date}</span>
                 </span>
-                <span>{b.data.items.length} 条</span>
+                <span>{dayCountLabel(d)}</span>
               </a>
             </li>
           ))}
         </ul>
-        <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假</p>
+        <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假 · 转 MD 按归档日</p>
       </aside>
 
-      <section class="editorial-stream" aria-label="最新一期早报">
+      <section class="editorial-stream" aria-label="最新一期">
         <div class="masthead">
           <p class="masthead-eyebrow">
             <span class="live-dot" aria-hidden="true"></span>
-            <span>{latest.data.date} · {latest.data.items.length} 条公开摘录 · 固定 {SOURCE_COUNT} 源</span>
+            <span>{latest.date} · {dayCountLabel(latest)}</span>
+            {items.length > 0 && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>固定 {SOURCE_COUNT} 源</span>
+              </>
+            )}
+            {zhuan.length > 0 && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <a href="#zhuan-md">当天转 MD</a>
+              </>
+            )}
           </p>
           <h1>每日工程与 AI 双语早报</h1>
-          <p class="masthead-sub">追踪固定名单里的 X 账号与工程站点，中文优先、原文对照。</p>
+          <p class="masthead-sub">追踪固定名单里的 X 账号与工程站点，中文优先、原文对照。转 MD 按归档日另列。</p>
         </div>
 
-        <div class="pillrow" id="source-filters" aria-label="按来源筛选">
-          <a class="pill active" data-filter="" href="/">全部来源</a>
-          {usedSources.map((id) => {
-            const s = SOURCES.find((x) => x.id === id);
-            return (
-              <a class="pill" data-filter={id} href={`/?source=${id}`}>
-                {s?.name ?? id}
-              </a>
-            );
-          })}
-        </div>
-
-        <div id="items-root">
-          {latest.data.items.map((item) => (
-            <div data-source={item.sourceId}>
-              <ItemCard item={item} />
+        {items.length > 0 && (
+          <>
+            <div class="pillrow" id="source-filters" aria-label="按来源筛选">
+              <a class="pill active" data-filter="" href="/">全部来源</a>
+              {usedSources.map((id) => {
+                const s = SOURCES.find((x) => x.id === id);
+                return (
+                  <a class="pill" data-filter={id} href={`/?source=${id}`}>
+                    {s?.name ?? id}
+                  </a>
+                );
+              })}
             </div>
-          ))}
-        </div>
-        <div class="empty-state" id="empty-filter" hidden>
-          <p>该来源筛选下暂无条目。</p>
-          <p><a href="/">查看全部来源</a></p>
-        </div>
+
+            <div id="items-root">
+              {items.map((item) => (
+                <div data-source={item.sourceId}>
+                  <ItemCard item={item} />
+                </div>
+              ))}
+            </div>
+            <div class="empty-state" id="empty-filter" hidden>
+              <p>该来源筛选下暂无条目。</p>
+              <p><a href="/">查看全部来源</a></p>
+            </div>
+          </>
+        )}
+
+        {zhuan.length > 0 && (
+          <section class="zhuan-day-section" id="zhuan-md" aria-label={`转 MD ${latest.date}`}>
+            <h2 class="stream-section-title">转 MD · {latest.date} 归档</h2>
+            <p class="stream-section-lead">
+              当天已验证的链接转 Markdown。没有当天归档时不显示这一节。
+            </p>
+            {zhuan.map((entry) => (
+              <ZhuanCard entry={entry} />
+            ))}
+          </section>
+        )}
 
         <section class="mobile-recent-issues" aria-label="近期期次">
           <h2>往期归档</h2>
           <div class="recent-pills">
-            {briefs.map((b) => (
-              <a class="pill" href={`/d/${b.data.date}`}>
-                {b.data.date} · {b.data.items.length} 条
+            {days.map((d) => (
+              <a class="pill" href={`/d/${d.date}`}>
+                {d.date} · {dayCountLabel(d)}
               </a>
             ))}
           </div>
@@ -89,39 +118,41 @@ const usedSources = latest
     </div>
   )}
 
-  <script is:inline>
-    (function () {
-      const applyFilter = (source) => {
+  {items.length > 0 && (
+    <script is:inline>
+      (function () {
+        const applyFilter = (source) => {
+          document.querySelectorAll('#source-filters .pill').forEach((el) => {
+            el.classList.toggle('active', (el.getAttribute('data-filter') || '') === source);
+          });
+          let visible = 0;
+          document.querySelectorAll('#items-root [data-source]').forEach((el) => {
+            const show = !source || el.getAttribute('data-source') === source;
+            el.hidden = !show;
+            if (show) visible += 1;
+          });
+          const empty = document.getElementById('empty-filter');
+          if (empty) empty.hidden = visible > 0;
+        };
+
+        const initial = new URLSearchParams(location.search).get('source') || '';
+        applyFilter(initial);
+
         document.querySelectorAll('#source-filters .pill').forEach((el) => {
-          el.classList.toggle('active', (el.getAttribute('data-filter') || '') === source);
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const source = el.getAttribute('data-filter') || '';
+            const nextUrl = source ? `/?source=${encodeURIComponent(source)}` : '/';
+            history.pushState(null, '', nextUrl);
+            applyFilter(source);
+          });
         });
-        let visible = 0;
-        document.querySelectorAll('#items-root [data-source]').forEach((el) => {
-          const show = !source || el.getAttribute('data-source') === source;
-          el.hidden = !show;
-          if (show) visible += 1;
+
+        window.addEventListener('popstate', () => {
+          const s = new URLSearchParams(location.search).get('source') || '';
+          applyFilter(s);
         });
-        const empty = document.getElementById('empty-filter');
-        if (empty) empty.hidden = visible > 0;
-      };
-
-      const initial = new URLSearchParams(location.search).get('source') || '';
-      applyFilter(initial);
-
-      document.querySelectorAll('#source-filters .pill').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const source = el.getAttribute('data-filter') || '';
-          const nextUrl = source ? `/?source=${encodeURIComponent(source)}` : '/';
-          history.pushState(null, '', nextUrl);
-          applyFilter(source);
-        });
-      });
-
-      window.addEventListener('popstate', () => {
-        const s = new URLSearchParams(location.search).get('source') || '';
-        applyFilter(s);
-      });
-    })();
-  </script>
+      })();
+    </script>
+  )}
 </Base>

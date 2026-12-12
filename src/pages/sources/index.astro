@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { SOURCES, SOURCE_COUNT } from '../../lib/sources';
 import { getBriefsSorted } from '../../lib/briefs';
+import { getArchiveDays, dayCountLabel } from '../../lib/archive';
 
 const briefs = await getBriefsSorted();
-const latest = briefs[0];
-const latestBadge = latest ? `${latest.data.date} · ${latest.data.items.length} 条` : undefined;
+const days = await getArchiveDays();
+const latest = days[0];
+const latestBadge = latest ? `${latest.date} · ${dayCountLabel(latest)}` : undefined;
 const counts = Object.fromEntries(SOURCES.map((s) => [s.id, 0]));
 for (const b of briefs) {
   for (const it of b.data.items) {
@@ -22,16 +24,16 @@ for (const b of briefs) {
       </div>
       <p class="rail-heading">近期期次</p>
       <ul class="archive-list">
-        {briefs.slice(0, 8).map((b) => (
+        {days.slice(0, 8).map((d) => (
           <li>
-            <a href={`/d/${b.data.date}`}>
-              <span>{b.data.date}</span>
-              <span>{b.data.items.length} 条</span>
+            <a href={`/d/${d.date}`}>
+              <span>{d.date}</span>
+              <span>{dayCountLabel(d)}</span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假</p>
+      <p class="rail-note">固定 {SOURCE_COUNT} 源 · 缺期不造假 · 转 MD 按归档日</p>
     </aside>
 
     <section class="editorial-stream" aria-label="来源目录">

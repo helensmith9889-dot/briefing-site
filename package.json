@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "astro": "astro",
-    "import:digest": "node --disable-warning=ExperimentalWarning scripts/import-digest.ts"
+    "import:digest": "node --disable-warning=ExperimentalWarning scripts/import-digest.ts",
+    "import:zhuan-md": "node --disable-warning=ExperimentalWarning scripts/import-zhuan-md.ts"
   },
   "dependencies": {
     "astro": "^7.4.14"
