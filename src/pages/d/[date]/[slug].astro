@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { getAllItemPaths, getFulltextBySlug } from '../../../lib/briefs';
 import { parseFulltextPairs } from '../../../lib/fulltext';
+import { listedSourcePath } from '../../../lib/sources';
 
 export async function getStaticPaths() {
   const paths = await getAllItemPaths();
@@ -12,6 +13,9 @@ export async function getStaticPaths() {
 }
 
 const { item, date } = Astro.props;
+const sourcePath = listedSourcePath(item.sourceId);
+const sourceHref = sourcePath ?? item.sourceUrl;
+const sourceExternal = !sourcePath;
 const fulltext = await getFulltextBySlug(item.slug);
 const pairs = fulltext?.data.pairs ?? [];
 const { blocks, headings } = parseFulltextPairs(pairs);
@@ -88,7 +92,11 @@ let figureCounter = leadImage ? 1 : 0;
       <dl class="outline-meta">
         <div class="outline-meta-row">
           <dt>来源</dt>
-          <dd><a href={`/sources/${item.sourceId}`}>{item.sourceName}</a></dd>
+          <dd>
+            <a href={sourceHref} rel={sourceExternal ? 'noopener noreferrer' : undefined} target={sourceExternal ? '_blank' : undefined}>
+              {item.sourceName}
+            </a>
+          </dd>
         </div>
         <div class="outline-meta-row">
           <dt>日期</dt>
@@ -109,7 +117,9 @@ let figureCounter = leadImage ? 1 : 0;
     >
       <header class="article-header">
         <p class="mono-meta">
-          <a href={`/sources/${item.sourceId}`}>{item.sourceName}</a>
+          <a href={sourceHref} rel={sourceExternal ? 'noopener noreferrer' : undefined} target={sourceExternal ? '_blank' : undefined}>
+            {item.sourceName}
+          </a>
           <span aria-hidden="true"> · </span>
           <a href={`/d/${date}`}>{date}</a>
           <span aria-hidden="true"> · </span>

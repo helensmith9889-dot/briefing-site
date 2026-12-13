@@ -1,6 +1,7 @@
 ---
 import type { BriefItem } from '../lib/briefs';
 import { itemHref } from '../lib/briefs';
+import { listedSourcePath } from '../lib/sources';
 
 interface Props {
   item: BriefItem;
@@ -10,10 +11,15 @@ interface Props {
 const { item, showDate = false } = Astro.props;
 const images = item.images ?? [];
 const detailHref = itemHref(item);
+const sourcePath = listedSourcePath(item.sourceId);
 ---
 <article class="feed-entry">
   <p class="entry-meta">
-    <a href={`/sources/${item.sourceId}`}>{item.sourceName}</a>
+    {sourcePath ? (
+      <a href={sourcePath}>{item.sourceName}</a>
+    ) : (
+      <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">{item.sourceName}</a>
+    )}
     <span aria-hidden="true">·</span>
     {showDate ? (
       <a href={`/d/${item.date}`}>{item.date}</a>

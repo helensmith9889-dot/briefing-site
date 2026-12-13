@@ -60,7 +60,7 @@ pnpm import:digest -- /path/to/digests --date 2026-12-08
 pnpm import:digest -- /path/to/digests --from 2026-12-05 --to 2026-12-08
 ```
 
-同一日期默认**幂等覆盖**该日 brief。过滤后 0 条合格固定源条目则不写空文件。
+同一日期默认**幂等覆盖**该日 brief。过滤后 0 条可发布条目则不写空文件。
 
 写完后本地自检：
 
@@ -112,11 +112,11 @@ pnpm import:zhuan-md -- --dry-run --date 2026-12-11 /path/to/zhuan-md-2026-12-11
 - **双语 sidecar 随包**：只有英文、没有对应中文的 sidecar 不会机翻进站。
 - **图 URL 写入后层**：DIGEST 没写图片 URL 时不虚构、也不去 X 接口补媒体。
 
-另外仍属早报侧范围：名单外账号与站点、视频画面与未转写截图里的字。
+另外仍属早报侧范围：未写入 DIGEST 的名单外正文、视频画面与未转写截图里的字。已写入 DIGEST 的名单外条目本仓会导入。
 
 ## 名单与摘录
 
-只写入 `src/lib/sources.ts` 的固定源（现行 X 17 + 站点 10）。DIGEST 里的 YouTube、名单外账号，以及未列入源表的站点（如 claude.com、shopify.engineering）会被过滤并打印原因。热榜或破圈条目若作者不在源表里，现有导入同样会丢掉（见 `scripts/digest-import/parse.ts` 的 `buildDayItems` / `collectCanonicals`）。转 MD 不走这条白名单。
+固定 27 源表（`src/lib/sources.ts`：X 17 + 站点 10）只用于来源索引，不决定 DIGEST 条目能不能上站。DIGEST 入选条目即使作者不在表里也会写入当天早报刊，热榜 / 破圈同样；不要为了上架把这些人加进源表。仍过滤并打印原因的是 YouTube、屏蔽 handle（如 `@Claude` / `@YouTube`）和屏蔽站点（如 claude.com、shopify.engineering）。转 MD 不走这条屏蔽名单。
 
 概览摘录：优先取后层证据里的清洗原文前 2–3 句（不超过 900 字），丢掉 Learn more / t.co 导航。全文对照只进 `fulltexts`，不进概览。
 

@@ -1,4 +1,3 @@
-import { SOURCE_COUNT } from '../../src/lib/sources.ts';
 import { yamlQuote, yamlScalar } from './yaml.ts';
 import type { PublicItem } from './types.ts';
 
@@ -6,7 +5,7 @@ export function renderBrief(date: string, items: PublicItem[]): string {
   const lines: string[] = ['---', `date: "${date}"`, 'items:'];
   for (const it of items) {
     lines.push(`  - date: "${it.date}"`);
-    lines.push(`    sourceId: ${it.sourceId}`);
+    lines.push(`    sourceId: ${yamlScalar(it.sourceId)}`);
     lines.push(`    sourceName: ${yamlScalar(it.sourceName)}`);
     lines.push(`    sourceUrl: ${yamlQuote(it.sourceUrl)}`);
     lines.push(`    canonicalUrl: ${yamlQuote(it.canonicalUrl)}`);
@@ -30,7 +29,7 @@ export function renderBrief(date: string, items: PublicItem[]): string {
   lines.push('---', '');
   lines.push(`# 早报 · ${date}`, '');
   lines.push(
-    `本期公开收录 ${items.length} 条（已按固定 ${SOURCE_COUNT} 源过滤；短摘录 + 中文译文 + 摘要，请以原文为准）。`,
+    `本期公开收录 ${items.length} 条（DIGEST 入选条目；短摘录 + 中文译文 + 摘要，请以原文为准）。`,
     '',
   );
   for (const it of items) {

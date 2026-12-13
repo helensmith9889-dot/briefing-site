@@ -82,9 +82,10 @@ const pageTitle = items.length > 0 ? `早报 · ${day.date}` : `转 MD · ${day.
             <a class="pill active" data-filter="" href={`/d/${day.date}`}>全部来源</a>
             {usedSources.map((id) => {
               const s = SOURCES.find((x) => x.id === id);
+              const name = s?.name ?? items.find((i) => i.sourceId === id)?.sourceName ?? id;
               return (
                 <a class="pill" data-filter={id} href={`/d/${day.date}?source=${id}`}>
-                  {s?.name ?? id}
+                  {name}
                 </a>
               );
             })}
