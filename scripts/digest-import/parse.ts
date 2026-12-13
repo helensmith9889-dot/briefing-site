@@ -2,14 +2,15 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   BLOCKED_HANDLES,
+  guestSourceFromHandle,
+  guestSourceFromUrl,
   isBlockedHandle,
   isBlockedUrl,
   pickCanonical,
   sourceFromHandle,
   sourceFromUrl,
-  SOURCE_BY_ID,
 } from './allowlist.ts';
-import { SOURCE_COUNT } from '../../src/lib/sources.ts';
+import type { SourceMeta } from '../../src/lib/sources.ts';
 import {
   cleanText,
   extractStatusId,
@@ -531,32 +532,15 @@ export function buildDayItems(opts: {
     const evids = front.eRefs.map((id) => evidMap.get(id)).filter(Boolean) as EvidenceBlock[];
     const blob = [front.title, front.body, ...evids.map((e) => `${e.header}\n${e.body}`)].join('\n');
 
-    const blockedHits = [...blob.matchAll(/@([A-Za-z0-9_]+)/g)]
-      .map((m) => m[1])
-      .filter((h) => isBlockedHandle(h));
-    const headerHandles = evids.flatMap((e) => e.handles);
-    const allowedFromHeader = headerHandles.filter((h) => sourceFromHandle(h));
-    const blockedOnly =
-      blockedHits.length > 0 &&
-      allowedFromHeader.length === 0 &&
-      !front.urls.some((u) => sourceFromUrl(u));
-
-    if (blockedOnly) {
-      filtered.push({
-        date: opts.date,
-        title: front.title,
-        reason: `名单外 @${blockedHits[0]}`,
-        urls: extractUrls(blob).slice(0, 4),
-      });
-      continue;
-    }
-
     const candidates = collectCanonicals(front, evids);
     if (candidates.length === 0) {
+      const blockedHits = [...blob.matchAll(/@([A-Za-z0-9_]+)/g)]
+        .map((m) => m[1])
+        .filter((h) => isBlockedHandle(h));
       filtered.push({
         date: opts.date,
         title: front.title,
-        reason: `无法映射到固定 ${SOURCE_COUNT} 源`,
+        reason: blockedHits.length > 0 ? `名单外 @${blockedHits[0]}` : '无法解析可发布的原文链接',
         urls: extractUrls(blob).slice(0, 4),
       });
       continue;
@@ -564,8 +548,7 @@ export function buildDayItems(opts: {
 
     const split = candidates.length > 1;
     for (const cand of candidates) {
-      const src = SOURCE_BY_ID[cand.sourceId];
-      if (!src) continue;
+      const src = cand.source;
       const chunks = evids.flatMap((e) => e.chunks);
       const statusId = extractStatusId(cand.canonicalUrl);
       let pairs = pairsFromChunks(chunks, statusId);
@@ -622,10 +605,28 @@ function uniqueSlug(
   return `${slug}-${n}`;
 }
 
-function collectCanonicals(
-  front: FrontItem,
-  evids: EvidenceBlock[],
-): { sourceId: string; canonicalUrl: string }[] {
+type CanonicalCandidate = { source: SourceMeta; canonicalUrl: string };
+
+function pushCanonical(
+  out: CanonicalCandidate[],
+  seen: Set<string>,
+  source: SourceMeta,
+  url: string,
+): void {
+  if (!url || seen.has(url)) return;
+  if (isBlockedUrl(url)) return;
+  if (!/status\/\d+/i.test(url) && source.platform === 'X') return;
+  seen.add(url);
+  out.push({ source, canonicalUrl: url });
+}
+
+function collapseSameSource(out: CanonicalCandidate[]): CanonicalCandidate[] {
+  const distinctSources = new Set(out.map((c) => c.source.id.toLowerCase()));
+  if (distinctSources.size === 1 && out.length > 1) return [out[0]];
+  return out;
+}
+
+function collectCanonicals(front: FrontItem, evids: EvidenceBlock[]): CanonicalCandidate[] {
   const frontSourceLine =
     front.body.match(/来源见后层[^\n]+/)?.[0] ||
     front.body.match(/详见后层证据[^\n]+/)?.[0] ||
@@ -639,38 +640,38 @@ function collectCanonicals(
     }),
     ...front.urls,
   ];
-  const out: { sourceId: string; canonicalUrl: string }[] = [];
+  const out: CanonicalCandidate[] = [];
   const seen = new Set<string>();
   const consider = preferredUrls.length ? preferredUrls : allUrls;
   for (const url of consider) {
-    if (isBlockedUrl(url)) continue;
     const src = sourceFromUrl(url);
     if (!src) continue;
-    if (!/status\/\d+/i.test(url) && src.platform === 'X') continue;
-    if (seen.has(url)) continue;
-    seen.add(url);
-    out.push({ sourceId: src.id, canonicalUrl: url });
+    pushCanonical(out, seen, src, url);
   }
-  // One editorial item + one allowlisted author → keep the first canonical (thread/event).
-  // Split only when multiple allowlisted sources share the item (e.g. poteto + dexhorthy).
-  const distinctSources = new Set(out.map((c) => c.sourceId));
-  if (distinctSources.size === 1 && out.length > 1) {
-    return [out[0]];
+  // One editorial item + one listed author → keep the first canonical (thread/event).
+  // Split only when multiple listed sources share the item (e.g. poteto + dexhorthy).
+  let collapsed = collapseSameSource(out);
+  if (collapsed.length > 0) return collapsed;
+
+  // DIGEST 入选条目即使作者不在固定 27 源表里也要上站。不把这些作者写进源表。
+  for (const url of consider) {
+    const src = guestSourceFromUrl(url);
+    if (!src) continue;
+    pushCanonical(out, seen, src, url);
   }
-  if (out.length === 0) {
-    for (const e of evids) {
-      for (const h of e.handles) {
-        const src = sourceFromHandle(h);
-        if (!src) continue;
-        const canonical = pickCanonical(e.urls.concat(front.urls), src.id);
-        if (!canonical || seen.has(canonical)) continue;
-        if (isBlockedUrl(canonical)) continue;
-        seen.add(canonical);
-        out.push({ sourceId: src.id, canonicalUrl: canonical });
-      }
+  collapsed = collapseSameSource(out);
+  if (collapsed.length > 0) return collapsed;
+
+  for (const e of evids) {
+    for (const h of e.handles) {
+      const src = sourceFromHandle(h) ?? guestSourceFromHandle(h);
+      if (!src) continue;
+      const canonical = pickCanonical(e.urls.concat(front.urls), src.id);
+      if (!canonical) continue;
+      pushCanonical(out, seen, src, canonical);
     }
   }
-  return out;
+  return collapseSameSource(out);
 }
 
 function isImageForCanonical(

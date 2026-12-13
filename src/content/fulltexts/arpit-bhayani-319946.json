@@ -1,0 +1,46 @@
+{
+  "slug": "arpit-bhayani-319946",
+  "canonicalUrl": "https://x.com/arpit_bhayani/status/2131601921664319946",
+  "pairs": [
+    {
+      "original": "Fun fact: tool descriptions do eat into your context window before the agent reads a single word of your prompt. Here are a couple of things that I am taking care of, and I thought of documenting them...",
+      "zh": "一个有意思的事实：在 Agent 读到你提示词的第一个字之前，工具描述就已经占掉了你的上下文窗口。下面是我正在处理的几件事，想记录下来……"
+    },
+    {
+      "original": "MCP Gateways reaching 300+ connected systems is not very uncommon in EOY 2026, which means 1500+ tools minimum, assuming 5 tools per system (super conservative). Tool descriptions are resent on every conversation turn, and with more than 100 tools installed, you could see about 50k to 70k tokens of descriptions before any input.",
+      "zh": "到 2026 年底，MCP 网关连接 300 个以上系统并不少见，这意味着至少 1,500 个工具，按每个系统 5 个工具计算（非常保守）。工具描述在每一轮对话都会重新发送，装了 100 个以上工具时，在任何输入之前就可能看到大约 5 万到 7 万 token 的描述。"
+    },
+    {
+      "original": "By the way, I am not even counting the several skills you would have installed in your harness.",
+      "zh": "顺便说，我还没算你在 harness 里装的那些 skill。"
+    },
+    {
+      "original": "Before we talk about managing them, just adding a note around auto-generation. Of course, there would be a crawler running on a schedule, reading each service's interface definition, having a model write an agent-friendly description, and registering it as a tool.",
+      "zh": "在谈怎么管理它们之前，先补一句自动生成。当然，会有一个定时运行的爬虫，读取每个服务的接口定义，让模型写出对 Agent 友好的描述，并把它注册成工具。"
+    },
+    {
+      "original": "What is worse are the vendor connections (3rd-party tools). One workspace suite has 49 tools and about 22,000 tokens of descriptions on its own.",
+      "zh": "更糟的是厂商连接（第三方工具）。某一套办公套件自己就有 49 个工具，约 22,000 token 的描述。"
+    },
+    {
+      "original": "So, here's how to deal with them with some sanity...",
+      "zh": "那么，下面是比较理智的处理办法……"
+    },
+    {
+      "original": "- Tool search: A single proxy (tool registry) that lets the agent search for tools and load only the ones it needs.",
+      "zh": "- 工具搜索：一个代理（工具注册表），让 Agent 搜索工具，只加载它需要的那些。"
+    },
+    {
+      "original": "- Trimming: The agent names the fields it wants, and the gateway drops the rest of the response (overkill, but sometimes essential).",
+      "zh": "- 裁剪：Agent 说出它要的字段，网关丢掉响应的其余部分（有点过度，但有时必不可少）。"
+    },
+    {
+      "original": "- Code mode: Tools are not loaded into the conversation at all. The agent calls them from a short script, writes the output to a file, and reads only what it needs. This works like a charm with coding agents. This could well be a golden skill installed across the org.",
+      "zh": "- 代码模式：工具完全不加载进对话。Agent 用一段短脚本调用它们，把输出写进文件，只读它需要的部分。这对编码 Agent 非常好用。这很可能成为一个值得全公司安装的黄金 skill。"
+    },
+    {
+      "original": "I am sure you are dealing with a similar kind of chaos, so, like always, hope this helps :)",
+      "zh": "我相信你也在应付类似的混乱，所以一如既往，希望有帮助 :)"
+    }
+  ]
+}

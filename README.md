@@ -41,7 +41,7 @@ pnpm build
 1. 在 `src/content/briefs/YYYY-MM-DD.md` 新增一日一刊（frontmatter 含 `date` 与 `items[]`）。
 2. `items[]` 字段：`date`、`sourceId`、`sourceName`、`sourceUrl`、`canonicalUrl`、`slug`、`theme`、`excerpt`、`excerptZh`、`summary`，可选 `images`。
 3. 全文对照写在 `src/content/fulltexts/<slug>.json`（`pairs[].original` / `pairs[].zh`），由 `slug` 接到条目；不要把全文写进概览页。
-4. 早报 `sourceId` 必须属于固定 27 源（见 `src/lib/sources.ts`：X 17 + 站点 10）。名单外条目不要写入早报刊。转 MD 是另一条导入路径，不走这份白名单。
+4. 固定 27 源表（`src/lib/sources.ts`：X 17 + 站点 10）仍是来源索引页的目录，不要为了上架把名单外作者写进去。DIGEST 入选条目即使作者不在该表里也要写入当天早报刊；YouTube 与屏蔽名单除外。转 MD 是另一条导入路径，不走这份名单。
 5. 概览摘录：清洗原文前 2–3 句（schema 上限 900 字）+ 对应中文 + 要点。不要把整帖/整文写进概览 collection。转 MD 详情页展示原归档正文，不要改写成摘要。
 6. **缺某日不造假；无合格早报条目不发空刊**（不要提交只有空 `items` 的文件）。没有当天转 MD 归档时不要生成空的转 MD 区块。
 7. 原始 DIGEST 不要当公开 collection。脚本接受 DIGEST 路径或日期目录，**不**假设早报机器人箱子上的 `/workspace/x-digest-…` 布局，也**不**爬 X。转 MD 只导入指定 `--date` 的已验证 Markdown，不要把历史全部补发。

@@ -70,9 +70,10 @@ const usedSources = Array.from(new Set(items.map((i) => i.sourceId)));
               <a class="pill active" data-filter="" href="/">全部来源</a>
               {usedSources.map((id) => {
                 const s = SOURCES.find((x) => x.id === id);
+                const name = s?.name ?? items.find((i) => i.sourceId === id)?.sourceName ?? id;
                 return (
                   <a class="pill" data-filter={id} href={`/?source=${id}`}>
-                    {s?.name ?? id}
+                    {name}
                   </a>
                 );
               })}

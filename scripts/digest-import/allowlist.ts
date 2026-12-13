@@ -60,6 +60,65 @@ export function isBlockedHandle(handle: string): boolean {
   return BLOCKED_LOWER.has(handle.toLowerCase());
 }
 
+const SKIP_X_HANDLES = new Set(['i', 'intent']);
+
+function xHandleFromUrl(url: string): string | undefined {
+  const x = url.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/?#]+)/i);
+  if (!x) return undefined;
+  const handle = x[1];
+  if (SKIP_X_HANDLES.has(handle.toLowerCase())) return undefined;
+  return handle;
+}
+
+/** Media / short-link URLs that must not become a published canonical. */
+export function isUnpublishableCanonical(url: string): boolean {
+  if (/t\.co\//i.test(url)) return true;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtube.com' || host === 'youtu.be' || host.endsWith('.youtube.com')) return true;
+    if (host === 'pbs.twimg.com' || host.endsWith('.twimg.com')) return true;
+  } catch {
+    return true;
+  }
+  const pathOnly = url.split('?')[0];
+  if (/\.(?:png|jpe?g|webp|gif)$/i.test(pathOnly)) return true;
+  return false;
+}
+
+/** Off-list X handle for a DIGEST item. Not added to the fixed 27-source table. */
+export function guestSourceFromHandle(handle: string): SourceMeta | undefined {
+  if (!handle || SKIP_X_HANDLES.has(handle.toLowerCase())) return undefined;
+  if (isBlockedHandle(handle)) return undefined;
+  if (sourceFromHandle(handle)) return undefined;
+  return {
+    id: handle,
+    name: `@${handle}`,
+    platform: 'X',
+    url: `https://x.com/${handle}`,
+  };
+}
+
+/** Off-list author/site inferred from a DIGEST canonical URL. */
+export function guestSourceFromUrl(url: string): SourceMeta | undefined {
+  if (isBlockedUrl(url) || isUnpublishableCanonical(url)) return undefined;
+  const handle = xHandleFromUrl(url);
+  if (handle) return guestSourceFromHandle(handle);
+  try {
+    const incoming = new URL(url);
+    const host = incoming.hostname.replace(/^www\./, '');
+    const id = host.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!id) return undefined;
+    return {
+      id,
+      name: host,
+      platform: '站点',
+      url: `${incoming.protocol}//${incoming.host}`,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 function siteMatches(source: SourceMeta, url: string): boolean {
   if (source.platform !== '站点') return false;
   try {
@@ -77,12 +136,9 @@ function siteMatches(source: SourceMeta, url: string): boolean {
 }
 
 export function sourceFromUrl(url: string): SourceMeta | undefined {
-  const x = url.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/?#]+)/i);
-  if (x) {
-    const handle = x[1];
-    if (/^i$/i.test(handle) || handle.toLowerCase() === 'intent') return undefined;
-    return sourceFromHandle(handle);
-  }
+  const handle = xHandleFromUrl(url);
+  if (handle) return sourceFromHandle(handle);
+  if (/https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(url)) return undefined;
   for (const source of SOURCES) {
     if (siteMatches(source, url)) return source;
   }

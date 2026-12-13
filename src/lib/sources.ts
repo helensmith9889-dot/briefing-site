@@ -40,3 +40,13 @@ export const SOURCE_BY_ID = Object.fromEntries(SOURCES.map((s) => [s.id, s]));
 export const SOURCE_COUNT = SOURCES.length;
 export const X_SOURCE_COUNT = SOURCES.filter((s) => s.platform === 'X').length;
 export const SITE_SOURCE_COUNT = SOURCES.filter((s) => s.platform === '站点').length;
+
+export function listedSource(id: string): SourceMeta | undefined {
+  return SOURCES.find((s) => s.id === id || s.id.toLowerCase() === id.toLowerCase());
+}
+
+/** `/sources/:id` only exists for the fixed table. Off-list DIGEST authors have no source page. */
+export function listedSourcePath(id: string): string | undefined {
+  const s = listedSource(id);
+  return s ? `/sources/${s.id}` : undefined;
+}
