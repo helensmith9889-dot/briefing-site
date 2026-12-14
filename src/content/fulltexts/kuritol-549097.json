@@ -1,0 +1,10 @@
+{
+  "slug": "kuritol-549097",
+  "canonicalUrl": "https://x.com/KuritoL/status/2132023352164549097",
+  "pairs": [
+    {
+      "original": "Your agent’s context is an attack surface☠️. Some of the attackers have documentation.\n\nA vendor now injects its own instructions into every work item page, and you cannot turn it off. Not a prompt injection from a stranger. A feature, shipped on purpose, writing into the one place your agent trusts most.\n\nWe audit who can call tools. We scope credentials. Then we let any SaaS page, ticket, or README talk directly to the model, unfiltered, in the voice of authority.\n\nChoose your harness like you choose who gets commit access. It defines the boundaries. Everything crossing them needs a source and a trust level.\n\nWhoever writes into the context is programming your agent. The only question is whether you chose them.",
+      "zh": "你的 Agent 的上下文是一个攻击面☠️。有些攻击者还有文档。\n\n有一家厂商现在会在每个工作项页面里注入自己的指令，而且你无法关闭它。这不是陌生人发起的提示注入。这是一个有意上线的功能，写进了你的 Agent 最信任的地方。\n\n我们会审查谁能调用工具。我们会限制凭证范围。然后我们却让任何 SaaS 页面、工单或 README 不经过滤地、以权威的口吻直接对模型说话。\n\n选择你的 harness，就像选择谁获得提交权限。它定义边界。越过边界的一切都需要有来源和信任级别。\n\n谁往上下文里写东西，谁就在给你的 Agent 编程。唯一的问题是，是不是你选择了他们。\n\n### 图上文字（与帖文分开）\n\nWho writes into the context?（插画中另有标签 CONTEXT、README，以及一个写着 SaaS Employee 的工牌。）\n\n中文：谁在往上下文里写东西？（标签：上下文、README、SaaS 员工。）"
+    }
+  ]
+}

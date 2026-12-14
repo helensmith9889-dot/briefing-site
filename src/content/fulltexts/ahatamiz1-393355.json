@@ -1,0 +1,34 @@
+{
+  "slug": "ahatamiz1-393355",
+  "canonicalUrl": "https://x.com/ahatamiz1/status/2131887501241393355",
+  "pairs": [
+    {
+      "original": "There is no proper learning at harness level. If you don’t want to read so deeply into this, the tldr is that we need a new paradigm at the architecture level to address this. Please read on if you want to know why.",
+      "zh": "harness 层面没有真正的学习。如果你不想深入读，简而言之，我们需要在架构层面有一个新范式来解决这个问题。如果你想知道原因，请继续读。"
+    },
+    {
+      "original": "First, the harness can change what the model reads. It cannot change what the model is. Memory files, compaction and skills all work the same way. They make the prompt better but the learner is still the same frozen model.",
+      "zh": "首先，harness 能改变模型读到什么，不能改变模型本身。记忆文件、压缩和 skill 的工作方式都一样。它们让提示词更好，但学习的一方仍是同一个权重不变的模型。"
+    },
+    {
+      "original": "That matters because learning is more than recall. A system that has learned gets better at a situation without paying more each time to use what it knows. Harness memory re-reads its notes at every step, so the kv cache grows with everything it has picked up. And the notes are words. Skill is mostly small feedback, repeated until it becomes judgment. A harness can log that feedback, count it even say evolve its prompts on it but the result still has to be pushed back into text for a frozen model to read. A note can only recombine what the model already represents. No prompt can give you a new feature.",
+      "zh": "这很重要，因为学习不只是回忆。一个学过的系统，在遇到某种情况时会做得更好，而且不必每次都为使用已知的东西付出更多代价。harness 记忆每一步都重新读它的笔记，所以 KV 缓存会随着它记下的所有东西一起增长。而且笔记是文字。技能大多是细小的反馈，反复出现直到变成判断力。harness 可以记录这些反馈、统计它们，甚至据此演化提示词，但结果仍然要变回文字，让权重不变的模型去读。一条笔记只能重新组合模型已经能表示的东西。没有任何提示词能给你一个新的特征。"
+    },
+    {
+      "original": "Also, none of this is because harness memory fails. It works and in head-to-head tests it can beat weight updates alone. But it’s just that prompt is getting better not the model.",
+      "zh": "另外，这些都不是因为 harness 记忆失败了。它有效，在正面对比测试中甚至能胜过单独的权重更新。但那只是提示词在变好，不是模型。"
+    },
+    {
+      "original": "I also want to emphasize that we put memory in the harness because the architecture does not have anything for it. A deployed model's only memories are frozen weights and an append-only token log, so whatever it picks up must be serialized to text and read back. That is a design limit which I argue against.",
+      "zh": "我还想强调，我们把记忆放进 harness，是因为架构里没有给它留位置。部署后的模型仅有的记忆是固定权重和只能追加的 token 记录，所以它学到的任何东西都必须序列化成文字再读回来。这是一个设计上的限制，我反对它。"
+    },
+    {
+      "original": "So the way to address this is memory the model can write without words. Every token applies a learning step to a fast-weight state, and you can just simply read it back. And the nice part is we already have it. At its simplest form, it is just a delta-rule linear-attention layer. But you can get fancier and use any advanced recurrence too.",
+      "zh": "所以解决办法是模型不用文字就能写入的记忆。每个 token 对一个快速权重状态施加一次学习步骤，之后你可以直接读回来。好的地方是我们已经有了它。最简单的形式就是一个 delta 规则的线性注意力层。也可以更复杂，用任何高级的递归结构。"
+    },
+    {
+      "original": "If there is one thing you need to take away from this piece, it is that the harness can remember. But only the model can learn.",
+      "zh": "如果这篇内容你只需要记住一件事，那就是：harness 能记住，但只有模型能学习。"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "trq212-994826",
+  "canonicalUrl": "https://x.com/trq212/status/2132202069406994826",
+  "pairs": [
+    {
+      "original": "I think the best way to build complex new projects with agents is to:",
+      "zh": "我认为用 Agent 构建复杂新项目的最好方式是："
+    },
+    {
+      "original": "- write a detailed spec, ask the model to interview you\n- make interactive html mockups that cover the core flows, design, etc (iterate until it feels good)\n- give the agent that context and break down the work, build it piece by piece\n- iterate as needed\n- if you end up diverging too much, throw it out and start again with the new information you've learned",
+      "zh": "- 写一份详细规格，让模型来访谈你\n- 做覆盖核心流程、设计等的可交互 HTML 原型（反复迭代，直到感觉合适）\n- 把这些上下文交给 Agent，拆分工作，一块一块地构建\n- 按需要迭代\n- 如果最后偏离太多，就把它丢掉，带着你新学到的信息重新开始"
+    },
+    {
+      "original": "one shotting from a spec (or even worse, a prompt) is still bad, and I usually regret it, even if the models can do it",
+      "zh": "从规格一次生成（或者更糟，从一句提示词一次生成）仍然不好，我通常会后悔，即使模型能做到。"
+    }
+  ]
+}
