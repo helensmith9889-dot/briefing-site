@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import TodayFocus from '../../components/TodayFocus.astro';
 import ZhuanCard from '../../components/ZhuanCard.astro';
 import { getArchiveDays, dayCountLabel, type ArchiveDay } from '../../lib/archive';
 import { SOURCES, SOURCE_COUNT } from '../../lib/sources';
+import { buildTodayFocus } from '../../lib/today-focus';
 
 export async function getStaticPaths() {
   const days = await getArchiveDays();
@@ -23,9 +25,11 @@ const usedSources = Array.from(new Set(items.map((i) => i.sourceId)));
 const countLabel = dayCountLabel(day);
 const latestBadge = `${day.date} · ${countLabel}`;
 const pageTitle = items.length > 0 ? `早报 · ${day.date}` : `转 MD · ${day.date}`;
+const focusLines = buildTodayFocus(items, zhuan);
 ---
 <Base title={pageTitle} activeNav="dates" latestBadge={latestBadge}>
   <div class="editorial-shell">
+    <TodayFocus lines={focusLines} />
     <aside class="archive-rail" aria-label="期次归档导航">
       <div class="rail-switcher">
         <a class="active" href="/">按日期</a>

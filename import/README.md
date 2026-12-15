@@ -17,6 +17,8 @@
 5. Cloudflare Pages 自动构建
 6. 公开站：https://news.magiczone.fun
 
+导入并构建后，当天页面顶部会自动带上「今天应该关注什么」。
+
 本仓不爬 X、不发邮件、不造空日。没有 DIGEST 的日子不写刊。
 
 ## 与 X 早报的交接约定
