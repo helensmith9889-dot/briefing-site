@@ -1,0 +1,22 @@
+{
+  "slug": "meta-engineers-930892",
+  "canonicalUrl": "https://x.com/Meta_Engineers/status/2132506735650930892",
+  "pairs": [
+    {
+      "original": "Scaling ads models' history beyond a short window runs into three walls: finding the interactions that matter, storage and serving costs that grow linearly to quadratically with history length, and catastrophic forgetting.",
+      "zh": "把广告模型的历史扩展到短窗口之外，会遇到三道坎：找出真正重要的交互；存储和服务成本随历史长度线性到平方增长；以及灾难性遗忘。"
+    },
+    {
+      "original": "⚙️ Meta Long Memory Search Modeling tackles them with retrieval: time-based chunking, quantized representations, nearest-neighbor search over a vector index, and asynchronous preparation off the latency-critical path. At training time, it replays older examples to counter forgetting.",
+      "zh": "⚙️ Meta Long Memory Search Modeling 用检索来应对它们：按时间切块、量化表示、在向量索引上做最近邻搜索，以及在对延迟敏感的路径之外异步准备。训练时，它重放较早的样本来对抗遗忘。"
+    },
+    {
+      "original": "📈 The result: Meta Long Memory Search Modeling has delivered a 1% lift in click-through rate on Facebook Feed and Reels and 1.2% lift in conversion rate, while being 5-10x more efficient on compute than linear history scaling.",
+      "zh": "📈 结果：Meta Long Memory Search Modeling 在 Facebook Feed 和 Reels 上带来了 1% 的点击率提升和 1.2% 的转化率提升，同时在计算上比线性扩展历史高效 5 到 10 倍。"
+    },
+    {
+      "original": "🔗 Read the technical deep dive: https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "zh": "🔗 阅读技术深入文章：https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+    }
+  ]
+}

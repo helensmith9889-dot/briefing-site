@@ -1,0 +1,202 @@
+{
+  "slug": "leaddev-what-mcp-servers-taught-me-about-ai-platform-engineering",
+  "canonicalUrl": "https://leaddev.com/ai/what-mcp-servers-taught-me-about-ai-platform-engineering",
+  "pairs": [
+    {
+      "original": "# What MCP servers taught me about AI platform engineering",
+      "zh": "# MCP 服务器教会我的 AI 平台工程"
+    },
+    {
+      "original": "Nitish Agarwal is a Senior Engineering Manager at GoDaddy India.",
+      "zh": "Nitish Agarwal 是 GoDaddy India 的高级工程经理。"
+    },
+    {
+      "original": "**Key takeaways:**",
+      "zh": "**要点：**"
+    },
+    {
+      "original": "* Building an MCP server is easy, but **the real cost is operations**: on-call, authorization reviews and cleanup, so name an owner before anything reaches production.\n* A single overreaching tool call can do damage far beyond its task, so **give each tool least-privilege, short-lived access** and keep humans on irreversible actions.\n* Agents fail quietly when descriptions are weak, so **test tool descriptions and schemas like a public API**, with contract tests and recorded-session replay.",
+      "zh": "* 搭一个 MCP 服务器很容易，但**真正的成本在运维**：值班、授权审查和清理，所以在任何东西进入生产之前，先指定负责人。\n* 一次越权的工具调用，造成的损害可能远远超出它的任务，所以**给每个工具最小权限、短期有效的访问**，并在不可逆操作上保留人工。\n* 描述太弱时，Agent 会悄悄失败，所以**像对待公开 API 一样测试工具描述和 schema**，用契约测试和录制会话回放。"
+    },
+    {
+      "original": "Getting a [Model Context Protocol (MCP)](https://leaddev.com/ai/an-engineers-guide-to-model-context-protocol-mcp) server running is the easy part. You register a couple of tools, configure it with an agent, show the whole system running with a sample use case in a meeting, and everyone is happy.",
+      "zh": "让一个 Model Context Protocol（MCP）服务器跑起来，是容易的部分。你注册几个工具，把它配置给一个 Agent，在会上用一个示例场景展示整个系统在运行，大家都很满意。"
+    },
+    {
+      "original": "The hard part shows up months later, when an agent calls the wrong tool when an agent with loosely locked-down permissions calls the wrong tool and reaches far beyond what the task needed. That's why I think of MCP as an operations problem much more than an integration problem.",
+      "zh": "难的部分在几个月后才出现：一个权限松散的 Agent 调用了错误的工具，触及的范围远远超出任务所需。（原文此处有重复措辞：“when an agent calls the wrong tool when an agent with loosely locked-down permissions calls the wrong tool”。）所以我认为，MCP 更多是运维问题，而不是集成问题。"
+    },
+    {
+      "original": "Some context first. [MCP](https://leaddev.com/ai/mcp-and-the-future-of-ai-tools) is an open standard that gives an AI application one common way to reach tools and data living outside it. Since December 2025 it has been governed by the Agentic AI Foundation, and my teams and I have been using it since it launched. [I gave a whole talk](https://www.youtube.com/watch?v=Lrk-ZlaBYfY) right when we launched our first servers into production.",
+      "zh": "先交代背景。MCP 是一个开放标准，让 AI 应用用一种共同的方式访问它外部的工具和数据。自 2025 年 12 月起，它由 Agentic AI Foundation 管理，我和我的团队从它发布起就在使用。我们把第一批服务器推上生产时，我做过一场完整的演讲。"
+    },
+    {
+      "original": "I lead AI platform strategy for our front-of-site organization, which covers all our landing pages as well as customer dashboards. Outside work I maintain two open-source MCP projects.",
+      "zh": "我负责我们面向站点前端的组织的 AI 平台战略，覆盖所有落地页和客户后台。工作之外，我维护两个开源 MCP 项目。"
+    },
+    {
+      "original": "What follows is what I would tell another engineering leader before their next [MCP server](https://leaddev.com/ai/lessons-learned-launching-mcp-server) goes in front of production agents.",
+      "zh": "下面是在另一位工程负责人把下一个 MCP 服务器放到生产 Agent 面前之前，我想告诉他的话。"
+    },
+    {
+      "original": "## What MCP servers cost after launch",
+      "zh": "## MCP 服务器上线后的成本"
+    },
+    {
+      "original": "As mentioned, standing up an MCP server isn't the challenge here. The basic flow is:",
+      "zh": "如前所述，把 MCP 服务器搭起来不是这里的难点。基本流程是："
+    },
+    {
+      "original": "LLM Agent → MCP Client → MCP Server → External system / API",
+      "zh": "LLM Agent → MCP Client → MCP Server → 外部系统 / API"
+    },
+    {
+      "original": "The integration comes in the form:",
+      "zh": "集成的形式是："
+    },
+    {
+      "original": "```\n{\n \"name\": \"internal-tools\",\n \"params\": {\n \"command\": \"python\",\n \"args\": [\"-m\", \"my_mcp_server\"]\n },\n \"cache_tools_list\": true\n}\n```",
+      "zh": "```\n{\n \"name\": \"internal-tools\",\n \"params\": {\n \"command\": \"python\",\n \"args\": [\"-m\", \"my_mcp_server\"]\n },\n \"cache_tools_list\": true\n}\n```"
+    },
+    {
+      "original": "MCP standardizes the tool interface, while the agent retains the reasoning and orchestration responsibility. Demos walk through crafted prompts that pick the right tools.",
+      "zh": "MCP 把工具接口标准化，而推理和编排的责任仍在 Agent。演示会走过精心设计的提示词，这些提示词会选对工具。"
+    },
+    {
+      "original": "[At scale, though, the failure modes are easy to miss](https://leaddev.com/ai/your-agent-loop-is-not-a-production-system): an agent picks the wrong tool, finds a write path it should never have seen, hangs on a slow dependency, or treats tool output as instructions and follows them. Once you add on-call, schema changes, authorization and policy reviews, and the cleanup after an agent does something it shouldn't have, the math looks quite different.",
+      "zh": "但在规模化之后，失败模式容易被忽略：Agent 选错工具，找到一条它本不该看到的写入路径，卡在一个慢依赖上，或者把工具输出当成指令去执行。再加上值班、schema 变更、授权和策略审查，以及 Agent 做了不该做的事之后的清理，账就算得很不一样了。"
+    },
+    {
+      "original": "We fell into the same trap early on, at least in how we framed the work, and called it \"just a few servers.\" What actually came out of it is an agentic experimentation platform, where agents write, launch, and audit our marketing A/B tests end to end through our internal CMS, and it now runs the majority of our experiments every quarter.",
+      "zh": "我们早期也掉进了同样的陷阱，至少在对工作的描述上是这样，我们称之为“just a few servers”（只是几个服务器）。最终做出来的是一个 Agent 实验平台：Agent 通过我们的内部 CMS，端到端地编写、上线和审查我们的营销 A/B 测试，现在每个季度的大部分实验都由它运行。"
+    },
+    {
+      "original": "It took a good two quarters for the platform to settle, but once it did, the engineering effort per experiment went from several hours of a dedicated support engineer's time to close to zero. Building the servers for CMS automation, product analytics, and experimentation turned out to be a small job. The real return was all the engineering and product time we stopped spending on every experiment after that.",
+      "zh": "平台花了整整两个季度才稳定下来，但稳定之后，每个实验的工程投入从一名专职支持工程师的几个小时，降到了接近零。为 CMS 自动化、产品分析和实验搭建服务器，结果是件小事。真正的回报，是此后我们在每个实验上不再花费的全部工程和产品时间。"
+    },
+    {
+      "original": "That return depends on clear ownership. Platform teams can't own every domain's tools, but [they can own the orchestration layer, while each domain team owns its own tools](https://leaddev.com/technical-direction/ai-made-platform-engineering-strategic-again), much like the split behind an API gateway. Product teams shouldn't invent their own authorization either. They can reuse the same hierarchy of authorization groups that already works for APIs and other systems, such as CMS access.",
+      "zh": "这份回报取决于清晰的所有权。平台团队不可能拥有每个领域的工具，但它们可以拥有编排层，同时每个领域团队拥有自己的工具，很像 API 网关背后的分工。产品团队也不应该自己发明授权。它们可以复用已经对 API 和其他系统（比如 CMS 访问）有效的同一套授权组层级。"
+    },
+    {
+      "original": "In our setup, we have the following:",
+      "zh": "在我们的设置里，是这样的："
+    },
+    {
+      "original": "* Each product team owns how their tools behave and what \"good\" looks like in their domain.\n* The platform team owns the shared runtime, authorization patterns, tracing, and the golden path, which for us is the one supported way to build and ship a server (plenty of other ways technically work, we just stick with one).",
+      "zh": "* 每个产品团队负责自己工具的行为，以及在它们的领域里“什么算好”。\n* 平台团队负责共享运行环境、授权模式、追踪和黄金路径。对我们来说，黄金路径就是那一种受支持的搭建和发布服务器的方式（技术上还有很多其他方式可行，我们只坚持一种）。"
+    },
+    {
+      "original": "[My prior work hits on this with templatization](https://leaddev.com/velocity/streamline-development-processes-application-templates). Give [other teams a golden path](https://leaddev.com/technical-direction/why-your-api-golden-paths-arent-being-used), or they'll invent six different ones and you end up supporting all six.",
+      "zh": "我之前关于模板化的工作也谈到这一点。给其他团队一条黄金路径，否则他们会发明六条不同的路径，最后你得支持全部六条。"
+    },
+    {
+      "original": "Our portfolio only stayed coherent once that split was written down, and we kept one simple rule on top of it: [a server without a named owner doesn't get registered for production](https://leaddev.com/ai/engineering-has-an-agent-ownership-problem).",
+      "zh": "直到这个分工被写下来，我们的组合才保持了一致。在此之上我们还保留了一条简单规则：没有指名负责人的服务器，不会被注册到生产环境。"
+    },
+    {
+      "original": "It also changes the questions in review. We have a full setup of who is on call, for what domain, what the timeout is, how the schema is versioned, and whether anyone has actually tested that the model picks this tool when it should. All of this gets codified in what we call \"policy gates.\"",
+      "zh": "它也改变了评审时的问题。我们对谁值班、负责哪个领域、超时是多少、schema 如何版本化，以及是否有人真正测试过模型会在该用这个工具时选用它，都有完整的安排。这些都被固化在我们称为“policy gates”（策略关卡）的东西里。"
+    },
+    {
+      "original": "## Least privilege and where the humans go",
+      "zh": "## 最小权限，以及人放在哪里"
+    },
+    {
+      "original": "We got this wrong at first. Our first version wired MCP servers one-to-one onto a broad set of APIs because it was convenient, which meant [a single bad tool call could reach far past what that agent was ever supposed to do](https://leaddev.com/management/ai-agents-have-production-access-but-no-manager).",
+      "zh": "一开始我们做错了。第一版为了方便，把 MCP 服务器一对一地接到一大批 API 上，这意味着一次糟糕的工具调用，可能触及远超那个 Agent 本应做的范围。"
+    },
+    {
+      "original": "What worked was a lot less exciting: each tool gets only the permissions its job needs, and we use short-lived tokens wherever we can get them. The protocol backs this up. The tempting shortcut is to take the client's token and forward it to whatever API the tool calls. MCP's security guidance calls this \"token passthrough\" and lists it as an anti-pattern, because it lets the client's token reach whatever API the tool calls.",
+      "zh": "有效的做法平淡得多：每个工具只拿到完成它工作所需的权限，并且只要能拿到短期令牌，我们就用短期令牌。协议本身也支持这一点。诱人的捷径是拿客户端的令牌，转发给工具调用的任何 API。MCP 的安全指南把这称为“token passthrough”（令牌透传），并把它列为反模式，因为它让客户端的令牌能到达工具调用的任何 API。"
+    },
+    {
+      "original": "Write tools get tighter scopes than read tools, and some of them get a confirmation step or a dry-run mode that shows what would change without changing anything. On top of that, we still keep a role gate on the CMS side.",
+      "zh": "写工具的权限范围比读工具更紧，其中一些会加一个确认步骤，或一个 dry-run 模式，显示会改什么而不真正修改。除此之外，我们在 CMS 一侧仍然保留角色关卡。"
+    },
+    {
+      "original": "There's another reason for keeping a person close, and it has to do with how agents sound. Xiong and colleagues tested a group of well-known LLMs and found that when asked to state their confidence they \"tend to be overconfident, potentially imitating human patterns of expressing confidence,\" where a person in the same spot would usually hedge. The MCP tools spec expects a human there too: \"For trust & safety and security, there SHOULD always be a human in the loop with the ability to deny tool invocations.\"",
+      "zh": "让人留在近处还有另一个原因，和 Agent 说话的方式有关。Xiong 及其同事测试了一批知名的大语言模型，发现当被要求陈述自己的把握时，它们“tend to be overconfident, potentially imitating human patterns of expressing confidence”（倾向于过度自信，可能是在模仿人类表达自信的方式），而处在同样位置的人通常会留有余地。MCP 工具规范也期望这里有人：“For trust & safety and security, there SHOULD always be a human in the loop with the ability to deny tool invocations.”（出于信任与安全以及安全考虑，应当始终有人在环中，并能够拒绝工具调用。）"
+    },
+    {
+      "original": "With fully automated systems, you'll lean more on probabilistic gates for monitoring and observability than on a human in the loop. [Keeping humans in the loop for exceptions and early warning signals](https://leaddev.com/ai/inside-capital-ones-multi-agent-system) is the best way to run MCP and LLMs like a dark factory. There are two places I'd keep a human in the loop:",
+      "zh": "在完全自动化的系统里，你会更多依赖用于监控和可观测性的概率性关卡，而不是人在环中。在例外情况和早期预警信号上保留人在环中，是像无人值守工厂那样运行 MCP 和大语言模型的最好方式。有两个地方我会保留人在环中："
+    },
+    {
+      "original": "* The first is anything irreversible or with a wide blast radius, which for us means sends, deletes, money movement, and permission changes.\n* The second is anywhere tool output starts to read like guidance. More than once, we've seen our system treat tool output as a new set of instructions and execute them. The 2025 OWASP Top 10 for LLM Applications ranks prompt injection first, and [the version that hurts agents is the indirect one](https://leaddev.com/ai/shai-hulud-shows-engineering-teams-have-a-new-ai-security-problem), where instructions arrive inside a web page or a file the model happens to read. Sanitize tool outputs, or you'll get unexpected behavior when a tool call returns.",
+      "zh": "* 第一是任何不可逆或影响面很大的事情，对我们来说就是发送、删除、资金流动和权限变更。\n* 第二是任何工具输出开始读起来像指导的地方。我们不止一次看到系统把工具输出当成一套新指令并执行。2025 年 OWASP 大语言模型应用十大风险把提示注入排在第一位，而对 Agent 伤害更大的是间接的那种：指令藏在模型碰巧读到的网页或文件里。要清理工具输出，否则工具调用返回时，你会遇到意外行为。"
+    },
+    {
+      "original": "Tool descriptions are an attack surface of their own. The model reads a description every time it decides which tool to call, while most people using the client never look at it.",
+      "zh": "工具描述本身就是一个攻击面。模型每次决定调用哪个工具时都会读描述，而大多数使用客户端的人从不看它。"
+    },
+    {
+      "original": "A weak or malicious description can cause confusing behavior and the wrong tool calls. The MCPTox benchmark, built from more than 40 real-world MCP servers and more than 300 tools, tested exactly this as an attack and calls it tool poisoning: malicious instructions hidden in a tool's metadata, without any code ever running. The spec already says clients must treat tool annotations as untrusted unless they come from a trusted server, and I'd give descriptions the same suspicion.",
+      "zh": "一个弱的或恶意的描述，会导致令人困惑的行为和错误的工具调用。MCPTox 基准基于 40 多个真实 MCP 服务器和 300 多个工具构建，专门把这一点作为攻击来测试，并称之为 tool poisoning（工具投毒）：把恶意指令藏在工具的元数据里，不需要运行任何代码。规范已经规定，除非来自可信服务器，客户端必须把工具注解视为不可信，而我认为描述也应该得到同样的怀疑。"
+    },
+    {
+      "original": "An audit should cover the descriptions as well as the handlers, because the descriptions are what the model reads. To keep tabs on this, I built mcp-audit-platform, one of my two open-source projects, drawing on these lessons. Its /mcp-audit command reads MCP configuration files and tool schemas offline, runs a set of deterministic checks, and writes the findings out as JSON and as a Markdown summary.",
+      "zh": "审计应该同时覆盖描述和处理函数，因为模型读的是描述。为了跟踪这一点，我借鉴这些经验做了 mcp-audit-platform，这是我两个开源项目之一。它的 /mcp-audit 命令离线读取 MCP 配置文件和工具 schema，运行一组确定性检查，并把发现写成 JSON 和 Markdown 摘要。"
+    },
+    {
+      "original": "Static review is the gate before registration, and the audit trail is what you have after the fact. Every run on our experimentation platform keeps one in a form a person can read, so someone can see what went out and why. In the same push, we rolled out autonomous security-review agents across engineering, where the agents take the first pass and people still own the call. I'm not giving that up.",
+      "zh": "静态审查是注册前的关卡，审计记录是事后手里有的东西。我们实验平台上的每次运行都会保留一份人能读懂的记录，这样有人能看到发出了什么、为什么。在同一轮推进中，我们在整个工程部门推出了自主安全审查 Agent，由 Agent 做第一遍，而决定仍由人负责。这一点我不会放弃。"
+    },
+    {
+      "original": "## Testing and running tools in production",
+      "zh": "## 在生产中测试和运行工具"
+    },
+    {
+      "original": "There's a failure mode that still catches my teams, and it doesn't look like the failures we're used to in normal software. The server starts, and the schema validates. The tool shows up in the client. Then the agent ignores it, or fills in its arguments with the wrong values. Nothing is broken in the usual sense. [The description is just too weak for the model to work with](https://leaddev.com/software-quality/your-sdlc-is-your-context-engineering).",
+      "zh": "有一种失败模式仍然会让我的团队中招，它看起来不像我们在普通软件里习惯的那些失败。服务器能启动，schema 能通过校验。工具出现在客户端里。然后 Agent 忽略它，或者用错误的值填它的参数。按通常的意义，什么都没坏。只是描述太弱，模型没法用。"
+    },
+    {
+      "original": "Anthropic's own engineering guide on [\"Writing effective tools for agents — with agents\"](https://www.anthropic.com/research/writing-tools-for-agents) lists prompt-engineering your tool descriptions and specs as one of its principles for building good tools. Schemas matter just as much. Overlapping tools, or a field marked optional when the backend requires it, will steer the model wrong. MCP tool schemas need the same review I'd give a public API: required fields should match what the backend rejects, and the description should say what failure looks like.",
+      "zh": "Anthropic 自己的工程指南《Writing effective tools for agents — with agents》把对工具描述和规格做提示工程，列为构建好工具的原则之一。schema 同样重要。工具之间重叠，或者某个字段标成可选而后端其实要求它，都会把模型引向错误方向。MCP 工具的 schema 需要我给公开 API 的那种审查：必填字段应该和后端会拒绝的情况一致，描述应该说明失败是什么样的。"
+    },
+    {
+      "original": "I built mcp-author-kit, my other open-source project, because guessing my way through that loop was costing me days. It's a plugin that bundles an MCP utility server with five tools, [five agent skills](https://leaddev.com/software-quality/meta-turned-engineers-judgment-into-agent-skills), Python and TypeScript starter templates, and a /test-mcp command. /test-mcp inspects the server, grades what it finds against a rubric, and builds a short smoke-test plan (just enough basic checks to show the server and each tool respond), then prints a one-screen report. The generate_smoke_tests tool builds that plan from the inspection results and the rubric, including prompts that should trigger the tool and prompts that shouldn't.",
+      "zh": "我做了 mcp-author-kit，我的另一个开源项目，因为靠猜来走完这个循环，花掉了我好几天。它是一个插件，打包了一个带五个工具的 MCP 实用服务器、五个 agent skill、Python 和 TypeScript 起步模板，以及一个 /test-mcp 命令。/test-mcp 检查服务器，按一套评分标准给检查结果打分，生成一份简短的冒烟测试计划（刚好够用的基本检查，用来表明服务器和每个工具能响应），然后打印一份一屏的报告。generate_smoke_tests 工具根据检查结果和评分标准生成这份计划，其中包括应该触发该工具的提示词和不应该触发的提示词。"
+    },
+    {
+      "original": "Grading won't catch everything. It catches weak names and descriptions that never say when you'd use the tool, but it can't tell you whether the handler is correct or whether the model behaves the same after an upgrade. You don't have to use my kit, but you do need a mechanical bar before production, and grading descriptions in CI is a cheap one. For us, it adds less than 2% to CI run time. For the rest, there are two things I now want on every server.",
+      "zh": "打分不能发现所有问题。它能发现弱的命名，以及从不说明什么时候该用这个工具的描述，但它不能告诉你处理函数是否正确，也不能告诉你模型在升级后是否表现一样。你不一定要用我的工具包，但在生产之前你确实需要一个机械化的门槛，而在 CI 里给描述打分是一个便宜的门槛。对我们来说，它让 CI 运行时间增加不到 2%。至于其余部分，现在我希望每个服务器都有两样东西。"
+    },
+    {
+      "original": "The first is contract tests on the published schema. Pact's documentation explains the consumer-driven approach well: each side of an integration is checked on its own against a shared contract, so a schema change that would break agents fails in CI instead of in production.",
+      "zh": "第一是针对已发布 schema 的契约测试。Pact 的文档很好地解释了消费者驱动的做法：集成的每一方都对照一份共享契约单独检查，这样一个会破坏 Agent 的 schema 变更，会在 CI 里失败，而不是在生产里失败。"
+    },
+    {
+      "original": "The second is recorded-session replay, where you capture real agent sessions and replay them whenever the server or the model changes, because unit tests on the handlers miss how the two behave together. It takes more time to set up and needs special care with stateful systems, but it has caught real bugs for us and gives us confidence that workflows behave the way they should.",
+      "zh": "第二是录制会话回放：录下真实的 Agent 会话，在服务器或模型变化时回放，因为对处理函数的单元测试看不到两者合在一起时的表现。它搭建起来更费时间，对有状态系统需要特别小心，但它确实帮我们抓到过真实的 bug，并让我们有信心工作流会按应有的方式运行。"
+    },
+    {
+      "original": "Beyond that, running tools in production is mostly API practice. Trace IDs should follow tool calls all the way to downstream services. Every tool gets a hard timeout. Schemas get versioned the way you'd version an API, and during migrations, you can dual-run, keeping old and new side by side until every caller has moved over. We sanitize logs and redact secrets before anything gets written.",
+      "zh": "除此之外，在生产中运行工具基本就是 API 实践。追踪 ID 应该跟随工具调用一直到下游服务。每个工具都有硬超时。schema 像给 API 做版本化那样做版本化，迁移期间可以双跑，新旧并存，直到所有调用方都迁移完成。我们会清理日志，并在写入任何东西之前遮盖密钥。"
+    },
+    {
+      "original": "## Treat MCP servers like APIs",
+      "zh": "## 把 MCP 服务器当作 API"
+    },
+    {
+      "original": "Everything in this post already exists in some form in your API platform:",
+      "zh": "这篇文章里的一切，在你的 API 平台里都以某种形式存在："
+    },
+    {
+      "original": "* Scoped credentials\n* Named owners\n* Contract tests\n* Versioning\n* Tracing\n* Audit logs",
+      "zh": "* 限定范围的凭据\n* 指名的负责人\n* 契约测试\n* 版本化\n* 追踪\n* 审计日志"
+    },
+    {
+      "original": "What MCP adds is a caller that reads your descriptions (think of them as API docs) and almost never stops to ask, and that makes the old practices matter more.",
+      "zh": "MCP 新增的是一个会读你的描述（可以把它们看作 API 文档）、而且几乎从不停下来问的调用方，这让那些老做法变得更重要。"
+    },
+    {
+      "original": "Before your next MCP server goes in front of production agents, here's what I'd ask whoever is building it.",
+      "zh": "在你的下一个 MCP 服务器放到生产 Agent 面前之前，我会问构建它的人这些问题。"
+    },
+    {
+      "original": "* **On cost and ownership.** Are you budgeting for on-call, authorization reviews, and cleanup, or only for the build hours? Are a product owner and a platform owner both named, and is the golden path required before anything gets registered for production?\n* **On what an agent can reach.** Does each tool run with least privilege and as the end user, rather than as the server? Are write tools behind tighter scopes than reads? Do irreversible actions need a confirmation or a dry run first, and does every run leave an audit trail a person can read? If a tool returns something large, or something that reads like an instruction, is it capped in size and handled as untrusted data?",
+      "zh": "* **关于成本和所有权。** 你是否为值班、授权审查和清理做了预算，还是只算了构建工时？产品负责人和平台负责人是否都已指名？在任何东西注册到生产之前，是否要求走黄金路径？\n* **关于 Agent 能触及什么。** 每个工具是否以最小权限、并代表最终用户运行，而不是代表服务器？写工具的权限范围是否比读工具更紧？不可逆操作是否需要先确认或先 dry-run？每次运行是否留下人能读懂的审计记录？如果工具返回很大的内容，或读起来像指令的内容，是否限制了大小，并作为不可信数据处理？"
+    }
+  ]
+}
