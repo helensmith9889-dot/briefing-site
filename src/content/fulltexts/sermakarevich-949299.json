@@ -1,0 +1,18 @@
+{
+  "slug": "sermakarevich-949299",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2132350333862949299",
+  "pairs": [
+    {
+      "original": "Thats Spec Driven Development",
+      "zh": "这就是规格驱动开发。"
+    },
+    {
+      "original": "I am using this workflow for Claude and there a port for Antigravity https://github.com/sermakarevich/sddw\n- use ai to interview you and write requirements spec\n- from requirements spec create design spec\n- from design spec - implementation tasks specs\n- after implementation write validation specs",
+      "zh": "我在 Claude 上使用这个工作流，另外有一个 Antigravity 的移植版本：https://github.com/sermakarevich/sddw\n- 让 AI 访谈你，并写需求规格\n- 从需求规格创建设计规格\n- 从设计规格创建实现任务规格\n- 实现之后写验证规格"
+    },
+    {
+      "original": "Every step is a clean fresh context. Number of steps can be quickly extended.",
+      "zh": "每一步都是干净的新上下文。步骤数量可以很快扩展。"
+    }
+  ]
+}

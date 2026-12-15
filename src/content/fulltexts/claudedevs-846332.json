@@ -1,0 +1,22 @@
+{
+  "slug": "claudedevs-846332",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2132513194094846332",
+  "pairs": [
+    {
+      "original": "Auto-compact now starts in the background in local Claude Code sessions, so you wait a lot less.",
+      "zh": "本地 Claude Code 会话中的自动压缩现在会在后台开始，所以你等待的时间少很多。"
+    },
+    {
+      "original": "Claude writes the summary before your context fills up, so it's usually ready when you need it. This can use slightly more of your plan, and you can turn it off in /config.",
+      "zh": "Claude 会在你的上下文填满之前写好摘要，所以需要时通常已经准备好了。这可能会稍微多消耗一点你的套餐额度，你可以在 /config 里关闭它。"
+    },
+    {
+      "original": "（续帖）You can still see the usual wait if one very large turn fills up the context.",
+      "zh": "（续帖）如果某一轮非常大、一次就填满了上下文，你仍然会看到原来的等待。"
+    },
+    {
+      "original": "It's on by default for Pro, Max, Ultra and Team in the terminal and desktop app, but not in cloud sessions yet. On desktop, set precomputeCompactionEnabled to false in settings.json to turn it off.",
+      "zh": "它在终端和桌面应用中对 Pro、Max、Ultra 和 Team 默认开启，但云端会话还没有。在桌面端，可以在 settings.json 里把 precomputeCompactionEnabled 设为 false 来关闭。"
+    }
+  ]
+}
