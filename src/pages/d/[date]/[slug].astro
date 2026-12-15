@@ -137,6 +137,8 @@ let figureCounter = leadImage ? 1 : 0;
                 src={leadImage.src}
                 alt={leadImage.alt || item.theme}
                 fetchpriority="high"
+                decoding="async"
+                sizes="(min-width: 1024px) 64ch, 100vw"
               />
             </a>
           </div>
@@ -213,7 +215,7 @@ let figureCounter = leadImage ? 1 : 0;
                     <figure class="editorial-figure">
                       <div class="editorial-figure-frame">
                         <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                          <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+                          <img src={img.src} alt={img.alt || item.theme} loading="lazy" decoding="async" />
                         </a>
                       </div>
                       <figcaption>
@@ -239,7 +241,7 @@ let figureCounter = leadImage ? 1 : 0;
               <figure class="editorial-figure">
                 <div class="editorial-figure-frame">
                   <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                    <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+                    <img src={img.src} alt={img.alt || item.theme} loading="lazy" decoding="async" />
                   </a>
                 </div>
                 <figcaption>

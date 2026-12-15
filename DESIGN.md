@@ -11,7 +11,7 @@
 ## 1. Visual Theme & Atmosphere
 
 - **Density:**
-  - *Feed & Source Index:* **Daily App Balanced (5.5 / 10)** — crisp editorial information density that surfaces today's updates immediately above the fold without crowding a 375px phone viewport.
+  - *Feed & Source Index:* **Airy Editorial (4.5 / 10)** — Apple-like whitespace around the independent 「今天应该关注什么」 block, masthead, and hairline-divided entries; today's updates stay above the fold without crowding a 375px phone viewport.
   - *Bilingual Full-Text Reader:* **Calm Editorial Airy (4 / 10)** — generous vertical breathing room between bilingual paragraph pairs so alternating Chinese and English lines read effortlessly during a morning commute or late-night review.
 - **Variance:** **Offset Asymmetric (5.5 / 10)** — asymmetric desktop editorial grid with a sticky archive rail and left-aligned masthead, collapsing cleanly into a single-column reading stream on mobile.
 - **Motion:** **Fluid Restrained (4.5 / 10)** — lightweight spring-physics transitions (`220ms–320ms`) and quiet status pulses that never block or delay rapid news scanning.
@@ -57,20 +57,21 @@ A single unified **Warm Stone Neutral** family across both Light and Dark themes
 ## 3. Typography Rules
 
 ### Font Stacks
-- **Masthead Display:** `Instrument Serif` (Latin edition marks and date headers) paired with `"Noto Serif SC"` (masthead Chinese brand mark only). Tight tracking (`-0.025em`), scaled via `clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem)` (`26px` mobile to `36px` desktop).
-- **Article & Section Headlines:** `Geist` + `"PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif` — weight `650–700`, tracking `-0.02em`, `line-height: 1.32`. Hierarchy comes from font weight and ink contrast rather than oversized shouting headlines.
-- **UI & Controls:** `Geist` + `"PingFang SC", "Noto Sans SC", sans-serif` — serif fonts are strictly banned in navigation links, filter pills, metadata rows, and buttons.
-- **Monospace & Tabular Data:** `Geist Mono` with `font-variant-numeric: tabular-nums` for issue dates (`2026-12-06`), source slugs (`sermakarevich`), item counts, reading progress percentages, and fenced code blocks (`0.875rem` / `14px`, `line-height: 1.6`).
+- **System-first (no webfonts):** Pages use the device UI stack so first paint is not blocked by Google Fonts. Latin UI matches SF / Segoe / Roboto; Chinese matches PingFang SC / Hiragino / Noto Sans SC already on the device.
+- **Masthead Display:** System sans with tight tracking (`-0.035em`), scaled via `clamp(1.7rem, 1.35rem + 1.4vw, 2.5rem)`. Weight `600`.
+- **Article & Section Headlines:** `-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif` — weight `600`, tracking `-0.03em`, `line-height: 1.32`. Hierarchy comes from size, weight, and ink contrast rather than webfonts or oversized headlines.
+- **UI & Controls:** The same system sans — serif fonts are strictly banned in navigation links, filter pills, metadata rows, and buttons.
+- **Monospace & Tabular Data:** `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace` with `font-variant-numeric: tabular-nums` for issue dates (`2026-12-06`), source slugs (`sermakarevich`), item counts, reading progress percentages, and fenced code blocks (`0.875rem` / `14px`, `line-height: 1.6`).
 
 ### Interleaved Bilingual Pair Typography (Core Signature: "一行中文一行英文")
 Visual separation between the Chinese translation and the English original relies on deliberate weight, ink tone, and Gestalt spacing rather than boxes or horizontal borders between lines:
 - **Chinese Line (Primary Stream, First):**
-  - Stack: `"PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif`
+  - Stack: `-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif`
   - Size: `clamp(1.0625rem, 1rem + 0.25vw, 1.125rem)` (`17px` mobile → `18px` desktop)
   - Weight: `400`, `line-height: 1.78`, `max-width: 62ch`
   - Color: `Deep Charcoal Ink (#1A1816)` in Light Mode / `Chalk Ink (#F0EDE6)` in Dark Mode.
 - **English Line (Companion Original, Directly Beneath):**
-  - Stack: `Geist`, fallback `Satoshi`, sans-serif
+  - Stack: `-apple-system, BlinkMacSystemFont, system-ui, sans-serif`
   - Size: `clamp(0.9375rem, 0.9rem + 0.18vw, 1rem)` (`15px` mobile → `16px` desktop)
   - Weight: `400`, `line-height: 1.62`, `max-width: 65ch`
   - Color: `Warm Slate Ink (#5C574F)` in Light Mode / `Ash Ink (#A8A298)` in Dark Mode.
@@ -88,12 +89,12 @@ Visual separation between the Chinese translation and the English original relie
 ### Editorial Masthead (Hero Zone)
 - **Compact & Asymmetric:** Left-aligned editorial header — never centered, and never a full-height `100dvh` landing banner that pushes today's news below the fold on a phone.
 - **Inline Visual Punctuation:** On desktop, pair the masthead title with an inline, type-height (`1.5rem` / `24px`), softly rounded (`999px`) status badge and small monochrome geometric publication mark sitting inline on the baseline; on mobile (`< 768px`), the inline badge stacks cleanly directly below the headline without overlap.
-- **Restraint:** Edition date rendered in `Geist Mono` (`2026-12-06`), one-line scope descriptor, and at most **one** primary action (`阅读今日早报`). Zero "Scroll to explore" filler text or bouncing arrows.
+- **Restraint:** Edition date rendered in system monospace (`2026-12-06`), one-line scope descriptor, and at most **one** primary action (`阅读今日早报`). Zero "Scroll to explore" filler text or bouncing arrows.
 
 ### Daily Briefing Entries (Feed Items — Replacing Boxed Cards)
 - **No Card-Inside-Card Boxing:** On mobile and desktop feeds, entries are separated by **`1px solid` top `Hairline Rule`** (`#E2DDD3` / `#2C2925`) and generous vertical padding (`1.5rem 0` mobile, `2rem 0` desktop) instead of rounded outer card borders.
 - **Vertical Stack Order:**
-  1. Single-line metadata in `Geist Mono` (`0.8125rem` / `13px`, `Muted Graphite`): source name · `YYYY-MM-DD`.
+  1. Single-line metadata in system monospace (`0.8125rem` / `13px`, `Muted Graphite`): source name · `YYYY-MM-DD`.
   2. Scannable Chinese item headline (`1.1875rem` / `19px`, weight `650`, `Deep Charcoal Ink`).
   3. **Bilingual Excerpt Block:** `2px` left border in `Mineral Teal` (`#1E6B63`), subtle `0.75rem 1rem` inset padding over soft `Subtle Tinted Surface` (`40%` opacity), showing Chinese excerpt first (`1rem` / `16px`) followed `0.375rem` below by English original excerpt (`0.875rem` / `14px`, `Warm Slate Ink`).
   4. **Takeaway Bullets:** Tight, clean bullet list (`0.9375rem` / `15px`, `line-height: 1.65`) summarizing verification scope and key points.
@@ -104,7 +105,7 @@ Visual separation between the Chinese translation and the English original relie
   - Back button (`← 返回本期`, `min-height: 44px`, `min-width: 44px` tap target).
   - Compact segmented reading-mode toggle (`中英` default / `仅中` / `仅英`) with `44px` touch height and instant visibility switching without layout shift.
 - **Default Reading Stream (Mobile & Desktop):** Interleaved Chinese-over-English pairs (`1fr` reading stream capped at `64ch` centered). Optional desktop-only (`>= 1024px`) `双栏对照` toggle if desired, never forced side-by-side on viewports `< 1024px`.
-- **Deduplicated Fenced Code Blocks:** Code snippets render **once** as a shared technical block between pairs — never duplicated across both Chinese and English rows. Styled in `Geist Mono` (`0.875rem` / `14px`) inside `Subtle Tinted Surface` (`#ECE8DF` / `#1E1C19`), `0.75rem` (`12px`) corner radius, `1px Hairline Rule`, `1rem` padding, top mono label (`Code · Original`), and strict internal `overflow-x: auto` so wide lines scroll inside the code box without breaking mobile page width.
+- **Deduplicated Fenced Code Blocks:** Code snippets render **once** as a shared technical block between pairs — never duplicated across both Chinese and English rows. Styled in system monospace (`0.875rem` / `14px`) inside `Subtle Tinted Surface` (`#ECE8DF` / `#1E1C19`), `0.75rem` (`12px`) corner radius, `1px Hairline Rule`, `1rem` padding, top mono label (`Code · Original`), and strict internal `overflow-x: auto` so wide lines scroll inside the code box without breaking mobile page width.
 - **Inline Article Images:** `0.75rem` (`12px`) rounded frame, `1px Hairline Rule`, `width: 100%`, `height: auto`, `max-height: 460px`, `object-fit: contain` on `Subtle Tinted Surface`, followed by a `0.8125rem` (`13px`) copyright caption in `Muted Graphite`. Text never overlaps imagery.
 
 ### Buttons & Filter Pills
@@ -126,9 +127,9 @@ Visual separation between the Chinese translation and the English original relie
 ## 5. Layout Principles & Responsive Rules
 
 ### Desktop Architecture (`>= 1024px`)
-- **Container Containment:** Centered outer wrapper with `max-width: 1200px` and `2rem` (`32px`) horizontal gutters.
-- **Asymmetric 2-Column Editorial Grid (Feed & Date Issues):** Pure CSS Grid (`grid-template-columns: 260px minmax(0, 68ch); gap: 3.5rem; justify-content: space-between;`) — never Flexbox percentage or `calc()` hacks:
-  - *Left Sticky Rail (`260px`):* Compact masthead context, primary mode switch (`按日期` / `按来源`), and reverse-chronological date archive list with item counts in `Geist Mono`.
+- **Container Containment:** Centered outer wrapper with `max-width: 1120px` and generous horizontal gutters (`1.75rem` mobile, `4.5rem` desktop).
+- **Asymmetric 2-Column Editorial Grid (Feed & Date Issues):** Pure CSS Grid (`grid-template-columns: 240px minmax(0, 68ch); gap: 4.75rem; justify-content: space-between;`) — never Flexbox percentage or `calc()` hacks:
+  - *Left Sticky Rail (`240px`):* Compact masthead context, primary mode switch (`按日期` / `按来源`), and reverse-chronological date archive list with item counts in system monospace.
   - *Main Editorial Stream (`minmax(0, 68ch)`):* Theme-grouped daily briefing items separated by hairline rules.
 - **Focused Single-Column Reader (`/d/YYYY-MM-DD/<slug>`):** Centered `minmax(0, 64ch)` reading column on clean paper canvas, maximizing line-length comfort without sidebar clutter.
 - **Source Directory (`/sources`):** Asymmetric 2-column grid (`grid-template-columns: repeat(2, minmax(0, 1fr))` on desktop, separated by `1px Hairline Rule` borders and `1.5rem` gap) — 3-column equal card grids are strictly banned.
@@ -147,7 +148,7 @@ Visual separation between the Chinese translation and the English original relie
 - **Spring Physics Default:** `stiffness: 100, damping: 20` (CSS transition equivalent: `260ms cubic-bezier(0.22, 1, 0.36, 1)`). Linear easing is banned.
 - **Staggered Orchestration:** Initial feed entries and bilingual pairs reveal with a subtle `35ms` stagger (`opacity: 0 → 1`, `translateY(8px → 0)`), capped after the first 6 visible items so deep archives appear instantaneously on scroll.
 - **Perpetual Micro-Interactions:**
-  - Quiet `2.8s` ease-in-out infinite opacity pulse (`0.45 → 1 → 0.45`) on the `Mineral Teal` status dot beside the latest issue date.
+  - Status dots stay static (no infinite pulse) so the page does not keep painting after load.
   - Smooth horizontal `translateX` shimmer sweep (`1.6s` infinite) on skeletal loading pairs.
 - **Hardware-Accelerated Performance:** Animate exclusively `transform` and `opacity` — never animate `top`, `left`, `width`, or `height`. Any subtle paper-grain texture must live on a fixed `pointer-events: none` pseudo-element at `<= 2%` opacity.
 - **Reduced Motion Compliance:** Under `@media (prefers-reduced-motion: reduce)`, disable stagger animations and infinite pulse/shimmer loops cleanly.
@@ -158,7 +159,7 @@ Visual separation between the Chinese translation and the English original relie
 
 ### Visual & Typographic Bans
 - **No emojis anywhere** in navigation, section headers, source badges, buttons, or empty states.
-- **No `Inter` font** and no generic system serifs (`Times New Roman`, `Georgia`, `Garamond`, `Palatino`).
+- **No `Inter` font**, no hosted webfonts (Geist / Noto from Google Fonts), and no generic system serifs (`Times New Roman`, `Georgia`, `Garamond`, `Palatino`).
 - **No pure black (`#000000`)** anywhere in light or dark mode.
 - **No AI purple/blue neon gradients**, no outer glow shadows, no glassmorphism rainbow borders, and no oversaturated accents (`saturation >= 80%`).
 - **No gradient text** on headlines or masthead titles.

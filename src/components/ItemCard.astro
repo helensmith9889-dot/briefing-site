@@ -43,7 +43,13 @@ const sourcePath = listedSourcePath(item.sourceId);
         <figure class="editorial-figure">
           <div class="editorial-figure-frame">
             <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-              <img src={img.src} alt={img.alt || item.theme} loading="lazy" />
+              <img
+                src={img.src}
+                alt={img.alt || item.theme}
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 1024px) 68ch, 100vw"
+              />
             </a>
           </div>
           <figcaption>
