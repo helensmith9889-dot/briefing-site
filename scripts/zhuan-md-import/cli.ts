@@ -84,6 +84,7 @@ export function helpText(): string {
 
 输入：含 manifest.json 的当天目录（解压后的 zhuan-md-YYYY-MM-DD/）。
 --date 必填，只写入该归档日。manifest 里其他日期、没有 Markdown、sha256 对不上的条目一律跳过。
+原链接可以是 X 帖或网页（例如 grok.com），不走早报固定源白名单。
 过滤后 0 篇则不写盘、不造空日、不删已有该日转 MD。
 
 本脚本不爬 X、不改早报导入、不改源名单。相对路径 media/ 会改写成站点绝对路径以便上线。
@@ -216,8 +217,8 @@ function buildItem(
   }
 
   const markdown = bytes.toString('utf8');
-  const { handle, sourceUrl } = parseXUrl(url);
-  if (!handle) return { skip: { reason: '原链接不是可识别的 X 帖', detail: url } };
+  const { handle, sourceUrl } = parseCanonicalUrl(url);
+  if (!handle) return { skip: { reason: '原链接无法解析', detail: url } };
 
   const title = firstHeading(markdown) || stripMdExt(filename) || `${handle} 转 MD`;
   const author = parseAuthor(markdown, handle);
@@ -263,17 +264,34 @@ function findMarkdown(dir: string): string | undefined {
   return undefined;
 }
 
-function parseXUrl(url: string): { handle: string; sourceUrl: string } {
-  const m = url.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/?#]+)\/status\/(\d+)/i);
-  if (!m) return { handle: '', sourceUrl: url };
-  return { handle: m[1], sourceUrl: `https://x.com/${m[1]}` };
+function parseCanonicalUrl(url: string): { handle: string; sourceUrl: string } {
+  const x = url.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/?#]+)\/status\/(\d+)/i);
+  if (x) return { handle: x[1], sourceUrl: `https://x.com/${x[1]}` };
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return { handle: '', sourceUrl: url };
+    const host = u.hostname.replace(/^www\./i, '').split('.')[0] || '';
+    if (!host) return { handle: '', sourceUrl: url };
+    return { handle: host, sourceUrl: u.origin };
+  } catch {
+    return { handle: '', sourceUrl: url };
+  }
 }
 
 function slugFrom(handle: string, url: string): string {
   const status = url.match(/status\/(\d+)/i)?.[1] || '';
   const h = handle.toLowerCase().replace(/[^a-z0-9]+/g, '');
-  const tail = status.slice(-6) || 'post';
-  return `${h}-${tail}`;
+  if (status) return `${h}-${status.slice(-6) || 'post'}`;
+  try {
+    const path = new URL(url).pathname.replace(/\/+$/, '');
+    const last = (path.split('/').filter(Boolean).pop() || 'post')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return `${h}-${last || 'post'}`;
+  } catch {
+    return `${h}-post`;
+  }
 }
 
 function firstHeading(markdown: string): string {
@@ -288,7 +306,11 @@ function stripMdExt(name: string): string {
 function parseAuthor(markdown: string, handle: string): string {
   const m = markdown.match(/\*\*作者：\*\*\s*(.+)/);
   if (!m) return `@${handle}`;
-  const raw = m[1].replace(/（@[^）]+）|\(@[^)]+\)/g, '').trim();
+  const raw = m[1]
+    .replace(/（@[^）]+）|\(@[^)]+\)/g, '')
+    .split(/[；;]/)[0]
+    .replace(/（[^）]*）|\([^)]*\)/g, '')
+    .trim();
   return raw || `@${handle}`;
 }
 
