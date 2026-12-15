@@ -1,0 +1,22 @@
+---
+import { TODAY_FOCUS_TITLE, type TodayFocusLine } from '../lib/today-focus';
+
+interface Props {
+  lines: TodayFocusLine[];
+}
+
+const { lines } = Astro.props;
+---
+{lines.length > 0 && (
+  <section class="today-focus" aria-labelledby="today-focus-heading">
+    <h2 id="today-focus-heading">{TODAY_FOCUS_TITLE}</h2>
+    <ol class="today-focus-list">
+      {lines.map((line) => (
+        <li>
+          <a class="today-focus-link" href={line.href}>{line.text}</a>
+          {line.detail && <p class="today-focus-note">{line.detail}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
+import TodayFocus from '../components/TodayFocus.astro';
 import ZhuanCard from '../components/ZhuanCard.astro';
 import { getArchiveDays, dayCountLabel } from '../lib/archive';
 import { SOURCES, SOURCE_COUNT } from '../lib/sources';
+import { buildTodayFocus } from '../lib/today-focus';
 
 const days = await getArchiveDays();
 const latest = days[0];
 const items = latest?.brief?.data.items ?? [];
 const zhuan = latest?.zhuan ?? [];
+const focusLines = buildTodayFocus(items, zhuan);
 const latestBadge = latest ? `${latest.date} · ${dayCountLabel(latest)}` : undefined;
 const usedSources = Array.from(new Set(items.map((i) => i.sourceId)));
 ---
@@ -20,6 +23,7 @@ const usedSources = Array.from(new Set(items.map((i) => i.sourceId)));
     </div>
   ) : (
     <div class="editorial-shell">
+      <TodayFocus lines={focusLines} />
       <aside class="archive-rail" aria-label="期次归档导航">
         <div class="rail-switcher">
           <a class="active" href="/">按日期</a>
