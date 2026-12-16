@@ -1,0 +1,34 @@
+{
+  "slug": "poteto-849748",
+  "canonicalUrl": "https://x.com/poteto/status/2132991639727849748",
+  "pairs": [
+    {
+      "original": "embrace the slop",
+      "zh": "拥抱 slop"
+    },
+    {
+      "original": "there is a style of painting called speedpainting, where artists sometimes throw some random strokes on a canvas, usually with a palette knife or a large brush, in order to create entropy and find some interesting shapes that emerge from that chaos. they then look at those shapes and develop and refine them into something more interesting, like a sci-fi landscape",
+      "zh": "有一种绘画风格叫 speedpainting（速写式绘画），画家有时会在画布上随意落一些笔触，通常用画刀或大号画笔，目的是制造混乱，并从这种混乱中找出一些有意思的形状。然后他们观察这些形状，把它们发展和打磨成更有意思的东西，比如一幅科幻风景。"
+    },
+    {
+      "original": "it's one of my favorite ways to use agents too. ask them to swarm on a few prototypes and variations for whatever you're making: architecture, character designs, UI layouts, etc",
+      "zh": "这也是我最喜欢的 Agent 用法之一。让它们针对你正在做的东西，成批产出几个原型和变体：架构、角色设计、UI 布局等等。"
+    },
+    {
+      "original": "if you want maximum entropy you can try",
+      "zh": "如果你想要最大程度的混乱，可以试试"
+    },
+    {
+      "original": "\"list the 10 most common ways people design [X] and ignore all of them. Build 5 rough throwaway prototypes as far from those defaults and from each other as possible, behind one switcher, so I can mine the weird ones and refine what works.\"",
+      "zh": "“列出人们设计［X］最常见的 10 种方式，全部忽略。做 5 个粗略的、一次性的原型，尽量远离这些默认做法，也尽量彼此不同，放在同一个切换器后面，这样我可以从奇怪的方案里挖掘，并打磨有效的部分。”"
+    },
+    {
+      "original": "or rageprompting with random words might also do the trick",
+      "zh": "或者用随机词做 rageprompting 也可能有效"
+    },
+    {
+      "original": "https://www.youtube.com/watch?v=QDPcSuLe73g",
+      "zh": "https://www.youtube.com/watch?v=QDPcSuLe73g"
+    }
+  ]
+}

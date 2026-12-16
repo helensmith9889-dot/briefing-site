@@ -1,0 +1,22 @@
+{
+  "slug": "sermakarevich-164102",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2132731757120164102",
+  "pairs": [
+    {
+      "original": "I am using Spec driven development approach since the late 2025. It started with GSD. Once GSD got too heavy for my typical project size, I create my own @claudeai plugin https://github.com/sermakarevich/sddw. Later my friend at Google ported it for Gemini and pushed mine into Google registries of approved 3-rd party applications.",
+      "zh": "从 2025 年底开始，我一直在使用规格驱动开发的方法。它始于 GSD。当 GSD 对我通常的项目规模来说变得太重时，我创建了自己的 @claudeai 插件 https://github.com/sermakarevich/sddw 。后来我在 Google 的朋友把它移植到了 Gemini，并把我的插件推进了 Google 批准的第三方应用登记列表。"
+    },
+    {
+      "original": "Besides the specs, it has a decomposition idea. Split the flow into pieces:\n- split implementation into multi step workflow where each step is delivered with fresh context - requirements / design / tasks / verifications / self-improvement\n- split the task into implementation subtasks\nThis works greatly for mid+ size projects.",
+      "zh": "除了规格之外，它还有一个拆分的思路。把流程拆成几块：\n- 把实现拆成多步工作流，每一步都用新的上下文交付：需求 / 设计 / 任务 / 验证 / 自我改进\n- 把任务拆成实现子任务\n这对中等及以上规模的项目效果很好。"
+    },
+    {
+      "original": "Today I would like to share the new concept I am working on for some time - Spec-driven based refactoring: https://github.com/sermakarevich/sdbr. Same as sddw this is a Claude plugin, with specs between steps, decomposition. The purpose is to create spec not by interviewing the engineer, but by analysing the code. The goal is not to deliver a new feature, but to refactor a codebase by first squeezing a spec out of it, modifying it to follow a new principles/ideas/standards, and run tdd based sddw to get new clean code. To make it manageable - codebase is split into chunks at first step.",
+      "zh": "今天我想分享一个我已经做了一段时间的新概念：基于规格驱动的重构：https://github.com/sermakarevich/sdbr 。和 sddw 一样，这是一个 Claude 插件，步骤之间有规格，也做拆分。它的目的是不通过访谈工程师来创建规格，而是通过分析代码来创建。目标不是交付新功能，而是重构代码库：先从代码里挤出一份规格，修改它，让它遵循新的原则、想法或标准，再运行基于测试驱动开发的 sddw，得到新的干净代码。为了让它可控，第一步会把代码库切成块。"
+    },
+    {
+      "original": "There were few research articles this and previous week, grounding this approach:\nhttps://x.com/sermakarevich/status/2131364926941696454\nhttps://x.com/sermakarevich/status/2130657647946793459",
+      "zh": "这周和上周有几篇研究文章为这个方法提供了依据：\nhttps://x.com/sermakarevich/status/2131364926941696454\nhttps://x.com/sermakarevich/status/2130657647946793459"
+    }
+  ]
+}
