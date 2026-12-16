@@ -1,0 +1,46 @@
+{
+  "slug": "addyosmani-642068",
+  "canonicalUrl": "https://x.com/addyosmani/status/2132929517748642068",
+  "pairs": [
+    {
+      "original": "What are evals, hill climbing and how can Claude Code help you with them?",
+      "zh": "什么是评测、爬山法，Claude Code 能怎样帮你做这些？"
+    },
+    {
+      "original": "An eval is just a collection of real work samples and a definition of what success looks like for each one. If you were reviewing code, it might be 20 examples of pull requests that have known bugs. Success is just \"did the reviewer find these bugs?\"",
+      "zh": "评测就是一组真实工作样例，加上每个样例“什么算成功”的定义。如果你在做代码审查，它可以是 20 个已知有 bug 的 pull request 样例。成功就是“审查者找到了这些 bug 吗？”"
+    },
+    {
+      "original": "Without an eval, you might change your prompt a bit and then see how it works on a few examples and then decide based on a gut feeling if the change is good or not. With an eval, you can see if the change actually improved things, broke things, and even get your whole team aligned on the definition of success (I think 50% of the benefit of evals is just that).",
+      "zh": "没有评测时，你可能稍微改一下提示词，然后在几个样例上看看效果，再凭感觉判断这个改动好不好。有了评测，你能看出改动到底是改进了还是破坏了，甚至能让整个团队对成功的定义达成一致（我认为评测 50% 的好处就在这里）。"
+    },
+    {
+      "original": "If you're new to this, the eval is the scoreboard and hill climbing is how you improve it. You make a change, evaluate, keep it if you're better, revert it if you're worse, rinse and repeat. Claude can do this for you!",
+      "zh": "如果你刚接触这些，评测就是记分牌，爬山法就是提升分数的方法。你做一个改动，评估一下，变好就保留，变差就撤回，如此反复。Claude 可以替你做这件事！"
+    },
+    {
+      "original": "Your evals need to be built first, since hill climbing will only be as good as the eval you have.",
+      "zh": "你需要先建好评测，因为爬山法的效果只能和你的评测一样好。"
+    },
+    {
+      "original": "And you'll also want to reserve a few test cases that you don't use while you're making changes. If you're only improving on the examples you tuned on but not improving on anything else, then you're not actually improving anything.",
+      "zh": "你还需要留出一些在做改动时不用的测试样例。如果你只在调优用过的样例上有改进，而在其他任何样例上都没有改进，那你其实什么也没有改进。"
+    },
+    {
+      "original": "The hard part here is usually building a good eval.",
+      "zh": "这里难的部分通常是建立一个好的评测。"
+    },
+    {
+      "original": "If you have an app that uses the Claude API, you can run /claude-api build-eval in Claude Code and it will build one inside your codebase with you. You check the examples and you check the grading. Then run /claude-api hillclimb to improve your app against it, one change at a time. It keeps some examples held out, so it can catch you (or itself!) overfitting.",
+      "zh": "如果你有一个使用 Claude API 的应用，可以在 Claude Code 里运行 /claude-api build-eval，它会和你一起在代码库里建一个评测。你来检查样例，也检查评分方式。然后运行 /claude-api hillclimb，一次一个改动地针对它改进你的应用。它会保留一些样例不用，这样就能发现你（或者它自己！）的过拟合。"
+    },
+    {
+      "original": "For code review, the /eval-builder command is a great way to build an eval from actual bugs in the codebase that you shipped and then fixed. It will find the pull requests that introduced the bug, you confirm it's correct, and then it will run /code-review on those pull requests and let you see what the review found, what it didn't find, and how noisy it was on similar PRs with no known bugs.",
+      "zh": "对于代码审查，/eval-builder 命令是一个很好的办法，可以用代码库里你发布后又修好的真实 bug 来建立评测。它会找出引入 bug 的 pull request，由你确认是否正确，然后在这些 pull request 上运行 /code-review，让你看到审查发现了什么、没发现什么，以及它在没有已知 bug 的相似 PR 上有多吵。"
+    },
+    {
+      "original": "Once you have that, try and find one of the bugs it didn't find, write a rule to REVIEW.md for that kind of bug, and then run the eval again to see if the rule is worth it.",
+      "zh": "有了这些之后，试着找出一个它没发现的 bug，针对这类 bug 往 REVIEW.md 里写一条规则，再跑一遍评测，看这条规则值不值得。"
+    }
+  ]
+}
