@@ -1,0 +1,194 @@
+{
+  "slug": "leaddev-junior-engineers-are-shipping-without-learning",
+  "canonicalUrl": "https://leaddev.com/software-quality/junior-engineers-are-shipping-without-learning",
+  "pairs": [
+    {
+      "original": "Junior engineers are shipping without learning",
+      "zh": "初级工程师在交付，却没有在学习"
+    },
+    {
+      "original": "How do junior engineers learn when agents write the code?",
+      "zh": "当 Agent 来写代码时，初级工程师怎么学习？"
+    },
+    {
+      "original": "By Antonija Bilić Arar",
+      "zh": "作者：Antonija Bilić Arar"
+    },
+    {
+      "original": "December 16, 2026",
+      "zh": "2026 年 12 月 16 日"
+    },
+    {
+      "original": "Estimated reading time: 8 minutes",
+      "zh": "预计阅读时间：8 分钟"
+    },
+    {
+      "original": "Key takeaways:\nWhen juniors hand every question and review comment to an agent, they stop building judgment, even while they look productive.\nMentoring still works if you pair with the agent in the room: the junior drives, asks for options rather than answers, and gradually takes on wider scope.\nWithout deliberate mentoring, teams build up cognitive debt, losing track of how their systems work and who knows what.",
+      "zh": "要点：\n当初级工程师把每个问题和每条审查意见都交给 Agent 时，他们就不再培养判断力，尽管他们看起来很高效。\n如果你“让 Agent 在场一起结对”，指导仍然有效：由初级工程师主导，要求给出选项而不是答案，并逐步承担更大的范围。\n如果没有有意识的指导，团队会积累认知债，逐渐不清楚自己的系统如何运作，也不清楚谁知道什么。"
+    },
+    {
+      "original": "Picture the loop a junior engineer runs today. They pick up a ticket and open a session with an agent. They go back and forth, the agent writes the code, and they send it to a senior for review, or maybe just to an AI code review tool. Comments come back. They hand them to the agent, tell it to make the fixes, and push. The job is done. They’ve shipped. By every visible measure, they are a productive junior engineer.",
+      "zh": "想象一下初级工程师今天经历的循环。他们接过一个工单，打开一个与 Agent 的会话。他们来回沟通，Agent 写出代码，他们把代码发给一位资深工程师审查，或者可能只是发给一个 AI 代码审查工具。意见返回来了。他们把意见交给 Agent，让它去修改，然后推送。工作完成了。他们交付了。从所有看得见的指标来看，他们都是一名高效的初级工程师。"
+    },
+    {
+      "original": "But how much learning is happening in that loop? Kent Beck, who thinks now is a great time to be a junior developer, described the pressure juniors feel: “I was hired to do a thing. The faster I do it, the prouder they’ll be. The most important skill, stepping back and starting over, is being optimized away.”",
+      "zh": "但这个循环里发生了多少学习？Kent Beck 认为现在是做初级开发者的好时机，他描述了初级工程师感受到的压力：“我被雇来做一件事。我做得越快，他们就越为我骄傲。最重要的技能，也就是退后一步、重新开始，正在被优化掉。”"
+    },
+    {
+      "original": "The first instinct is to ask the agent",
+      "zh": "第一反应是问 Agent"
+    },
+    {
+      "original": "Engineers now turn to the agent for help they would have once taken to a colleague. In a study of 131 developers, 51% said they now ask AI for technical help they once would have asked a person, and 62% said it was easier to ask AI without the fear of looking foolish in front of a colleague.",
+      "zh": "工程师现在会向 Agent 寻求帮助，而这些帮助他们过去会去找同事。在一项对 131 名开发者的研究中，51% 的人说，他们现在会向 AI 寻求过去会问别人的技术帮助；62% 的人说，问 AI 更容易，不用担心在同事面前显得愚蠢。"
+    },
+    {
+      "original": "The same shift is playing out in code review, which was always a process for knowledge sharing as much as it was a quality gate.",
+      "zh": "同样的转变也发生在代码审查中，而代码审查一直既是质量关口，也同样是知识分享的过程。"
+    },
+    {
+      "original": "The pattern teams describe is the same one from the ticket loop above: a junior takes the reviewer’s feedback and, without reading it closely, hands it straight to the agent to resolve. The moment where they would have had to work out how their version differed from what the senior expected never happens.",
+      "zh": "团队描述的模式，和上面工单循环中的一样：初级工程师拿到审查者的反馈后，没有仔细阅读，就直接交给 Agent 去处理。他们本需要弄清楚自己的版本与资深工程师期望之间有何不同的那个时刻，再也不会发生。"
+    },
+    {
+      "original": "This isn’t really the junior’s fault. Doing it the slower way takes motivation and space, and under delivery pressure, the default is to push the thing out and sort it out later.",
+      "zh": "这其实不是初级工程师的错。用更慢的方式去做，需要动力和空间；而在交付压力下，默认做法是先把东西推出去，以后再说。"
+    },
+    {
+      "original": "Judgment doesn’t come from instant answers",
+      "zh": "判断力不会来自即时答案"
+    },
+    {
+      "original": "The same research points at what gets lost. Developers still turned to colleagues for the things an agent handles badly: 65% went to a person to clarify business logic or requirements, and 50% to learn how something had been done before.",
+      "zh": "同一项研究指出了失去的是什么。对于 Agent 处理不好的事情，开发者仍然会找同事：65% 的人会找人澄清业务逻辑或需求，50% 的人会找人了解某件事以前是怎么做的。"
+    },
+    {
+      "original": "Respondents were aware of the trade they were making. An agent tends to return a single answer, whereas a colleague surfaces several perspectives and the reasoning behind each, so they keep going to teammates for context-specific expertise, mentorship, and plain social connection.",
+      "zh": "受访者清楚自己在做怎样的交换。Agent 往往返回一个答案，而同事会给出多种视角以及每种视角背后的理由，所以他们仍然会去找队友获取针对具体情境的专业经验、指导和单纯的社交联系。"
+    },
+    {
+      "original": "The gap between one confident answer and the judgment that comes from weighing a few is the thing a junior stops practicing when every question and every review comment routes through the agent. It is also the thing that deliberate mentoring is built to put back.",
+      "zh": "一个自信的答案，与通过权衡几个答案得来的判断力之间的差距，正是当初级工程师把每个问题和每条审查意见都交给 Agent 时，不再练习的东西。这也正是有意识的指导要补回来的东西。"
+    },
+    {
+      "original": "AI makes mentoring easier",
+      "zh": "AI 让指导变得更容易"
+    },
+    {
+      "original": "Adam Berry, a staff engineer at Netflix who works on AI adoption, says that mentoring juniors is easier in the agentic world.",
+      "zh": "Netflix 负责 AI 推广的主任工程师 Adam Berry 说，在 Agent 时代，指导初级工程师更容易了。"
+    },
+    {
+      "original": "“You grow juniors and help them become senior engineers the same way as always,” Berry says. “AI isn’t changing the mentoring process, it’s only changing the details.”",
+      "zh": "“你培养初级工程师、帮助他们成为资深工程师的方式一如既往，”Berry 说。“AI 没有改变指导的过程，它只是改变了细节。”"
+    },
+    {
+      "original": "His argument is that agents give a mentor more to work with, not less. “The agentic world gives a lot more options for giving people bounded tasks to work on and more feedback. The feedback that we used to do as oral comments can now be put into instructions and guardrails.”",
+      "zh": "他的观点是，Agent 给指导者带来了更多可用的东西，而不是更少。“Agent 时代提供了多得多的选择，可以给人们划定范围明确的任务去做，并提供更多反馈。我们过去用口头评论给出的反馈，现在可以写进指令和护栏里。”"
+    },
+    {
+      "original": "The principles that grew engineers before agents still hold, Berry says: “Gradually widening the scope of what someone owns, pairing to share judgment that doesn’t fit in a doc, feedback loops tight enough to build intuition, and real exposure to production. Those are how humans learn a craft. What’s changed is the mechanics and how deliberate you have to be about mentoring.”",
+      "zh": "Berry 说，在 Agent 出现之前培养工程师的原则仍然成立：“逐步扩大一个人负责的范围；通过结对传递文档写不下的判断；反馈循环紧到足以培养直觉；以及真正接触生产环境。人类就是这样学会一门手艺的。变化的是具体做法，以及你必须多么有意识地去做指导。”"
+    },
+    {
+      "original": "Pairing no longer means two people at one keyboard. “The tightest feedback loop in a junior engineer’s day is now the loop between them and their agent, and that loop is doing more of the teaching than most teams have noticed.” If you apply the old principles through the old mechanics, he warns, “you get engineers who ship fast for a year and then plateau, or worse, look senior on the surface and can’t hold up under a real incident.”",
+      "zh": "结对不再意味着两个人坐在一个键盘前。“初级工程师一天中最紧密的反馈循环，现在是他们与自己的 Agent 之间的循环，而这个循环承担的教学作用，比大多数团队意识到的要多。”他警告说，如果你用旧的做法去落实旧的原则，“你得到的工程师会快速交付一年，然后停滞不前；或者更糟，表面上看起来像资深工程师，却撑不住一次真正的事故。”"
+    },
+    {
+      "original": "The three skills juniors have to learn now",
+      "zh": "初级工程师现在必须学会的三项技能"
+    },
+    {
+      "original": "There are three foundational skills that juniors have to learn when it comes to working with agents, Berry says. “If you don’t know how to do something with the agent, ask the agent. If the agent does something you don’t like, figure out how to correct it and then codify it so it doesn’t happen again. The third is your sense of when the agent has gone off the rails.” The first two, he adds, most juniors can pick up themselves. “They need guidance with learning the judgment of sensing when the agent is off the rails.”",
+      "zh": "Berry 说，在与 Agent 协作方面，初级工程师必须学会三项基础技能。“如果你不知道怎样用 Agent 做某件事，就去问 Agent。如果 Agent 做了你不喜欢的事，就弄清楚怎样纠正它，然后把它固化下来，让它不再发生。第三项是你判断 Agent 何时跑偏的感觉。”他补充说，前两项大多数初级工程师可以自己学会。“他们需要指导来学习判断 Agent 何时跑偏。”"
+    },
+    {
+      "original": "Berry’s way of building it is through growing scope. A junior engineer first gets a well-specified task, and these tasks are now bigger than what they would have been before AI. Then you gradually peel off some of that specificity, so they have to build the muscle themselves.",
+      "zh": "Berry 培养这种能力的方式是逐步扩大范围。初级工程师首先拿到一个说明清楚的任务，而这些任务现在比 AI 出现之前更大。然后你逐步去掉其中一部分具体说明，让他们必须自己练出这种能力。"
+    },
+    {
+      "original": "Once they’ve gotten good at that level of scope, they’re ready to work on larger scoped problems. He describes the arc as “starting from more specific problems and going towards ambiguous problems, which is the definition of growing as an engineer.”",
+      "zh": "一旦他们在这个范围层级上做得很好，就可以去处理范围更大的问题。他把这个过程描述为“从更具体的问题开始，走向模糊的问题，这就是作为工程师成长的定义。”"
+    },
+    {
+      "original": "Seniors can still do pair programming with juniors, he adds, even if neither of them is manually writing code. He calls it “pair programming with the agent in the room,” and as much as possible, the earlier-career engineer should be the one driving the agent. They should build a habit of interrogating the agent about proposed solutions, and the agent can be set up to ask questions of the junior.",
+      "zh": "他补充说，资深工程师仍然可以和初级工程师结对编程，即使两个人都不再亲手写代码。他称之为“让 Agent 在场的结对编程”，并且要尽可能让资历较浅的工程师来主导 Agent。他们应该养成追问 Agent 所提方案的习惯，也可以把 Agent 设置成向初级工程师提问。"
+    },
+    {
+      "original": "Even trivial work can become a teaching surface. “Even if they’re solving just a simple bug, they can give the agent the information and ask it to figure out the cause and offer three fixes. If you guide a junior through that, it forces just that little bit of thinking.”",
+      "zh": "即使是琐碎的工作，也可以成为教学场景。“即使他们只是在解决一个简单的 bug，也可以把信息给 Agent，让它找出原因并提出三种修复方案。如果你带着初级工程师走过这个过程，就能迫使他们稍微多想一点。”"
+    },
+    {
+      "original": "The habit Berry wants juniors to pick up early is asking for options instead of answers, because a choice forces thought. He also suggests that mentors show juniors how they work with agents:",
+      "zh": "Berry 希望初级工程师尽早养成的习惯，是要求给出选项而不是答案，因为做选择会迫使他们思考。他还建议指导者向初级工程师展示自己是怎样与 Agent 协作的："
+    },
+    {
+      "original": "“That’s where you get into conversations of explaining what you’re doing and a solution that the AI proposed was or was not good. If that’s not something that’s already set up as a rule, you then codify it, and the junior knows that it exists but has also witnessed the thought process behind it.”",
+      "zh": "“在那里，你们会开始讨论，解释你在做什么，以及 AI 提出的某个方案好还是不好。如果这还没有被设为一条规则，你就把它固化下来；这样初级工程师不仅知道这条规则存在，也亲眼看到了它背后的思考过程。”"
+    },
+    {
+      "original": "Berry’s team also attaches prompts to pull requests and has the agent summarize what it did against what the prompt asked, which makes drift between the two easy to catch.",
+      "zh": "Berry 的团队还会把提示附在 pull request 上，并让 Agent 对照提示的要求总结它实际做了什么，这样两者之间的偏差就容易被发现。"
+    },
+    {
+      "original": "He also likes to teach juniors how much easier it is to bring in expert sources from outside with agentic tools. He will point an agent at a book like Michael Feathers’ Working Effectively with Legacy Code and have it work from the concepts. “You can show them what quality engineering looks like according to expert sources. It’s so much easier than it was before.”",
+      "zh": "他还喜欢教初级工程师，用 Agent 工具引入外部专家资料是多么容易。他会让 Agent 去读像 Michael Feathers 的《Working Effectively with Legacy Code》这样的书，并让它基于书中的概念来工作。“你可以向他们展示，按照专家资料的标准，高质量的工程是什么样的。这比以前容易多了。”"
+    },
+    {
+      "original": "Seniors get something back too",
+      "zh": "资深工程师也有收获"
+    },
+    {
+      "original": "The exchange runs in both directions, and the senior has something to lose if it stops.",
+      "zh": "这种交流是双向的，如果它停止，资深工程师也会有损失。"
+    },
+    {
+      "original": "In her essay about the rift between junior and senior developers, Trisha Gee writes that the people who challenged her most while pairing were juniors. A plain “why did you do it that way?” forces a senior to explain the judgment behind a decision, something an agent would never do. An agent hands back an answer with confidence and never asks back. Keep that friction human and deliberate, and the mentoring that grows a junior is the same mentoring that keeps a senior from going stale.",
+      "zh": "Trisha Gee 在她关于初级与资深开发者之间裂痕的文章中写道，结对时最常挑战她的是初级工程师。一句简单的“你为什么这么做？”，会迫使资深工程师解释一个决定背后的判断，而这是 Agent 永远不会做的。Agent 自信地交回一个答案，从不反问。如果让这种摩擦保持在人与人之间，并且有意识地保留它，那么培养初级工程师的指导，也正是让资深工程师不至于变得僵化的指导。"
+    },
+    {
+      "original": "Learning looks different from the junior’s side",
+      "zh": "从初级工程师的角度看，学习是另一番样子"
+    },
+    {
+      "original": "In a March 2026 paper, Who Will Become the Next Senior, researchers at Seoul National University interviewed both junior and senior engineers.",
+      "zh": "在 2026 年 3 月的一篇论文《Who Will Become the Next Senior》中，首尔大学的研究人员访谈了初级和资深工程师。"
+    },
+    {
+      "original": "The researchers focused on a disappearing mechanism they call productive failure: wrestling with a problem before you are handed the answer builds deeper understanding than being handed it. The small, low-stakes tasks that used to generate that struggle are the ones agents now absorb first.",
+      "zh": "研究人员关注一种正在消失的机制，他们称之为“有成效的失败”：在得到答案之前自己与问题较劲，比直接拿到答案能建立更深的理解。过去能产生这种挣扎的那些小而风险低的任务，正是 Agent 最先接手的。"
+    },
+    {
+      "original": "The study found seniors and juniors viewed the same situation very differently. Seniors treated it as manageable and assumed juniors would pick up hands-on experience and layer AI fluency on top, the way their generation had.",
+      "zh": "研究发现，资深工程师和初级工程师对同一情况的看法非常不同。资深工程师认为这种情况可以应对，并以为初级工程师会像他们那一代人一样，先积累动手经验，再在其上叠加 AI 使用能力。"
+    },
+    {
+      "original": "Juniors described a path toward senior expertise narrowing under them. One junior said that what they learned with AI “becomes a skill you can only demonstrate when GPT is there.”",
+      "zh": "初级工程师则描述了一条在他们脚下变窄的、通往资深专业能力的道路。一位初级工程师说，他们借助 AI 学到的东西“变成了一种只有在 GPT 在场时才能展示的技能”。"
+    },
+    {
+      "original": "Both groups named the same foundational skill juniors have to be taught: knowing what not to do. Code generation has become fast and cheap, and verification, the judgment half, has become the expensive part.",
+      "zh": "两组人都指出了同一项必须教给初级工程师的基础技能：知道什么不该做。代码生成已经变得又快又便宜，而验证，也就是判断的那一半，变成了昂贵的部分。"
+    },
+    {
+      "original": "There was a bright spot, and it lines up with what Berry describes. Where onboarding was a deliberate, structured process, juniors kept doing real starter work, taking a small change all the way through review and into production, with AI added as a supplement rather than a replacement.",
+      "zh": "研究中也有一个亮点，并且与 Berry 描述的一致。在入职培训是有意识、有结构的流程的地方，初级工程师仍然在做真正的入门工作，把一个小改动一路经过审查送到生产环境，AI 是作为补充加入的，而不是替代。"
+    },
+    {
+      "original": "Losing the map of who knows what",
+      "zh": "失去“谁知道什么”的地图"
+    },
+    {
+      "original": "A team that stops being intentional about sharing knowledge and mentoring takes on cognitive debt: the accumulated loss of understanding of how a system works and why, and who on the team knows what.",
+      "zh": "一个不再有意识地分享知识和做指导的团队，会背上认知债：对系统如何运作、为什么这样运作，以及团队里谁知道什么，理解逐渐累积地流失。"
+    },
+    {
+      "original": "That map used to build through code review, pair programming, and the friction of working together. When every question and every review comment goes to the agent instead, it never forms. Keeping it takes deliberate onboarding and mentoring, built into how work gets assigned rather than left to chance.",
+      "zh": "这张地图过去是通过代码审查、结对编程和一起工作的摩擦建立起来的。当每个问题和每条审查意见都转而交给 Agent 时，它就再也形成不了。要保留它，需要有意识的入职培训和指导，并把它们融入分配工作的方式，而不是听凭偶然。"
+    },
+    {
+      "original": "It’s a reason not to judge a junior only by how many tickets they close, when the real question is whether they are growing into a stronger engineer.",
+      "zh": "这也是不要只按初级工程师关闭了多少工单来评价他们的一个理由，因为真正的问题是他们是否正在成长为更强的工程师。"
+    }
+  ]
+}

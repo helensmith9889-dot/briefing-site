@@ -1,0 +1,18 @@
+{
+  "slug": "sermakarevich-131818",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2133071196472131818",
+  "pairs": [
+    {
+      "original": "A very simple approach worked best.",
+      "zh": "一个很简单的做法效果最好。"
+    },
+    {
+      "original": "- we just exploded the cloud of tags to get 1 tag per row.\n- embedded them\n- during search, now we compare user searched tags to entities tags, 1 at time\n- threshold output and send matched tags for additional LLM verification",
+      "zh": "- 我们只是把标签云拆开，变成每行 1 个标签。\n- 给它们生成向量表示\n- 搜索时，现在把用户搜索的标签和实体的标签一个一个比较\n- 对输出设阈值，并把匹配上的标签送去做额外的 LLM 核验"
+    },
+    {
+      "original": "F1 jumped from 0.33 (semantic search through cloud of tags) to 0.87 (single tag). Without LLM verification of matched tags, f1 is 0.48.",
+      "zh": "F1 从 0.33（对标签云做语义搜索）跃升到 0.87（单标签）。如果不对匹配上的标签做 LLM 核验，f1 是 0.48。"
+    }
+  ]
+}
