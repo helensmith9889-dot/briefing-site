@@ -1,0 +1,30 @@
+{
+  "slug": "bcherny-529738",
+  "canonicalUrl": "https://x.com/bcherny/status/2133385146942529738",
+  "pairs": [
+    {
+      "original": "As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer models will be able to do the work more easily. Instead of building a feature today, they might punt it to a month or two from now when a more capable model will be able to build the feature better and faster.",
+      "zh": "随着模型变得更聪明，我注意到一个新现象：团队里的人会把工作推迟到未来，等到更新的模型能更容易地完成这些工作。他们不会今天就去构建某个功能，而是可能把它推到一两个月以后，那时能力更强的模型能够更好、更快地构建这个功能。"
+    },
+    {
+      "original": "This is a side effect of accelerating progress, and of the growing opportunity cost of human time as our tools become more capable. Because product overhang is large, an hour of engineering time shipping something is often more valuable than an hour spent making slow progress on a problem that a future model will be able to make quick work of.",
+      "zh": "这是进步加速的一个副作用，也是随着我们的工具变得更强大，人类时间的机会成本不断上升的结果。因为产品悬置（product overhang，指模型已经具备、但产品还没有利用起来的能力）很大，花一小时工程时间交付某个东西，往往比花一小时在一个未来模型能很快解决的问题上缓慢推进更有价值。"
+    },
+    {
+      "original": "A less generous interpretation is that we (engineers) are becoming lazier, expect models to do more, and are growing increasingly allergic to work that the model cannot do fairly autonomously.",
+      "zh": "一种不那么宽容的解读是，我们（工程师）正在变得更懒，期望模型做更多的事，并且越来越排斥那些模型不能相当自主地完成的工作。"
+    },
+    {
+      "original": "I’ve been calling this phenomenon Tech Credit, since it’s kind of the opposite of tech debt (doing work now and paying the cost later).",
+      "zh": "我一直把这个现象称为 Tech Credit（技术信贷），因为它有点像技术债的反面（技术债是现在做事、以后付出代价）。"
+    },
+    {
+      "original": "### 转发与引用帖（名单内，仅作破圈依据，无新增实质内容）",
+      "zh": "### 转发与引用帖"
+    },
+    {
+      "original": "- @addyosmani 转发 2133454138059231672：RT @bcherny: As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer model…\n- @theo 引用 2133684565621571788：Should we add this?",
+      "zh": "- @addyosmani 转发：转发 @bcherny 的原帖（无附加文字）。\n- @theo 引用：我们要加上这个吗？"
+    }
+  ]
+}
