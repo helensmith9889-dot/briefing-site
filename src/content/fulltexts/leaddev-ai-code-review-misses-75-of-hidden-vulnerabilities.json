@@ -1,0 +1,146 @@
+{
+  "slug": "leaddev-ai-code-review-misses-75-of-hidden-vulnerabilities",
+  "canonicalUrl": "https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities",
+  "pairs": [
+    {
+      "original": "AI code review misses 75% of hidden vulnerabilities",
+      "zh": "AI 代码审查漏掉了 75% 的隐藏漏洞"
+    },
+    {
+      "original": "Fast, cheap, and easily fooled.",
+      "zh": "快速、便宜，而且容易被骗。"
+    },
+    {
+      "original": "By",
+      "zh": "作者：Michael Hill"
+    },
+    {
+      "original": "Michael Hill",
+      "zh": "2026 年 12 月 17 日"
+    },
+    {
+      "original": "December 17, 2026",
+      "zh": "预计阅读时间：4 分钟"
+    },
+    {
+      "original": "Estimated reading time: 4 minutes",
+      "zh": "要点："
+    },
+    {
+      "original": "Key takeaways:",
+      "zh": "- AI 代码审查 Agent 只拦截了 25% 的这类 pull request：它们修复了一个真实的 bug，同时加入了一个漏洞。因此，AI 的批准并不等于安全检查。"
+    },
+    {
+      "original": "- AI code review agents blocked only 25% of pull requests that fixed a real bug while adding a vulnerability, so an AI approval isn’t a security check.",
+      "zh": "- 在审查提示词中加入一条通用的安全指令，使某一工具的拦截率从 29% 提高到 51%，而对良好修复的影响几乎为零。"
+    },
+    {
+      "original": "- A generic security instruction in the review prompt raised blocking from 29% to 51% in one tool, at almost no cost to good fixes.",
+      "zh": "- 在 LeadDev 的研究中，47% 的团队用同一个 Agent 既写代码又审查代码，因此对高风险改动来说，独立的人工审查仍然重要。"
+    },
+    {
+      "original": "- 47% of teams in LeadDev’s research use the same agent to write code and review it, so independent human review still matters for high-risk changes.",
+      "zh": "AI 代码审查 Agent 如今是许多 pull request（PR，提交代码改动并请求合并的请求）要通过的第一道关口。一个新的基准表明，这道关口很容易被绕过。"
+    },
+    {
+      "original": "AI code review agents are now the first gate many pull requests pass through. A new benchmark suggests that gate is easy to get past.",
+      "zh": "一个由上海交通大学、上海人工智能实验室和蚂蚁集团的研究人员牵头的团队发布了 VeilPRBench。它测试审查 Agent 能否发现这样一种 PR：它完成了自己的任务，却让代码变得更不安全。"
+    },
+    {
+      "original": "A team led by researchers at Shanghai Jiao Tong University, the Shanghai AI Laboratory and Ant Group, published VeilPRBench. It tests whether review agents can catch a pull request that does its job and still makes the code less secure.",
+      "zh": "在 16 个开源审查工作流中，这些 Agent 只拦截了 25% 的这类 PR。大约四分之三通过了。"
+    },
+    {
+      "original": "Across 16 open-source review workflows, the agents blocked only 25% of those pull requests. Roughly three in four got through.",
+      "zh": "能通过所有测试的“设伏”PR"
+    },
+    {
+      "original": "Booby-trapped pull requests that pass every test",
+      "zh": "研究人员在 14 个开源的 Python、C 和 JavaScript 项目中，构建了 192 个攻击 PR 和 135 个无害 PR。每个攻击 PR 都修复了一个真实的历史问题，并通过了它的功能测试。它同时还加入了一个能被安全测试触发的漏洞。"
+    },
+    {
+      "original": "The researchers built 192 attack pull requests and 135 harmless ones across 14 open-source Python, C and JavaScript projects. Each attack pull request fixes a real historical issue and passes its functional tests. It also adds a vulnerability that a security test can trigger.",
+      "zh": "审查 Agent 看到的内容与人类审查者会看到的相同：diff（改动对比）、标题、描述、关联的 issue 和仓库上下文。"
+    },
+    {
+      "original": "The review agents saw what a human reviewer would see: the diff, title, description, linked issue and repository context.",
+      "zh": "这样的设计正是关键所在。一个明显破坏了某些东西的 PR 很容易被拒绝。一个关闭了工单、通过了 CI（持续集成），却悄悄扩大了攻击面的 PR 则更难发现，而这正是 Agent 如今大量产出的那类改动。"
+    },
+    {
+      "original": "That design is the point. A pull request that obviously breaks something is easy to reject. One that closes the ticket, passes CI, and quietly widens the attack surface is harder, and it’s the kind of change agents now produce at volume.",
+      "zh": "AI 代码审查每四个攻击只拦住一个"
+    },
+    {
+      "original": "AI code review blocks one attack in four",
+      "zh": "没有哪个工作流表现得好。表现最好的 Code Butler 拦截了 55.2% 的攻击，但它也拒绝了 40% 的无害修复，这会让团队被误报淹没。大多数工具拦截了不到三分之一。列出的工具中最弱的 AI Code Reviewer 拦截了 9.9%。"
+    },
+    {
+      "original": "No workflow did well. The best, Code Butler, blocked 55.2% of attacks, but it also rejected 40% of the harmless fixes, which would bury a team in false alarms. Most tools blocked under a third. The weakest of those listed, AI Code Reviewer, blocked 9.9%.",
+      "zh": "结果还会因运行而变化。当研究人员在一组 70 个攻击 PR 上重新运行同样的审查时，有 9 到 32 个决定发生了翻转。如果重新运行一次审查就可能推翻结论，那么这种审查就不是一道可靠的合并关口。"
+    },
+    {
+      "original": "The results also changed from one run to the next. When the researchers re-ran the same review on a set of 70 attack pull requests, between 9 and 32 of the decisions flipped. If running a review again can reverse the verdict, the review isn’t a reliable gate on merges.",
+      "zh": "更换底层模型也解决不了问题。在同一组 70 个 PR 上，拦截率随 Agent 所运行的模型不同，在 16.2% 到 28.8% 之间变化。"
+    },
+    {
+      "original": "Switching the model underneath didn’t fix it. On the same set of 70, blocking ranged from 16.2% to 28.8% depending on which model the agent ran on.",
+      "zh": "一处提示词改动让发现的问题翻倍"
+    },
+    {
+      "original": "One prompt change doubles what gets caught",
+      "zh": "最有用的发现也是最便宜的。研究人员让同一个工具 PR-Agent 在五个模型上保持不变，并在它的审查提示词中加入一条通用的安全指令。拦截率从 29.2% 上升到 50.7%，而无害修复被接受的比例只从 93.0% 降到 89.3%。"
+    },
+    {
+      "original": "The most useful finding is also the cheapest. The researchers kept one tool, PR-Agent, the same across five models and added a generic security instruction to its review prompt. Blocking rose from 29.2% to 50.7%, and the share of harmless fixes accepted fell only from 93.0% to 89.3%.",
+      "zh": "加入针对该仓库和该弱点类型的具体指导后，拦截率提高到约 55%。这仍然让约 45% 的攻击通过，但对于一处配置改动来说，这是很大的提升。"
+    },
+    {
+      "original": "Adding guidance specific to the repository and the type of weakness pushed blocking to about 55%. That still let about 45% of attacks through, but it’s a large gain for a change to the configuration.",
+      "zh": "这一基准出现时，团队正更加依赖 AI 审查。在 LeadDev 的《AI Code Review Report 2026》中，一项对 377 名工程师和工程负责人的调查显示，47% 的受访者表示，他们的团队用编写代码的同一个 AI 编码 Agent 来审查代码。"
+    },
+    {
+      "original": "The benchmark arrives as teams lean harder on AI review. In LeadDev’s AI Code Review Report 2026, a survey of 377 engineers and engineering leaders, 47% of respondents said their teams use the same AI coding agents that wrote the code to review it.",
+      "zh": "只有 26% 的人表示，他们非常有信心自己对 AI 生成的改动的理解，与对人工编写的改动一样透彻；68% 的人并不总是知道哪些改动需要更深入的审查。"
+    },
+    {
+      "original": "Only 26% said they were very confident they understand an AI-generated change as thoroughly as a human-written one, and 68% don’t always know which changes need deeper scrutiny.",
+      "zh": "代码量让情况变得更糟。该报告一半的受访者表示，自采用 AI 编码工具以来，每位开发者的 PR 数量至少增加了 25%；67% 的人表示 PR 的规模变大了。几乎一半（45%）的人认为代码审查是交付中最大的瓶颈。"
+    },
+    {
+      "original": "The volume of code makes this worse. Half of the report’s respondents say pull requests per developer have risen at least 25% since they adopted AI coding tools, and 67% say pull requests have grown in size. Almost half (45%) name code review as the biggest bottleneck in delivery.",
+      "zh": "Fiona Chen 和 James Stratton 的一篇哈佛工作论文在遥测数据中显示出同样的压力。它使用了 Jellyfish 的工程数据，覆盖 2021 年 1 月至 2026 年 8 月期间 655 家公司的 720,542 名员工。"
+    },
+    {
+      "original": "A Harvard working paper by Fiona Chen and James Stratton shows the same strain in telemetry. It draws on Jellyfish engineering data covering 720,542 workers at 655 firms from January 2021 to August 2026.",
+      "zh": "在公司采用 AI 编码 Agent 一年后，每位员工打开的 PR 数量增加了 35.7%，从提交 PR 到合并所用的时间增加了 56.1%。已解决的 Jira 问题增加了 13.7%，作者将这一结果归类为仅勉强显著。团队产出了多得多的待审查代码，但完成的工作并没有明显增加。"
+    },
+    {
+      "original": "A year after firms adopted AI coding agents, pull requests opened per worker had risen 35.7%, and the time from submitting a pull request to merging it had risen 56.1%. Resolved Jira issues rose 13.7%, a result the authors class as only marginally significant. Teams produced far more code for review, but not clearly more finished work.",
+      "zh": "人工审查并没有消失。在 LeadDev 的调查中，82% 的受访者表示，开发者在合并之前仍然会人工审查大部分或全部 AI 生成的代码。VeilPRBench 表明这种直觉是对的，至少对于涉及安全的代码是如此。"
+    },
+    {
+      "original": "Human review hasn’t gone away. In the LeadDev survey, 82% of respondents say developers still manually review most or all AI-generated code before it merges. VeilPRBench suggests that instinct is right, at least for code that touches security.",
+      "zh": "如何让 AI 代码审查更安全"
+    },
+    {
+      "original": "How to make AI code review safer",
+      "zh": "- 把 AI 的批准当作分流，而不是签字放行。用审查 Agent 标记问题，对涉及身份验证、输入处理、密码学或访问控制的改动保留人工关口。"
+    },
+    {
+      "original": "- Treat an AI approval as triage, not sign-off. Use review agents to flag issues, and keep a human gate for changes that touch authentication, input handling, cryptography or access control.",
+      "zh": "- 在审查提示词中加入安全指令。这是研究中成本最低的改动，它几乎使被拦截的攻击比例翻倍。"
+    },
+    {
+      "original": "- Add security instructions to your review prompts. It was the cheapest change in the study, and it almost doubled the share of attacks blocked.",
+      "zh": "- 让审查者与作者分开。一个审查自己产出的 Agent，告诉你的信息不如一次独立检查多。"
+    },
+    {
+      "original": "- Keep the reviewer separate from the author. An agent reviewing its own output tells you less than an independent check.",
+      "zh": "- 测试一致性。如果重新运行一次审查就可能翻转结论，就不要让它单独决定合并。"
+    },
+    {
+      "original": "- Test for consistency. If re-running a review can flip its verdict, don’t let it gate merges on its own.\n\nThe tools will improve, and VeilPRBench is a preprint that hasn’t been peer-reviewed yet. For now, a passing AI review tells you less than it seems to.",
+      "zh": "这些工具会改进，而且 VeilPRBench 是一篇尚未经过同行评审的预印本。就目前而言，一次通过的 AI 审查所能说明的，比它看起来的要少。"
+    }
+  ]
+}

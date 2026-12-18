@@ -1,0 +1,246 @@
+{
+  "slug": "martinfowler-owning-the-story-html",
+  "canonicalUrl": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
+  "pairs": [
+    {
+      "original": "Owning the story and outsourcing visuals to AI",
+      "zh": "掌握故事，把视觉交给 AI"
+    },
+    {
+      "original": "AI can generate your slides and videos, but it does best after\nyou've nailed your narrative. Writing your narrative as a speech or script\ngives AI a tight specification to design against — the same way a voiceover\nor piece-to-camera constrains AI-generated motion graphics. One-shotting\nthe whole process without that discipline produces generic, wordy slides\nand plausible-sounding slop. Own the narrative, and let AI handle the\nvisuals.",
+      "zh": "AI 可以生成你的幻灯片和视频，但在你把叙事打磨好之后，它才能做得最好。把你的叙事写成演讲稿或脚本，就给了 AI 一个严格的设计规格——就像配音或面对镜头的讲述会约束 AI 生成的动态图形一样。没有这种纪律、一次性完成整个过程，会产生千篇一律、文字过多的幻灯片，以及听起来合理的垃圾内容。掌握叙事，让 AI 处理视觉。"
+    },
+    {
+      "original": "17 December 2026",
+      "zh": "2026 年 12 月 17 日"
+    },
+    {
+      "original": "Sumeet Gayathri Moghe",
+      "zh": "Sumeet Gayathri Moghe"
+    },
+    {
+      "original": "Sumeet is the global head of culture and organisational design at Thoughtworks. In his past life, he was a software technologist for over two decades, working as a business analyst, product manager and transformation consultant.",
+      "zh": "Sumeet 是 Thoughtworks 全球文化和组织设计负责人。在此之前，他做过二十多年的软件技术工作，担任过业务分析师、产品经理和转型顾问。"
+    },
+    {
+      "original": "presentation technique",
+      "zh": "演讲技巧"
+    },
+    {
+      "original": "This article is part of a series:",
+      "zh": "本文属于一个系列："
+    },
+    {
+      "original": "Never Send The Slides",
+      "zh": "Never Send The Slides"
+    },
+    {
+      "original": "Contents",
+      "zh": "目录"
+    },
+    {
+      "original": "- Own the narrative",
+      "zh": "- 掌握叙事"
+    },
+    {
+      "original": "- Write your speech",
+      "zh": "- 写下你的演讲稿"
+    },
+    {
+      "original": "- The script scopes AI’s deliverable",
+      "zh": "- 脚本限定了 AI 的交付物"
+    },
+    {
+      "original": "- Voiceovers provide a spine for AI videos",
+      "zh": "- 配音为 AI 视频提供主干"
+    },
+    {
+      "original": "- Can’t we just one-shot it with AI?",
+      "zh": "- 我们难道不能用 AI 一次性完成吗？"
+    },
+    {
+      "original": "At a recent event, I noticed many speakers using AI-generated slides.\nHow do I know? Well, many speakers admitted to using AI for their\nslides. Some apologised for unverified content or slides that were\nirrelevant to their talk. Many slides had the wordy “death by\nPowerPoint” design aesthetic — a common feature of indiscriminate AI\nuse.",
+      "zh": "在最近的一次活动上，我注意到许多演讲者在使用 AI 生成的幻灯片。\n我怎么知道的？嗯，许多演讲者承认用了 AI 做幻灯片。有些人为未经核实的内容或与演讲无关的幻灯片道歉。许多幻灯片带有文字过多的“死于 PowerPoint”式设计风格——这是不加区分地使用 AI 的常见特征。"
+    },
+    {
+      "original": "Now, I don’t enjoy using AI to create slides. Handcrafting slides is\nslow, and it helps me engage with my narrative in a tactile way. As I\nbuild slides, I question and sharpen my narrative. By the time I finish\nbuilding the slides, I feel confident about what I plan to present.\nGenerating slides using AI deprives me of this cognitive\nstruggle. If you prefer to engage with your narrative the way I do, I\nsuggest handcrafting your slides.",
+      "zh": "不过，我并不喜欢用 AI 来制作幻灯片。手工制作幻灯片很慢，但它帮助我以一种可触摸的方式投入到我的叙事中。在制作幻灯片的过程中，我会质疑并打磨我的叙事。等我做完幻灯片时，我对自己打算讲的内容已经很有信心。\n用 AI 生成幻灯片剥夺了我这种认知上的挣扎。如果你喜欢像我这样投入到自己的叙事中，我建议手工制作幻灯片。"
+    },
+    {
+      "original": "That said, if you want to delegate slide or video creation to AI,\nhere’s an effective way to go about it.",
+      "zh": "话虽如此，如果你想把幻灯片或视频的制作交给 AI，这里有一种有效的做法。"
+    },
+    {
+      "original": "Own the narrative",
+      "zh": "掌握叙事"
+    },
+    {
+      "original": "In the book “Presentation\nPatterns”, Ford, McCollough and Schutta describe the\nFourthought pattern, which is similar\nto my idea of nailing the\nnarrative. The authors describe four creative stages that go into\nthe creation of their slide decks:",
+      "zh": "在《Presentation Patterns》一书中，Ford、McCollough 和 Schutta 描述了 Fourthought 模式，它与我所说的打磨叙事的想法相似。作者描述了制作幻灯片时经历的四个创作阶段："
+    },
+    {
+      "original": "- Capturing unstructured ideas;",
+      "zh": "- 捕捉未经整理的想法；"
+    },
+    {
+      "original": "- Organising the ideas in a sequence;",
+      "zh": "- 把想法按顺序组织起来；"
+    },
+    {
+      "original": "- Dropping non-essential ideas, so the story stays sharp;",
+      "zh": "- 去掉非必要的想法，让故事保持犀利；"
+    },
+    {
+      "original": "- and as a final step, turning the outline into a slide deck.",
+      "zh": "- 最后一步，把大纲变成幻灯片。"
+    },
+    {
+      "original": "Ford et al. recommend avoiding slideware as long as possible. To\nmake the point, they describe Neal’s 2010 RailsConf keynote, where he\nworked with mind maps and outlines for months and built the slides 24\nhours before the talk.",
+      "zh": "Ford 等人建议尽可能长时间地避免使用幻灯片软件。为了说明这一点，他们描述了 Neal 在 2010 年 RailsConf 上的主题演讲：他花了几个月时间用思维导图和大纲做准备，直到演讲前 24 小时才制作幻灯片。"
+    },
+    {
+      "original": "Constructing the presentation itself was easy: All the hard parts\nhad been resolved during the extensive design phase. He ended up\nwith 108 slides for the 45-minute talk that fit together nicely and\ndelivered the message he wanted.",
+      "zh": "构建演讲本身很容易：所有困难的部分都已经在漫长的设计阶段解决了。他最终为这场 45 分钟的演讲做出了 108 张幻灯片，这些幻灯片衔接得很好，传达了他想表达的信息。"
+    },
+    {
+      "original": "-- Ford, McCollough and Schutta",
+      "zh": "——Ford、McCollough 和 Schutta"
+    },
+    {
+      "original": "Nailing the narrative is the hardest part of presentation design.\nOnce you nail the narrative, you should be able to tell your story\nwithout the slides. You can then use slides as the complementary\nvisual channel for your presentation and couple\nthem tightly to your speech.",
+      "zh": "打磨叙事是演讲设计中最难的部分。\n一旦你打磨好了叙事，你应该能够不用幻灯片就讲出你的故事。然后，你可以把幻灯片作为演讲的辅助视觉通道，并让它们与你的讲稿紧密配合。"
+    },
+    {
+      "original": "But AI can’t get into your head and figure out what you want to\nsay. So, how do you get a probabilistic system to design for you? This\nis where a narration script can come in handy.",
+      "zh": "但 AI 无法进入你的头脑，弄清你想说什么。那么，怎样才能让一个概率性系统为你设计呢？这时，一份讲述脚本就能派上用场。"
+    },
+    {
+      "original": "Write your speech",
+      "zh": "写下你的演讲稿"
+    },
+    {
+      "original": "Once you feel comfortable with your narrative, write it down as a\nspeech. Write what you would say if you were to talk about the topic,\nwithout slides. The narrative-based\nwriting technique is an excellent precursor to this step.",
+      "zh": "当你对自己的叙事感到满意时，把它写成一篇演讲稿。写下如果你不借助幻灯片来谈论这个话题时会说的话。“基于叙事的写作”技巧是这一步很好的前置准备。"
+    },
+    {
+      "original": "A well-written speech has many benefits. It can help you time your\npresentation. Assuming a standard speaking rate, a 1,500-word speech\nwill take 10 minutes to present. Take Murphy’s law into account,\ndouble that time, and budget 20 minutes for the presentation. More\nwords, more time.",
+      "zh": "一篇写得好的演讲稿有很多好处。它可以帮助你掌握演讲的时间。假设是标准语速，一篇 1,500 词的演讲稿需要 10 分钟讲完。考虑到墨菲定律，把这个时间加倍，为演讲预留 20 分钟。词越多，时间越长。"
+    },
+    {
+      "original": "Reading and rehearsing your speech also helps you test the\ncoherence of your idea. If your idea makes sense without slides,\npowerful visuals will likely enhance your presentation.",
+      "zh": "朗读和排练你的演讲稿，也有助于检验你的想法是否连贯。如果你的想法不用幻灯片也能讲通，那么有力的视觉效果很可能会增强你的演讲。"
+    },
+    {
+      "original": "And finally, a written speech provides a tight specification for AI\nto produce your slides. I’ll illustrate this point with an\nexample.",
+      "zh": "最后，书面演讲稿为 AI 制作幻灯片提供了一个严格的规格。我会用一个例子来说明这一点。"
+    },
+    {
+      "original": "The script scopes AI’s deliverable",
+      "zh": "脚本限定了 AI 的交付物"
+    },
+    {
+      "original": "Here’s a video presentation about the perils of brainstorming.",
+      "zh": "这里有一个关于头脑风暴危害的视频演讲。"
+    },
+    {
+      "original": "I extracted the speech component of this video by downloading the\nsubtitles. Here is the Google Doc with the full script.",
+      "zh": "我通过下载字幕，提取了这个视频中的演讲部分。这里是包含完整脚本的 Google Doc。"
+    },
+    {
+      "original": "I then provided the subtitles to Claude and instructed it\nto generate a deck that lets me control the pace of knowledge\ndelivery. I also asked Claude to include clear presenter notes. Below\nthis paragraph, you’ll see AI’s clean room implementation. I gave it\nzero visual references. It uses PowerPoint’s builds and transitions,\nso you’ll have to download the file to see how it plays.",
+      "zh": "然后，我把字幕提供给 Claude，并指示它生成一套能让我控制知识传递节奏的幻灯片。我还要求 Claude 加入清晰的演讲者备注。在这一段下面，你会看到 AI 的“净室”实现。我没有给它任何视觉参考。它使用了 PowerPoint 的动画和切换效果，所以你需要下载文件才能看到它如何播放。"
+    },
+    {
+      "original": "Pay attention to a few characteristics of the output. You’ll\nnotice that, unlike the typical, wordy slides that the “build me a\ndeck based on this document” prompt generates, these slides are minimalist.\nThere are 66 slides and 155 builds and transitions — atypical for the\nstandard presentation deck. Claude has also left a few placeholders,\nso I can add images to specific slides. It’s a solid starting point to\nfine-tune the slide pack.",
+      "zh": "请注意输出的几个特点。你会发现，与“根据这份文档给我做一套幻灯片”这类提示词生成的那种典型的、文字过多的幻灯片不同，这些幻灯片非常简洁。\n共有 66 张幻灯片和 155 个动画与切换——这与标准演示文稿不同寻常。Claude 还留下了一些占位符，方便我在特定幻灯片上添加图片。这是进一步微调这套幻灯片的坚实起点。"
+    },
+    {
+      "original": "You can go a step further by providing AI with your media assets.\nWhen I paired my script with a pack of images, Claude created the\nslides below. This is a way to exert another level of creative\ncontrol over AI. The deck below has 61 slides and 107 builds and\ntransitions.",
+      "zh": "你还可以更进一步，把你的媒体素材提供给 AI。\n当我把脚本和一组图片搭配在一起时，Claude 制作了下面这套幻灯片。这是对 AI 施加另一层创作控制的方式。下面这套幻灯片有 61 张，以及 107 个动画与切换。"
+    },
+    {
+      "original": "You’ll also notice that both slide decks follow the Thoughtworks\nbrand guidelines because I set that design constraint at the start.\nYet another design constraint for AI. If you want to try out this\napproach to building slides, here’s\na skill you can use in Claude Code. Give it your script, provide\nyour style guide, and it’ll output a Keynote or PowerPoint\npresentation you can improve by hand.",
+      "zh": "你还会注意到，这两套幻灯片都遵循 Thoughtworks 的品牌规范，因为我在一开始就设定了这个设计约束。\n这是给 AI 的又一个设计约束。如果你想尝试这种制作幻灯片的方法，这里有一个可以在 Claude Code 中使用的 skill。把你的脚本交给它，提供你的风格指南，它就会输出一份你可以手工改进的 Keynote 或 PowerPoint 演示文稿。"
+    },
+    {
+      "original": "Voiceovers provide a spine for AI videos",
+      "zh": "配音为 AI 视频提供主干"
+    },
+    {
+      "original": "Like a script constrains AI-generated slides, a voiceover or a\npiece-to-camera, with its corresponding subtitle file, can constrain\nAI-generated motion graphics. Let’s continue with the above example.\nHere’s the clean room video Claude created when I gave it my\nvoiceover recording and the subtitles.",
+      "zh": "就像脚本约束 AI 生成的幻灯片一样，配音或面对镜头的讲述，连同相应的字幕文件，可以约束 AI 生成的动态图形。让我们继续上面的例子。\n下面是我把配音录音和字幕交给 Claude 后，它制作的净室视频。"
+    },
+    {
+      "original": "The output improved further when I constrained Claude with the\nvisual assets I shortlisted and asked it to adhere to the Thoughtworks\nbrand. My diagrams. My visual concepts. AI just helped me animate them\nall.",
+      "zh": "当我用我筛选出的视觉素材约束 Claude，并要求它遵循 Thoughtworks 品牌时，输出进一步改善了。我的图表。我的视觉概念。AI 只是帮我把它们全部做成了动画。"
+    },
+    {
+      "original": "Generating motion graphics-powered videos can take hours, so I\nwelcome the ability to create these videos using AI. Here’s\na skill I’ve created for you to use for such projects. Provide it\nwith your talking head or voiceover, and if possible, give it a\nsubtitle file. It’ll ask you for a style guide and produce videos\nusing either the Hyperframes\nor Remotion framework. The\nbeauty of these frameworks is that they generate videos\nprogrammatically using web technologies like HTML and React. You have\nfull control over colours, shapes, and illustrations, either using\ntheir web-based editors or prompting AI to edit specific scenes in\nyour project.",
+      "zh": "制作以动态图形为主的视频可能要花好几个小时，所以我很欢迎能用 AI 来制作这些视频。这里有一个我为这类项目制作的 skill。向它提供你的出镜讲述或配音，如果可以，再给它一个字幕文件。它会向你要风格指南，并用 Hyperframes 或 Remotion 框架制作视频。这些框架的美妙之处在于，它们用 HTML 和 React 等 Web 技术以编程方式生成视频。你对颜色、形状和插图拥有完全的控制，既可以使用它们基于网页的编辑器，也可以提示 AI 编辑项目中的特定场景。"
+    },
+    {
+      "original": "Can’t we just one-shot it with AI?",
+      "zh": "我们难道不能用 AI 一次性完成吗？"
+    },
+    {
+      "original": "The skills I’ve shared with you do a fair bit of work. In theory,\nyou can make them do even more work. For example, you could give them\na rough document, ask them to build the narrative and script for you\nand then have them go their merry way generating slides and videos for\nyou. I don’t recommend this approach for a few reasons.",
+      "zh": "我分享给你的这些 skill 已经做了不少工作。理论上，你可以让它们做更多的工作。例如，你可以给它们一份粗略的文档，让它们为你构建叙事和脚本，然后让它们一路顺畅地为你生成幻灯片和视频。出于几个原因，我不推荐这种做法。"
+    },
+    {
+      "original": "Let’s address slide-based presentations first. If you don’t care\nabout spending time on a narrative, perhaps you don’t care much about the topic. In this\ncase, you may be better off delegating the presentation to someone\nwho does care. The world could do without another presenter who has\nbetter things to do than nail their narrative.",
+      "zh": "先说基于幻灯片的演讲。如果你不愿意花时间打磨叙事，也许你对这个话题并不太在意。在这种情况下，你最好把演讲交给真正在意的人。世界上不需要又一个觉得自己有比打磨叙事更重要的事情要做的演讲者。"
+    },
+    {
+      "original": "When you provide AI with a lengthy document or a messy transcript\nand don’t constrain the slide style, you’ll often get wordy slides\nlike the one below. No one can resist the urge to read ahead when you\nput up a slide like this. Before you’ve voiced your first sentence,\nyour audience will have stolen your narrative. As a presenter, you’d\nwant to control the narrative, wouldn’t you?",
+      "zh": "当你给 AI 一份很长的文档或一份杂乱的文字稿，又不约束幻灯片风格时，你常常会得到如下面这样文字过多的幻灯片。当你放出这样一张幻灯片时，没有人能忍住不往下读。在你说出第一句话之前，听众就已经抢走了你的叙事。作为演讲者，你应该想要掌控叙事，不是吗？"
+    },
+    {
+      "original": "Figure 1: One-shotting slides leads to\noutputs like this.",
+      "zh": "图 1：一次性生成幻灯片会导致这样的输出。"
+    },
+    {
+      "original": "With videos, you could one-shot the process, but remember AI tends\nto create plausible text with little meaning. If you don’t exercise\ncreative control on the narrative, you may end up with good-looking\nslop. The world could also do with less slop.",
+      "zh": "对于视频，你也可以一次性完成整个过程，但请记住，AI 倾向于生成看似合理却没什么意义的文本。如果你不对叙事施加创作控制，你最终可能得到好看的垃圾内容。世界也可以少一些垃圾内容。"
+    },
+    {
+      "original": "Even if AI’s narrative is solid, I don’t recommend using AI\navatars, AI-generated footage, or synthetic voiceovers to accompany\nyour AI-generated motion graphics. Unless you have access to high-end\nmodels like Seedance,\nAI audio and video sound inauthentic. If you care enough about a\ntopic, I suggest lending it your voice or your talking head. Nothing\nis as authentic as a human being presenting a topic they care\nabout.",
+      "zh": "即使 AI 的叙事很扎实，我也不建议用 AI 虚拟形象、AI 生成的素材或合成配音来配合你的 AI 生成动态图形。除非你能用上 Seedance 这样的高端模型，否则 AI 音频和视频听起来、看起来都不真实。如果你足够在意一个话题，我建议为它献上你的声音或你的出镜讲述。没有什么比一个在意某个话题的人亲自讲述更真实。"
+    },
+    {
+      "original": "Of course, if authenticity isn’t a concern, you can go wild with\nsynthetic media. But remember — the effort you put into your\ncommunication signals how much you care. If you don’t lend your voice\nor face to a video you’re sharing, what signal are you sending to your\naudience?",
+      "zh": "当然，如果真实性不是问题，你可以尽情使用合成媒体。但请记住——你在沟通中投入的努力，表明了你有多在意。如果你不为自己分享的视频献上声音或面孔，你在向观众传递什么信号？"
+    },
+    {
+      "original": "If you’re camera-shy, you can avoid the video and stick with a\nsimple voiceover. Your human imperfection will often trump the\nuncanny perfection of an AI voice. If you’re communicating to a global\naudience, closed captions can help others understand your accent.\nThere are ways to retain the human touch without compromising\ncomprehension.",
+      "zh": "如果你害羞、不愿出镜，可以不用视频，只用简单的配音。你作为人的不完美，往往胜过 AI 声音那种诡异的完美。如果你面向全球受众交流，隐藏式字幕可以帮助其他人理解你的口音。有办法在不牺牲理解的前提下保留人的温度。"
+    },
+    {
+      "original": "Much like AI coding is most useful to skilful engineers,\nAI-generated slides and videos are most useful to skilful presenters.\nThis article is a detour from the series\nof articles that will help you build those presentation skills.\nOnce you learn these skills, you’ll gain the confidence to steer AI\nin the creative direction and figure out where AI sits in your\ncreative workflow.",
+      "zh": "就像 AI 编程对熟练的工程师最有用一样，\nAI 生成的幻灯片和视频对熟练的演讲者最有用。\n本文是对这个系列文章的一次偏离，这个系列将帮助你培养这些演讲技能。\n一旦你学会这些技能，你就会有信心引导 AI 朝着创作方向前进，并弄清 AI 在你的创作工作流中处于什么位置。"
+    },
+    {
+      "original": "To conclude, here’s what I’ll say — AI can bring your story to\nlife with slides and animations, but it’s your story. Own that\nnarrative, and let it drive AI.",
+      "zh": "最后，我想说的是——AI 可以用幻灯片和动画让你的故事鲜活起来，但那是你的故事。掌握这个叙事，让它来驱动 AI。"
+    },
+    {
+      "original": "Acknowledgments",
+      "zh": "致谢"
+    },
+    {
+      "original": "Gayathri Moghe reviewed the earliest draft of this article and\nhelped me shape the examples I've shared. Anuroop Krishnan also\nreviewed a draft and gave me valuable feedback.",
+      "zh": "Gayathri Moghe 审阅了本文最早的草稿，并帮助我完善了所分享的示例。Anuroop Krishnan 也审阅了一份草稿，并给出了宝贵的反馈。"
+    },
+    {
+      "original": "I have used Grammarly to\nproofread and copy-edit this essay. Claude helped me package the\nskills I'm sharing as part of this article.",
+      "zh": "我使用 Grammarly 对本文进行了校对和文字编辑。Claude 帮助我把本文分享的 skills 打包。"
+    },
+    {
+      "original": "Significant Revisions",
+      "zh": "重大修订"
+    },
+    {
+      "original": "17 December 2026: first draft",
+      "zh": "2026 年 12 月 17 日：初稿"
+    }
+  ]
+}
