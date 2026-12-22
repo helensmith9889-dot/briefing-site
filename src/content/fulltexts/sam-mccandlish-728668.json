@@ -1,0 +1,42 @@
+{
+  "slug": "sam-mccandlish-728668",
+  "canonicalUrl": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+  "pairs": [
+    {
+      "original": "We're expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we'll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can opt in to that fallback. Since Fable 5.2, we've also made training changes that slow how quickly our publicly released models improve at LLM research.",
+      "zh": "我们正在扩大对使用 Claude 进行 AI 研究的防护措施。从我们的下一个 Opus 模型开始，我们将阻止关于 LLM 预训练的研究。这些阻止是可见的，在我们的应用里，被阻止的工作会自动回退到较早的 Claude 模型。API 开发者可以选择启用这种回退。自 Fable 5.2 起，我们还在训练上做了调整，放慢公开发布的模型在 LLM 研究上进步的速度。"
+    },
+    {
+      "original": "Both measures are designed to keep these models from advancing substantially beyond the capabilities of Opus 5.5 in this area.",
+      "zh": "这两项措施的设计目标，是让这些模型在这一领域不会大幅超过 Opus 5.5 的能力。"
+    },
+    {
+      "original": "I don't take this decision lightly, and I know it won't be popular. Some legitimate research will be blocked, and sometimes unrelated work, too. We're working hard to make these blocks more accurate over time and reduce false positives. But the pace of AI development is accelerating, and I think that requires us to act.",
+      "zh": "我不是轻易做出这个决定的，我也知道它不会受欢迎。一些正当的研究会被阻止，有时不相关的工作也会被阻止。我们正在努力让这些阻止随时间变得更准确，减少误伤。但 AI 发展的速度在加快，我认为这要求我们采取行动。"
+    },
+    {
+      "original": "In particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.",
+      "zh": "特别是，模型在发现“算力倍增器”方面越来越强：这类算法让开发者能用同样多的算力做出更强的模型。"
+    },
+    {
+      "original": "If compute multipliers became trivial to discover, the risks of powerful AI would spread fast. I don't want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don't want Claude to feed an intelligence explosion that humans can't control, or help authoritarian governments close the gap with democracies.",
+      "zh": "如果发现算力倍增器变得轻而易举，强大 AI 的风险就会迅速扩散。我不希望 Claude 帮助构建没有防护措施的危险模型，让别人能用它们制造生物武器或发动网络攻击。我不希望 Claude 助长人类无法控制的智能爆炸，或帮助威权政府缩小与民主国家的差距。"
+    },
+    {
+      "original": "To be clear, we aren't blocking all AI research. Everyday coding isn't targeted, and neither is non-LLM machine learning in areas like finance, recommendation systems, or fraud prevention.",
+      "zh": "说清楚一点，我们并不是阻止所有 AI 研究。日常编码不在针对范围内，金融、推荐系统、欺诈检测等非 LLM 的机器学习也不在。"
+    },
+    {
+      "original": "Our own research models don't have these limits. The same risks apply to us, but when our models help us find a compute multiplier, we do our best to guard it, test what we build with it, and slow down when we need to. When a released model helps someone else find one, we can't do any of that.",
+      "zh": "我们自己的研究模型没有这些限制。同样的风险也适用于我们，但当我们的模型帮我们找到一个算力倍增器时，我们会尽力保护它，测试用它构建的东西，并在需要时放慢速度。当一个已发布的模型帮别人找到一个时，这些我们都做不到。"
+    },
+    {
+      "original": "In parallel, we're taking steps to manage our own risks, delaying our next major pretraining run by at least six weeks, testing a two-week waiting period before we use our next frontier models on capabilities work, and embedding external evaluators to help assess our safety and security. We would prefer that steps like these are backed by laws that apply to every frontier developer, including us.",
+      "zh": "与此同时，我们正在采取措施管理自身的风险：把下一次大型预训练推迟至少六周，试行在把下一代前沿模型用于能力研发之前等待两周，并引入外部评估者协助评估我们的安全与安保。我们更希望这类措施有适用于所有前沿开发者、包括我们自己的法律作为支撑。"
+    },
+    {
+      "original": "I want Claude to keep getting more useful, and I also want AI development to move at a pace that AI safety can keep up with. This is our attempt to do both. I think the risks of accelerating AI development will be much lower if each developer tackles these concerns head-on. I've set out more of my thinking here:",
+      "zh": "我希望 Claude 继续变得更有用，也希望 AI 发展的速度是 AI 安全能跟上的。这是我们同时做到这两点的尝试。我认为，如果每个开发者都正面应对这些问题，AI 加速发展的风险会低得多。我在这里更详细地阐述了我的想法："
+    }
+  ]
+}

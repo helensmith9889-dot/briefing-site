@@ -1,0 +1,58 @@
+{
+  "slug": "polynoamial-564807",
+  "canonicalUrl": "https://x.com/polynoamial/status/2135017304492564807",
+  "pairs": [
+    {
+      "original": "I spent 6 years of my PhD researching how to make superhuman poker bots. GPT-Ada, the model in the @OpenAI Voyager program, made a better one in a weekend. Along the way, it figured out how to make a research idea work that I'd pretty much written off.",
+      "zh": "我读博士的 6 年都在研究怎样做出超越人类的扑克机器人。GPT-Ada，也就是 @OpenAI Voyager 计划里的模型，用一个周末做出了一个更好的。在这个过程中，它还让一个我基本已经放弃的研究想法跑通了。"
+    },
+    {
+      "original": "For the past year, making a poker bot has been my go-to eval for new models. In January, GPT-5.2 and Opus 4.5 couldn't even make river solvers on their own. In September, GPT-6 Astra could make river solvers but still couldn't make a half-decent full poker bot. The Voyager model is the first to succeed. As far as I'm aware, it's the strongest heads-up no-limit Texas hold'em bot ever made.",
+      "zh": "过去一年，做扑克机器人一直是我评测新模型的首选。1 月时，GPT-5.2 和 Opus 4.5 连河牌求解器都没法自己做出来。9 月时，GPT-6 Astra 能做河牌求解器，但仍然做不出一个像样的完整扑克机器人。Voyager 模型是第一个成功的。据我所知，它是有史以来最强的单挑无限注德州扑克机器人。"
+    },
+    {
+      "original": "What surprised me most was the new model's ability to do interesting, original AI research.",
+      "zh": "最让我惊讶的，是新模型做有意思的、原创的 AI 研究的能力。"
+    },
+    {
+      "original": "A major challenge in no-limit poker is that you can bet any amount from one big blind up to your entire stack. Considering every possible bet size makes solving the game computationally intractable.",
+      "zh": "无限注扑克的一大难点是，你可以下注的金额从 1 个大盲注一直到你的全部筹码。把每一种可能的下注额都考虑进去，求解这个游戏在计算上就不可行。"
+    },
+    {
+      "original": "Fortunately, betting $500 isn't that different from betting $501. So poker bots typically simplify the game by only considering a handful of bet sizes. Something like ¼ pot, ½ pot, and 1x pot.",
+      "zh": "幸好，下注 $500 和下注 $501 差别不大。所以扑克机器人通常只考虑少数几种下注额来简化游戏，比如 1/4 底池、1/2 底池和 1 倍底池。"
+    },
+    {
+      "original": "But which bet sizes should it consider? Researchers, including me, investigated ways to automatically optimize those choices years ago. I'd come away thinking the problem was too difficult and the potential gains were small anyway.",
+      "zh": "但该考虑哪些下注额呢？包括我在内的研究者多年前就研究过自动优化这些选择的方法。我当时得出的结论是这个问题太难，而且潜在收益本来也不大。"
+    },
+    {
+      "original": "The model figured out an elegant way to do it. It realized the value network, which estimates how much the bot expects to win from a given situation, can also tell it how that estimate changes as you change the bet size. The model used that gradient to optimize the bet sizes the bot considers while also converging to the optimal probability of betting, calling, or folding.",
+      "zh": "这个模型找到了一种优雅的做法。它意识到，价值网络（估计机器人在某个局面下预期能赢多少的网络）还能告诉它：下注额变化时，这个估计会怎样变化。模型用这个梯度来优化机器人考虑的下注额，同时收敛到下注、跟注或弃牌的最优概率。"
+    },
+    {
+      "original": "This change led to the model acting differently from other leading poker bots in some situations. For example, after calling a flop c-bet, it's more than twice as likely to lead on the turn than the conventional poker wisdom suggests, because it considers bet sizes much smaller than other solvers had considered.",
+      "zh": "这个改动让模型在某些局面下的行动和其他顶尖扑克机器人不同。例如，在跟注翻牌圈持续下注之后，它在转牌圈主动下注的概率是传统扑克经验所认为的两倍多，因为它考虑的下注额比其他求解器考虑过的小得多。"
+    },
+    {
+      "original": "I never suggested that the model work on bet sizing. In fact, I never suggested any research direction to the model. I just asked it to make me the world's best poker bot in 48 hours.",
+      "zh": "我从来没有建议模型去研究下注额。事实上，我没有给模型建议任何研究方向。我只是让它在 48 小时内给我做出世界上最好的扑克机器人。"
+    },
+    {
+      "original": "In the tweet below from January, I wrote that developing novel poker algorithms was a months-long research project for a human expert and that \"LLMs aren't at that level yet.\" Less than a year later, they are at that level.",
+      "zh": "在下面那条 1 月的推文里，我写道，开发新的扑克算法对人类专家来说是一个持续数月的研究项目，并且“LLM 还没到那个水平”。不到一年后，它们到了那个水平。"
+    },
+    {
+      "original": "I think the model's ability to do AI research today is roughly where LLMs were at math early this year, when they started solving open Erdős problems. I think it's quite possible, perhaps even likely, that AI research follows a similar trajectory to math.",
+      "zh": "我认为，这个模型今天做 AI 研究的能力，大致相当于今年早些时候 LLM 在数学上的水平，那时它们开始解决尚未解决的 Erdős 问题。我觉得 AI 研究很可能，甚至大概率，会走出和数学类似的轨迹。"
+    },
+    {
+      "original": "I want to open source a world-class poker bot with the most generous license possible, so over the next couple weeks I plan to make an equally strong poker bot on my personal account and open-source the code and weights for anyone to learn from and use.",
+      "zh": "我想以尽可能宽松的许可证开源一个世界级扑克机器人，所以接下来几周我打算用我的个人账号做一个同样强的扑克机器人，并开源代码和权重，供任何人学习和使用。"
+    },
+    {
+      "original": "Fine print: The model made two poker bots, both of which played 200BB heads-up no-limit Texas hold'em with no rake and no ante. The first one (which it named Tidal7c) was a continuation from previous models' attempts. Tidal7c beat GTO Wizard v2 by 2.1 bb/100 (95% CI of [+0.2, +3.9]). Afterward, GTO Wizard updated their bot to v3, which beats v2 by ~0.4 bb/100. The model's second poker bot (H6) was made independently from scratch in a 48-hour window. It beat Tidal7c by 0.2 bb/100 (95% CI of [-0.4, +0.8]. Both Tidal7c and H6 make each decision within about 2 seconds on a GB200. I then had the model make a policy network (H6-Policy) that imitates H6 as closely as possible and is cheap enough that it can run on CPU. H6 beats H6-Policy by 0.7 bb/100 (95% CI of [+0.62, +0.9]). H6-Policy beat GTO Wizard v3 by 1.3 bb/100 (95% CI of [+0.1, +2.5]). The model did not have access to GTO Wizard's bot during its development of the poker bots.",
+      "zh": "附注：模型做了两个扑克机器人，都玩 200BB 单挑无限注德州扑克，无抽水、无前注。第一个（它命名为 Tidal7c）是在之前模型尝试的基础上继续做的。Tidal7c 以每 100 手 2.1 个大盲注（bb/100）击败 GTO Wizard v2（95% 置信区间 [+0.2, +3.9]）。之后 GTO Wizard 把机器人更新到 v3，v3 比 v2 强约 0.4 bb/100。模型的第二个扑克机器人（H6）是在 48 小时内从零独立做出来的。它以 0.2 bb/100 击败 Tidal7c（95% 置信区间 [-0.4, +0.8]。Tidal7c 和 H6 在一块 GB200 上每次决策都在约 2 秒内完成。然后我让模型做一个策略网络（H6-Policy），尽可能模仿 H6，并且便宜到能在 CPU 上运行。H6 比 H6-Policy 强 0.7 bb/100（95% 置信区间 [+0.62, +0.9]）。H6-Policy 以 1.3 bb/100 击败 GTO Wizard v3（95% 置信区间 [+0.1, +2.5]）。模型在开发这些扑克机器人期间无法访问 GTO Wizard 的机器人。"
+    }
+  ]
+}
