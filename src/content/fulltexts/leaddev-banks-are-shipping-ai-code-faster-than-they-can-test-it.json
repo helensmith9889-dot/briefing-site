@@ -1,0 +1,110 @@
+{
+  "slug": "leaddev-banks-are-shipping-ai-code-faster-than-they-can-test-it",
+  "canonicalUrl": "https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it",
+  "pairs": [
+    {
+      "original": "Banks are shipping AI code faster than they can test it",
+      "zh": "银行交付 AI 代码的速度，超过了它们测试的速度"
+    },
+    {
+      "original": "Banks can't test AI code fast enough.",
+      "zh": "银行测试 AI 代码的速度跟不上。"
+    },
+    {
+      "original": "By Michael Hill · December 21, 2026",
+      "zh": "作者 Michael Hill · 2026 年 12 月 21 日"
+    },
+    {
+      "original": "Key takeaways:",
+      "zh": "要点："
+    },
+    {
+      "original": "- 55% of banking teams have had quality issues in the past year from AI code outrunning testing, and 46% have shipped AI code that later failed in production.\n- 55% say AI outputs aren't tracked well enough to satisfy an auditor, a gap only healthcare comes close to.\n- Match testing and review capacity to code volume, and keep the agent that writes code away from checking it.",
+      "zh": "- 55% 的银行团队在过去一年因 AI 代码跑在测试前面而出现质量问题，46% 交付过后来在生产环境出问题的 AI 代码。\n- 55% 表示 AI 产出的追踪程度不足以让审计人员满意，只有医疗行业的差距与之接近。\n- 让测试和审查能力匹配代码量，并让写代码的 Agent 不去做检查。"
+    },
+    {
+      "original": "Banks have a reputation for moving carefully. With AI-generated code, that caution isn't showing up in their testing.",
+      "zh": "银行一向以谨慎著称。但在 AI 生成的代码上，这种谨慎没有体现在它们的测试中。"
+    },
+    {
+      "original": "A new survey from testing vendor SmartBear found that 55% of banking and financial services teams have had quality issues in the past year because AI code development outran testing.",
+      "zh": "测试厂商 SmartBear 的一项新调查发现，55% 的银行和金融服务团队在过去一年出现过质量问题，原因是 AI 代码开发跑在了测试前面。"
+    },
+    {
+      "original": "Nearly half (46%) have shipped AI-generated code that later failed in production. A third say they knowingly accept more risk at deployment.",
+      "zh": "近一半（46%）交付过后来在生产环境失败的 AI 生成代码。三分之一表示他们在部署时明知故犯地接受了更多风险。"
+    },
+    {
+      "original": "The banking figures come from more than 300 leaders and practitioners who use AI in development. They're part of SmartBear's 2026 State of Software Quality and Testing survey, which polled more than 1,400 people across five industries in the US and the UK.",
+      "zh": "银行相关数据来自 300 多位在开发中使用 AI 的负责人和从业者。它们是 SmartBear《2026 软件质量与测试现状》调查的一部分，该调查在美国和英国的五个行业中询问了 1400 多人。"
+    },
+    {
+      "original": "The findings come as JPMorgan CEO Jamie Dimon recently warned that the rush to secure systems against AI threats could lead to significantly more software errors.",
+      "zh": "这些发现发布之际，摩根大通 CEO Jamie Dimon 最近警告，急于保护系统免受 AI 威胁，可能导致软件错误显著增多。"
+    },
+    {
+      "original": "### Too much code, not enough testing",
+      "zh": "### 代码太多，测试不够"
+    },
+    {
+      "original": "Asked what worries them most about AI-generated code, banking teams put code volume outpacing testing first (43%). Next came the same AI writing and testing the code, limited human oversight, and weak governance, audit or traceability.",
+      "zh": "被问到对 AI 生成代码最担心什么时，银行团队把“代码量超过测试能力”排在第一位（43%）。其次是同一个 AI 既写代码又测代码、人工监督有限，以及治理、审计或可追溯性薄弱。"
+    },
+    {
+      "original": "\"Banking teams are worried that their testing can't keep pace with the rate of AI-generated code hitting production,\" says Fitz Nowlan, VP of AI and architecture at SmartBear.",
+      "zh": "SmartBear 的 AI 与架构副总裁 Fitz Nowlan 说：“银行团队担心，他们的测试跟不上 AI 生成代码进入生产环境的速度。”"
+    },
+    {
+      "original": "Banks aren't alone in that. In LeadDev's AI Code Review Report 2026, a survey of 377 engineers and engineering leaders, half of respondents said pull requests per developer had risen at least 25% since they adopted AI coding tools. 45% named code review as the biggest bottleneck in delivery. Testing sits in the same queue.",
+      "zh": "银行并不孤单。在 LeadDev 的《2026 AI 代码审查报告》中（调查了 377 名工程师和工程负责人），一半受访者表示，自采用 AI 编码工具以来，每位开发者的 pull request 至少增加了 25%。45% 把代码审查列为交付中最大的瓶颈。测试也排在同一个队列里。"
+    },
+    {
+      "original": "### The audit gap",
+      "zh": "### 审计缺口"
+    },
+    {
+      "original": "For a regulated industry, the traceability numbers are the uncomfortable part. More than half (55%) of banking respondents say AI outputs aren't tracked to a standard that would satisfy compliance or audit. Of the five industries surveyed, only healthcare came close.",
+      "zh": "对一个受监管的行业来说，可追溯性的数字是令人不安的部分。超过一半（55%）的银行受访者表示，AI 产出的追踪没有达到能满足合规或审计的标准。在被调查的五个行业中，只有医疗行业与之接近。"
+    },
+    {
+      "original": "Human review isn't closing the gap either. 44% of banking teams say a person reviews 60% or less of their agents' work before it reaches production, about the same share as every other industry in the survey. Strict regulation, it turns out, hasn't bought much extra oversight.",
+      "zh": "人工审查也没有补上这个缺口。44% 的银行团队表示，在 Agent 的工作进入生产环境之前，人工审查的比例不超过 60%，与调查中其他所有行业的比例大致相同。事实证明，严格的监管并没有带来多少额外的监督。"
+    },
+    {
+      "original": "Having the same AI write and check the code is a familiar worry. In LeadDev's survey, 47% of respondents said their teams use the same agents that wrote the code to review it. Only 26% were very confident they understand an AI-generated change as thoroughly as one a person wrote.",
+      "zh": "同一个 AI 既写代码又检查代码，是一种常见的担忧。在 LeadDev 的调查中，47% 的受访者表示，他们的团队用写代码的同一个 Agent 来审查代码。只有 26% 非常有信心，自己对 AI 生成改动的理解和对人写的改动一样透彻。"
+    },
+    {
+      "original": "### Slow to adopt, slower to trust",
+      "zh": "### 采用慢，信任更慢"
+    },
+    {
+      "original": "Banks are the most cautious adopters in SmartBear's data. Only 42% run AI agents in testing and development, the lowest of the five industries. Yet 87% say autonomous testing would help them keep up with AI-generated code.",
+      "zh": "在 SmartBear 的数据中，银行是最谨慎的采用者。只有 42% 在测试和开发中运行 AI Agent，是五个行业中最低的。然而 87% 表示，自主测试能帮助他们跟上 AI 生成的代码。"
+    },
+    {
+      "original": "A testing vendor finding strong demand for testing tools is no great shock, but the barrier respondents named rings true: trust in the results came ahead of integration and compliance.",
+      "zh": "一家测试厂商发现测试工具需求旺盛，并不令人意外，但受访者说出的障碍听起来是真实的：对结果的信任排在集成和合规之前。"
+    },
+    {
+      "original": "The wider industry is further along, and feeling the same strain. In LeadDev's AI Impact Report 2026, 56% of respondents said their organization uses agents for QA and testing, and 54% listed quality control as a challenge with AI, up from 39% in 2025.",
+      "zh": "更广泛的行业走得更远，也感受到同样的压力。在 LeadDev 的《2026 AI 影响报告》中，56% 的受访者表示其组织使用 Agent 做 QA 和测试，54% 把质量控制列为 AI 带来的挑战，高于 2025 年的 39%。"
+    },
+    {
+      "original": "\"The survey shows what can happen when AI-assisted development advances without testing capacity, governance, and human oversight advancing alongside it,\" says Derek Larson, assistant VP of software development at COCC, a core banking provider and SmartBear customer.",
+      "zh": "核心银行系统供应商、SmartBear 客户 COCC 的软件开发助理副总裁 Derek Larson 说：“这项调查显示，当 AI 辅助开发向前推进，而测试能力、治理和人工监督没有同步跟进时，会发生什么。”"
+    },
+    {
+      "original": "### What to take back to your engineering team",
+      "zh": "### 带回你的工程团队的几点"
+    },
+    {
+      "original": "- Plan testing capacity around code volume. If AI has doubled your pull requests, your test strategy needs to have changed too.\n- Separate the writer from the checker. An agent testing its own output tells you less than an independent check.\n- Build traceability now. Record which changes AI produced and who approved them, before an auditor asks.\n- Decide where people must review. Not every change needs a human, but payments, authentication and data handling do.",
+      "zh": "- 围绕代码量规划测试能力。如果 AI 让你的 pull request 翻倍，你的测试策略也需要跟着改变。\n- 把写的和检查的分开。一个 Agent 测试自己的产出，告诉你的信息不如一次独立检查多。\n- 现在就建立可追溯性。记录哪些改动是 AI 产出的、由谁批准，赶在审计人员来问之前。\n- 决定哪些地方必须由人审查。不是每个改动都需要人，但支付、认证和数据处理需要。"
+    },
+    {
+      "original": "Writing code faster was never the hard part. Knowing it works, and being able to prove it, is.",
+      "zh": "更快地写代码从来不是难的部分。知道它能用，并且能证明这一点，才是。"
+    }
+  ]
+}

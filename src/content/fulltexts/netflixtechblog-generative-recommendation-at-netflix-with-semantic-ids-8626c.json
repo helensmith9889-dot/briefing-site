@@ -1,0 +1,150 @@
+{
+  "slug": "netflixtechblog-generative-recommendation-at-netflix-with-semantic-ids-8626c",
+  "canonicalUrl": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4",
+  "pairs": [
+    {
+      "original": "A newly released show arrives with a synopsis, a cast, and plenty of information about its story. What it does not yet have is much viewing history. For a recommender, that makes finding the right audience harder. At Netflix, we are exploring how a large language model (LLM) can recommend titles and answer questions about them. Semantic IDs (SIDs) connect the model's understanding of content to specific catalog entries, including titles without viewing history. In this post, we compare two ways of integrating SIDs into the LLM. In our offline experiments across diverse global users, autoregressive SID prediction (i.e., generating one SID token at a time) offered better recommendation quality and lower training cost. Multi-token SID prediction (i.e., generating all its tokens in parallel) served more requests per second & lower recommendation accuracy.",
+      "zh": "一部新上线的剧有简介、演员表和大量关于故事的信息。它还没有的，是观看记录。对推荐系统来说，这让找到合适的观众更难。在 Netflix，我们正在探索怎样让大语言模型（LLM）推荐作品并回答关于作品的问题。语义 ID（SID）把模型对内容的理解，和具体的片库条目连接起来，包括还没有观看记录的作品。本文比较把 SID 接入 LLM 的两种方式。在覆盖全球多样用户的离线实验中，自回归 SID 预测（即一次生成一个 SID token）推荐质量更好、训练成本更低。多 token SID 预测（即并行生成全部 token）每秒能服务更多请求，但推荐准确率更低。"
+    },
+    {
+      "original": "### Giving titles a meaningful identifier: Semantic IDs",
+      "zh": "### 给作品一个有意义的标识：语义 ID"
+    },
+    {
+      "original": "A conventional catalog ID is a lookup key. The number itself tells a model nothing about how one title relates to another. A semantic ID (SID) [1] represents a title as a short sequence of learned codes derived from its content. In our experiments, each ID contains four tokens, which the language model can learn to generate.",
+      "zh": "传统的片库 ID 只是一个查找键。这个数字本身不会告诉模型一部作品和另一部有什么关系。语义 ID（SID）[1] 把一部作品表示为一小串从内容中学到的编码。在我们的实验中，每个 ID 包含四个 token，语言模型可以学会生成它们。"
+    },
+    {
+      "original": "Figure 1. Content metadata becomes a four-token semantic ID. Similar titles can share a prefix, giving a new release a connection to titles the model already knows. The codes shown are illustrative.",
+      "zh": "图 1. 内容元数据变成一个四 token 的语义 ID。相似的作品可以共享前缀，让新上线的作品和模型已经认识的作品建立联系。图中的编码仅为示意。"
+    },
+    {
+      "original": "Early codes capture broad similarities; later codes refine the representation. Two related thrillers might therefore share the beginning of their IDs, as Figure 1 illustrates. These codes are learned from content representations (e.g., embeddings), rather than assigned as genre labels.",
+      "zh": "靠前的编码捕捉宽泛的相似性，靠后的编码细化表示。因此，两部相关的惊悚片可能共享 ID 的开头，如图 1 所示。这些编码是从内容表示（例如 embedding）中学到的，而不是按类型标签指定的。"
+    },
+    {
+      "original": "This helps with cold start: recommending titles before they accumulate viewing history. A new title receives a SID from its content, connecting it to similar titles the model already knows. Therefore, we can recommend this new title to users based on the prefix similarities with existing titles.",
+      "zh": "这有助于冷启动：在作品积累观看记录之前就推荐它。新作品会根据自身内容得到一个 SID，从而和模型已经认识的相似作品联系起来。因此，我们可以根据新作品与已有作品的前缀相似性，把它推荐给用户。"
+    },
+    {
+      "original": "### A shared model for recommendations and content questions",
+      "zh": "### 推荐与内容问答共用一个模型"
+    },
+    {
+      "original": "We add SID tokens to the LLM's vocabulary and train it on recommendation examples, questions about titles, and general instructions. For a recommendation request, the model reads a member's interaction history and context, then generates the SID of a relevant title. For a content question, it produces a hybrid answer of text and SIDs.",
+      "zh": "我们把 SID token 加入 LLM 的词表，并用推荐样本、关于作品的问题和通用指令来训练它。对于推荐请求，模型读取会员的交互历史和上下文，然后生成一部相关作品的 SID。对于内容问题，它生成文本和 SID 混合的回答。"
+    },
+    {
+      "original": "Our content questions are generated from title metadata and cover tasks such as describing a movie or comparing two shows. The training examples refer to titles using both their names and their SIDs, connecting the representations used for language and recommendations.",
+      "zh": "我们的内容问题由作品元数据生成，涵盖描述一部电影或比较两部剧等任务。训练样本同时用作品名称和 SID 来指代作品，把语言和推荐所用的表示连接起来。"
+    },
+    {
+      "original": "The model uses its standard text-generation output layer for recommendations, replacing a previous catalog-sized ranking layer (i.e., an auxiliary retrieval head). We still evaluate recommendation, content, and language quality separately.",
+      "zh": "模型用标准的文本生成输出层来做推荐，取代了之前一个大小等于片库规模的排序层（即辅助检索头）。我们仍然分别评估推荐、内容和语言质量。"
+    },
+    {
+      "original": "### Generating a single SID token at a time or all at once",
+      "zh": "### 一次生成一个 SID token，还是一次全部生成"
+    },
+    {
+      "original": "Figure 2. Autoregressive generation conditions each new token on the existing prefix. MTP predicts the codes in parallel from a shared context. Beam search retains several candidates; only one path is shown.",
+      "zh": "图 2. 自回归生成让每个新 token 依赖已有前缀。MTP 从同一个上下文并行预测各个编码。束搜索会保留多个候选；图中只画出一条路径。"
+    },
+    {
+      "original": "The first approach uses autoregressive generation, the same basic process an LLM uses to write text. It predicts the first SID token, then predicts the next SID token using the ones that came before it. Beam search keeps several possible SID prefixes in play, comparing them as the sequence grows. The model can explore multiple candidate titles before returning recommendations.",
+      "zh": "第一种方式使用自回归生成，也就是 LLM 写文字时的基本过程。它先预测第一个 SID token，再利用前面的 token 预测下一个。束搜索同时保留多个可能的 SID 前缀，随着序列变长进行比较。模型可以在返回推荐之前探索多个候选作品。"
+    },
+    {
+      "original": "Multi-token prediction (MTP) [2] adds separate output layers that predict all four codes in parallel, as shown on the right of Figure 2. Each prediction uses the same context without seeing the other predicted codes. That is faster to serve, but individually plausible choices may form a poor complete SID, as it does not enforce any dependencies between SID tokens.",
+      "zh": "多 token 预测（MTP）[2] 增加了单独的输出层，并行预测全部四个编码，如图 2 右侧所示。每个预测使用同一个上下文，看不到其他被预测的编码。这样服务更快，但各自看起来合理的选择组合起来可能形成一个糟糕的完整 SID，因为它不约束 SID token 之间的依赖关系。"
+    },
+    {
+      "original": "To strengthen MTP, we add a training objective that rewards ranking the correct title above alternatives. This evaluates the score of the complete SID, helping the parallel predictions work together. We compare this improved version of MTP with autoregressive generation.",
+      "zh": "为了加强 MTP，我们加入一个训练目标，奖励把正确作品排在其他作品之前。它评估的是完整 SID 的分数，帮助并行预测协同工作。我们把这个改进版 MTP 和自回归生成做比较。"
+    },
+    {
+      "original": "For autoregressive retrieval, we also conduct constrained decoding, which constrains every step to valid SIDs in the eligible catalog for that request. This keeps the model from producing SIDs that cannot be resolved to an eligible title. We reuse the computation for a member's history across beam-search candidates to reduce repeated work.",
+      "zh": "对于自回归检索，我们还使用约束解码，把每一步都限制在该请求可选片库中的有效 SID 上。这样模型不会生成无法对应到可选作品的 SID。我们在束搜索的各个候选之间复用会员历史的计算结果，减少重复工作。"
+    },
+    {
+      "original": "### Offline results",
+      "zh": "### 离线结果"
+    },
+    {
+      "original": "We evaluated both approaches (single-head autoregressive vs MTP) using Qwen3–8B, an open-weight LLM with eight billion parameters, while keeping the SIDs and training data mixture the same. A smaller model provided an additional check. Our offline tests covered overall ranking, discovery (i.e., predicting titles a user never watched before), members with limited viewing history, and titles introduced after the training cutoff. We also evaluated content question-answering capability and general language capabilities (e.g., IFEval & MMLU).",
+      "zh": "我们用 Qwen3–8B（一个 80 亿参数的开放权重 LLM）评估两种方式（单头自回归与 MTP），SID 和训练数据配比保持相同。一个更小的模型用作额外检验。离线测试覆盖整体排序、发现（即预测用户以前没看过的作品）、观看记录较少的会员，以及训练截止之后新加入的作品。我们还评估了内容问答能力和通用语言能力（例如 IFEval 和 MMLU）。"
+    },
+    {
+      "original": "For recommendations, we use normalized mean reciprocal rank, or nMRR, which rewards placing relevant titles near the top of the results. Content question-answering accuracy is assessed by an LLM judge. The percentages below are relative changes in offline metrics.",
+      "zh": "推荐方面，我们使用归一化平均倒数排名（nMRR），它奖励把相关作品排在结果靠前的位置。内容问答准确率由 LLM 评审打分。下面的百分比是离线指标的相对变化。"
+    },
+    {
+      "original": "### Sequential vs parallel SID prediction",
+      "zh": "### 顺序预测与并行预测 SID 的对比"
+    },
+    {
+      "original": "On the 8B model, autoregressive generation improved overall ranking by 2.0% and discovery ranking by 7.3% relative to MTP. Content question-answering accuracy improved by 2.0%, and training cost was 62% lower.",
+      "zh": "在 8B 模型上，与 MTP 相比，自回归生成的整体排序提升 2.0%，发现类排序提升 7.3%。内容问答准确率提升 2.0%，训练成本低 62%。"
+    },
+    {
+      "original": "MTP had a clear serving advantage, processing about 75% more requests per second in our setup. It also held a small advantage on new-title ranking: the autoregressive model scored 0.8% lower on that metric. The smaller model favored autoregressive generation across all the quality metrics we reported.",
+      "zh": "MTP 在服务上有明显优势，在我们的设置中每秒处理的请求多约 75%。它在新作品排序上也有一点优势：自回归模型在这个指标上低 0.8%。更小的模型在我们报告的所有质量指标上都更偏向自回归生成。"
+    },
+    {
+      "original": "Figure 3. Single-head generation versus MTP on Qwen3–8B. Quality changes are relative percentages; system measurements use MTP as 1.0. The comparison with our earlier non-SID model is reported separately in Table 1.",
+      "zh": "图 3. Qwen3–8B 上单头生成与 MTP 的对比。质量变化是相对百分比；系统测量以 MTP 为 1.0。与我们早期非 SID 模型的对比另见 表 1。"
+    },
+    {
+      "original": "We chose autoregressive generation as the default for this setup because of its overall quality and training cost. MTP remains useful when serving throughput is the priority or when an application needs scores for every title in the catalog.",
+      "zh": "我们在这个设置中选择自回归生成作为默认，因为它整体质量更好、训练成本更低。当服务吞吐量是优先考虑，或应用需要给片库中每部作品打分时，MTP 仍然有用。"
+    },
+    {
+      "original": "### Comparison with our previous model",
+      "zh": "### 与我们之前模型的对比"
+    },
+    {
+      "original": "We also compared the complete system, including SIDs and our training optimizations, with the earlier model that used a separate ranking layer and no SIDs. Both used the Qwen3–8B backbone.",
+      "zh": "我们还把完整系统（包括 SID 和训练优化）与之前使用单独排序层、不用 SID 的模型做了比较。两者都基于 Qwen3–8B。"
+    },
+    {
+      "original": "Table 1. Full SID system versus the previous non-SID model on Qwen3–8B. Relative changes after initial fine-tuning, before the additional reinforcement learning stage.",
+      "zh": "表 1. 完整 SID 系统与之前非 SID 模型在 Qwen3–8B 上的对比。为初始微调之后、额外强化学习阶段之前的相对变化。"
+    },
+    {
+      "original": "The largest gain (+77.3% accuracy boost) was for new titles, where viewing history offers the least help. This supports using content-based IDs for cold-start recommendations.",
+      "zh": "最大的提升（+77.3% 的准确率提升）出现在新作品上，那里观看记录能提供的帮助最少。这支持用基于内容的 ID 来做冷启动推荐。"
+    },
+    {
+      "original": "However, after fine-tuning with the expanded SID vocabulary, the model performed worse than the non-SID baseline on both instruction-following and general-knowledge benchmarks. A model that recommends well still needs to handle ordinary language requests reliably. Hence, we conducted an additional reinforcement learning stage, which improved instruction following significantly (e.g., IFEval becomes +12.8%).",
+      "zh": "但是，在用扩展后的 SID 词表微调之后，模型在指令遵循和通用知识基准上都比非 SID 基线差。一个推荐做得好的模型，仍然需要可靠地处理普通的语言请求。因此，我们增加了一个强化学习阶段，显著改善了指令遵循（例如 IFEval 变为 +12.8%）。"
+    },
+    {
+      "original": "We also found that training on content questions substantially improved answers to those questions, while leaving overall ranking nearly unchanged. Sharing a model does not guarantee that its tasks will improve one another. This result motivates experimenting with separate stages for learning content in continual pre-training and learning to recommend in supervised fine-tuning.",
+      "zh": "我们还发现，用内容问题训练能大幅改善对这类问题的回答，而整体排序几乎不变。共用一个模型，并不保证它的各项任务会互相促进。这个结果促使我们尝试分阶段：在持续预训练中学习内容，在监督微调中学习推荐。"
+    },
+    {
+      "original": "### Making training more efficient",
+      "zh": "### 让训练更高效"
+    },
+    {
+      "original": "We also improved the training system. We packed examples of different lengths together to reduce wasted computation on padding, reduced memory use when training over the large vocabulary, and improved how training state is distributed across GPUs.",
+      "zh": "我们还改进了训练系统。我们把不同长度的样本打包在一起，减少填充带来的计算浪费；降低在大词表上训练时的内存占用；并改进训练状态在 GPU 之间的分布方式。"
+    },
+    {
+      "original": "With the full set of changes, training was about 2.8 times faster and cost 73% less than the previous non-SID baseline. These savings reflect the combined model and systems changes, and allow us to run more experiments within the same budget.",
+      "zh": "加上全部改动后，训练速度约为之前非 SID 基线的 2.8 倍，成本降低 73%。这些节省来自模型和系统改动的合计效果，让我们能在同样的预算内做更多实验。"
+    },
+    {
+      "original": "### Next steps",
+      "zh": "### 下一步"
+    },
+    {
+      "original": "Our next steps include testing these findings in online experiments, exploring different SID lengths and task mixtures, and making the model less sensitive to how a request is phrased. Titles with unfamiliar SID patterns may still need additional content in the prompt or a model update. SIDs give us a useful starting point for those titles, but catalog changes and language quality will remain part of the evaluation.",
+      "zh": "下一步包括在线上实验中检验这些发现，探索不同的 SID 长度和任务配比，并让模型对请求的措辞不那么敏感。SID 模式不熟悉的作品，可能仍需要在提示词中补充内容，或更新模型。SID 为这些作品提供了一个有用的起点，但片库变化和语言质量仍会是评估的一部分。"
+    },
+    {
+      "original": "Please refer to the original paper [3] for methodological and experimental details.",
+      "zh": "方法和实验细节请参阅原始论文 [3]。\n\n## 配图 URL（未看画面）\n- https://cdn-images-1.medium.com/max/1024/1*1M8jOLbOfP4tG3IfWwV1GQ.png\n- https://cdn-images-1.medium.com/max/1024/1*KgGGUT4I3CQ7oLFcmfqXbQ.png\n- https://cdn-images-1.medium.com/max/1024/1*WoSipTzM_0EHhsajU_UjJQ.png\n- https://cdn-images-1.medium.com/max/1024/1*kvoCVqQ1Gs8wA9COZBGWcA.png"
+    }
+  ]
+}
