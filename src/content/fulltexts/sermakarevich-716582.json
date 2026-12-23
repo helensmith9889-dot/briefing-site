@@ -1,0 +1,30 @@
+{
+  "slug": "sermakarevich-716582",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2135283734714716582",
+  "pairs": [
+    {
+      "original": "[1/4 · 2135283734714716582 · 2026-12-22T07:58:08.000Z]\nLLM Decision Tree.",
+      "zh": "[1/4] LLM 决策树（LLM Decision Tree）。\n我正在测试把“决策树”思路用在 LLM 上。在传统机器学习里，决策树集成通过对略有差异的列/行子集构建多棵树，来获得更稳健、更准确的解。对 LLM 也可以如法炮制——让多个较弱的模型针对略微改写的任务提示词和/或上下文分别生成输出，再把输出聚合起来。这样做还能为输出里的每一条结果算出统计指标，比如它被返回了多少次。"
+    },
+    {
+      "original": "I am testing the Decision Tree idea for LLM. In ML DT helps to get more robust and accurate solution by building many trees on slightly different set of columns/rows. In case of LLM we can do the same - get outputs from many weaker models answering some variations of the task prompt and/or context and aggregating the outputs. This also can get some metrics for each item in the output - how many times it was returned, etc.",
+      "zh": "[2/4] 这带来了一个很有意思的结果。\n我想让模型就一个小功能改进提出建议，于是跑了：\n- DeepSeek 4.1 Flash 和 Muse 两个模型\n- 每个模型各跑 2 次\n- 使用 2 个措辞略有不同的提示词\n- 总计 8 次运行\n结果：8 次运行中，有 40% 的建议只出现过 1 次。"
+    },
+    {
+      "original": "[2/4 · 2135344164950900755 · 2026-12-22T11:58:16.000Z]\nThis gives interesting results.",
+      "zh": "[3/4] 在 Claude Opus / Sonnet 5.6 上几乎呈现完全相同的分布——40% 的建议只出现过 1 次。各位，千万别轻易依赖单次运行的输出。"
+    },
+    {
+      "original": "I would like to get suggestions about small feature improvement. I run:\n- deepseek 4.1 flash and muse models\n- two runs each\n- on 2 slightly differently worded prompts\n- 8 runs in total",
+      "zh": "[4/4] 在宽泛的开放式问题上，我看到的规律是：第 1 次运行给出的条目里，大约只有 60% 会在第 2 次运行中保留下来。"
+    },
+    {
+      "original": "40% of suggestions were returned only once out of 8 runs.",
+      "zh": "## 配图 URL（未看画面）"
+    },
+    {
+      "original": "[3/4 · 2135415377391988766 · 2026-12-22T16:41:14.000Z]\nAnd pretty much the same distribution for Claude Opus/Sonnet 5.6 - 40% of suggestions returned only once. Be very careful relying on a single run outputs folks.\n\n[4/4 · 2135422351030513805 · 2026-12-22T17:08:57.000Z]\non broad open question the pattern I see is that around 60% of items from run #1 remain in run #2",
+      "zh": "- DeepSeek 8 次实验分布图（帖 2）：https://pbs.twimg.com/media/HaJEDiyWoAAQcdo.png\n- Claude Opus/Sonnet 5.6 分布图（帖 3）：https://pbs.twimg.com/media/HaKEq3EbMAUrZ2H.png"
+    }
+  ]
+}

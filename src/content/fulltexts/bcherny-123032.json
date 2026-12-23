@@ -1,0 +1,46 @@
+{
+  "slug": "bcherny-123032",
+  "canonicalUrl": "https://x.com/bcherny/status/2135160262756123032",
+  "pairs": [
+    {
+      "original": "Over the past few months, I have been thinking more than ever about the era of software that we are in. Programming, the way teams build, the time scales we plan on, and the ambitions we aim for are changing. We all get to decide what's next.",
+      "zh": "过去几个月，我比以往任何时候都更深入地思考我们所处的软件时代。编程方式、团队构建方式、我们做规划的时间尺度，以及我们追求的目标野心都在改变。接下来会走向何方，由我们所有人共同决定。\n\n（帖末链接指向个人博客，名单外来源，未抓。）"
+    },
+    {
+      "original": "\"Most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions.\"",
+      "zh": "> “造软件的大部分工作不再是写代码，而是把‘该造什么’说清楚：产品问题、高层系统设计、验证假设的流程。”"
+    },
+    {
+      "original": "The most expensive thing in software is now a small idea. Anyone can ask a model for one.",
+      "zh": "如今软件领域最昂贵的东西是一个“小点子”。任何人都能让模型生成一个小点子。"
+    },
+    {
+      "original": "Until now, if an idea couldn't support a team it wasn't worth building. This is why many people got by with a product meant for someone else.",
+      "zh": "过去，如果一个点子养活不了一支团队，就不值得做。正因如此，很多人只能将就着用本不是为自己做的产品。"
+    },
+    {
+      "original": "Now people don't wait. Someone at your company has probably had an agent make them an app, and half the team can use it. I think those apps are a better list of product ideas than most roadmaps.",
+      "zh": "现在大家不再等了。你们公司里大概已经有人让 Agent 给自己做了个小应用，半个团队都能用。我觉得这些自发冒出来的应用，比大多数产品路线图都更像一份好点子清单。"
+    },
+    {
+      "original": "Copying the app would be a small idea. Find out what the person was trying to fix, and go after all of it.",
+      "zh": "照抄那个小应用只是个小点子；弄清那个人到底想解决什么问题，然后把整个问题吃下来，才是大点子。"
+    },
+    {
+      "original": "Very small teams, sometimes one or two people, are building very capable apps. I think teams that size will do well in markets that could never pay for a big one. The market can be small. The idea shouldn't be.",
+      "zh": "极小团队——有时就一两个人——正在做出能力极强的应用。我认为这种规模的团队在过去根本养不起大团队的小市场里会活得很好。市场可以小，点子不能小。"
+    },
+    {
+      "original": "Models are going to get better at all of this, including deciding what to build. So pick something they can only half do today, for people you know well. They'll still want someone they trust to get it right.",
+      "zh": "模型在所有这些事情上都会越来越强，包括决定该造什么。所以要挑那些模型今天只做到一半的事，为你真正了解的人去做——他们依然需要一个自己信任的人把事情做对。"
+    },
+    {
+      "original": "So be ambitious! I've seen many good ideas go nowhere, because no one had time to build. You probably have one that you stopped bringing up in meetings. Don't bring it up again. Build it and show them.",
+      "zh": "所以要有野心！我见过太多好点子不了了之，只因为没人有时间写。你大概也有一个后来在会上懒得再提的点子。别再在会上提了——直接做出来给他们看。"
+    },
+    {
+      "original": "[1/4 · 2135316610931953722 · 2026-12-22T10:08:46.000Z]\n\"we have since given up on long-term roadmapping, and instead focus on improving our process for iterating and figuring out what to build next\"\n\nAmusing back in 2001, THIS was the exact realization of Aglie: throw away upfront planning; built software faster and more iterative, thanks to better approaches (eg TDD, XP) that produce higher quality code, faster\n\nFeels like we are going through a similar \"inflection\" as back then, except \"waterfall\" means \"pre-AI\" development (when we typed out the code)\n\n[2/4 · 2135336142559928686 · 2026-12-22T11:26:23.000Z]\nConsider what happened with Agile:\n\nThe first few years, small+nimble companies used it; saw great results; some became “legendary” like Pivotal and their hardcore XP approach\n\n~20 years later it became the norm of development as tooling got better and shipping several times per day was simple duh\n\n[3/4 · 2135336497129611664 · 2026-12-22T11:27:48.000Z]\nBUT the most “agile” (not capital A!) companies went back to “mini waterfall” realizing its cool to move fast… but you NEED to do some upfront planning and coordination across teams! So all of Big Tech and many startups used stuff like PRDs, RFCs:\n\n[4/4 · 2135337024018104324 · 2026-12-22T11:29:53.000Z]\nI actually would not be surprised to see the same: all these front-runner companies throwing away roadmaps (b/c they move faster than writing the roadmap) eventually realize customers need SOME consistency and slow down to build COHERENT products / follow a strategy etc\n\nIt’s the seemingly contradiction of Big Tech having moved off Scrum right when all the slow-moving enterprises onboarded to it:",
+      "zh": "[1/4] “此后我们放弃了长期路线图，转而专注于改进迭代以及弄清下一步该做什么的流程。”\n有意思的是，早在 2001 年，这正是敏捷（Agile）的核心顿悟：抛弃事前大规划，借助更好的工程方法（如 TDD、极限编程 XP）更快产出更高质量的代码，更频繁地迭代。感觉我们正在经历类似的“拐点”，只不过这次“瀑布”指的是“前 AI 时代的手写代码开发”。\n\n[2/4] 想想敏捷后来发生了什么：头几年，小而灵活的公司采用它，成效显著；一些公司成了传奇，比如 Pivotal 和他们硬核的 XP 实践。大约 20 年后，随着工具链成熟、一天发布几次变得理所当然，它成了开发常态。\n\n[3/4] 但最“敏捷”（小写 agile，非大写的仪式化 Agile）的公司最终又回到了“迷你瀑布”——因为大家意识到，跑得快固然爽，但跨团队协作你仍然需要一定程度的事前规划与对齐！于是所有大厂和许多创业公司都用起了 PRD、RFC 这类文档。\n\n[4/4] 如果历史重演我一点也不意外：今天这些因为“跑得比写路线图还快”而扔掉路线图的领跑公司，最终会意识到客户需要某种一致性，从而放慢脚步去打造连贯的产品、遵循清晰的战略。这就好比一个看似矛盾的现象：正当行动缓慢的传统企业纷纷导入 Scrum 时，大厂却已经弃用 Scrum 了。"
+    }
+  ]
+}
