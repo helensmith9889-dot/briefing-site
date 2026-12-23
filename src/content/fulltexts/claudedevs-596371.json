@@ -1,0 +1,30 @@
+{
+  "slug": "claudedevs-596371",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2135465622318596371",
+  "pairs": [
+    {
+      "original": "[1/3 · 2135465622318596371 · 2026-12-22T20:00:54.000Z]\nOn the Messages API, Claude can now keep working on problems that are too big for one response.",
+      "zh": "[1/3] 在 Messages API 上，Claude 现在可以持续处理单次响应装不下的大问题。"
+    },
+    {
+      "original": "With resumable messages, when a response pauses because it hit its output or time limit, Claude can pick up where it stopped.",
+      "zh": "借助可恢复消息（Resumable Messages），当响应因触及输出上限或时间上限而暂停时，Claude 可以从停下的位置接着往下做。"
+    },
+    {
+      "original": "[2/3 · 2135465623669162198 · 2026-12-22T20:00:54.000Z]\nUse it for your hardest problems, like deep research and analysis, where output may not fit in one response.",
+      "zh": "[2/3] 把它用在你最难的问题上，比如深度研究与分析——这些场景的输出可能塞不进单次响应。"
+    },
+    {
+      "original": "Each resume is a new request, so your prompt and the earlier output are billed as input.",
+      "zh": "每次恢复（resume）都是一次新请求，因此你的提示词和此前的输出都会按输入（input）计费。"
+    },
+    {
+      "original": "[3/3 · 2135465625787195509 · 2026-12-22T20:00:54.000Z]\nTo get started, turn on resumable messages in your request, then send back the token from each paused response until the turn ends. Our latest SDKs can do this for you.",
+      "zh": "[3/3] 上手方式：在请求中开启可恢复消息，随后把每次暂停响应返回的 token 原样发回，直到这一轮（turn）结束。我们最新的 SDK 可以替你完成这件事。"
+    },
+    {
+      "original": "It’s in public beta on the Messages API. Docs:",
+      "zh": "现已在 Messages API 开放公测（public beta）。文档（链接指向名单外来源，未抓）：https://platform.claude.com/docs/en/build-with-claude/resumption"
+    }
+  ]
+}

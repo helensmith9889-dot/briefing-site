@@ -1,0 +1,22 @@
+{
+  "slug": "meta-engineers-513999",
+  "canonicalUrl": "https://x.com/Meta_Engineers/status/2135405007243513999",
+  "pairs": [
+    {
+      "original": "🔍 Privacy vulnerabilities happen when an implementation falls short of its intent. Finding them means knowing how code behaves — something LLMs do well — and how it’s supposed to behave, which often lives in policy docs rather than the codebase.",
+      "zh": "🔍 隐私漏洞发生在实现未能达到其意图之时。要发现它们，既需要知道代码实际如何运行——这是 LLM 擅长的——也需要知道代码本应如何运行，而后者往往写在政策文档里，而不是代码库中。"
+    },
+    {
+      "original": "⚙️ We’re experimenting with a multistage, AI-assisted pipeline: Make privacy requirements testable, identify the controls that support them, enumerate failure modes and search code for them, then have an independent skeptic agent try to disprove each finding before human review.",
+      "zh": "⚙️ 我们正在试验一条多阶段、AI 辅助的流水线：把隐私需求变得可测试，识别支撑这些需求的控制机制，枚举失效模式并在代码中搜索它们，然后让一个独立的“怀疑者 Agent”（skeptic agent）在人工审查之前尝试推翻每一条发现。"
+    },
+    {
+      "original": "📈 The result: a 76% true-positive rate across months of testing and iteration.",
+      "zh": "📈 结果：经过数月的测试与迭代，真阳性率达到 76%。"
+    },
+    {
+      "original": "🔗 Read the technical deep dive, including sample prompts:",
+      "zh": "🔗 阅读技术深潜文章，内含示例提示词（链接指向名单外来源，未抓）：https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+    }
+  ]
+}

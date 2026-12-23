@@ -1,0 +1,30 @@
+{
+  "slug": "claudedevs-750523",
+  "canonicalUrl": "https://x.com/ClaudeDevs/status/2135437432845750523",
+  "pairs": [
+    {
+      "original": "[1/3 · 2135437432845750523 · 2026-12-22T18:08:53.000Z]\nTwo months ago we launched OSS Scanner—free security scans and suggested patches for critical open source projects.",
+      "zh": "[1/3] 两个月前我们推出了 OSS Scanner——面向关键开源项目的免费安全扫描与补丁建议工具。"
+    },
+    {
+      "original": "Maintainers of nearly 600 projects have since patched over 21,000 issues, including more than 4,000 we rated high or critical.",
+      "zh": "此后近 600 个项目的维护者已修补超过 21,000 个问题，其中包括我们评定为高危或严重的 4,000 多个漏洞。"
+    },
+    {
+      "original": "Here’s what we’ve learned:",
+      "zh": "以下是我们的经验总结（链接指向名单外来源，未抓）：https://www.anthropic.com/research/oss-scanner-dec-2026"
+    },
+    {
+      "original": "[2/3 · 2135437434242613342 · 2026-12-22T18:08:53.000Z]\nBased on maintainers' feedback, we’ve also made some improvements to OSS Scanner. Maintainers can now get findings as private GitHub Security Advisories, set a minimum severity for reports, and customize how their reports and patches are written.",
+      "zh": "[2/3] 根据维护者反馈，我们也对 OSS Scanner 做了一些改进：维护者现在可以通过私有 GitHub Security Advisories 接收报告、设定报告的最低严重度门槛，并自定义报告和补丁的写作方式。"
+    },
+    {
+      "original": "[3/3 · 2135437435559678000 · 2026-12-22T18:08:53.000Z]\nThank you to all the maintainers who have engaged, reviewed, and patched vulnerabilities over the last two months.",
+      "zh": "[3/3] 感谢过去两个月参与、审查和修补漏洞的所有维护者。"
+    },
+    {
+      "original": "If you maintain a critical open source project, you can sign up for free here:",
+      "zh": "如果你维护关键开源项目，可在此免费报名：https://red.anthropic.com/oss-scanner"
+    }
+  ]
+}
