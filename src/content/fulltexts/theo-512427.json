@@ -1,0 +1,42 @@
+{
+  "slug": "theo-512427",
+  "canonicalUrl": "https://x.com/theo/status/2135899342976512427",
+  "pairs": [
+    {
+      "original": "[@theo · 1/3 · 2135891929061863631 · 2026-12-24T00:14:53.000Z]\nBeen making a bunch of changes to how we store things in sqlite for T3 Code. Result is ~80% reduction in space used for the heaviest users (sample size: me)",
+      "zh": "[@theo · 1/3] 最近对 T3 Code 在 SQLite 里存储数据的方式做了不少改动。结果是重度用户的磁盘空间占用减少了约 80%（样本量：我自己）。"
+    },
+    {
+      "original": "Live in nightly now. New toggle to delete old tool call outputs in labs. Going to keep making this better!",
+      "zh": "现已在 nightly 版上线。实验室（labs）里新增了一个开关，用来删除旧的工具调用输出。接下来还会继续优化！"
+    },
+    {
+      "original": "[@theo · 2/3 · 2135899342976512427 · 2026-12-24T00:44:21.000Z · 引用 2135891929061863631]\nOpus, Astra and Neon were unable to propose changes that made the wins we wanted here. The best they could do was ~30%, and it came with lots of compromises.",
+      "zh": "[@theo · 2/3] Opus、Astra 和 Neon 都没能提出达到我们目标收益的改动方案。它们最多只能做到约 30%，而且附带一大堆妥协。"
+    },
+    {
+      "original": "To get to my 80% target, I had to:\n- Deeply analyze where space was being used\n- Instrument debug monitoring tools to check what's actually being used\n- Read code (yes really)\n- Come up with my own hypotheses\n- Create test environments where I could confirm my ideas\n- Validate the work against my own real usage",
+      "zh": "为了达到我设定的 80% 目标，我必须亲自做这些事：\n- 深入分析空间到底被什么占用了\n- 埋入调试监控工具，核对哪些数据真正在被使用\n- 读源码（真的要读）\n- 自己提出假设\n- 搭建测试环境来验证自己的想法\n- 用我自己的真实使用情况去检验改动"
+    },
+    {
+      "original": "The whole time, Opus and Astra rotated between \"but that data is important!\" and \"I looked at your usage data. You're right. We can trim this.\"",
+      "zh": "整个过程中，Opus 和 Astra 一直在“但那些数据很重要！”和“我看了你的用量数据，你说得对，这部分确实能删。”之间反复横跳。"
+    },
+    {
+      "original": "[@theo · 3/3 · 2135899554205835415 · 2026-12-24T00:45:11.000Z]\nWhat I'm trying to say is that I'm thankful I'm an actual engineer who knows enough to identify and fix things like this.",
+      "zh": "[@theo · 3/3] 我想说的是，我很庆幸自己是个真正的工程师，懂的东西足够让我发现并修掉这类问题。"
+    },
+    {
+      "original": "Do I think the agents will be able to propose wins like this in the future? Perhaps. But for now, staying on top means actually knowing what the fuck you're doing.",
+      "zh": "我觉得以后 Agent 能提出这种级别的优化吗？也许吧。但眼下，想保持领先，你还是得真正搞明白自己在干什么。"
+    },
+    {
+      "original": "[@dexhorthy · 引用 2135899342976512427 · 2135910565717700745 · 2026-12-24T01:28:56.000Z]\nas I said almost a year ago, you will eventually hit a problem the models can’t solve, and then you gotta put your hardcore engineering hat on. I’m surprised but not delighted that this is still true even at current frontier.",
+      "zh": "[@dexhorthy] 正如我快一年前说过的：你终究会撞上模型解决不了的问题，到那时你必须戴回硬核工程师的帽子。让我意外但并不高兴的是，即便到了今天的前沿模型，这一点依然成立。"
+    },
+    {
+      "original": "Maintain touch with the systems you’re building plz fam\n\nThanks @theo for sharing",
+      "zh": "各位请务必和自己正在搭建的系统保持真实接触。感谢 @theo 分享。"
+    }
+  ]
+}

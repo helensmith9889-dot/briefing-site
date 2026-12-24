@@ -1,0 +1,62 @@
+{
+  "slug": "openaidevs-682339",
+  "canonicalUrl": "https://x.com/OpenAIDevs/status/2135824420178682339",
+  "pairs": [
+    {
+      "original": "[1/4 · 2135824420178682339 · 2026-12-23T19:46:38.000Z]\nOur engineers built internal agents to review pull requests and track down flaky tests.",
+      "zh": "（@OpenAIDevs X 线程）"
+    },
+    {
+      "original": "We’re bringing what they learned to the Agents API beta with three prebuilt agents you can customize for CI diagnosis, code review, and security review.",
+      "zh": "[1/4] 我们的工程师曾构建内部 Agent 来审查 PR（拉取请求）并追踪不稳定测试（flaky tests）。"
+    },
+    {
+      "original": "Here’s how we use agents at OpenAI:",
+      "zh": "我们正把这些实践经验带入 Agents API 公测版（beta），提供三款可定制的预置 Agent，分别用于 CI 诊断、代码审查和安全审查。"
+    },
+    {
+      "original": "[2/4 · 2135824422871224654 · 2026-12-23T19:46:38.000Z]\nDebug CI issues.",
+      "zh": "以下是 OpenAI 内部使用 Agent 的方式：（首帖附视频，未看画面）"
+    },
+    {
+      "original": "Give the CI diagnosis agent a repo and the ID of a completed GitHub Actions run. It checks whether the first relevant log error appeared in comparable runs.",
+      "zh": "[2/4] 调试 CI 问题。"
+    },
+    {
+      "original": "Reruns keep the same ID. The agent rechecks the attempt number and commit SHA before reporting.",
+      "zh": "给 CI 诊断 Agent 提供一个仓库和一次已完成的 GitHub Actions 运行 ID。它会检查日志里第一条相关错误是否也在可比对的历史运行中出现过。"
+    },
+    {
+      "original": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis",
+      "zh": "重跑（rerun）会沿用同一个运行 ID。该 Agent 在汇报结论前，会重新核对尝试次数（attempt number）和提交哈希（commit SHA）。"
+    },
+    {
+      "original": "[3/4 · 2135824425035702352 · 2026-12-23T19:46:39.000Z]\nCatch regressions before you merge.",
+      "zh": "文档（未抓）：https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis"
+    },
+    {
+      "original": "The code review agent traces the same input at the merge base and PR head. It looks for callers that could trigger a regression and tests or guards that rule it out.",
+      "zh": "[3/4] 在合并前拦住回归问题（regression）。"
+    },
+    {
+      "original": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review",
+      "zh": "代码审查 Agent 会在合并基准点（merge base）和 PR 最新提交（PR head）两侧追踪同一个输入。它会寻找可能触发回归的调用方，以及能够排除该回归的测试或防护检查（guards）。"
+    },
+    {
+      "original": "[4/4 · 2135824428013703520 · 2026-12-23T19:46:39.000Z]\nGive the security review agent the PR diff, merge-base and head SHAs, and allowed paths.",
+      "zh": "文档（未抓）：https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+    },
+    {
+      "original": "• Who can reach the changed code?\n• What new access could they gain?\n• Which safeguards still apply?",
+      "zh": "[4/4] 给安全审查 Agent 提供 PR 差异（diff）、合并基准点与最新提交的 SHA，以及允许检查的路径列表（allowed paths）。"
+    },
+    {
+      "original": "The report points to the relevant code and flags missing evidence.",
+      "zh": "• 谁能触达被修改的代码？\n• 他们可能获得哪些新权限？\n• 哪些防护机制依然生效？"
+    },
+    {
+      "original": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review",
+      "zh": "报告会指向相关代码位置，并标出缺少证据的地方。\n\n文档（未抓）：https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review"
+    }
+  ]
+}
