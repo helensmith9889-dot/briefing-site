@@ -1,0 +1,30 @@
+{
+  "slug": "sermakarevich-155022",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2135701988197155022",
+  "pairs": [
+    {
+      "original": "[@sermakarevich · 2135619544026902632 · 2026-12-23T06:12:31.000Z]\nRandom Forest on LLM in action. Reviewing a repo 12 times and aggregating suggestions with numerical evidence of how many times the issue was highlighted.",
+      "zh": "[@sermakarevich · 2135619544026902632] “LLM 随机森林”实战。把一个代码库审查 12 次，并按问题被指出的次数汇总建议、附上数值证据。"
+    },
+    {
+      "original": "I used claude/sonnet 5.6, 3 iterations, 2 prompt modifications = 12 runs in total. 40% of ideas appeared only once. I believe this should be driven by the size of context you ask LLM to analyse. In this case repo has 2400 files, 120 files (5%) were actually analysed in each review on avg.",
+      "zh": "我用了 claude/sonnet 5.6，3 轮迭代 × 2 种提示词改动 = 共 12 次运行。40% 的想法只出现过一次。我认为这主要取决于你要求 LLM 分析的上下文规模。在这个案例里，代码库共有 2,400 个文件，每次审查平均实际只分析了 120 个文件（5%）。"
+    },
+    {
+      "original": "[@sermakarevich · 2135701988197155022 · 2026-12-23T11:40:08.000Z]\nHere is my agentic factory repo, built on top of temporal, supporting multiple harnesses:\n- claude\n- opencode\n- codex\n- agy",
+      "zh": "[@sermakarevich · 2135701988197155022] 这是我的 agentic factory（Agent 工厂）代码仓库，构建在 Temporal 之上，支持多种外层执行框架（harnesses）：\n- claude\n- opencode\n- codex\n- agy"
+    },
+    {
+      "original": "with multiple multi-step workflows I use regularly:\n- distill\n- research\n- tutorial\n- autocode\n- random forest",
+      "zh": "内置我日常使用的多步工作流：\n- distill（提炼）\n- research（研究）\n- tutorial（教程）\n- autocode（自动编码）\n- random forest（随机森林）"
+    },
+    {
+      "original": "https://github.com/sermakarevich/agentic_factory",
+      "zh": "仓库（未抓）：https://github.com/sermakarevich/agentic_factory"
+    },
+    {
+      "original": "Here is an example of random forest workflow steps sequence:",
+      "zh": "以下是 random forest 工作流步骤序列的一个示例：（配图未看画面）"
+    }
+  ]
+}

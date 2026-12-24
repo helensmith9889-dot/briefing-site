@@ -1,0 +1,178 @@
+{
+  "slug": "leaddev-ai-makes-engineers-look-more-senior-than-they-are",
+  "canonicalUrl": "https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are",
+  "pairs": [
+    {
+      "original": "Key takeaways:\n- AI can make an engineer’s work look more senior than their judgment. Managers who take polished proposals as proof of seniority risk delegating or promoting too early.\n- To see real ability, ask about the decisions behind the work in one-on-ones, code reviews and incident follow-ups, then give engineers bounded ownership to show how they act when things go wrong.\n- A strong promotion case shows how an engineer exercised judgment, not just what they delivered, because you’re promoting the engineer, not their output.",
+      "zh": "核心要点：\n- AI 会让一名工程师的产出看起来比他实际具备的判断力更资深。如果管理者把打磨精良的方案当成资历证明，就有可能过早放权或过早晋升。\n- 要看清真实能力，应当在一对一沟通、代码审查和故障复盘中追问产出背后的决策，然后给工程师带边界的所有权，观察事情出错时他们如何应对。\n- 有说服力的晋升材料要展示工程师如何行使判断力，而不只是交付了什么——因为你要晋升的是工程师本人，而不是他的产出物。"
+    },
+    {
+      "original": "An engineer can now use AI to write a technical proposal with multiple options, a migration plan, and a rollback strategy in minutes. A few years ago, producing a proposal of that quality would have been a reasonable indication of their experience.",
+      "zh": "现在，一名工程师用 AI 几分钟就能写出一份带多个备选方案、迁移计划和回滚策略的技术提案。几年前，能写出这种质量的提案，还算得上是其经验水平的合理信号。"
+    },
+    {
+      "original": "Today, it’s much harder to tell.",
+      "zh": "今天，这已经难分辨得多了。"
+    },
+    {
+      "original": "This is what I call borrowed seniority: when the work someone produces appears more senior than the judgment they’ve developed.",
+      "zh": "我把这种现象叫做“借来的资深感”（borrowed seniority）：某人交出的作品，看起来比他自身已经养成的判断力更资深。"
+    },
+    {
+      "original": "There’s nothing wrong with engineers using AI to produce better work. The problem appears when we, as engineering managers, mistake the quality of that work for evidence of their ability to take on greater responsibility.",
+      "zh": "工程师用 AI 做出更好的工作本身没有任何问题。问题出在：作为工程管理者，我们把这份产出的质量，错当成了他有能力承担更大责任的证据。"
+    },
+    {
+      "original": "That matters when you decide what work to delegate, how much support someone needs, and whether they’re ready for promotion.",
+      "zh": "当你决定把什么任务交出去、某人需要多少支持、以及他是否准备好晋升时，这件事非常关键。"
+    },
+    {
+      "original": "### The changing signals of seniority",
+      "zh": "### 资历信号正在变化"
+    },
+    {
+      "original": "Engineering managers have always relied on signals to assess seniority. A well-written technical proposal, a thoughtful code review, or a clear explanation of a complex problem can tell us something about an engineer’s experience.",
+      "zh": "工程管理者一直依靠各种信号来评估资历。一份写得漂亮的技术提案、一次考虑周全的代码审查，或者对复杂问题的清晰解释，都能折射出工程师的经验。"
+    },
+    {
+      "original": "These signals were never perfect, but AI has made some of them less reliable.",
+      "zh": "这些信号从来不是完美的，但 AI 让其中一部分变得更不可靠了。"
+    },
+    {
+      "original": "A study of an online hiring platform found that AI helped applicants tailor their cover letters to job descriptions. However, how well a cover letter matched a job became significantly less predictive of whether an applicant would receive a callback. Employers began relying more on candidates’ work histories instead.",
+      "zh": "一项针对在线招聘平台的研究发现，AI 帮助求职者把求职信精准贴合职位描述。然而，求职信与职位的匹配度，对求职者能否拿到面试回复的预测能力却显著下降。雇主们开始转而更看重候选人的过往工作经历。"
+    },
+    {
+      "original": "The cover letters became more convincing, but less informative.",
+      "zh": "求职信更有说服力了，但信息量反而变少了。"
+    },
+    {
+      "original": "We’re seeing something similar in software engineering.",
+      "zh": "软件工程里也在发生类似的事。"
+    },
+    {
+      "original": "In another study, developers completed more of their programming tasks with AI assistance. Median task completion increased from 35% to 84%. However, when developers were asked questions about their own code, their understanding scores dropped from 100% to 87.5%.",
+      "zh": "另一项研究显示，开发者借助 AI 完成了更多编程任务，任务完成率中位数从 35% 提升到 84%。然而，当被问及关于自己代码的问题时，他们的理解力得分却从 100% 降到了 87.5%。"
+    },
+    {
+      "original": "They completed more work, but understood less of it.",
+      "zh": "他们做完了更多活，但对代码的理解却变少了。"
+    },
+    {
+      "original": "As engineering managers, we need to account for that distinction when assessing the people on our teams.",
+      "zh": "作为工程管理者，我们在评估团队成员时必须把这两件事区分开。"
+    },
+    {
+      "original": "### Look at the decisions behind the work",
+      "zh": "### 看作品背后的决策"
+    },
+    {
+      "original": "Imagine an engineer presents a proposal for migrating a service. It includes a phased rollout, monitoring requirements, and a rollback strategy. Everything you’d expect from a good technical proposal is there.",
+      "zh": "假设一名工程师提交了一份服务迁移方案，里面包含分阶段发布、监控要求和回滚策略——一份好技术提案该有的全都有。"
+    },
+    {
+      "original": "Rather than only reviewing the document, have a conversation about the decisions behind it.",
+      "zh": "与其只审阅文档本身，不如和他聊聊文档背后的决策。"
+    },
+    {
+      "original": "Why did they choose a phased rollout? What would make them pause the migration? What happens if the rollback doesn’t work as expected?",
+      "zh": "为什么选择分阶段发布？什么情况下会暂停迁移？如果回滚没按预期生效怎么办？"
+    },
+    {
+      "original": "You don’t need to turn this into an interview or establish which parts of the proposal were generated by AI. You want to understand how the engineer thinks about the problem and whether they’re prepared to own the decisions they’ve made.",
+      "zh": "你不需要把这变成一场面试，也没必要去查提案哪一段是 AI 生成的。你要了解的是工程师如何思考问题，以及他是否准备好为自己做出的决定负责。"
+    },
+    {
+      "original": "You can do this in the conversations you’re already having with your team:\n- In one-on-ones, discuss a recent decision, what influenced it, and whether the engineer would approach it differently today.\n- During code reviews, pay attention to the risks and edge cases an engineer identifies.\n- After incidents, understand how your engineers investigated the problem, which assumptions they challenged, and why they chose a particular course of action.",
+      "zh": "你可以在团队日常已有的沟通里做这件事：\n- 在一对一沟通（1-on-1）中，讨论近期的一个决策：是什么影响了它、如果今天重来会不会换种做法。\n- 在代码审查时，留意工程师能识别出哪些风险和边界情况（edge cases）。\n- 在故障之后，了解工程师是如何排查问题的、质疑了哪些前提假设，以及为什么选择了那条处置路径。"
+    },
+    {
+      "original": "What matters most is how their judgment translates into action. Someone might be able to explain a rollback strategy perfectly but fail to recognize when it’s time to use it.",
+      "zh": "最重要的是判断力如何转化为行动。一个人可能把回滚策略讲得头头是道，但真到该回滚的时候却识别不出来。"
+    },
+    {
+      "original": "Over time, these observations give you a better understanding of what an engineer is capable of owning.",
+      "zh": "长期积累这些观察，你就能更清楚一名工程师到底能扛多大的事。"
+    },
+    {
+      "original": "### Give engineers opportunities to demonstrate judgment",
+      "zh": "### 给工程师展示判断力的机会"
+    },
+    {
+      "original": "Going back to the migration example, an engineer might have produced an excellent proposal, but you haven’t yet seen them lead a project of that complexity.",
+      "zh": "回到迁移的例子：一名工程师可能写出了极佳的方案，但你还没见过他带队做过同等复杂度的项目。"
+    },
+    {
+      "original": "Rather than handing them the entire project or deciding they’re not ready, give them ownership of the first phase, with clear boundaries and support available.",
+      "zh": "与其把整个项目一股脑交给他，或者直接判定他还没准备好，不如把第一阶段的所有权交给他，同时划清边界并提供支持。"
+    },
+    {
+      "original": "Watch how they respond when something unexpected happens, whether they ask for help, how they communicate risks, and whether they adjust their approach as new information becomes available.",
+      "zh": "观察意外发生时他的反应：会不会主动求助、如何沟通风险、有新信息出现时是否调整方案。"
+    },
+    {
+      "original": "This gives engineers an opportunity to develop and demonstrate their judgment while allowing you to gradually expand their responsibilities with greater confidence.",
+      "zh": "这既给了工程师锻炼和展示判断力的空间，也让你更有把握地逐步扩大他的职责范围。"
+    },
+    {
+      "original": "When the time comes to discuss their progression, you’ll have concrete evidence of how they’ve handled greater responsibility.",
+      "zh": "等到了讨论成长与晋升时，你手里就会有他如何承担更大责任的具体证据。"
+    },
+    {
+      "original": "### The evidence that belongs in an engineering promotion case",
+      "zh": "### 工程师晋升材料里真正该写的证据"
+    },
+    {
+      "original": "A promotion case might mention that an engineer authored several technical proposals, led a migration, and delivered a complex project.",
+      "zh": "一份晋升材料可能会写：某工程师撰写了多份技术提案、主导了一次迁移、交付了一个复杂项目。"
+    },
+    {
+      "original": "These are all useful accomplishments, but they don’t necessarily explain why the engineer is operating at the next level.",
+      "zh": "这些都是有价值的成果，但未必能解释为什么这名工程师已经在按下一职级的标准运作。"
+    },
+    {
+      "original": "Consider the difference between these two examples:",
+      "zh": "对比下面两段写法："
+    },
+    {
+      "original": "Alex authored the migration proposal and successfully led the migration of a critical service.",
+      "zh": "“Alex 撰写了迁移提案，并成功主导了一项核心服务的迁移。”"
+    },
+    {
+      "original": "And:",
+      "zh": "以及："
+    },
+    {
+      "original": "While leading the migration of a critical service, Alex identified a failure scenario that could leave customer transactions in an inconsistent state. They evaluated alternative migration approaches, aligned the teams involved on a revised rollout strategy, and defined the conditions under which the migration should be paused. This allowed the teams to complete the migration without disrupting customer transactions.",
+      "zh": "“在主导一项核心服务迁移时，Alex 识别出一个可能导致客户交易处于不一致状态的故障场景。他评估了替代迁移方案，推动相关团队就修订后的发布策略达成一致，并定义了迁移必须暂停的触发条件。这使得各团队在未中断客户交易的情况下完成了迁移。”"
+    },
+    {
+      "original": "The second example gives the promotion panel concrete evidence of senior-level behaviors: technical judgment, ownership of a complex problem, and the ability to align multiple teams around a decision.",
+      "zh": "第二段给晋升评审委员会提供了资深级别行为的具体证据：技术判断力、对复杂问题的主人翁意识，以及围绕决策对齐多支团队的能力。"
+    },
+    {
+      "original": "It also makes it easier to distinguish the engineer’s individual contribution from the team’s collective achievements.",
+      "zh": "这也更容易把工程师个人的贡献与团队集体成果区分开来。"
+    },
+    {
+      "original": "During calibration, the question should be simple:",
+      "zh": "在绩效校准（calibration）时，问题应该很简单："
+    },
+    {
+      "original": "What have we seen this engineer do that gives us confidence they’re operating at the next level?",
+      "zh": "我们看到这名工程师做过什么，让我们确信他已经在按下一职级运作？"
+    },
+    {
+      "original": "Look for consistent evidence across different situations. If an engineer hasn’t had the opportunity to demonstrate that level of responsibility, it’s your job as their manager to create those opportunities.",
+      "zh": "在不同情境中寻找持续一致的证据。如果一名工程师还没得到过展示这种责任级别的机会，为他创造机会就是你作为管理者的职责。"
+    },
+    {
+      "original": "As AI helps engineers produce increasingly sophisticated work, we need to get better at recognizing the judgment behind it.",
+      "zh": "随着 AI 帮工程师产出越来越精致的作品，我们必须更擅长识别产出背后的判断力。"
+    },
+    {
+      "original": "We’re promoting the engineer, not their output.",
+      "zh": "我们晋升的是工程师本人，而不是他的产出物。"
+    }
+  ]
+}
