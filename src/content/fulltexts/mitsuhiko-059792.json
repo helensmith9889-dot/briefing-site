@@ -1,0 +1,42 @@
+{
+  "slug": "mitsuhiko-059792",
+  "canonicalUrl": "https://x.com/mitsuhiko/status/2136568061130059792",
+  "pairs": [
+    {
+      "original": "### 1. X 帖文（5 条）\n- **2136407642918797384** (2026-12-25T10:24:09.000Z): Playing with my Kanbanestrator in Roam.\n- **2136408198659919889** (2026-12-25T10:26:21.000Z): And it leverages Roam's inbox system.\n- **2136408457326596357** (2026-12-25T10:27:23.000Z): What most of the requests look like at the moment:\n- **2136568061130059792** (2026-12-25T21:01:35.000Z): As we all know at this point: Pi Roam's UX is a disaster. The best way to fix it is obviously to build Jira for agents. Introducing my Kanbanestrator UX so I can play PM for my fleet of agents.\n- **2136572913239368093** (2026-12-25T21:20:52.000Z): Ask your Roam to build your own, but you can also find it for inspiration here:\n\n### 2. README.md 全文\n# Kanbanestrator\n\nRun a project from its Kanban board in Pi Roam, people and agents together.\n\n<p>\n <img src=\"screenshots/board.png\" width=\"99%\" alt=\"A board with a run of six pull request reviews, four of them done and one agent working\">\n <img src=\"screenshots/changes.png\" width=\"49%\" alt=\"Everything a card changed, side by side, with a comment below a line\">\n <img src=\"screenshots/review.png\" width=\"49%\" alt=\"The Inbox with an agent's finished review, ready to land or send back\">\n</p>\n\n- Start a card and an agent works on it in its own git worktree\n- Tell the orchestrator what you want and it works through the cards\n- Read every change side by side and comment on lines\n- Review, answer and land from one Inbox\n- Paste screenshots into cards and comments\n- Queue as much as you like; three agents work at once by default\n\n[Guide](docs/GUIDE.md) · [Design](docs/DESIGN.md) · [Changes](CHANGELOG.md)\n\n### 3. docs/DESIGN.md 摘录（开头至第 3 节，全文 32,350 字符请见 GitHub 链接）\n# Kanban orchestrator for Pi Roam: design\n\nStatus: version 0.1.0 is built. The box below says where it differs from this design; [GUIDE.md](GUIDE.md) says how to use it.\n\n> **Built differently**\n>\n> - Files travel in pieces over the board's own methods, not over an HTTP route. Access is then the board's, with nothing\n> to sign.\n> - A card may only wait for cards of its own board.\n> - Card descriptions are ordinary text, saved whole, not edited live by several people.\n> - Cards that need you are highlighted, not moved to the top of their column, which would undo the order people chose.\n> - Columns can already be renamed, added and removed in the settings.\n> - Ends of runs are read from the sessions' states on the server, which covers answered, failed and stopped runs alike.\n>\n> - Agents at once are limited per board (0.2.0), against section 9: 29 cards showed why. The server keeps count, never an\n> agent.\n>\n> **Not built yet**\n>\n> - Seeing who else looks at a card or types, marking up screenshots, small previews of pictures, exporting a board.\n> - Stopping terminals that still run in a worktree before it is removed.\n> - Pull requests are written but were never run against GitHub.\n\nConstraint: **Roam is not changed.** Everything here uses what plugins can do today. Section 15 lists each limit we hit and\nhow we live with it.\n\nClaims about Roam marked **(checked)** were read in its docs or source, or tried with git 2.50, on the day this was\nwritten. Items marked **(to prove)** need a spike before we rely on them.\n\n## 1. What we are building\n\nAn app where you run a project by looking at its board, not at a list of chats. People and agents work the same cards:\nthey create, discuss, start, review and land them. Each started card gets its own agent session in its own git worktree,\nand landing the card integrates the work and removes the worktree.\n\nThe scarce resource is a person's attention. The app has to answer, in this order:",
+      "zh": "### 1. X 帖文\n- **2136407642918797384**：在 Roam 里折腾我的 Kanbanestrator。\n- **2136408198659919889**：并且它复用了 Roam 的收件箱（inbox）系统。\n- **2136408457326596357**：目前大多数请求长这样。\n- **2136568061130059792**：到这步大家都懂了：Pi Roam 的 UX 一团糟。修好它的最好办法显然是给 Agent 造一个 Jira。隆重介绍我的 Kanbanestrator UX，这样我就能给我的 Agent 舰队当产品经理（PM）了。\n- **2136572913239368093**：让你自己的 Roam 给你造一个吧，不过也可以来这里找灵感：https://github.com/mitsuhiko/pi-kanban-orchestrator\n\n### 2. README.md 译文\n**Kanbanestrator**：在 Pi Roam 里用看板运行项目，人类与 Agent 协同。\n- 启动一张卡片，Agent 就会在自己独立的 `git worktree` 里干活\n- 告诉编排器你要什么，它会顺着卡片逐一推进\n- 并排对比查看每张卡片的全部改动，并直接在代码行下评论\n- 在同一个收件箱（Inbox）里审查、回复并合入（land）改动\n- 支持往卡片和评论里粘贴截图\n- 想排多少任务就排多少；默认同时运行 3 个 Agent\n\n### 3. docs/DESIGN.md 摘录译文\n**实际实现与初版设计的差异（摘录要点）**：\n- 文件经由看板自身方法分块传输，不走独立 HTTP 路由，权限天然跟随看板。\n- 卡片仅能等待同一看板内的其他卡片；卡片描述作为普通文本整块保存。\n- 需要你处理的卡片高亮显示，而不是强行置顶破坏人工排好的列顺序。\n- 运行结束状态从服务端会话状态读取，统一覆盖已回答、失败和中止的运行。\n- **0.2.0 实证修正**：违背初版第 9 节，为每个看板增加了同时运行 Agent 数量上限——**29 张卡片并发跑完后暴露了为什么必须限流；并发计数由服务端维护，绝不交给 Agent 自己管**。\n- 约束：**不修改 Roam 本体**，所有功能仅使用现有插件能力。\n\n**1. 我们要造什么**：\n一个让你通过“看板”而不是“一长串聊天列表”来管项目的应用。人类和 Agent 操作同一批卡片：创建、讨论、启动、评审、合入。每张启动的卡片都会在独立 `git worktree` 中获得自己的 Agent 会话；卡片合入后集成代码并清理 worktree。\n\n稀缺资源是人的注意力。应用必须按以下优先级回答三个问题："
+    },
+    {
+      "original": "1. What needs me now?",
+      "zh": "1. 现在什么需要我介入？"
+    },
+    {
+      "original": "2. What is happening in each project?",
+      "zh": "2. 每个项目正在发生什么？"
+    },
+    {
+      "original": "3. What did this one agent do? (rarely, so sessions are folded away)\n\nNot in the first version: jj, editing the columns, stacked branches, concurrency limits, estimates and sprints.\n\n## 2. Principles",
+      "zh": "3. 某个具体 Agent 干了什么？（很少看，所以把会话折叠藏起来）\n\n**2. 五条核心原则**："
+    },
+    {
+      "original": "1. **The card is the durable object.** The session, branch and worktree are resources a card holds for a while.",
+      "zh": "1. **卡片是持久对象**。会话、分支和 worktree 只是卡片暂时持有的资源。"
+    },
+    {
+      "original": "2. **Store facts, derive the rest.** \"Blocked\", \"agent running\" and \"needs you\" are computed. If they were stored as\n columns they would drift from the truth.",
+      "zh": "2. **只存事实，其余派生**。“被阻塞”“Agent 运行中”“需要你”全部计算得出；若当成列状态存下来就会和真相漂移。"
+    },
+    {
+      "original": "3. **The server does mechanical work, agents do judgment.** The server runs git with fixed steps. Conflicts and failing\n checks go back to the card's agent.",
+      "zh": "3. **服务端干机械活，Agent 做判断**。服务端按固定步骤执行 git；冲突和检查失败则退回给卡片对应的 Agent 处理。"
+    },
+    {
+      "original": "4. **Never destroy unintegrated work without a person's explicit yes.**",
+      "zh": "4. **没有人的明确同意，绝不销毁未合入的工作**。"
+    },
+    {
+      "original": "5. **No silent stops.** Every card in progress is either being worked on, or shows up in someone's To do.\n\n## 3. The card\n\n### Stages and statuses (stored)\n\nLike an issue trac\n\n---",
+      "zh": "5. **绝不静默停摆**。每张进行中的卡片，要么正在被处理，要么必须出现在某个人的待办（To do）里。\n\n**3. 卡片：阶段（Stage）与状态（Status）分离**：\n像问题追踪器一样拆开两层：`stage` 是四个固定枚举，所有自动化（worktree、合入、待办、依赖）只认 stage；`status` 是看板上的列（名称、颜色、顺序），归属于某一个 stage，允许团队自由增改列名而不破坏自动化逻辑。"
+    }
+  ]
+}
