@@ -1,0 +1,30 @@
+{
+  "slug": "arpit-bhayani-020863",
+  "canonicalUrl": "https://x.com/arpit_bhayani/status/2137027479303020863",
+  "pairs": [
+    {
+      "original": "Give your agents a bunch of MCP tools to take actions, but never API keys or secrets for them to write temp scripts to make raw calls to services.",
+      "zh": "给你的 Agent 提供一组用于执行动作的 MCP 工具，但永远不要把 API 密钥或机密凭证交给它，让它自己写临时脚本去直接调用服务接口。"
+    },
+    {
+      "original": "It is super tempting to just add an API token in the environment and let the agent write a quick script for whatever it needs. But with access to the token, it can call anything the token allows, or simply leak the token somewhere else.",
+      "zh": "把 API token 塞进环境变量、让 Agent 随时写个快糙猛脚本去调接口，听起来非常省事。可一旦它拿到了这个 token，它就能调用该 token 权限范围内的任何操作，或者直接把 token 泄露到别处。"
+    },
+    {
+      "original": "With tools, things become much more secure. We expose the things we need, say `get_service_logs`, `deploy_commit`, etc., and the code behind these tools is the one that has access to the credentials. So, the agent only picks a tool and comes up with the args.",
+      "zh": "改用工具后安全性会高得多。我们只暴露真正需要的能力，比如 `get_service_logs`（拉取服务日志）、`deploy_commit`（部署指定提交）等，由这些工具背后的代码来持有并使用凭证；Agent 本身只负责挑选工具并给出参数。"
+    },
+    {
+      "original": "One point to keep in mind is that the MCP server has to run somewhere the agent cannot reach. If both share a machine and the agent has shell access, it may simply read the token from the config file or environment. Run the server on a separate host or an isolated VM, and keep secrets out of tool responses and error messages.",
+      "zh": "有一点必须牢记：MCP 服务端必须运行在 Agent 触达不到的地方。如果两者共用同一台机器且 Agent 拥有 Shell 权限，它完全可以直接从配置文件或环境变量里把 token 读出来。应把服务端部署在独立主机或隔离虚拟机里，同时确保工具返回值和报错信息里绝不带出机密信息。"
+    },
+    {
+      "original": "Of course, you now have to write and maintain these tools. But that is almost always a better choice than finding out what an agent can do with a token... or worse, it leaking it.",
+      "zh": "当然，代价是你现在得自己编写并维护这些工具。但这几乎总是比事后才发现 Agent 拿着 token 干了什么——或者更糟，把 token 泄露出去——要明智得多。"
+    },
+    {
+      "original": "Classic software engineering best practice :) Hope this helps.\n\n---",
+      "zh": "经典的软件工程最佳实践 :) 希望能帮到大家。"
+    }
+  ]
+}

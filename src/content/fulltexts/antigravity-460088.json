@@ -1,0 +1,14 @@
+{
+  "slug": "antigravity-460088",
+  "canonicalUrl": "https://x.com/antigravity/status/2137356588222460088",
+  "pairs": [
+    {
+      "original": "Go behind the scenes on how we designed the Google Antigravity mobile app for Android and iOS.",
+      "zh": "幕后拆解：我们如何设计 Android 与 iOS 版的 Google Antigravity 移动应用。"
+    },
+    {
+      "original": "When agents take on longer tasks, you shouldn't have to stay tied to your desk just to unblock a run or review progress. This video walks through how we built a quiet Home view with a Needs You filter, one switcher for paired machines and remote environments, one-handed approvals above the composer, inline plan comments and code diffs, and adaptive side-by-side layouts for foldables and tablets.\n\n---",
+      "zh": "当 Agent 开始接手耗时更长的任务时，你不应该为了给一次运行解除阻塞或查看进度而被绑在办公桌前。这支视频介绍了我们如何打造以下交互：带 `Needs You`（需要你处理）过滤器的安静首页视图（Home view）、统一管理已配对本机与远端环境的单一开关、放在输入框上方的单手审批操作、行内计划评论与代码差异对比（code diffs），以及面向折叠屏和平板电脑的自适应并排分栏布局。"
+    }
+  ]
+}
