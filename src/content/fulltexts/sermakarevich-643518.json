@@ -1,0 +1,10 @@
+{
+  "slug": "sermakarevich-643518",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2137580724643643518",
+  "pairs": [
+    {
+      "original": "> A few very common LLM misbehaving patterns when iteratively improving a document in the same session/context\n>\n> 1. model tends to insert instructions of the kind \"Do not do like it was instructed in a previous version but do this instead.\"\n>\n> 2. model tends to mix what it knows from previous iterations with what the file says. This causes unclear instructions to be added to the file that can't be understood just by reading the file top to bottom.\n\n---",
+      "zh": "> 在同一个会话/上下文里反复迭代优化一份文档时，LLM 非常常见的两种“跑偏”模式：\n>\n> 1. 模型倾向于往文档里塞入类似“不要按上一版的指令那样做，而是改做这样”的表述。\n>\n> 2. 模型倾向于把自己从前几轮迭代里记住的背景，和文件里实际写了什么混为一谈。这会导致写进文件的指令含糊不清——只靠从头到尾读这份文件本身根本看不懂。"
+    }
+  ]
+}
