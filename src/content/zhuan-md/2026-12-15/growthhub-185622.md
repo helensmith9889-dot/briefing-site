@@ -27,8 +27,6 @@ How to use game of theory to win at life.
 
 ![](https://pbs.twimg.com/media/HZXlydoWgAAE9GP.jpg)
 
-图中文字（英文原文 + 中文翻译）：
-
 MENTALITYOFMENX / SPECIAL REPORT · DECEMBER 2026
 
 MENTALITYOFMENX / 特别报告 · 2026 年 12 月
@@ -100,8 +98,6 @@ Add a seventh: **What rules or obligations constrain the choices?** In the workp
 ### 第 2 页
 
 ![](https://pbs.twimg.com/media/HZXlydvXAAEys9z.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -207,8 +203,6 @@ To move from a safe but modest equilibrium to a higher-value one, make participa
 
 ![](https://pbs.twimg.com/media/HZXlydeWUAAHzfe.jpg)
 
-图中文字（英文原文 + 中文翻译）：
-
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
 如何运用博弈论在人生中取胜 · MENTALITYOFMENX / 特别报告
@@ -280,8 +274,6 @@ When the one-shot dilemma has a unique defection equilibrium, the end date is fi
 ### 第 4 页
 
 ![](https://pbs.twimg.com/media/HZXlyeWXUAAGHkQ.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -359,8 +351,6 @@ Commitments have costs. A rigid promise can eliminate a valuable option when cir
 
 ![](https://pbs.twimg.com/media/HZXlydkWEAAsll4.jpg)
 
-图中文字（英文原文 + 中文翻译）：
-
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
 如何运用博弈论在人生中取胜 · MENTALITYOFMENX / 特别报告
@@ -432,8 +422,6 @@ If everyone repeatedly avoids maintenance, documentation, or mentoring, the prob
 ### 第 6 页
 
 ![](https://pbs.twimg.com/media/HZXlydfXMAALlIE.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -518,8 +506,6 @@ In real purchases, projects, partnerships or investments, establish a price ceil
 ### 第 7 页
 
 ![](https://pbs.twimg.com/media/HZXlydeXoAAYNsV.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -616,8 +602,6 @@ This is an application of repeated-game reasoning, not a claim about any platfor
 ### 第 8 页
 
 ![](https://pbs.twimg.com/media/HZXlydoXYAEVT7S.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -783,8 +767,6 @@ One final test cuts through most of these errors: **What would change your mind?
 
 ![](https://pbs.twimg.com/media/HZXlyeOWoAAmRgN.jpg)
 
-图中文字（英文原文 + 中文翻译）：
-
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
 如何运用博弈论在人生中取胜 · MENTALITYOFMENX / 特别报告
@@ -860,8 +842,6 @@ When probabilities cannot responsibly be estimated, use scenarios: the cooperati
 ### 第 10 页
 
 ![](https://pbs.twimg.com/media/HZXlydkXkAAzRLG.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · MENTALITYOFMENX / SPECIAL REPORT
 
@@ -942,8 +922,6 @@ A **signaling game** involves hidden information; seek verifiable evidence. In a
 ### 第 11 页
 
 ![](https://pbs.twimg.com/media/HZXlydhXAAAnl_5.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 HOW TO USE GAME THEORY TO WIN AT LIFE · SECTION 32 CONTINUES
 
@@ -1037,8 +1015,6 @@ https://ocw.mit.edu/courses/15-025-game-theory-for-strategic-advantage-spring-20
 
 ### 作者自回复（推广）
 
-- Growth Labs（@growthhub_），2026-12-13 17:48:51（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/growthhub_/status/2132125603352469586 ，回复本帖。
-
 If you’re serious about changing your life, don’t stop here.
 
 如果你真的想改变自己的人生，不要止步于此。
@@ -1059,13 +1035,9 @@ Join here: https://t.co/sGpdQdCf4x
 
 被回复的评论：
 
-- @michenotes，2026-12-14 21:08:13（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/michenotes/status/2132538161733705946
-
 > @growthhub_ A lot of life comes down to knowing how people think.
 >
 > @growthhub_ 人生中很多事情，归根结底是了解人们如何思考。
-
-- Growth Labs（@growthhub_），2026-12-14 22:31:37（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/growthhub_/status/2132559152828608604
 
 @michenotes Facts. Reading the room and understanding what drives people solves half of life’s problems before they even start.
 

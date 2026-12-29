@@ -500,11 +500,8 @@ They are building autonomous factory-building-factories, and merging straight to
 ### 回复 1
 
 - 链接：https://x.com/McDonaghMatthew/status/2137237235552727078
-- 时间：2026-12-27 20:20:39（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T17:20:39.000Z
 
 @xhawkCEO https://t.co/sSzK3khAwj
-
-短链展开为动图页：https://x.com/McDonaghMatthew/status/2137237235552727078/photo/1
 
 - 动图状态：未下载。源文件：https://video.twimg.com/tweet_video/Haj973WW4AALJVH.mp4
 - 预览图源链接：https://pbs.twimg.com/tweet_video_thumb/Haj973WW4AALJVH.jpg
@@ -515,7 +512,6 @@ They are building autonomous factory-building-factories, and merging straight to
 ### 回复 2
 
 - 链接：https://x.com/McDonaghMatthew/status/2137359136979394848
-- 时间：2026-12-28 04:25:03（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T01:25:03.000Z
 
 @PagalavanArivu Move the audit trail from the pull request to the change itself.
 
@@ -532,7 +528,6 @@ Auditors need evidence of control, not a human clicking approve.
 ### 回复 3
 
 - 链接：https://x.com/McDonaghMatthew/status/2137564775337050425
-- 时间：2026-12-28 18:02:11（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T15:02:11.000Z
 
 @random_uuid_io It's more than 70% realized ALREADY.
 
@@ -545,10 +540,7 @@ You are a fool.
 ### 回复 4
 
 - 链接：https://x.com/McDonaghMatthew/status/2137564947261309338
-- 时间：2026-12-28 18:02:52（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T15:02:52.000Z
 
 @ashenwolf Skill issue :)
 
 @ashenwolf 技术不行 :)
-
-其他账号的回复未并入正文，也未逐条收录。按 conversation_id 翻页检索共得到 31 条会话帖，其中作者本人 5 条（含原帖）。

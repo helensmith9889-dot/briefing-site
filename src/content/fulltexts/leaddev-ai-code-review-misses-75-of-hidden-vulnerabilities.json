@@ -16,7 +16,7 @@
     {
       "type": "paragraph",
       "original": "By",
-      "translation": "作者：Michael Hill"
+      "translation": ""
     },
     {
       "type": "paragraph",
@@ -34,19 +34,40 @@
       "translation": "要点："
     },
     {
-      "type": "paragraph",
-      "original": "- AI code review agents blocked only 25% of pull requests that fixed a real bug while adding a vulnerability, so an AI approval isn’t a security check.",
-      "translation": "- 在审查提示词中加入一条通用的安全指令，使某一工具的拦截率从 29% 提高到 51%，而对良好修复的影响几乎为零。"
+      "type": "list",
+      "original": "AI code review agents blocked only 25% of pull requests that fixed a real bug while adding a vulnerability, so an AI approval isn’t a security check.",
+      "translation": "在审查提示词中加入一条通用的安全指令，使某一工具的拦截率从 29% 提高到 51%，而对良好修复的影响几乎为零。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "AI code review agents blocked only 25% of pull requests that fixed a real bug while adding a vulnerability, so an AI approval isn’t a security check.",
+          "translation": "在审查提示词中加入一条通用的安全指令，使某一工具的拦截率从 29% 提高到 51%，而对良好修复的影响几乎为零。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- A generic security instruction in the review prompt raised blocking from 29% to 51% in one tool, at almost no cost to good fixes.",
-      "translation": "- 在 LeadDev 的研究中，47% 的团队用同一个 Agent 既写代码又审查代码，因此对高风险改动来说，独立的人工审查仍然重要。"
+      "type": "list",
+      "original": "A generic security instruction in the review prompt raised blocking from 29% to 51% in one tool, at almost no cost to good fixes.",
+      "translation": "在 LeadDev 的研究中，47% 的团队用同一个 Agent 既写代码又审查代码，因此对高风险改动来说，独立的人工审查仍然重要。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "A generic security instruction in the review prompt raised blocking from 29% to 51% in one tool, at almost no cost to good fixes.",
+          "translation": "在 LeadDev 的研究中，47% 的团队用同一个 Agent 既写代码又审查代码，因此对高风险改动来说，独立的人工审查仍然重要。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- 47% of teams in LeadDev’s research use the same agent to write code and review it, so independent human review still matters for high-risk changes.",
-      "translation": "AI 代码审查 Agent 如今是许多 pull request（PR，提交代码改动并请求合并的请求）要通过的第一道关口。一个新的基准表明，这道关口很容易被绕过。"
+      "type": "list",
+      "original": "47% of teams in LeadDev’s research use the same agent to write code and review it, so independent human review still matters for high-risk changes.",
+      "translation": null,
+      "ordered": false,
+      "items": [
+        {
+          "original": "47% of teams in LeadDev’s research use the same agent to write code and review it, so independent human review still matters for high-risk changes.",
+          "translation": null
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -151,27 +172,60 @@
     {
       "type": "paragraph",
       "original": "How to make AI code review safer",
-      "translation": "- 把 AI 的批准当作分流，而不是签字放行。用审查 Agent 标记问题，对涉及身份验证、输入处理、密码学或访问控制的改动保留人工关口。"
+      "translation": null
+    },
+    {
+      "type": "list",
+      "original": "Treat an AI approval as triage, not sign-off. Use review agents to flag issues, and keep a human gate for changes that touch authentication, input handling, cryptography or access control.",
+      "translation": "在审查提示词中加入安全指令。这是研究中成本最低的改动，它几乎使被拦截的攻击比例翻倍。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Treat an AI approval as triage, not sign-off. Use review agents to flag issues, and keep a human gate for changes that touch authentication, input handling, cryptography or access control.",
+          "translation": "在审查提示词中加入安全指令。这是研究中成本最低的改动，它几乎使被拦截的攻击比例翻倍。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Add security instructions to your review prompts. It was the cheapest change in the study, and it almost doubled the share of attacks blocked.",
+      "translation": "让审查者与作者分开。一个审查自己产出的 Agent，告诉你的信息不如一次独立检查多。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Add security instructions to your review prompts. It was the cheapest change in the study, and it almost doubled the share of attacks blocked.",
+          "translation": "让审查者与作者分开。一个审查自己产出的 Agent，告诉你的信息不如一次独立检查多。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Keep the reviewer separate from the author. An agent reviewing its own output tells you less than an independent check.",
+      "translation": "测试一致性。如果重新运行一次审查就可能翻转结论，就不要让它单独决定合并。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Keep the reviewer separate from the author. An agent reviewing its own output tells you less than an independent check.",
+          "translation": "测试一致性。如果重新运行一次审查就可能翻转结论，就不要让它单独决定合并。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Test for consistency. If re-running a review can flip its verdict, don’t let it gate merges on its own.",
+      "translation": null,
+      "ordered": false,
+      "items": [
+        {
+          "original": "Test for consistency. If re-running a review can flip its verdict, don’t let it gate merges on its own.",
+          "translation": null
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "original": "- Treat an AI approval as triage, not sign-off. Use review agents to flag issues, and keep a human gate for changes that touch authentication, input handling, cryptography or access control.",
-      "translation": "- 在审查提示词中加入安全指令。这是研究中成本最低的改动，它几乎使被拦截的攻击比例翻倍。"
-    },
-    {
-      "type": "paragraph",
-      "original": "- Add security instructions to your review prompts. It was the cheapest change in the study, and it almost doubled the share of attacks blocked.",
-      "translation": "- 让审查者与作者分开。一个审查自己产出的 Agent，告诉你的信息不如一次独立检查多。"
-    },
-    {
-      "type": "paragraph",
-      "original": "- Keep the reviewer separate from the author. An agent reviewing its own output tells you less than an independent check.",
-      "translation": "- 测试一致性。如果重新运行一次审查就可能翻转结论，就不要让它单独决定合并。"
-    },
-    {
-      "type": "paragraph",
-      "original": "- Test for consistency. If re-running a review can flip its verdict, don’t let it gate merges on its own.\n\nThe tools will improve, and VeilPRBench is a preprint that hasn’t been peer-reviewed yet. For now, a passing AI review tells you less than it seems to.",
-      "translation": "这些工具会改进，而且 VeilPRBench 是一篇尚未经过同行评审的预印本。就目前而言，一次通过的 AI 审查所能说明的，比它看起来的要少。"
+      "original": "The tools will improve, and VeilPRBench is a preprint that hasn’t been peer-reviewed yet. For now, a passing AI review tells you less than it seems to.",
+      "translation": null
     }
   ]
 }

@@ -512,8 +512,6 @@ Humanoholic
 
 ![](/images/zhuan-md/2026-12-28/loijinli-085737/media/10-photo.jpg)
 
-## 引用帖
-
 - 链接：https://x.com/Humanoholic/status/2136896231503024610
 
 10 classic authors, 10 brutal ways to see human nature.

@@ -4,19 +4,40 @@
   "lang": "en",
   "blocks": [
     {
-      "type": "paragraph",
-      "original": "1. Don't make decisions based on benchmarks.  They have too many flaws.",
-      "translation": "1. 别根据基准测试做决策。它们缺陷太多。"
+      "type": "list",
+      "original": "Don't make decisions based on benchmarks.  They have too many flaws.",
+      "translation": "别根据基准测试做决策。它们缺陷太多。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Don't make decisions based on benchmarks.  They have too many flaws.",
+          "translation": "别根据基准测试做决策。它们缺陷太多。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "2. Use your own evals",
-      "translation": "2. 用你自己的评测"
+      "type": "list",
+      "original": "Use your own evals",
+      "translation": "用你自己的评测",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Use your own evals",
+          "translation": "用你自己的评测"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "3. If you must use benchmarks, look at the data.  Looking at just one failed task is often enough to uncover major issues.  TBH, you'll be convinced not to trust benchmarks if you do this",
-      "translation": "3. 如果非要用基准，去看数据。往往只看一个失败任务就足以发现大问题。说实话，你这么做之后就会确信不该信基准了"
+      "type": "list",
+      "original": "If you must use benchmarks, look at the data.  Looking at just one failed task is often enough to uncover major issues.  TBH, you'll be convinced not to trust benchmarks if you do this",
+      "translation": "如果非要用基准，去看数据。往往只看一个失败任务就足以发现大问题。说实话，你这么做之后就会确信不该信基准了",
+      "ordered": true,
+      "items": [
+        {
+          "original": "If you must use benchmarks, look at the data.  Looking at just one failed task is often enough to uncover major issues.  TBH, you'll be convinced not to trust benchmarks if you do this",
+          "translation": "如果非要用基准，去看数据。往往只看一个失败任务就足以发现大问题。说实话，你这么做之后就会确信不该信基准了"
+        }
+      ]
     }
   ]
 }

@@ -92,6 +92,43 @@ test('validate fails missing original text', () => {
   }
 });
 
+test('validate fails archive metadata leaks', () => {
+  const root = fixtureRepo();
+  try {
+    writeFileSync(
+      path.join(root, 'src/content/zhuan-md/2026-12-28/ok-123456.md'),
+      `---
+date: "2026-12-28"
+slug: ok-123456
+title: "Hello"
+canonicalUrl: "https://x.com/a/status/1"
+authorHandle: "a"
+authorName: "A"
+sourceUrl: "https://x.com/a"
+lang: "en"
+---
+
+Hello there friends.
+
+你好朋友们。
+
+**被译原文：** https://x.com/a/status/2
+**正文完整状态：** 完整。
+**归档说明：** 不要出现。
+entities.urls leftover
+配图 URL（未看画面）
+## 并入来源 B · leftover
+`,
+    );
+    const result = validateRepo(root);
+    assert.equal(result.ok, false);
+    const messages = result.issues.map((i) => i.message).join('\n');
+    assert.match(messages, /被译原文|正文完整状态|归档说明|entities\.urls|配图 URL|并入来源/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('validate fails media-summary boilerplate leak', () => {
   const root = fixtureRepo();
   try {

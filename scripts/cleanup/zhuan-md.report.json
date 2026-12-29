@@ -1,17 +1,17 @@
 {
-  "cleaned": 17,
-  "unchanged": 67,
+  "cleaned": 6,
+  "unchanged": 78,
   "driveFixed": 0,
   "exceptions": [],
   "totals": {
     "duplicate-title": 0,
     "metadata-heading": 0,
-    "metadata-bold-list": 0,
+    "metadata-bold-list": 84,
     "media-summary": 0,
     "other-user-replies": 0,
     "nested-frontmatter": 0,
     "image-meta": 0,
-    "chrome-line": 0,
+    "chrome-line": 6,
     "drive-rewrite": 0
   },
   "files": [
@@ -31,8 +31,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 27951,
-      "afterChars": 27951
+      "beforeChars": 27889,
+      "afterChars": 27889
     },
     {
       "file": "src/content/zhuan-md/2026-12-11/diegohaz-730979.md",
@@ -50,8 +50,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 765,
-      "afterChars": 765
+      "beforeChars": 721,
+      "afterChars": 721
     },
     {
       "file": "src/content/zhuan-md/2026-12-11/diegohaz-975810.md",
@@ -69,8 +69,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 894,
-      "afterChars": 894
+      "beforeChars": 850,
+      "afterChars": 850
     },
     {
       "file": "src/content/zhuan-md/2026-12-11/dldx028-325263.md",
@@ -88,8 +88,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 1165,
-      "afterChars": 1165
+      "beforeChars": 1160,
+      "afterChars": 1160
     },
     {
       "file": "src/content/zhuan-md/2026-12-11/hamburgerai-433657.md",
@@ -126,8 +126,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 11056,
-      "afterChars": 11056
+      "beforeChars": 11020,
+      "afterChars": 11020
     },
     {
       "file": "src/content/zhuan-md/2026-12-11/zhu185178-657260.md",
@@ -145,8 +145,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 8818,
-      "afterChars": 8818
+      "beforeChars": 8353,
+      "afterChars": 8353
     },
     {
       "file": "src/content/zhuan-md/2026-12-12/0xchromium-805995.md",
@@ -164,8 +164,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 25940,
-      "afterChars": 25940
+      "beforeChars": 25443,
+      "afterChars": 25443
     },
     {
       "file": "src/content/zhuan-md/2026-12-12/0xhvdes-009695.md",
@@ -202,8 +202,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 20913,
-      "afterChars": 20913
+      "beforeChars": 20498,
+      "afterChars": 20498
     },
     {
       "file": "src/content/zhuan-md/2026-12-12/cashinmyhouse-995422.md",
@@ -221,8 +221,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 4740,
-      "afterChars": 4740
+      "beforeChars": 4580,
+      "afterChars": 4580
     },
     {
       "file": "src/content/zhuan-md/2026-12-12/pandatalk8-022068.md",
@@ -240,12 +240,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 8048,
-      "afterChars": 8048
+      "beforeChars": 7950,
+      "afterChars": 7950
     },
     {
       "file": "src/content/zhuan-md/2026-12-13/ashpreetbedi-351178.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -259,8 +259,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 19293,
-      "afterChars": 19209
+      "beforeChars": 19173,
+      "afterChars": 19173
     },
     {
       "file": "src/content/zhuan-md/2026-12-13/bossleoliu-751500.md",
@@ -278,8 +278,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 7270,
-      "afterChars": 7270
+      "beforeChars": 7223,
+      "afterChars": 7223
     },
     {
       "file": "src/content/zhuan-md/2026-12-14/dashenwang-815587.md",
@@ -297,12 +297,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 1747,
-      "afterChars": 1747
+      "beforeChars": 1730,
+      "afterChars": 1730
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/0xjmori-963674.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -316,8 +316,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 61896,
-      "afterChars": 61361
+      "beforeChars": 58474,
+      "afterChars": 58474
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/av1dlive-703234.md",
@@ -335,8 +335,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 13523,
-      "afterChars": 13523
+      "beforeChars": 10779,
+      "afterChars": 10779
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/ericzakariasson-955043.md",
@@ -354,8 +354,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 11059,
-      "afterChars": 11059
+      "beforeChars": 10870,
+      "afterChars": 10870
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/feltanimalworld-932311.md",
@@ -373,18 +373,18 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 8380,
-      "afterChars": 8380
+      "beforeChars": 8037,
+      "afterChars": 8037
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/grok-reinvent-the-sdlc-around-superintelligence.md",
-      "changed": false,
+      "changed": true,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
         "duplicate-title": 0,
         "metadata-heading": 0,
-        "metadata-bold-list": 0,
+        "metadata-bold-list": 2,
         "media-summary": 0,
         "other-user-replies": 0,
         "nested-frontmatter": 0,
@@ -392,8 +392,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 22149,
-      "afterChars": 22149
+      "beforeChars": 22099,
+      "afterChars": 22099
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/growthhub-185622.md",
@@ -411,8 +411,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 51472,
-      "afterChars": 51472
+      "beforeChars": 50901,
+      "afterChars": 50901
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/hamburgerai-659976.md",
@@ -430,12 +430,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 14205,
-      "afterChars": 14205
+      "beforeChars": 13664,
+      "afterChars": 13664
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/shaomeng-398936.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -449,8 +449,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 3980,
-      "afterChars": 3965
+      "beforeChars": 3380,
+      "afterChars": 3380
     },
     {
       "file": "src/content/zhuan-md/2026-12-15/zujingpgg-841092.md",
@@ -468,8 +468,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 1572,
-      "afterChars": 1572
+      "beforeChars": 1326,
+      "afterChars": 1326
     },
     {
       "file": "src/content/zhuan-md/2026-12-16/0xwhrrari-823782.md",
@@ -479,16 +479,16 @@
       "removals": {
         "duplicate-title": 0,
         "metadata-heading": 0,
-        "metadata-bold-list": 0,
+        "metadata-bold-list": 59,
         "media-summary": 0,
         "other-user-replies": 0,
         "nested-frontmatter": 0,
         "image-meta": 0,
-        "chrome-line": 0,
+        "chrome-line": 6,
         "drive-rewrite": 0
       },
-      "beforeChars": 256592,
-      "afterChars": 256104
+      "beforeChars": 240030,
+      "afterChars": 239794
     },
     {
       "file": "src/content/zhuan-md/2026-12-16/gippp69-061795.md",
@@ -498,7 +498,7 @@
       "removals": {
         "duplicate-title": 0,
         "metadata-heading": 0,
-        "metadata-bold-list": 0,
+        "metadata-bold-list": 12,
         "media-summary": 0,
         "other-user-replies": 0,
         "nested-frontmatter": 0,
@@ -506,8 +506,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 57844,
-      "afterChars": 57656
+      "beforeChars": 55515,
+      "afterChars": 55515
     },
     {
       "file": "src/content/zhuan-md/2026-12-16/stanleysobest-645287.md",
@@ -525,8 +525,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 4492,
-      "afterChars": 4492
+      "beforeChars": 4405,
+      "afterChars": 4405
     },
     {
       "file": "src/content/zhuan-md/2026-12-16/tanghulu188-672670.md",
@@ -544,8 +544,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 24760,
-      "afterChars": 24760
+      "beforeChars": 24647,
+      "afterChars": 24647
     },
     {
       "file": "src/content/zhuan-md/2026-12-17/hasantoxr-125089.md",
@@ -601,8 +601,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 1702,
-      "afterChars": 1702
+      "beforeChars": 1067,
+      "afterChars": 1067
     },
     {
       "file": "src/content/zhuan-md/2026-12-18/syexiansheng-465220.md",
@@ -620,8 +620,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 2860,
-      "afterChars": 2860
+      "beforeChars": 2380,
+      "afterChars": 2380
     },
     {
       "file": "src/content/zhuan-md/2026-12-22/addyosmani-760171.md",
@@ -663,7 +663,7 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-22/geniusgtx-383078.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -677,7 +677,7 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 11782,
+      "beforeChars": 11745,
       "afterChars": 11745
     },
     {
@@ -777,7 +777,7 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-23/dobroslavdev-247322.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -791,8 +791,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 897,
-      "afterChars": 870
+      "beforeChars": 684,
+      "afterChars": 684
     },
     {
       "file": "src/content/zhuan-md/2026-12-23/milesmazy-531305.md",
@@ -810,8 +810,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 19385,
-      "afterChars": 19385
+      "beforeChars": 19353,
+      "afterChars": 19353
     },
     {
       "file": "src/content/zhuan-md/2026-12-23/stanleysobest-404570.md",
@@ -891,7 +891,7 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-25/aitechworld195-961016.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -905,7 +905,7 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 11685,
+      "beforeChars": 11545,
       "afterChars": 11545
     },
     {
@@ -924,12 +924,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 5561,
-      "afterChars": 5561
+      "beforeChars": 5510,
+      "afterChars": 5510
     },
     {
       "file": "src/content/zhuan-md/2026-12-25/ematsyuk-572710.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -943,12 +943,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 27043,
-      "afterChars": 27038
+      "beforeChars": 26881,
+      "afterChars": 26881
     },
     {
       "file": "src/content/zhuan-md/2026-12-25/ihamadfahad7-744878.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -962,7 +962,7 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 11678,
+      "beforeChars": 11670,
       "afterChars": 11670
     },
     {
@@ -1019,8 +1019,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 10230,
-      "afterChars": 10230
+      "beforeChars": 10025,
+      "afterChars": 10025
     },
     {
       "file": "src/content/zhuan-md/2026-12-25/stanleysobest-123440.md",
@@ -1081,7 +1081,7 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-25/surajsharma14-234091.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -1095,7 +1095,7 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 33921,
+      "beforeChars": 33736,
       "afterChars": 33736
     },
     {
@@ -1114,8 +1114,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 7653,
-      "afterChars": 7653
+      "beforeChars": 7645,
+      "afterChars": 7645
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/0xsilvertime-417269.md",
@@ -1190,12 +1190,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 2039,
-      "afterChars": 2039
+      "beforeChars": 2031,
+      "afterChars": 2031
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/ihamadfahad7-892873.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -1209,8 +1209,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 18976,
-      "afterChars": 18764
+      "beforeChars": 18691,
+      "afterChars": 18691
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/ivybest666-554559.md",
@@ -1247,12 +1247,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 22194,
-      "afterChars": 22194
+      "beforeChars": 22139,
+      "afterChars": 22139
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/maarcoofdezz-723806.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -1266,8 +1266,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 5986,
-      "afterChars": 5870
+      "beforeChars": 5806,
+      "afterChars": 5806
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/milesmazy-114349.md",
@@ -1285,8 +1285,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 12120,
-      "afterChars": 12120
+      "beforeChars": 12052,
+      "afterChars": 12052
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/reddishking-941862.md",
@@ -1323,8 +1323,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 8804,
-      "afterChars": 8804
+      "beforeChars": 8796,
+      "afterChars": 8796
     },
     {
       "file": "src/content/zhuan-md/2026-12-27/worksighthq-879555.md",
@@ -1342,8 +1342,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 14789,
-      "afterChars": 14789
+      "beforeChars": 14781,
+      "afterChars": 14781
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/adrianpunk115-417478.md",
@@ -1366,13 +1366,13 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/chengpeiquan-943754.md",
-      "changed": false,
+      "changed": true,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
         "duplicate-title": 0,
         "metadata-heading": 0,
-        "metadata-bold-list": 0,
+        "metadata-bold-list": 6,
         "media-summary": 0,
         "other-user-replies": 0,
         "nested-frontmatter": 0,
@@ -1380,8 +1380,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 12997,
-      "afterChars": 12997
+      "beforeChars": 12996,
+      "afterChars": 12996
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/dotey-487394.md",
@@ -1399,8 +1399,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 3807,
-      "afterChars": 3807
+      "beforeChars": 3799,
+      "afterChars": 3799
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/hamburgerai-760006.md",
@@ -1423,6 +1423,25 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/kenpusney-396367.md",
+      "changed": true,
+      "exception": null,
+      "driveRewritten": 0,
+      "removals": {
+        "duplicate-title": 0,
+        "metadata-heading": 0,
+        "metadata-bold-list": 3,
+        "media-summary": 0,
+        "other-user-replies": 0,
+        "nested-frontmatter": 0,
+        "image-meta": 0,
+        "chrome-line": 0,
+        "drive-rewrite": 0
+      },
+      "beforeChars": 10668,
+      "afterChars": 10668
+    },
+    {
+      "file": "src/content/zhuan-md/2026-12-28/loijinli-085737.md",
       "changed": false,
       "exception": null,
       "driveRewritten": 0,
@@ -1437,31 +1456,12 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 10720,
-      "afterChars": 10720
-    },
-    {
-      "file": "src/content/zhuan-md/2026-12-28/loijinli-085737.md",
-      "changed": true,
-      "exception": null,
-      "driveRewritten": 0,
-      "removals": {
-        "duplicate-title": 0,
-        "metadata-heading": 0,
-        "metadata-bold-list": 0,
-        "media-summary": 0,
-        "other-user-replies": 0,
-        "nested-frontmatter": 0,
-        "image-meta": 0,
-        "chrome-line": 0,
-        "drive-rewrite": 0
-      },
-      "beforeChars": 35193,
-      "afterChars": 34975
+      "beforeChars": 34967,
+      "afterChars": 34967
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/mcdonaghmatthew-646796.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -1475,8 +1475,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 16544,
-      "afterChars": 16423
+      "beforeChars": 15952,
+      "afterChars": 15952
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/monokern-284714.md",
@@ -1486,7 +1486,7 @@
       "removals": {
         "duplicate-title": 0,
         "metadata-heading": 0,
-        "metadata-bold-list": 0,
+        "metadata-bold-list": 2,
         "media-summary": 0,
         "other-user-replies": 0,
         "nested-frontmatter": 0,
@@ -1494,8 +1494,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 56430,
-      "afterChars": 56418
+      "beforeChars": 56218,
+      "afterChars": 56218
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/shijieminimax-368361.md",
@@ -1513,8 +1513,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 4479,
-      "afterChars": 4479
+      "beforeChars": 4352,
+      "afterChars": 4352
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/tzmc9700-736846.md",
@@ -1551,8 +1551,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 1495,
-      "afterChars": 1495
+      "beforeChars": 1487,
+      "afterChars": 1487
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/xinwen2001-743597.md",
@@ -1570,8 +1570,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 25484,
-      "afterChars": 25484
+      "beforeChars": 22487,
+      "afterChars": 22487
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/ysfppoc-168230.md",
@@ -1594,7 +1594,7 @@
     },
     {
       "file": "src/content/zhuan-md/2026-12-28/zcputtyart-880204.md",
-      "changed": true,
+      "changed": false,
       "exception": null,
       "driveRewritten": 0,
       "removals": {
@@ -1608,8 +1608,8 @@
         "chrome-line": 0,
         "drive-rewrite": 0
       },
-      "beforeChars": 37226,
-      "afterChars": 37058
+      "beforeChars": 37050,
+      "afterChars": 37050
     }
   ]
 }

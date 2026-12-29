@@ -19,6 +19,7 @@ export function isChromeLine(line: string): boolean {
   if (/^Sign up at\b/i.test(s)) return true;
   if (/^Download\b/i.test(s) && s.length < 40) return true;
   if (/^(原文|译文|对应中文)[：:]?$/.test(s)) return true;
+  if (/entities\.urls|被译原文|正文完整状态|归档说明|配图 URL（未看画面）|并入来源/.test(s)) return true;
   return false;
 }
 

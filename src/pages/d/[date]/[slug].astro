@@ -5,6 +5,7 @@ import { getAllItemPaths, getFulltextBySlug } from '../../../lib/briefs';
 import { emptyAltImage, type ArticleBlock } from '../../../lib/article';
 import { cleanPairText, pairsToBlocks } from '../../../lib/pairs-blocks';
 import { refineStructuredBlocks } from '../../../lib/markdown-blocks';
+import { renderInlineMarkdown } from '../../../lib/inline-markdown';
 
 export async function getStaticPaths() {
   const paths = await getAllItemPaths();
@@ -52,7 +53,7 @@ const stream = [...imageBlocks, ...blocks];
 
   <article class="reader-article" data-lang={lang}>
     <header class="article-header">
-      <h1>{item.theme}</h1>
+      <h1 set:html={renderInlineMarkdown(item.theme)} />
     </header>
     {stream.length === 0 ? (
       <p>这条尚未写入原文。</p>

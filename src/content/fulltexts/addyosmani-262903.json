@@ -5,8 +5,322 @@
   "blocks": [
     {
       "type": "paragraph",
-      "original": "I've written before about how I use Claude Code, touching on verification, Projects, and the power of working in the cloud as much as you can. I've also written about agentic testing.\nLet's take it a step further and add more tips! You should be aiming to empower Claude to verify its work itself. When you give it the ability to start your application, run tests, and test its own assertions, you take it from a tool that simply fixes the next bug to a much more capable problem solver.\n\nHere are 12 more tips, with the first one focusing on empowering Claude to validate itself, and the remainder concentrating on handing over bigger tasks while remaining in control. They are written for the desktop app and the cloud first, with the terminal commands noted where they differ. Each one includes a handy snippet to copy-paste. I recommend that you try at least one of them today, and I suggest the first one!\n1. Teach Claude how to run and test your app. This helps with verification.\nThe fact that tests pass does not mean your application actually starts. Give Claude a way to test that too, but first it needs to learn how your application starts. This might take a few iterations if your project is more complex (e.g. requires a token or a database to be started, or has a nonstandard startup command). Moreover, a new session may have to figure it out again. Give it a one-time learning session and have it write that down as a skill.\n\nOn a tiny demo server it took about half a minute for Claude to write a tiny skill describing the startup command, the token, and a basic test. During the iterations, it even discovered that asking for an unknown port causes the entire server to fail. And, no one ever bothered asking it about that.\n\nGood to know: do remember to read Claude's skill before committing it to the repo. You and your team will be using it, and your Claudes will be running it, the cloud ones included. Once you have the startup documented, you can use /verify to ensure that your changes are not only working in the tests, but in the running app too. In the desktop app, Claude can also open your app in the Browser pane and click through it, and you can watch it doing so.\nDocs: Running and verifying your app, Previewing your app.\n\nVerification is a big topic on its own and is where I recommend teams invest a good deal of time. This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in. These all provide opportunities to catch errors early and fix them before things get out of hand. Give your agent a way to verify its work. This can dramatically improve the quality of output.\n2. Give Claude the whole ambitious version of your problem\nIf you tell Claude to \"fix this crash\", you will get one fixed crash. What you actually want is to have a crash-free app.\nYou can ask for that. One caveat is that you will have to make sure that Claude sees the same things that you do. Therefore, you should focus on giving it access to your crash reports, which version comes from what commit, and what steps reproduce the issue.\n\nIn a demo project with 12 crash reports, it managed to trace 11 of them to two root causes, reproduce and fix both, and write tests for both cases. It also said that it couldn't make sense of the last crash report, and listed the access it would need to do that on a weekly basis.\nLook at the crash reports in crash-reports/ and find the causes behind most of them. Reproduce each one, fix it, and show me it no longer happens. Then tell me what access you were missing, so that you could do this every week without me.\nNot sure where to begin? Look at the last little thing you asked it for, and raise it by one level. So from \"fix this test\", you go to \"fix all our flaky tests and keep them fixed\", and from \"fix this bug\" to \"go through the feedback queue, fix and verify each bug\".\nGood to know: pick a single area, and read the first couple of fixes in detail. Pay attention to the answer on that last sentence of the prompt, since it's basically the list of what you should be hooking up next. (In the desktop app, click the + next to the prompt box and look for Connectors.)\n\n3. Describe the outcome and leave the steps to Claude\nIt's tempting to specify the full process for Claude: do this, save that to a file, launch another agent, etc., and then give me the results. Typically, Claude will follow the process that you specified, even when there's a more efficient path. For bigger tasks, describe the desired outcome, any constraints, and how you know you've achieved it, and then let the rest be open.\n\nIn our example project, the CSV export below took about 3.2 seconds. Claude analyzed it, discovered three bottlenecks, and optimized it to take about 40 milliseconds, while verifying that the output was the same. (Note that the prompt makes no mention of what the bottlenecks are).\nThe CSV export in src/export.js is too slow. Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing. How you get there is up to you. Show me the times before and after.\nGood to know: the number does a lot of the heavy lifting here (because Claude can measure it and iterate until it gets there), so feel free to pick one that you think is already optimistic. And for longer runs, use a /goal, so that another model can tell you if you've reached it. If you don't have a number to work with, consider some other comparison (like a failing test or a screenshot or the previous version). Explicitly describe any constraints (like \"don't touch these files\"). Only write down the steps if it's actually important (like for a release).\nDocs: Give Claude a check to run. More prompts like it are in Getting the most out of Opus 5.6.\n\n4. Have Claude interview you before a big job\nIn a large task there are many decisions that you forgot to mention, and you'd only find out about them when Claude has already made them for you. It's basically guessing at that point. With something small, who cares. But for a run of several hours, you'd hate to find out at the very end that it was the first guess which was wrong. Hence, let it ask you beforehand.\nI want to let customers download their tide history as CSV from this project. Before you plan or write anything, look at the code, then interview me about what's still unclear. Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each. Stop when the rest no longer matters, and sum up what we decided.\n\nOn the project from the previous tip, Claude went through the code, and its first question was whether the project should only generate the file, or also deal with who the customer is and how the download works. It already had a best guess with it, so that's quick to answer.\nGood to know: do this while you're still at your desk, and then give the summary to a cloud session. If the code is new to you, ask for a \"blind spot pass\" first, as Thariq Shihipar calls it: Claude tells you what you don't know that you don't know.\nAnd some questions only come up once the work has begun. You can add this to your prompt:\nKeep an implementation-notes.md as you go. If you have to depart from what we agreed, take the safer option, write down what you did and why, and carry on. Read that file first when you come back.\n\n5. Challenge the conclusion with a second Claude\nWhen you ask Claude to verify its analysis, you're essentially asking it to verify its assumptions. Instead, send the conclusions to a new, isolated subagent and ask it to try to disprove them. Here's what happened on the example server from tip 1: the second subagent launched the app and sent it several bad requests. The outcome was a list of conclusions, most with the commands that were run, and a few corrected assertions from the first subagent. The conclusions included two ways to crash the server.\nHave one subagent list everything wrong with server.js. Then have a second, fresh subagent try to prove each finding wrong by running the code. Show me only the ones that survive, with what you ran.\n\nGood to know: using two subagents is more expensive than one, so keep this for critical code. It can also be used for writing: ask the second subagent to look for unsupported claims. In the desktop app, the Background tasks pane shows what each of them is doing.\nIf a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix. See my post Testing for coding agents for more.\nDocs: Best practices.\n\n6. Use a Stop hook to trigger tests\nAdd a Stop hook to run tests when Claude is about to finish. If any of them fails, it'll go back to fix the problem. This prevents coming back to find a \"done\" message and a broken build.\nNote, however, that you need to ensure that your Stop hook doesn't clash with your prompt and always start with working tests.\n\nFor example, in a simple example project, Claude was asked to modify only one file. However, the fix required modifying a second file. The result was a loop between Claude adhering to the prompt and the Stop hook repeatedly blocking, which led to an intervention by Claude Code.\n\nGood to know: add it to .claude/settings.json and commit it, so that both the desktop app and a cloud session with that one repo will run it. (Threads in a Project don't, so there you rely on your CI.) After eight consecutive blocks, Claude Code overrides the next one and ends the turn, hence the picture showing 9. Note that the counter is reset every time Claude uses a tool. If your test suite is slow, add the Stop hook only for a portion of it. Remember that tests only cover what you've considered, so keep this in mind along with the first tip.\nDocs: Stop hooks.\n\n7. If you have to correct Claude twice, make it a rule\nMaking corrections in chat is fine right now, but who knows what'll happen next week in a new session? Will you be re-typing the correction? So, here's what to do when you're correcting the same issue twice: turn it into a rule.\n\nIn a simple example project, there was an old date helper. Here's how Claude responded: in one line, it gave the name and path of the new date helper, and it found the file that still uses the old date helper (which it named as the likely source).\nYou used the old date helper again. Add a short rule to CLAUDE.md so this doesn't happen next time, say where the new helper is, and show me the line before you save it.\nIn some cases, a rule isn't what helps, since Claude simply didn't have something that you did have. You can ask for this too:\nWhat would you have needed to see to get this right the first time?\nMaybe it's a log, a ticket, or a design doc that Claude can't access. If you integrate the resource once, subsequent tasks in this project can benefit from it.\nGood to know: try to keep CLAUDE.md under ~200 lines or so (longer CLAUDE.md's lose effectiveness). For full processes, ask for a skill instead. Both are in your repo, so your cloud sessions get them as well. You should clean up your CLAUDE.md periodically, at least when switching to a new model. Use the /doctor prompt-audit CLAUDE.md command to see which lines would be deleted or rewritten, and why. Nothing will change until you approve.\nRead more about adding things to CLAUDE.md.\n\n8. In plain language, instruct auto mode on what it can and can't do\nIf you're using auto mode (which decides actions on its own, and which you pick in the mode selector under the prompt box), you should inform it in plain language (like a new team member) about what it can and cannot do. For example, it doesn't know that you can't replace one of your project's folders.\n\nYou use soft_deny to instruct auto mode about what it should not do, and allow for common actions it often gets stuck on. Soft rules are overridable upon request for that specific action. Hard rules (hard_deny) are not overridable.\n\nGood to know: always include \"$defaults\" in your lists so that you don't override the default behavior. Configure it in your ~/.claude/settings.json (not your project's settings.json, which it ignores). Both the desktop app and the terminal take it from there. A cloud session can't, as it runs on another machine, so there you'd need to write down the rule in the CLAUDE.md at the root of your repo, just as a normal sentence. Auto mode takes that into account as well.\nFinally, if there's a folder that you never want edited, you probably don't want to rely on soft_deny alone. Auto mode usually approves file edits inside your project without checking these rules. Add a permissions deny rule as well, like Edit(data/tide-archive/**) and commit it in your repo's .claude/settings.json so that cloud sessions with that repo get it too. Keep the soft_deny rule, since it covers shell commands such as rm.\nIn the terminal, you can also configure it on the Auto mode tab under /permissions, or use /auto-mode-setup to get a first draft.\nRead more about configuring auto mode.\n\n9. Move long jobs to the cloud and close your laptop\nIf you're executing a long-running task, there's no need for it to run on your laptop. Instead, launch it on the cloud (in the desktop app, select an environment under Cloud when you start the session) so when you shut your laptop, the task will run in the background and you can check in on it at claude.ai or on your phone. If you're in the middle of executing something locally, open the ⋯ menu next to the session title and select Continue in cloud.\n\nYou can run many sessions concurrently, since each operates on its own copy of your repo. If you want to converse with one Claude rather than manage eight different sessions, use a Project to specify the outcome and let it launch, manage, and report on sessions (Projects are in beta and still rolling out). Many of us on the team now do 90%+ of our work this way.\n\nGood to know: you only need to connect to GitHub once. Just push so that the cloud can pull the current branch from GitHub. When you migrate to the cloud from the desktop app, Claude will receive a summary of the conversation. The dialog will indicate if files will be transferred.\nIf you have something that must run on your machine, but you don't need to be there to watch it, you can monitor it on your phone with Remote Control. Type /rc in the session, which works in both the desktop app and the terminal. Ensure that your laptop is running and the session is active, since it's running on your laptop. Also ensure that you're logged in with your Claude account (not an API key), and if you're on Team or Enterprise, ensure that an Owner has enabled Remote Control.\nIn the terminal, use claude --cloud \"Fix the flaky test in auth.spec.ts\" to launch it, and /desktop to move a session to the desktop app. Use claude --teleport to migrate a cloud session back to your terminal. Before that, ensure that you've committed or stashed your local changes, you're in the same repo, and that Claude has pushed its branch.\nDocs: Cloud sessions, Desktop, Remote Control.\n\nI've been enjoying using voice to talk to Claude more than type lately. Claude Duet and voice-support in Claude Code have been great here. I love being able to go for a walk, line up a few ideas and have PRs and video previews ready before I return. Duet is great for proactive work and it just lets me know when things are done. Well worth a try.\n10. Automate recurring chores\nSome chores never end. Tests break, docs get out of date, and there's always more dead code to remove. Have you already asked Claude for the same chore twice? Then set it up as a weekly task in the cloud, so that it'll run while your laptop is closed.\n\nIn the desktop app you'll find this in the sidebar, under Scheduled. Click New task, then Cloud, select your repo, and set it to Monday at 9am. As for the prompt:\nGo through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet. Fix its root cause. Then open a draft pull request showing that it failed before, and passes 20 times in a row now. If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.\nA great first chore is a boring, easily reviewable chore that never really ends. Begin by automating one task in one repository. If it comes up with a bad pull request, you can fix that one by hand, but also ask Claude to update its instructions, or you'll be doing it again next week.\nGood to know: you don't have to merge them all! Over a few weeks, Boris Cherny's daily chores created 388 PRs across several apps, and 180 of those got merged. And there were actual people reviewing them. You need a Claude subscription + a GitHub repository, and it counts towards your usage. Anything Claude does on GitHub will be under your name. All your connectors are included by default, so remove any not needed for the task. Note that this is still a research preview. Terminal person? Then it's /schedule.\nDocs: Scheduled tasks.\n\n11. Let Claude get the pull requests ready to merge\nSo you've made the changes. The slow part is often the final part, which involves making a PR, waiting on the tests, correcting a typo, waiting on tests again, responding to a review comment, etc. /ship gets you from here to there, then you handle the merge.\n\nNote: run git status first, because /ship can commit all uncommitted changes, including that temp file you forgot. Also, /ship only checks file names for secrets, not file contents. (In the desktop app, git status goes in the Terminal pane and /ship goes in the chat.)\n\nGood to know: on desktop it can show a card first, and nothing gets committed or pushed until you've clicked Allow. Remember that the session needs to be open, your machine awake, and the branch checked out. Use /ship low for a more lightweight review or /ship stop to stop. Be sure to disable auto-merge first to avoid your PR automatically merging once checks pass. While Claude Code blocks Claude's own merge commands when it works alone, it's not guaranteed. If this is important to you, protect the branch.\nAnd in the cloud? No /ship there just yet. You create the pull request right from the session. After that you turn on Auto-fix, from the ⋯ menu next to its title in the Changes card, and Claude will react to failed checks and review comments, even with your laptop closed. Your repo needs to have the Claude GitHub App installed.\nFor GitHub, it requires Claude Code 2.1.333 or later (2.1.339 on Windows) + the GitHub CLI, logged in. /ship won't commit in public repos, so there you'll need to commit yourself, on a branch. (And use the terminal for /ship then, because the desktop app doesn't push to a public repo.) For GitLab, Bitbucket, and Azure DevOps it's 2.1.348 or later, and if you use an API key or cloud provider, you'll only get a review and limited watching there.\nDocs: /ship, Auto-fix.\n\n12. Determine what you will review before it's completed\nLong-running processes may produce more changes than you have time to review. Therefore, before reviewing the code, identify the outputs, omissions, and decisions from Claude.\n\nThis is a prompt for that:\nBefore I read the code: which of these changes would be hardest to undo if it's wrong? For each change, show me what you ran to check it. Then list what you didn't check, and any decision you made that I should know about.\nFor the export from tip 3, Claude indicated that it had performed a comparison of the old and new version on a single set of data. It also noted something curious about the original code, that if two stations have the same name, it will merge their data for the same minute into one row. This was left in as the prompt requested the same output. Both are things to be aware of before merging, but note that this is still Claude's own account so it would be best to repeat one of its checks yourself.\nNext, click the line counts (such as +12 -1) in the Changes card to open the diff beside the conversation. Hover over a line and click the + to leave a comment. Once you've sent your comments, Claude will address them. Rather than reading every line of code that Claude has written, focus on changes that are difficult or expensive to rollback (such as authentication, billing, deleting data, migrations). For other changes, use the checks from tips 1, 5, and 6.\nBtw, if you want to ask about the work while it's still being implemented, open a side chat with Cmd+; (Ctrl+; on Windows) or type /btw. It can read the session so far, and its answers stay out of the main conversation.\nGood to know: in a cloud session the diff can leave out changes that aren't pushed yet. Ask Claude to commit and push those. In the terminal, /diff opens the changes in a sidebar. You need to be using a git repo, in fullscreen mode (/tui fullscreen), with a terminal width of at least 110 columns.\nDocs: Review changes in the desktop app, /diff.\n\nConclusion\nWhen you complete a large task, think about where you still had to step in for Claude. Maybe you had to paste in a log, or make a decision that you could have just written down. Correct that single area and move forward with bigger goals.\nKeep a list of what didn't work, and revisit it when a new model arrives. Don't trim a task by default just because you think Claude will fail. Ask for it all, and find the limit together.\nI hope you find this write up useful!\n\n---",
-      "translation": "### 引言\n\n我之前写过自己如何使用 Claude Code，聊到过验证（verification）、Projects，以及尽量在云端运行的威力，也写过 Agentic Testing（代理化测试）。\n\n这次我们再进一步，补充更多实战技巧。你的目标应当是让 Claude 具备自行验证工作结果的能力。当你赋予它启动应用、运行测试并验证自身断言的能力时，它就不再只是一个修下一个 Bug 的工具，而是能力强得多的问题解决者。\n\n以下是另外 12 条技巧：第 1 条聚焦于让 Claude 具备自我验证能力，其余 11 条聚焦于如何在保持可控的前提下，把更大的任务交给它。所有技巧默认先按桌面端应用（desktop app）与云端（cloud）写法给出，终端（terminal）命令有差异处会单独注明。每条都附带可直接复制粘贴的提示词片段。建议你今天至少试一条，我最推荐从第 1 条开始。\n\n### 1. 教 Claude 如何启动并测试你的应用（帮助它自我验证）\n\n测试通过并不意味着你的应用真的能启动起来。也要给 Claude 验证应用启动的方法，但前提是它得先学会怎么启动你的项目。如果项目比较复杂（例如需要 token、先启动数据库，或使用非标准启动命令），这可能需要来回摸索几轮；而且每次新开会话，它可能又得重新摸索一遍。因此，专门给它一次“一次性学习会话”，让它把启动和测试流程写成一条 skill（技能文件）。\n\n在一个极简演示服务端上，Claude 大约花半分钟就写好了一个小 skill，记录了启动命令、token 和一个基础测试。在反复试错过程中，它甚至发现：如果传入未知端口，整个服务就会直接崩溃——而此前根本没人想到要去问它这件事。\n\n**实用提示**：在把 Claude 写的 skill 提交进仓库之前，务必先通读一遍。你和你的团队都会用到它，你的各个 Claude（包括云端会话）也都会执行它。一旦启动流程文档化完成，你就可以用 `/verify` 确保改动不仅在单元测试里通过，在真实运行的应用里也能跑通。在桌面端应用中，Claude 还能在 Browser 面板里打开应用并亲自点击操作，你可以全程看着它做。\n\n*相关文档*：Running and verifying your app、Previewing your app。\n\n验证本身是一个很大的议题，也是我建议团队重点投入的方向。端到端测试（e2e tests）、功能地图（feature maps）、基于属性的测试（property tests）、TLA+、Lean 以及多 Agent 对抗式审查（multi-agent adversarial reviews）都属于这一范畴。它们都能帮你在问题失控前尽早发现并修复错误。给你的 Agent 一套验证自己工作的方法，能极大提升产出质量。\n\n### 2. 把完整、更有野心的原始问题交给 Claude\n\n如果你只对 Claude 说“修这个崩溃”，你只会得到一个被修掉的崩溃。但你真正想要的是一个不崩溃的应用。\n\n你完全可以直接提这个目标。前提是必须确保 Claude 能看到和你一样的信息：崩溃日志（crash reports）、哪个版本对应哪个 commit、以及复现步骤。\n\n在一个包含 12 份崩溃报告的演示项目中，Claude 成功把其中 11 份归因到 2 个根因，复现并修复了这两个问题，还为两者补写了测试。它同时坦承最后 1 份崩溃报告看不懂，并列出了如果以后想每周自动干这活还缺哪些权限/入口。\n\n**示例提示词**：\n> 查看 `crash-reports/` 里的崩溃报告，找出大多数崩溃背后的根因。逐一复现、修复，并向我证明它们不再发生。然后告诉我你还缺哪些权限或信息，才能每周不需要我介入就自动做这件事。\n\n不知道从哪开始？看看你上一次让它做的小任务，把它往上提一个层级：从“修这个测试”升格为“修掉我们所有不稳定（flaky）测试并保持稳定”，从“修这个 Bug”升格为“过一遍反馈队列，逐个修复并验证每个 Bug”。\n\n### 3. 描述目标结果，把实现步骤留给 Claude\n\n面对较大任务时，讲清楚期望结果、约束条件以及怎样算达成目标，其余步骤留给 Claude 发挥。\n\n在我们的示例项目里，下面这个 CSV 导出原本耗时约 3.2 秒。Claude 分析后找出 3 个瓶颈，把它优化到约 40 毫秒，同时验证输出结果完全一致（注意：提示词里根本没提瓶颈在哪）。\n\n**示例提示词**：\n> `src/export.js` 里的 CSV 导出太慢了。把 20,000 条读数的导出时间压到 100 毫秒以内，输出必须和今天完全一致，且所有测试继续通过。怎么做由你决定。把优化前后的耗时展示给我看。\n\n**实用提示**：具体数字在这里起了很大作用（因为 Claude 可以自行测量并不断迭代直到达标），所以可以大胆设一个你觉得已经偏乐观的目标值。对于更长时间的运行，可以用 `/goal`，让另一个模型帮你判断是否达标。如果没有数字指标，可以换用其他对照标准（如一个失败的测试、一张截图或旧版本输出）。约束条件要说清楚（如“不要动这些文件”）。只有在步骤本身确实重要时（比如发布流程）才把具体步骤写死。\n\n*相关文档*：Give Claude a check to run；更多类似提示词见 Getting the most out of Opus 5.6。\n\n### 4. 大任务开工前，先让 Claude 采访你\n\n大任务里有很多你忘了提的决策点，等你发现时 Claude 往往已经替你做了决定——本质上就是在猜。小任务猜错无所谓，但跑几个小时的大任务，你肯定不想在最后才发现它第一步就猜错了。所以，让它在动手前先问你。\n\n**示例提示词**：\n> 我想让客户在这个项目里把潮汐历史记录下载为 CSV。在你开始规划或写代码之前，先读代码，然后就还不清楚的地方采访我。一次只问一个问题，先问那些我的回答会改变设计的问题，并且每个问题都附上你的最佳猜测。剩下无关紧要时就停下来，总结我们定下的方案。\n\n在上一条的示例项目里，Claude 读完代码后的第一个问题是：这个项目是只负责生成文件，还是也要管客户身份认证和下载方式？而且它自带了最佳猜测，所以回答起来很快。\n\n**实用提示**：趁你还坐在电脑前完成这个采访，再把总结交给云端会话去跑。如果代码库对你来说也是新的，可以先让它做一次“盲区扫描（blind spot pass）”——这是 Thariq Shihipar 的叫法：让 Claude 告诉你那些“你不知道自己不知道”的事。\n\n另外有些问题只有在开工后才会冒出来，你可以在提示词里加上这段：\n> 边做边维护一份 `implementation-notes.md`。如果不得不偏离我们商定的方案，采取更安全的做法，记下你做了什么以及为什么，然后继续推进。等我回来时我先读这份文件。\n\n### 5. 用第二个 Claude 挑战第一个的结论\n\n当你让同一个 Claude 去验证自己的分析时，本质上是让它验证自己的既有假设。更好的办法是把结论发给一个全新的、隔离的子代理（subagent），让它设法证伪。在技巧 1 的示例服务端上，第二个子代理启动应用并向它发了一堆异常请求，最终输出一份带运行命令的结论清单，纠正了第一个子代理的几条断言，还找出了两种能把服务打崩的方法。\n\n**示例提示词**：\n> 让一个子代理列出 `server.js` 里的所有问题。再让第二个全新的子代理通过实际运行代码，尝试逐条证伪这些发现。只把经受住证伪的条目展示给我，并附上你运行过的命令。\n\n**实用提示**：用两个子代理比一个贵，所以留给关键代码。它也能用于写作：让第二个子代理专门找缺乏论据支撑的说法。在桌面端应用中，Background tasks 面板会显示每个子代理在干什么。\n\n如果 Bug 涉及竞态条件（race condition，例如两个 worker 争抢同一个任务），可以再进一步，让 Claude 先用 TLA+ 建模模拟，找出触发故障的事件序列，并在真实代码里复现出来，然后再动手修。更多细节见我的文章《Testing for coding agents》。\n\n*相关文档*：Best practices。\n\n### 6. 用 Stop hook 自动触发测试\n\n添加一个 Stop hook（停止钩子），在 Claude 即将结束当前回合时自动跑测试。只要有任何测试失败，它就会回去修。这样就不会出现你回来一看它说“完成了”，结果构建却是坏的。\n\n但要注意：Stop hook 不能和你的提示词互相冲突，且一开始测试本身得是绿的。\n\n例如在一个简单示例项目里，提示词要求 Claude 只修改一个文件，但真正修好 Bug 必须改第二个文件。结果 Claude 一边死守提示词、一边被 Stop hook 反复拦截，陷入死循环，最后由 Claude Code 强制介入终止。\n\n**实用提示**：把 Stop hook 写进 `.claude/settings.json` 并提交到仓库，这样桌面端应用和绑定该仓库的云端会话都会执行它（Project 里的线程不会运行它，那边得靠 CI）。连续被拦 8 次后，Claude Code 会在下一次覆盖拦截并结束回合（所以配图里显示到第 9 次）。注意每次 Claude 调用工具时这个计数器都会清零。如果测试套件太慢，只在 Stop hook 里跑一部分测试。同时记住：测试只能覆盖你已经想到的情况，所以要配合技巧 1 一起用。\n\n*相关文档*：Stop hooks。\n\n### 7. 同一个问题纠正两次，就把它写成规则\n\n当下在对话里纠正 Claude 没问题，但下周开新会话呢？难道还要再打一遍吗？所以，只要同一个问题你纠正了两次，就把它变成规则。\n\n在一个简单示例项目里有个旧的日期辅助函数。Claude 按要求回复了一行规则，给出新日期辅助函数的名称和路径，并找出仍在引用旧函数的文件（标明这就是它被误导的可能来源）。\n\n**示例提示词**：\n> 你又用了旧的日期辅助函数。往 `CLAUDE.md` 里加一条简短规则防止下次再犯，写明新辅助函数在哪，并在保存前先把那一行给我看。\n\n有些情况下写规则没用，因为 Claude 只是看不到你手头有的信息。你也可以这样反问它：\n> 你原本需要看到什么，才能第一次就做对？\n\n也许是一份日志、一张工单或一份 Claude 读不到的设计文档。把那个数据源接进来一次，项目里后续所有任务都会受益。\n\n**实用提示**：尽量把 `CLAUDE.md` 控制在约 200 行以内（太长会稀释效果）。如果是完整流程，改让它写成 skill。两者都在仓库里，云端会话同样能拿到。要定期清理 `CLAUDE.md`，至少在切换新模型时清理一次。用 `/doctor prompt-audit CLAUDE.md` 命令可以查看哪些行建议删掉或重写及原因，在你批准前不会改动任何内容。\n\n### 8. 用大白话告诉 auto mode 什么能做、什么不能做\n\n如果你启用了 auto mode（自动模式，由模型自行决定执行哪些操作，在输入框下方的模式选择器里开启），应当像带新同事一样用自然语言告诉它边界。比如它并不知道你项目里某个目录绝对不能替换。\n\n用 `soft_deny` 告诉 auto mode 不该做什么，用 `allow` 放行它经常卡住的常规操作。软规则（`soft_deny`）在你明确要求某次操作时可被覆盖；硬规则（`hard_deny`）则不可覆盖。\n\n**实用提示**：列表里一定要包含 `\"$defaults\"`，以免覆盖默认行为。把这些配置写在 `~/.claude/settings.json`（不是项目级的 `settings.json`，后者会被 auto mode 忽略）。桌面端和终端都会读这个文件；云端会话因为跑在另一台机器上读不到它，所以在云端需要把规则用普通句子写进仓库根目录的 `CLAUDE.md`，auto mode 也会参考。\n\n最后，如果某个目录你绝对不允许被编辑，不要只靠 `soft_deny`——auto mode 通常会直接批准项目内的文件编辑而不检查这些规则。还要额外加一条权限拒绝规则，例如 `Edit(data/tide-archive/**)`，并提交进仓库的 `.claude/settings.json`，这样云端会话也会生效。同时保留 `soft_deny`，因为它管得到 `rm` 这类 shell 命令。终端里也可以在 `/permissions` 的 Auto mode 标签页配置，或用 `/auto-mode-setup` 生成初稿。\n\n### 9. 把长任务搬到云端，合上笔记本电脑\n\n长时间运行的任务没必要占着你的笔记本。直接在云端启动（桌面端新建会话时在 Cloud 下选一个环境），合上电脑后任务继续在后台跑，你可以随时在 claude.ai 或手机上查看进度。如果已经在本地跑到一半，点会话标题旁的 `⋯` 菜单选 Continue in cloud 即可迁移。\n\n因为每个云端会话各自操作仓库的一份独立副本，你可以同时并发跑很多会话。如果你不想手动管八个会话，只想和一个 Claude 对话，可以用 Project（目前仍在 beta 逐步放量中）指定目标，由它来启动、管理并汇报各个会话。我们团队里很多人现在 90% 以上的工作都是这样完成的。\n\n**实用提示**：GitHub 只需连接一次；把本地分支 push 上去，云端就能拉取当前分支。从桌面端迁移到云端时，Claude 会收到对话摘要，弹窗也会提示是否迁移文件。\n\n如果任务必须在你本机跑，但你不想一直守在屏幕前，可以用 Remote Control 在手机上监控：在会话里输入 `/rc`（桌面端和终端都支持）。需确保电脑开着且会话活跃，且使用 Claude 账号登录（而非 API key）；Team/Enterprise 账号还需 Owner 开启 Remote Control。\n\n终端里可以用 `claude --cloud \"Fix the flaky test in auth.spec.ts\"` 启动云端会话，用 `/desktop` 把会话转到桌面端，用 `claude --teleport` 把云端会话迁回终端（迁回前需确保本地改动已 commit 或 stash、在同一仓库且云端已推送分支）。\n\n最近我越来越喜欢用语音跟 Claude 交流而不是打字。Claude Duet 和 Claude Code 里的语音支持都很棒——我喜欢出去散步时顺手交代几个想法，回来时 PR 和视频预览就已经准备好了。Duet 很适合主动型任务，做完会直接通知我，非常值得一试。\n\n### 10. 把周期性杂活自动化\n\n有些杂活永远干不完：测试会坏、文档会过时、总有死代码要清。如果同一件杂活你已经让 Claude 干过两次，就把它设成云端的每周定时任务，合着电脑它自己就跑了。\n\n桌面端在侧边栏 Scheduled 里点 New task -> Cloud，选好仓库，设成每周一上午 9 点。示例提示词：\n> 检查我们最近的 CI 运行记录，挑出最不稳定的、且尚未有打开 PR 的测试。修复它的根因，然后开一个草稿 PR，展示它之前失败、现在连续通过 20 次。如果找不到或无法复现，跳过开 PR，只告诉我你查了什么。\n\n最适合拿来试水的第一项定时任务，是枯燥、容易审查、且永远做不完的杂活。先在一个仓库自动化一件事。如果它产出了质量不佳的 PR，你可以手动修掉这一个，同时让 Claude 更新自己的指令，否则下周还会重演。\n\n**实用提示**：你不必合并它提的所有 PR！几周下来，Boris Cherny 的每日杂活任务在多个应用里开了 388 个 PR，其中 180 个被合并了，而且全都有真人审查。该功能需要 Claude 订阅 + GitHub 仓库，会消耗你的用量；Claude 在 GitHub 上做的任何操作都会挂在你的名下。所有 connector 默认都会接入，记得去掉任务不需要的。目前仍处于 research preview 阶段。终端用户可以用 `/schedule`。\n\n*相关文档*：Scheduled tasks。\n\n### 11. 让 Claude 把 PR 推进到可合并状态\n\n代码改完后，真正拖慢节奏的往往是最后一公里：提 PR、等测试、改拼写错误、再等测试、回复审查意见等等。`/ship` 能帮你把这一段全跑完，最后由你来点合并。\n\n注意：先跑一遍 `git status`，因为 `/ship` 可能会把所有未提交的改动（包括你忘了删的临时文件）一起提交上去。而且 `/ship` 检查密钥只看文件名，不看文件内容（桌面端里在 Terminal 面板跑 `git status`，在聊天框输入 `/ship`）。\n\n**实用提示**：桌面端可以先弹确认卡，在你点 Allow 之前不会提交或推送任何内容。注意会话需保持开启、机器不能休眠、对应分支处于检出状态。可以用 `/ship low` 做轻量审查，或 `/ship stop` 停止。务必先关闭 auto-merge，防止检查一通过 PR 就自动合进去了；虽然 Claude Code 单独工作时会拦截自己的 merge 命令，但这不构成绝对保证——如果你很在意，直接给分支加保护规则。\n\n云端呢？云端目前还没有 `/ship`。你可以直接在会话里创建 PR，然后从 Changes 卡片标题旁的 `⋯` 菜单开启 Auto-fix，Claude 就会在合上电脑的情况下自动响应失败检查和审查评论（仓库需安装 Claude GitHub App）。\n\nGitHub 场景要求 Claude Code 2.1.333 及以上（Windows 为 2.1.339）且已登录 GitHub CLI。`/ship` 不会在公开仓库自动提交，公开仓库需要你自己在分支上提交（且此时需在终端跑 `/ship`，因为桌面端不往公开仓库推送）。GitLab、Bitbucket 和 Azure DevOps 需 2.1.348 及以上版本；若使用 API key 或云厂商接入，则仅支持审查和有限的监控。\n\n*相关文档*：`/ship`、Auto-fix。\n\n### 12. 在代码改完前，先决定你要审查什么\n\n长时任务产出的改动可能多到你根本看不过来。因此，在动手读代码之前，先让 Claude 交代产出、遗漏和它做过的关键决策。\n\n**示例提示词**：\n> 在我读代码之前：这些改动里哪些如果错了最难回滚？针对每一项改动，展示你跑了什么来验证它。然后列出你没检查的部分，以及任何你做过但需要我知道的决定。\n\n在技巧 3 的导出任务里，Claude 汇报它只在一组数据上对比了新旧版本，同时还指出了原代码里一个诡异行为：如果两个站点同名，原代码会把它们合并。\n\n接着，点击 Changes 卡片上的行数统计（如 `+12 -1`）在对话旁边打开 diff，悬停在某一行点 `+` 即可留言；发送评论后 Claude 会逐条处理。与其逐行通读 Claude 写的每一行代码，不如把精力集中在回滚成本高或难以撤销的改动上（如鉴权、计费、删除数据、数据库迁移）；其余改动交给技巧 1、5、6 的验证机制。\n\n顺带一提，如果你想在它实现到一半时插嘴问个问题，按 `Cmd+;`（Windows 为 `Ctrl+;`）或输入 `/btw` 打开侧边对话：它能看到当前会话进度，但回答不会污染主对话上下文。\n\n**实用提示**：在云端会话里，diff 可能会漏掉尚未 push 的改动，记得让 Claude 先 commit 并 push。终端里 `/diff` 会在侧边栏打开改动，前提是在 git 仓库内、全屏模式（`/tui fullscreen`）且终端宽度至少 110 列。\n\n*相关文档*：Review changes in the desktop app、`/diff`。\n\n### 结语\n\n每次完成一项大任务后，复盘一下你还在哪一步不得不亲自下场帮 Claude：也许是手动贴了一份日志，或是做了一个本来可以写成规则的决策。把那一个卡点补齐，然后把更大的目标交出去。\n\n记一份“目前还搞不定的事”清单，等新模型发布时再拿出来重测。别因为预设 Claude 会失败就提前缩水任务范围——把完整目标交出去，一起摸清它的边界。"
+      "original": "I've written before about how I use Claude Code, touching on verification, Projects, and the power of working in the cloud as much as you can. I've also written about agentic testing.\nLet's take it a step further and add more tips! You should be aiming to empower Claude to verify its work itself. When you give it the ability to start your application, run tests, and test its own assertions, you take it from a tool that simply fixes the next bug to a much more capable problem solver.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Here are 12 more tips, with the first one focusing on empowering Claude to validate itself, and the remainder concentrating on handing over bigger tasks while remaining in control. They are written for the desktop app and the cloud first, with the terminal commands noted where they differ. Each one includes a handy snippet to copy-paste. I recommend that you try at least one of them today, and I suggest the first one!",
+      "translation": "我之前写过自己如何使用 Claude Code，聊到过验证（verification）、Projects，以及尽量在云端运行的威力，也写过 Agentic Testing（代理化测试）。"
+    },
+    {
+      "type": "list",
+      "original": "Teach Claude how to run and test your app. This helps with verification.",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Teach Claude how to run and test your app. This helps with verification.",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "The fact that tests pass does not mean your application actually starts. Give Claude a way to test that too, but first it needs to learn how your application starts. This might take a few iterations if your project is more complex (e.g. requires a token or a database to be started, or has a nonstandard startup command). Moreover, a new session may have to figure it out again. Give it a one-time learning session and have it write that down as a skill.",
+      "translation": "以下是另外 12 条技巧：第 1 条聚焦于让 Claude 具备自我验证能力，其余 11 条聚焦于如何在保持可控的前提下，把更大的任务交给它。所有技巧默认先按桌面端应用（desktop app）与云端（cloud）写法给出，终端（terminal）命令有差异处会单独注明。每条都附带可直接复制粘贴的提示词片段。建议你今天至少试一条，我最推荐从第 1 条开始。"
+    },
+    {
+      "type": "paragraph",
+      "original": "On a tiny demo server it took about half a minute for Claude to write a tiny skill describing the startup command, the token, and a basic test. During the iterations, it even discovered that asking for an unknown port causes the entire server to fail. And, no one ever bothered asking it about that.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: do remember to read Claude's skill before committing it to the repo. You and your team will be using it, and your Claudes will be running it, the cloud ones included. Once you have the startup documented, you can use /verify to ensure that your changes are not only working in the tests, but in the running app too. In the desktop app, Claude can also open your app in the Browser pane and click through it, and you can watch it doing so.\nDocs: Running and verifying your app, Previewing your app.",
+      "translation": "测试通过并不意味着你的应用真的能启动起来。也要给 Claude 验证应用启动的方法，但前提是它得先学会怎么启动你的项目。如果项目比较复杂（例如需要 token、先启动数据库，或使用非标准启动命令），这可能需要来回摸索几轮；而且每次新开会话，它可能又得重新摸索一遍。因此，专门给它一次“一次性学习会话”，让它把启动和测试流程写成一条 skill（技能文件）。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Verification is a big topic on its own and is where I recommend teams invest a good deal of time. This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in. These all provide opportunities to catch errors early and fix them before things get out of hand. Give your agent a way to verify its work. This can dramatically improve the quality of output.",
+      "translation": "在一个极简演示服务端上，Claude 大约花半分钟就写好了一个小 skill，记录了启动命令、token 和一个基础测试。在反复试错过程中，它甚至发现：如果传入未知端口，整个服务就会直接崩溃——而此前根本没人想到要去问它这件事。"
+    },
+    {
+      "type": "list",
+      "original": "Give Claude the whole ambitious version of your problem",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Give Claude the whole ambitious version of your problem",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "If you tell Claude to \"fix this crash\", you will get one fixed crash. What you actually want is to have a crash-free app.\nYou can ask for that. One caveat is that you will have to make sure that Claude sees the same things that you do. Therefore, you should focus on giving it access to your crash reports, which version comes from what commit, and what steps reproduce the issue.",
+      "translation": "*相关文档*：Running and verifying your app、Previewing your app。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In a demo project with 12 crash reports, it managed to trace 11 of them to two root causes, reproduce and fix both, and write tests for both cases. It also said that it couldn't make sense of the last crash report, and listed the access it would need to do that on a weekly basis.\nLook at the crash reports in crash-reports/ and find the causes behind most of them. Reproduce each one, fix it, and show me it no longer happens. Then tell me what access you were missing, so that you could do this every week without me.\nNot sure where to begin? Look at the last little thing you asked it for, and raise it by one level. So from \"fix this test\", you go to \"fix all our flaky tests and keep them fixed\", and from \"fix this bug\" to \"go through the feedback queue, fix and verify each bug\".\nGood to know: pick a single area, and read the first couple of fixes in detail. Pay attention to the answer on that last sentence of the prompt, since it's basically the list of what you should be hooking up next. (In the desktop app, click the + next to the prompt box and look for Connectors.)",
+      "translation": "验证本身是一个很大的议题，也是我建议团队重点投入的方向。端到端测试（e2e tests）、功能地图（feature maps）、基于属性的测试（property tests）、TLA+、Lean 以及多 Agent 对抗式审查（multi-agent adversarial reviews）都属于这一范畴。它们都能帮你在问题失控前尽早发现并修复错误。给你的 Agent 一套验证自己工作的方法，能极大提升产出质量。"
+    },
+    {
+      "type": "list",
+      "original": "Describe the outcome and leave the steps to Claude",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Describe the outcome and leave the steps to Claude",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "It's tempting to specify the full process for Claude: do this, save that to a file, launch another agent, etc., and then give me the results. Typically, Claude will follow the process that you specified, even when there's a more efficient path. For bigger tasks, describe the desired outcome, any constraints, and how you know you've achieved it, and then let the rest be open.",
+      "translation": "如果你只对 Claude 说“修这个崩溃”，你只会得到一个被修掉的崩溃。但你真正想要的是一个不崩溃的应用。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In our example project, the CSV export below took about 3.2 seconds. Claude analyzed it, discovered three bottlenecks, and optimized it to take about 40 milliseconds, while verifying that the output was the same. (Note that the prompt makes no mention of what the bottlenecks are).\nThe CSV export in src/export.js is too slow. Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing. How you get there is up to you. Show me the times before and after.\nGood to know: the number does a lot of the heavy lifting here (because Claude can measure it and iterate until it gets there), so feel free to pick one that you think is already optimistic. And for longer runs, use a /goal, so that another model can tell you if you've reached it. If you don't have a number to work with, consider some other comparison (like a failing test or a screenshot or the previous version). Explicitly describe any constraints (like \"don't touch these files\"). Only write down the steps if it's actually important (like for a release).\nDocs: Give Claude a check to run. More prompts like it are in Getting the most out of Opus 5.6.",
+      "translation": "你完全可以直接提这个目标。前提是必须确保 Claude 能看到和你一样的信息：崩溃日志（crash reports）、哪个版本对应哪个 commit、以及复现步骤。"
+    },
+    {
+      "type": "list",
+      "original": "Have Claude interview you before a big job",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Have Claude interview you before a big job",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "In a large task there are many decisions that you forgot to mention, and you'd only find out about them when Claude has already made them for you. It's basically guessing at that point. With something small, who cares. But for a run of several hours, you'd hate to find out at the very end that it was the first guess which was wrong. Hence, let it ask you beforehand.\nI want to let customers download their tide history as CSV from this project. Before you plan or write anything, look at the code, then interview me about what's still unclear. Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each. Stop when the rest no longer matters, and sum up what we decided.",
+      "translation": "**示例提示词**："
+    },
+    {
+      "type": "paragraph",
+      "original": "On the project from the previous tip, Claude went through the code, and its first question was whether the project should only generate the file, or also deal with who the customer is and how the download works. It already had a best guess with it, so that's quick to answer.\nGood to know: do this while you're still at your desk, and then give the summary to a cloud session. If the code is new to you, ask for a \"blind spot pass\" first, as Thariq Shihipar calls it: Claude tells you what you don't know that you don't know.\nAnd some questions only come up once the work has begun. You can add this to your prompt:\nKeep an implementation-notes.md as you go. If you have to depart from what we agreed, take the safer option, write down what you did and why, and carry on. Read that file first when you come back.",
+      "translation": null
+    },
+    {
+      "type": "list",
+      "original": "Challenge the conclusion with a second Claude",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Challenge the conclusion with a second Claude",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "When you ask Claude to verify its analysis, you're essentially asking it to verify its assumptions. Instead, send the conclusions to a new, isolated subagent and ask it to try to disprove them. Here's what happened on the example server from tip 1: the second subagent launched the app and sent it several bad requests. The outcome was a list of conclusions, most with the commands that were run, and a few corrected assertions from the first subagent. The conclusions included two ways to crash the server.\nHave one subagent list everything wrong with server.js. Then have a second, fresh subagent try to prove each finding wrong by running the code. Show me only the ones that survive, with what you ran.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: using two subagents is more expensive than one, so keep this for critical code. It can also be used for writing: ask the second subagent to look for unsupported claims. In the desktop app, the Background tasks pane shows what each of them is doing.\nIf a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix. See my post Testing for coding agents for more.\nDocs: Best practices.",
+      "translation": "面对较大任务时，讲清楚期望结果、约束条件以及怎样算达成目标，其余步骤留给 Claude 发挥。"
+    },
+    {
+      "type": "list",
+      "original": "Use a Stop hook to trigger tests",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Use a Stop hook to trigger tests",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Add a Stop hook to run tests when Claude is about to finish. If any of them fails, it'll go back to fix the problem. This prevents coming back to find a \"done\" message and a broken build.\nNote, however, that you need to ensure that your Stop hook doesn't clash with your prompt and always start with working tests.",
+      "translation": "**示例提示词**："
+    },
+    {
+      "type": "paragraph",
+      "original": "For example, in a simple example project, Claude was asked to modify only one file. However, the fix required modifying a second file. The result was a loop between Claude adhering to the prompt and the Stop hook repeatedly blocking, which led to an intervention by Claude Code.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: add it to .claude/settings.json and commit it, so that both the desktop app and a cloud session with that one repo will run it. (Threads in a Project don't, so there you rely on your CI.) After eight consecutive blocks, Claude Code overrides the next one and ends the turn, hence the picture showing 9. Note that the counter is reset every time Claude uses a tool. If your test suite is slow, add the Stop hook only for a portion of it. Remember that tests only cover what you've considered, so keep this in mind along with the first tip.\nDocs: Stop hooks.",
+      "translation": "**实用提示**：具体数字在这里起了很大作用（因为 Claude 可以自行测量并不断迭代直到达标），所以可以大胆设一个你觉得已经偏乐观的目标值。对于更长时间的运行，可以用 `/goal`，让另一个模型帮你判断是否达标。如果没有数字指标，可以换用其他对照标准（如一个失败的测试、一张截图或旧版本输出）。约束条件要说清楚（如“不要动这些文件”）。只有在步骤本身确实重要时（比如发布流程）才把具体步骤写死。"
+    },
+    {
+      "type": "list",
+      "original": "If you have to correct Claude twice, make it a rule",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "If you have to correct Claude twice, make it a rule",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Making corrections in chat is fine right now, but who knows what'll happen next week in a new session? Will you be re-typing the correction? So, here's what to do when you're correcting the same issue twice: turn it into a rule.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "In a simple example project, there was an old date helper. Here's how Claude responded: in one line, it gave the name and path of the new date helper, and it found the file that still uses the old date helper (which it named as the likely source).\nYou used the old date helper again. Add a short rule to CLAUDE.md so this doesn't happen next time, say where the new helper is, and show me the line before you save it.\nIn some cases, a rule isn't what helps, since Claude simply didn't have something that you did have. You can ask for this too:\nWhat would you have needed to see to get this right the first time?\nMaybe it's a log, a ticket, or a design doc that Claude can't access. If you integrate the resource once, subsequent tasks in this project can benefit from it.\nGood to know: try to keep CLAUDE.md under ~200 lines or so (longer CLAUDE.md's lose effectiveness). For full processes, ask for a skill instead. Both are in your repo, so your cloud sessions get them as well. You should clean up your CLAUDE.md periodically, at least when switching to a new model. Use the /doctor prompt-audit CLAUDE.md command to see which lines would be deleted or rewritten, and why. Nothing will change until you approve.\nRead more about adding things to CLAUDE.md.",
+      "translation": "大任务里有很多你忘了提的决策点，等你发现时 Claude 往往已经替你做了决定——本质上就是在猜。小任务猜错无所谓，但跑几个小时的大任务，你肯定不想在最后才发现它第一步就猜错了。所以，让它在动手前先问你。"
+    },
+    {
+      "type": "list",
+      "original": "In plain language, instruct auto mode on what it can and can't do",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "In plain language, instruct auto mode on what it can and can't do",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "If you're using auto mode (which decides actions on its own, and which you pick in the mode selector under the prompt box), you should inform it in plain language (like a new team member) about what it can and cannot do. For example, it doesn't know that you can't replace one of your project's folders.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "You use soft_deny to instruct auto mode about what it should not do, and allow for common actions it often gets stuck on. Soft rules are overridable upon request for that specific action. Hard rules (hard_deny) are not overridable.",
+      "translation": "在上一条的示例项目里，Claude 读完代码后的第一个问题是：这个项目是只负责生成文件，还是也要管客户身份认证和下载方式？而且它自带了最佳猜测，所以回答起来很快。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: always include \"$defaults\" in your lists so that you don't override the default behavior. Configure it in your ~/.claude/settings.json (not your project's settings.json, which it ignores). Both the desktop app and the terminal take it from there. A cloud session can't, as it runs on another machine, so there you'd need to write down the rule in the CLAUDE.md at the root of your repo, just as a normal sentence. Auto mode takes that into account as well.\nFinally, if there's a folder that you never want edited, you probably don't want to rely on soft_deny alone. Auto mode usually approves file edits inside your project without checking these rules. Add a permissions deny rule as well, like Edit(data/tide-archive/**) and commit it in your repo's .claude/settings.json so that cloud sessions with that repo get it too. Keep the soft_deny rule, since it covers shell commands such as rm.\nIn the terminal, you can also configure it on the Auto mode tab under /permissions, or use /auto-mode-setup to get a first draft.\nRead more about configuring auto mode.",
+      "translation": "**实用提示**：趁你还坐在电脑前完成这个采访，再把总结交给云端会话去跑。如果代码库对你来说也是新的，可以先让它做一次“盲区扫描（blind spot pass）”——这是 Thariq Shihipar 的叫法：让 Claude 告诉你那些“你不知道自己不知道”的事。"
+    },
+    {
+      "type": "list",
+      "original": "Move long jobs to the cloud and close your laptop",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Move long jobs to the cloud and close your laptop",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "If you're executing a long-running task, there's no need for it to run on your laptop. Instead, launch it on the cloud (in the desktop app, select an environment under Cloud when you start the session) so when you shut your laptop, the task will run in the background and you can check in on it at claude.ai or on your phone. If you're in the middle of executing something locally, open the ⋯ menu next to the session title and select Continue in cloud.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "You can run many sessions concurrently, since each operates on its own copy of your repo. If you want to converse with one Claude rather than manage eight different sessions, use a Project to specify the outcome and let it launch, manage, and report on sessions (Projects are in beta and still rolling out). Many of us on the team now do 90%+ of our work this way.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: you only need to connect to GitHub once. Just push so that the cloud can pull the current branch from GitHub. When you migrate to the cloud from the desktop app, Claude will receive a summary of the conversation. The dialog will indicate if files will be transferred.\nIf you have something that must run on your machine, but you don't need to be there to watch it, you can monitor it on your phone with Remote Control. Type /rc in the session, which works in both the desktop app and the terminal. Ensure that your laptop is running and the session is active, since it's running on your laptop. Also ensure that you're logged in with your Claude account (not an API key), and if you're on Team or Enterprise, ensure that an Owner has enabled Remote Control.\nIn the terminal, use claude --cloud \"Fix the flaky test in auth.spec.ts\" to launch it, and /desktop to move a session to the desktop app. Use claude --teleport to migrate a cloud session back to your terminal. Before that, ensure that you've committed or stashed your local changes, you're in the same repo, and that Claude has pushed its branch.\nDocs: Cloud sessions, Desktop, Remote Control.",
+      "translation": "当你让同一个 Claude 去验证自己的分析时，本质上是让它验证自己的既有假设。更好的办法是把结论发给一个全新的、隔离的子代理（subagent），让它设法证伪。在技巧 1 的示例服务端上，第二个子代理启动应用并向它发了一堆异常请求，最终输出一份带运行命令的结论清单，纠正了第一个子代理的几条断言，还找出了两种能把服务打崩的方法。"
+    },
+    {
+      "type": "paragraph",
+      "original": "I've been enjoying using voice to talk to Claude more than type lately. Claude Duet and voice-support in Claude Code have been great here. I love being able to go for a walk, line up a few ideas and have PRs and video previews ready before I return. Duet is great for proactive work and it just lets me know when things are done. Well worth a try.",
+      "translation": "**示例提示词**："
+    },
+    {
+      "type": "list",
+      "original": "Automate recurring chores",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Automate recurring chores",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Some chores never end. Tests break, docs get out of date, and there's always more dead code to remove. Have you already asked Claude for the same chore twice? Then set it up as a weekly task in the cloud, so that it'll run while your laptop is closed.",
+      "translation": "**实用提示**：用两个子代理比一个贵，所以留给关键代码。它也能用于写作：让第二个子代理专门找缺乏论据支撑的说法。在桌面端应用中，Background tasks 面板会显示每个子代理在干什么。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In the desktop app you'll find this in the sidebar, under Scheduled. Click New task, then Cloud, select your repo, and set it to Monday at 9am. As for the prompt:\nGo through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet. Fix its root cause. Then open a draft pull request showing that it failed before, and passes 20 times in a row now. If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.\nA great first chore is a boring, easily reviewable chore that never really ends. Begin by automating one task in one repository. If it comes up with a bad pull request, you can fix that one by hand, but also ask Claude to update its instructions, or you'll be doing it again next week.\nGood to know: you don't have to merge them all! Over a few weeks, Boris Cherny's daily chores created 388 PRs across several apps, and 180 of those got merged. And there were actual people reviewing them. You need a Claude subscription + a GitHub repository, and it counts towards your usage. Anything Claude does on GitHub will be under your name. All your connectors are included by default, so remove any not needed for the task. Note that this is still a research preview. Terminal person? Then it's /schedule.\nDocs: Scheduled tasks.",
+      "translation": "如果 Bug 涉及竞态条件（race condition，例如两个 worker 争抢同一个任务），可以再进一步，让 Claude 先用 TLA+ 建模模拟，找出触发故障的事件序列，并在真实代码里复现出来，然后再动手修。更多细节见我的文章《Testing for coding agents》。"
+    },
+    {
+      "type": "list",
+      "original": "Let Claude get the pull requests ready to merge",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Let Claude get the pull requests ready to merge",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "So you've made the changes. The slow part is often the final part, which involves making a PR, waiting on the tests, correcting a typo, waiting on tests again, responding to a review comment, etc. /ship gets you from here to there, then you handle the merge.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Note: run git status first, because /ship can commit all uncommitted changes, including that temp file you forgot. Also, /ship only checks file names for secrets, not file contents. (In the desktop app, git status goes in the Terminal pane and /ship goes in the chat.)",
+      "translation": "添加一个 Stop hook（停止钩子），在 Claude 即将结束当前回合时自动跑测试。只要有任何测试失败，它就会回去修。这样就不会出现你回来一看它说“完成了”，结果构建却是坏的。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Good to know: on desktop it can show a card first, and nothing gets committed or pushed until you've clicked Allow. Remember that the session needs to be open, your machine awake, and the branch checked out. Use /ship low for a more lightweight review or /ship stop to stop. Be sure to disable auto-merge first to avoid your PR automatically merging once checks pass. While Claude Code blocks Claude's own merge commands when it works alone, it's not guaranteed. If this is important to you, protect the branch.\nAnd in the cloud? No /ship there just yet. You create the pull request right from the session. After that you turn on Auto-fix, from the ⋯ menu next to its title in the Changes card, and Claude will react to failed checks and review comments, even with your laptop closed. Your repo needs to have the Claude GitHub App installed.\nFor GitHub, it requires Claude Code 2.1.333 or later (2.1.339 on Windows) + the GitHub CLI, logged in. /ship won't commit in public repos, so there you'll need to commit yourself, on a branch. (And use the terminal for /ship then, because the desktop app doesn't push to a public repo.) For GitLab, Bitbucket, and Azure DevOps it's 2.1.348 or later, and if you use an API key or cloud provider, you'll only get a review and limited watching there.\nDocs: /ship, Auto-fix.",
+      "translation": "但要注意：Stop hook 不能和你的提示词互相冲突，且一开始测试本身得是绿的。"
+    },
+    {
+      "type": "list",
+      "original": "Determine what you will review before it's completed",
+      "translation": null,
+      "ordered": true,
+      "items": [
+        {
+          "original": "Determine what you will review before it's completed",
+          "translation": null
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Long-running processes may produce more changes than you have time to review. Therefore, before reviewing the code, identify the outputs, omissions, and decisions from Claude.",
+      "translation": "**实用提示**：把 Stop hook 写进 `.claude/settings.json` 并提交到仓库，这样桌面端应用和绑定该仓库的云端会话都会执行它（Project 里的线程不会运行它，那边得靠 CI）。连续被拦 8 次后，Claude Code 会在下一次覆盖拦截并结束回合（所以配图里显示到第 9 次）。注意每次 Claude 调用工具时这个计数器都会清零。如果测试套件太慢，只在 Stop hook 里跑一部分测试。同时记住：测试只能覆盖你已经想到的情况，所以要配合技巧 1 一起用。"
+    },
+    {
+      "type": "paragraph",
+      "original": "This is a prompt for that:\nBefore I read the code: which of these changes would be hardest to undo if it's wrong? For each change, show me what you ran to check it. Then list what you didn't check, and any decision you made that I should know about.\nFor the export from tip 3, Claude indicated that it had performed a comparison of the old and new version on a single set of data. It also noted something curious about the original code, that if two stations have the same name, it will merge their data for the same minute into one row. This was left in as the prompt requested the same output. Both are things to be aware of before merging, but note that this is still Claude's own account so it would be best to repeat one of its checks yourself.\nNext, click the line counts (such as +12 -1) in the Changes card to open the diff beside the conversation. Hover over a line and click the + to leave a comment. Once you've sent your comments, Claude will address them. Rather than reading every line of code that Claude has written, focus on changes that are difficult or expensive to rollback (such as authentication, billing, deleting data, migrations). For other changes, use the checks from tips 1, 5, and 6.\nBtw, if you want to ask about the work while it's still being implemented, open a side chat with Cmd+; (Ctrl+; on Windows) or type /btw. It can read the session so far, and its answers stay out of the main conversation.\nGood to know: in a cloud session the diff can leave out changes that aren't pushed yet. Ask Claude to commit and push those. In the terminal, /diff opens the changes in a sidebar. You need to be using a git repo, in fullscreen mode (/tui fullscreen), with a terminal width of at least 110 columns.\nDocs: Review changes in the desktop app, /diff.",
+      "translation": "*相关文档*：Stop hooks。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Conclusion\nWhen you complete a large task, think about where you still had to step in for Claude. Maybe you had to paste in a log, or make a decision that you could have just written down. Correct that single area and move forward with bigger goals.\nKeep a list of what didn't work, and revisit it when a new model arrives. Don't trim a task by default just because you think Claude will fail. Ask for it all, and find the limit together.\nI hope you find this write up useful!",
+      "translation": null
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
     }
   ]
 }

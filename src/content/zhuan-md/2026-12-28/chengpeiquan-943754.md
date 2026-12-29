@@ -328,8 +328,8 @@ Oxc 则是延续了 ESLint 的生态习惯，而且和 Vite、Vitest 属于同�
 ```shell
 # e.g. AI 经常这样执行检查
 pnpm exec oxlint src/App.tsx
-```
 
+```
 还有就是脚本、Agent Hook 和开发指引散落在不同地方，久而久之连该跑哪套检查都没对齐，在我几个项目里，都有这么个情况：
 
 ![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/06-lint-entry.jpg)
@@ -370,8 +370,8 @@ src/player/
 ├── parseSubtitle.ts
 ├── constants.ts
 └── types.ts
-```
 
+```
 也让 AI 自己分析了自己的行为，这里面应该是下面这几个原因。
 
 #### AI 优先解决可测试性
@@ -432,18 +432,17 @@ src/player/
 ├── types.ts
 └── index.tsx
 ```
-
 ### 中文排版
 
 一般的代码 Lint 和 Formatter 都只管代码，不管 Markdown 里的中文排版规范。当一段文字里混了大量字母、数字和中文，有没有“[盘古之白](https://github.com/vinta/pangu.js)”读起来的体感差很远：
 
 ```text
 // 没有加空格，字都挤在一起
+```
 项目从ESLint9和Prettier3迁移到Oxlint0.15后，在CI里跑完1200个TSX文件只花了1.8s，比原来快了将近20倍。
 
 // 加上中英文和数字之间的空格
 项目从 ESLint 9 和 Prettier 3 迁移到 Oxlint 0.15 后，在 CI 里跑完 1200 个 TSX 文件只花了 1.8s，比原来快了将近 20 倍。
-```
 
 所以如果阅读长文章时觉得很挤、读着不舒服，但又说不上来哪里别扭，就是这个原因，有兴趣的话可以阅读 [中文文案排版指北](https://github.com/sparanoid/chinese-copywriting-guidelines) 了解更多。
 
@@ -478,8 +477,8 @@ src/player/
   "common.save": "保存",
   "player.play": "再生"
 }
-```
 
+```
 对一个工程来说，提交到 Git 后，满屏都是顺序挪动带来的多余 diff，也是一件很恶心的事情，排序本身就不该成为制造 diff 的原因。
 
 ## 最终的一体化解决方案
@@ -502,6 +501,7 @@ src/player/
 # 安装依赖
 npm install -D @bassist/lint
 
+```
 # （可选）拉取默认的 Oxlint / Oxfmt 配置和目录分层规则
 npm create preset@latest -- apply . \
   --from https://raw.githubusercontent.com/chengpeiquan/basslint/main/packages/lint/preset.json
@@ -509,6 +509,5 @@ npm create preset@latest -- apply . \
 # 检查或自动修复
 npx basslint
 npx basslint --fix
-```
 
 命令行参数、自定义配置和 Tailwind CSS 规则说明都在 [GitHub 仓库文档](https://github.com/chengpeiquan/basslint/blob/main/packages/lint/README.zh-CN.md) 里。

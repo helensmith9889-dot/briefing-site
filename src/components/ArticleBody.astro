@@ -1,5 +1,6 @@
 ---
 import { shouldShowTranslation, type ArticleBlock } from '../lib/article';
+import { renderInlineMarkdown } from '../lib/inline-markdown';
 
 interface Props {
   blocks: ArticleBlock[];
@@ -32,11 +33,11 @@ const { blocks, lang } = Astro.props;
       return (
         <div class="bilingual-pair">
           <ListTag class="pair-original">
-            {block.items.map((it) => <li>{it.original}</li>)}
+            {block.items.map((it) => <li set:html={renderInlineMarkdown(it.original)} />)}
           </ListTag>
           {shouldShowTranslation(lang, block.original, block.translation) && (
             <ListTag class="pair-translation">
-              {block.items.map((it) => <li>{it.translation}</li>)}
+              {block.items.map((it) => <li set:html={renderInlineMarkdown(it.translation || '')} />)}
             </ListTag>
           )}
         </div>
@@ -47,23 +48,23 @@ const { blocks, lang } = Astro.props;
       const Tag = block.level === 3 ? 'h3' : block.level === 4 ? 'h4' : 'h2';
       return (
         <div class="bilingual-heading">
-          <Tag class="pair-original">{block.original}</Tag>
-          {showTr && <p class="pair-translation">{block.translation}</p>}
+          <Tag class="pair-original" set:html={renderInlineMarkdown(block.original)} />
+          {showTr && <p class="pair-translation" set:html={renderInlineMarkdown(block.translation)} />}
         </div>
       );
     }
     if (block.type === 'quote') {
       return (
         <div class="bilingual-pair">
-          <blockquote class="pair-original">{block.original}</blockquote>
-          {showTr && <blockquote class="pair-translation">{block.translation}</blockquote>}
+          <blockquote class="pair-original" set:html={renderInlineMarkdown(block.original)} />
+          {showTr && <blockquote class="pair-translation" set:html={renderInlineMarkdown(block.translation)} />}
         </div>
       );
     }
     return (
       <div class="bilingual-pair">
-        <p class="pair-original">{block.original}</p>
-        {showTr && <p class="pair-translation">{block.translation}</p>}
+        <p class="pair-original" set:html={renderInlineMarkdown(block.original)} />
+        {showTr && <p class="pair-translation" set:html={renderInlineMarkdown(block.translation)} />}
       </div>
     );
   })}

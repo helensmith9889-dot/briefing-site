@@ -11,8 +11,6 @@ classification: "待整理"
 lang: "en"
 ---
 
-- **链接目标：** https://gelatinui.com ，页面标题「Gelatin UI: React components for shadcn」，页面描述「Free and pro React components and blocks, ready for the shadcn registry.」。链接目标页面本身不并入正文，仅用于核对卡片信息。
-
 Best UI library
 
 最佳 UI 库

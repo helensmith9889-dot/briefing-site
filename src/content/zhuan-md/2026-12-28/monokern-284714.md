@@ -1236,11 +1236,12 @@ Get a baseline: total test time, CI wall time and how often CI fails for no good
 Make CI at least 2x faster. Aim for 4x. Find places to break things up and parallelize. If we're on stock GitHub Actions or similarly slow, evaluate faster platforms like Blacksmith and Depot. Open PRs labeled "CI Win" that state the immediate improvement, estimated 30-day time and cost savings, and merge risk. Rank them by size of win and risk. Ask me before auto merging any low risk PR.
 
 Finish with one summary: every PR opened, its label, win size and risk, plus anything waiting for my approval.
-```
 
 总提示词中文翻译：
 
+```
 ```text
+```
 按顺序在这个仓库上运行 Theo（@theo）的代码库提速手册。
 
 每一步都适用的基本规则：
@@ -1289,7 +1290,6 @@ Finish with one summary: every PR opened, its label, win size and risk, plus any
 让 CI 至少快 2 倍。争取 4 倍。找出可以拆开并并行化的地方。如果我们在用原版 GitHub Actions 或类似的慢平台，就评估 Blacksmith 和 Depot 这类更快的平台。开出标为 "CI Win" 的 PR，写明即时改进、估计的 30 天时间和成本节省，以及合并风险。按收益大小和风险排序。在自动合并任何低风险 PR 之前先问我。
 
 最后给出一份汇总：每一个开出的 PR、它的标签、收益大小和风险，以及任何在等我批准的事项。
-```
 
 2M Views — Theo's thread on X, Dec 24
 
@@ -1585,13 +1585,9 @@ I have actually run almost all of these prompts (or something like them) in my r
 
 链接：https://x.com/theo/status/2136193769913581966
 
-- 2026-12-28 01:31:13（Africa/Addis_Ababa，UTC+3）· https://x.com/monokern/status/2137315391684608503
-
   @mKLAPPEREN_ agree with u
 
   @mKLAPPEREN_ 同意你
-
-- 2026-12-28 14:30:23（Africa/Addis_Ababa，UTC+3）· https://x.com/monokern/status/2137511475765825599
 
   @MicahBerkley @theo go read his timeline before talking shit
 

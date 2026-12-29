@@ -166,19 +166,11 @@ Neon 负责大局观，Astra 负责工程实现，独立验收负责兜底。
 
 未来最强的程序员，不一定是最会写代码的人，而是最会调度 Agent 的人。
 
-- 徐笑笑（@xuxiaoxiao666）评论，2026-12-17 09:53:56（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/xuxiaoxiao666/status/2133455639741681848 ：
-
 > @syexiansheng 不同模型互相制衡这个点挺有意思的，感觉是给 Agent 加了个 code review 流程
-
-- 作者回复 @xuxiaoxiao666，2026-12-17 10:04:07（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/syexiansheng/status/2133458200540455295 ：
 
 > @xuxiaoxiao666 是这个样子
 
-- Big giraffe（@someoneluan）评论，2026-12-17 09:46:26（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/someoneluan/status/2133453750216106434 ：
-
 > @syexiansheng 架构程序分工，互相验收这招稳。
-
-- 作者回复 @someoneluan，2026-12-17 10:04:18（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/syexiansheng/status/2133458246526791938 ：
 
 > @someoneluan 相辅相成
 

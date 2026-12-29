@@ -29,24 +29,52 @@
       "translation": "流程分析对我最管用。我拿一个入口点，让模型顺着路径走，对每个主要函数/方法："
     },
     {
-      "type": "paragraph",
-      "original": "- show input",
-      "translation": "- 展示输入"
+      "type": "list",
+      "original": "show input",
+      "translation": "展示输入",
+      "ordered": false,
+      "items": [
+        {
+          "original": "show input",
+          "translation": "展示输入"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- explain function",
-      "translation": "- 解释函数"
+      "type": "list",
+      "original": "explain function",
+      "translation": "解释函数",
+      "ordered": false,
+      "items": [
+        {
+          "original": "explain function",
+          "translation": "解释函数"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- show output",
-      "translation": "- 展示输出"
+      "type": "list",
+      "original": "show output",
+      "translation": "展示输出",
+      "ordered": false,
+      "items": [
+        {
+          "original": "show output",
+          "translation": "展示输出"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "* input/outputs are showed as json/class.",
-      "translation": "* 输入/输出以 json/class 展示。"
+      "type": "list",
+      "original": "input/outputs are showed as json/class.",
+      "translation": "输入/输出以 json/class 展示。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "input/outputs are showed as json/class.",
+          "translation": "输入/输出以 json/class 展示。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -54,24 +82,52 @@
       "translation": "所以我最后会："
     },
     {
-      "type": "paragraph",
-      "original": "- listing all entry point",
-      "translation": "- 列出所有入口点"
+      "type": "list",
+      "original": "listing all entry point",
+      "translation": "列出所有入口点",
+      "ordered": false,
+      "items": [
+        {
+          "original": "listing all entry point",
+          "translation": "列出所有入口点"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- building flow analysis for each of them",
-      "translation": "- 给每个做流程分析"
+      "type": "list",
+      "original": "building flow analysis for each of them",
+      "translation": "给每个做流程分析",
+      "ordered": false,
+      "items": [
+        {
+          "original": "building flow analysis for each of them",
+          "translation": "给每个做流程分析"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- each step in the flow keeps the chain of calls how we get here from the entry point",
-      "translation": "- 流程里每一步都保留从入口点到这里的调用链"
+      "type": "list",
+      "original": "each step in the flow keeps the chain of calls how we get here from the entry point",
+      "translation": "流程里每一步都保留从入口点到这里的调用链",
+      "ordered": false,
+      "items": [
+        {
+          "original": "each step in the flow keeps the chain of calls how we get here from the entry point",
+          "translation": "流程里每一步都保留从入口点到这里的调用链"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- if I did knot know the topic / part of framework well - I asked model to insert additional tutorial and link them into flow step",
-      "translation": "- 如果我对某个主题/框架某部分不太熟——我会让模型插入额外教程，并链到流程步骤上"
+      "type": "list",
+      "original": "if I did knot know the topic / part of framework well - I asked model to insert additional tutorial and link them into flow step",
+      "translation": "如果我对某个主题/框架某部分不太熟——我会让模型插入额外教程，并链到流程步骤上",
+      "ordered": false,
+      "items": [
+        {
+          "original": "if I did knot know the topic / part of framework well - I asked model to insert additional tutorial and link them into flow step",
+          "translation": "如果我对某个主题/框架某部分不太熟——我会让模型插入额外教程，并链到流程步骤上"
+        }
+      ]
     }
   ]
 }

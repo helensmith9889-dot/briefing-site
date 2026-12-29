@@ -20,9 +20,24 @@
       "translation": "**要点：**"
     },
     {
-      "type": "paragraph",
-      "original": "* Building an MCP server is easy, but **the real cost is operations**: on-call, authorization reviews and cleanup, so name an owner before anything reaches production.\n* A single overreaching tool call can do damage far beyond its task, so **give each tool least-privilege, short-lived access** and keep humans on irreversible actions.\n* Agents fail quietly when descriptions are weak, so **test tool descriptions and schemas like a public API**, with contract tests and recorded-session replay.",
-      "translation": "* 搭一个 MCP 服务器很容易，但**真正的成本在运维**：值班、授权审查和清理，所以在任何东西进入生产之前，先指定负责人。\n* 一次越权的工具调用，造成的损害可能远远超出它的任务，所以**给每个工具最小权限、短期有效的访问**，并在不可逆操作上保留人工。\n* 描述太弱时，Agent 会悄悄失败，所以**像对待公开 API 一样测试工具描述和 schema**，用契约测试和录制会话回放。"
+      "type": "list",
+      "original": "Building an MCP server is easy, but **the real cost is operations**: on-call, authorization reviews and cleanup, so name an owner before anything reaches production.\nA single overreaching tool call can do damage far beyond its task, so **give each tool least-privilege, short-lived access** and keep humans on irreversible actions.\nAgents fail quietly when descriptions are weak, so **test tool descriptions and schemas like a public API**, with contract tests and recorded-session replay.",
+      "translation": "搭一个 MCP 服务器很容易，但**真正的成本在运维**：值班、授权审查和清理，所以在任何东西进入生产之前，先指定负责人。\n一次越权的工具调用，造成的损害可能远远超出它的任务，所以**给每个工具最小权限、短期有效的访问**，并在不可逆操作上保留人工。\n描述太弱时，Agent 会悄悄失败，所以**像对待公开 API 一样测试工具描述和 schema**，用契约测试和录制会话回放。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Building an MCP server is easy, but **the real cost is operations**: on-call, authorization reviews and cleanup, so name an owner before anything reaches production.",
+          "translation": "搭一个 MCP 服务器很容易，但**真正的成本在运维**：值班、授权审查和清理，所以在任何东西进入生产之前，先指定负责人。"
+        },
+        {
+          "original": "A single overreaching tool call can do damage far beyond its task, so **give each tool least-privilege, short-lived access** and keep humans on irreversible actions.",
+          "translation": "一次越权的工具调用，造成的损害可能远远超出它的任务，所以**给每个工具最小权限、短期有效的访问**，并在不可逆操作上保留人工。"
+        },
+        {
+          "original": "Agents fail quietly when descriptions are weak, so **test tool descriptions and schemas like a public API**, with contract tests and recorded-session replay.",
+          "translation": "描述太弱时，Agent 会悄悄失败，所以**像对待公开 API 一样测试工具描述和 schema**，用契约测试和录制会话回放。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -107,9 +122,20 @@
       "translation": "在我们的设置里，是这样的："
     },
     {
-      "type": "paragraph",
-      "original": "* Each product team owns how their tools behave and what \"good\" looks like in their domain.\n* The platform team owns the shared runtime, authorization patterns, tracing, and the golden path, which for us is the one supported way to build and ship a server (plenty of other ways technically work, we just stick with one).",
-      "translation": "* 每个产品团队负责自己工具的行为，以及在它们的领域里“什么算好”。\n* 平台团队负责共享运行环境、授权模式、追踪和黄金路径。对我们来说，黄金路径就是那一种受支持的搭建和发布服务器的方式（技术上还有很多其他方式可行，我们只坚持一种）。"
+      "type": "list",
+      "original": "Each product team owns how their tools behave and what \"good\" looks like in their domain.\nThe platform team owns the shared runtime, authorization patterns, tracing, and the golden path, which for us is the one supported way to build and ship a server (plenty of other ways technically work, we just stick with one).",
+      "translation": "每个产品团队负责自己工具的行为，以及在它们的领域里“什么算好”。\n平台团队负责共享运行环境、授权模式、追踪和黄金路径。对我们来说，黄金路径就是那一种受支持的搭建和发布服务器的方式（技术上还有很多其他方式可行，我们只坚持一种）。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Each product team owns how their tools behave and what \"good\" looks like in their domain.",
+          "translation": "每个产品团队负责自己工具的行为，以及在它们的领域里“什么算好”。"
+        },
+        {
+          "original": "The platform team owns the shared runtime, authorization patterns, tracing, and the golden path, which for us is the one supported way to build and ship a server (plenty of other ways technically work, we just stick with one).",
+          "translation": "平台团队负责共享运行环境、授权模式、追踪和黄金路径。对我们来说，黄金路径就是那一种受支持的搭建和发布服务器的方式（技术上还有很多其他方式可行，我们只坚持一种）。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -158,9 +184,20 @@
       "translation": "在完全自动化的系统里，你会更多依赖用于监控和可观测性的概率性关卡，而不是人在环中。在例外情况和早期预警信号上保留人在环中，是像无人值守工厂那样运行 MCP 和大语言模型的最好方式。有两个地方我会保留人在环中："
     },
     {
-      "type": "paragraph",
-      "original": "* The first is anything irreversible or with a wide blast radius, which for us means sends, deletes, money movement, and permission changes.\n* The second is anywhere tool output starts to read like guidance. More than once, we've seen our system treat tool output as a new set of instructions and execute them. The 2025 OWASP Top 10 for LLM Applications ranks prompt injection first, and [the version that hurts agents is the indirect one](https://leaddev.com/ai/shai-hulud-shows-engineering-teams-have-a-new-ai-security-problem), where instructions arrive inside a web page or a file the model happens to read. Sanitize tool outputs, or you'll get unexpected behavior when a tool call returns.",
-      "translation": "* 第一是任何不可逆或影响面很大的事情，对我们来说就是发送、删除、资金流动和权限变更。\n* 第二是任何工具输出开始读起来像指导的地方。我们不止一次看到系统把工具输出当成一套新指令并执行。2025 年 OWASP 大语言模型应用十大风险把提示注入排在第一位，而对 Agent 伤害更大的是间接的那种：指令藏在模型碰巧读到的网页或文件里。要清理工具输出，否则工具调用返回时，你会遇到意外行为。"
+      "type": "list",
+      "original": "The first is anything irreversible or with a wide blast radius, which for us means sends, deletes, money movement, and permission changes.\nThe second is anywhere tool output starts to read like guidance. More than once, we've seen our system treat tool output as a new set of instructions and execute them. The 2025 OWASP Top 10 for LLM Applications ranks prompt injection first, and [the version that hurts agents is the indirect one](https://leaddev.com/ai/shai-hulud-shows-engineering-teams-have-a-new-ai-security-problem), where instructions arrive inside a web page or a file the model happens to read. Sanitize tool outputs, or you'll get unexpected behavior when a tool call returns.",
+      "translation": "第一是任何不可逆或影响面很大的事情，对我们来说就是发送、删除、资金流动和权限变更。\n第二是任何工具输出开始读起来像指导的地方。我们不止一次看到系统把工具输出当成一套新指令并执行。2025 年 OWASP 大语言模型应用十大风险把提示注入排在第一位，而对 Agent 伤害更大的是间接的那种：指令藏在模型碰巧读到的网页或文件里。要清理工具输出，否则工具调用返回时，你会遇到意外行为。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "The first is anything irreversible or with a wide blast radius, which for us means sends, deletes, money movement, and permission changes.",
+          "translation": "第一是任何不可逆或影响面很大的事情，对我们来说就是发送、删除、资金流动和权限变更。"
+        },
+        {
+          "original": "The second is anywhere tool output starts to read like guidance. More than once, we've seen our system treat tool output as a new set of instructions and execute them. The 2025 OWASP Top 10 for LLM Applications ranks prompt injection first, and [the version that hurts agents is the indirect one](https://leaddev.com/ai/shai-hulud-shows-engineering-teams-have-a-new-ai-security-problem), where instructions arrive inside a web page or a file the model happens to read. Sanitize tool outputs, or you'll get unexpected behavior when a tool call returns.",
+          "translation": "第二是任何工具输出开始读起来像指导的地方。我们不止一次看到系统把工具输出当成一套新指令并执行。2025 年 OWASP 大语言模型应用十大风险把提示注入排在第一位，而对 Agent 伤害更大的是间接的那种：指令藏在模型碰巧读到的网页或文件里。要清理工具输出，否则工具调用返回时，你会遇到意外行为。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -235,9 +272,36 @@
       "translation": "这篇文章里的一切，在你的 API 平台里都以某种形式存在："
     },
     {
-      "type": "paragraph",
-      "original": "* Scoped credentials\n* Named owners\n* Contract tests\n* Versioning\n* Tracing\n* Audit logs",
-      "translation": "* 限定范围的凭据\n* 指名的负责人\n* 契约测试\n* 版本化\n* 追踪\n* 审计日志"
+      "type": "list",
+      "original": "Scoped credentials\nNamed owners\nContract tests\nVersioning\nTracing\nAudit logs",
+      "translation": "限定范围的凭据\n指名的负责人\n契约测试\n版本化\n追踪\n审计日志",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Scoped credentials",
+          "translation": "限定范围的凭据"
+        },
+        {
+          "original": "Named owners",
+          "translation": "指名的负责人"
+        },
+        {
+          "original": "Contract tests",
+          "translation": "契约测试"
+        },
+        {
+          "original": "Versioning",
+          "translation": "版本化"
+        },
+        {
+          "original": "Tracing",
+          "translation": "追踪"
+        },
+        {
+          "original": "Audit logs",
+          "translation": "审计日志"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -250,9 +314,20 @@
       "translation": "在你的下一个 MCP 服务器放到生产 Agent 面前之前，我会问构建它的人这些问题。"
     },
     {
-      "type": "paragraph",
-      "original": "* **On cost and ownership.** Are you budgeting for on-call, authorization reviews, and cleanup, or only for the build hours? Are a product owner and a platform owner both named, and is the golden path required before anything gets registered for production?\n* **On what an agent can reach.** Does each tool run with least privilege and as the end user, rather than as the server? Are write tools behind tighter scopes than reads? Do irreversible actions need a confirmation or a dry run first, and does every run leave an audit trail a person can read? If a tool returns something large, or something that reads like an instruction, is it capped in size and handled as untrusted data?",
-      "translation": "* **关于成本和所有权。** 你是否为值班、授权审查和清理做了预算，还是只算了构建工时？产品负责人和平台负责人是否都已指名？在任何东西注册到生产之前，是否要求走黄金路径？\n* **关于 Agent 能触及什么。** 每个工具是否以最小权限、并代表最终用户运行，而不是代表服务器？写工具的权限范围是否比读工具更紧？不可逆操作是否需要先确认或先 dry-run？每次运行是否留下人能读懂的审计记录？如果工具返回很大的内容，或读起来像指令的内容，是否限制了大小，并作为不可信数据处理？"
+      "type": "list",
+      "original": "**On cost and ownership.** Are you budgeting for on-call, authorization reviews, and cleanup, or only for the build hours? Are a product owner and a platform owner both named, and is the golden path required before anything gets registered for production?\n**On what an agent can reach.** Does each tool run with least privilege and as the end user, rather than as the server? Are write tools behind tighter scopes than reads? Do irreversible actions need a confirmation or a dry run first, and does every run leave an audit trail a person can read? If a tool returns something large, or something that reads like an instruction, is it capped in size and handled as untrusted data?",
+      "translation": "**关于成本和所有权。** 你是否为值班、授权审查和清理做了预算，还是只算了构建工时？产品负责人和平台负责人是否都已指名？在任何东西注册到生产之前，是否要求走黄金路径？\n**关于 Agent 能触及什么。** 每个工具是否以最小权限、并代表最终用户运行，而不是代表服务器？写工具的权限范围是否比读工具更紧？不可逆操作是否需要先确认或先 dry-run？每次运行是否留下人能读懂的审计记录？如果工具返回很大的内容，或读起来像指令的内容，是否限制了大小，并作为不可信数据处理？",
+      "ordered": false,
+      "items": [
+        {
+          "original": "**On cost and ownership.** Are you budgeting for on-call, authorization reviews, and cleanup, or only for the build hours? Are a product owner and a platform owner both named, and is the golden path required before anything gets registered for production?",
+          "translation": "**关于成本和所有权。** 你是否为值班、授权审查和清理做了预算，还是只算了构建工时？产品负责人和平台负责人是否都已指名？在任何东西注册到生产之前，是否要求走黄金路径？"
+        },
+        {
+          "original": "**On what an agent can reach.** Does each tool run with least privilege and as the end user, rather than as the server? Are write tools behind tighter scopes than reads? Do irreversible actions need a confirmation or a dry run first, and does every run leave an audit trail a person can read? If a tool returns something large, or something that reads like an instruction, is it capped in size and handled as untrusted data?",
+          "translation": "**关于 Agent 能触及什么。** 每个工具是否以最小权限、并代表最终用户运行，而不是代表服务器？写工具的权限范围是否比读工具更紧？不可逆操作是否需要先确认或先 dry-run？每次运行是否留下人能读懂的审计记录？如果工具返回很大的内容，或读起来像指令的内容，是否限制了大小，并作为不可信数据处理？"
+        }
+      ]
     }
   ]
 }

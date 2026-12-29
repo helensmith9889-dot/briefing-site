@@ -9,9 +9,28 @@
       "translation": "一个很简单的做法效果最好。"
     },
     {
-      "type": "paragraph",
-      "original": "- we just exploded the cloud of tags to get 1 tag per row.\n- embedded them\n- during search, now we compare user searched tags to entities tags, 1 at time\n- threshold output and send matched tags for additional LLM verification",
-      "translation": "- 我们只是把标签云拆开，变成每行 1 个标签。\n- 给它们生成向量表示\n- 搜索时，现在把用户搜索的标签和实体的标签一个一个比较\n- 对输出设阈值，并把匹配上的标签送去做额外的 LLM 核验"
+      "type": "list",
+      "original": "we just exploded the cloud of tags to get 1 tag per row.\nembedded them\nduring search, now we compare user searched tags to entities tags, 1 at time\nthreshold output and send matched tags for additional LLM verification",
+      "translation": "我们只是把标签云拆开，变成每行 1 个标签。\n给它们生成向量表示\n搜索时，现在把用户搜索的标签和实体的标签一个一个比较\n对输出设阈值，并把匹配上的标签送去做额外的 LLM 核验",
+      "ordered": false,
+      "items": [
+        {
+          "original": "we just exploded the cloud of tags to get 1 tag per row.",
+          "translation": "我们只是把标签云拆开，变成每行 1 个标签。"
+        },
+        {
+          "original": "embedded them",
+          "translation": "给它们生成向量表示"
+        },
+        {
+          "original": "during search, now we compare user searched tags to entities tags, 1 at time",
+          "translation": "搜索时，现在把用户搜索的标签和实体的标签一个一个比较"
+        },
+        {
+          "original": "threshold output and send matched tags for additional LLM verification",
+          "translation": "对输出设阈值，并把匹配上的标签送去做额外的 LLM 核验"
+        }
+      ]
     },
     {
       "type": "paragraph",

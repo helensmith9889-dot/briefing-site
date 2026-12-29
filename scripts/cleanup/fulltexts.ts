@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanPairText, pairsToBlocks } from '../../src/lib/pairs-blocks.ts';
 import { originalTextOf, type ArticleBlock } from '../../src/lib/article.ts';
+import { refineStructuredBlocks } from '../../src/lib/markdown-blocks.ts';
+
+const SKIP_DATES = new Set(['2026-12-10', '2026-12-19', '2026-12-20', '2026-12-21']);
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(HERE, '../..');
@@ -38,6 +41,21 @@ function listFulltexts(repoRoot: string): string[] {
     .filter((f) => f.endsWith('.json'))
     .map((f) => path.join(dir, f))
     .sort();
+}
+
+function skippedSlugs(repoRoot: string): Set<string> {
+  const skip = new Set<string>();
+  const dir = path.join(repoRoot, 'src/content/briefs');
+  if (!existsSync(dir)) return skip;
+  for (const date of SKIP_DATES) {
+    const file = path.join(dir, `${date}.md`);
+    if (!existsSync(file)) continue;
+    const text = readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/\n    slug:\s*(\S+)/g)) {
+      skip.add(m[1].replace(/^"|"$/g, ''));
+    }
+  }
+  return skip;
 }
 
 function listBriefItems(repoRoot: string): { slug: string; canonicalUrl: string; excerpt: string; excerptZh: string }[] {
@@ -85,7 +103,7 @@ function cleanExistingBlocks(blocks: ArticleBlock[]): ArticleBlock[] {
     const translation = block.translation ? cleanPairText(block.translation) : block.translation;
     out.push({ ...block, original, translation });
   }
-  return out;
+  return refineStructuredBlocks(out, 'en');
 }
 
 export function cleanupFulltextJson(raw: string): { json: string; changed: boolean; exception?: string; slug: string; beforePairs: number; afterBlocks: number } {
@@ -137,8 +155,21 @@ export function runFulltextCleanup(opts: { repoRoot?: string; write: boolean }):
 
   const known = new Set(files.map((f) => path.basename(f, '.json')));
   const briefItems = listBriefItems(repoRoot);
+  const skip = skippedSlugs(repoRoot);
 
   for (const file of files) {
+    const slug = path.basename(file, '.json');
+    if (skip.has(slug)) {
+      unchanged += 1;
+      results.push({
+        file: path.relative(repoRoot, file),
+        slug,
+        changed: false,
+        beforePairs: 0,
+        afterBlocks: 0,
+      });
+      continue;
+    }
     const raw = readFileSync(file, 'utf8');
     const r = cleanupFulltextJson(raw);
     const rel = path.relative(repoRoot, file);
@@ -161,7 +192,7 @@ export function runFulltextCleanup(opts: { repoRoot?: string; write: boolean }):
   }
 
   for (const item of briefItems) {
-    if (known.has(item.slug)) continue;
+    if (known.has(item.slug) || skip.has(item.slug)) continue;
     if (!item.excerpt.trim()) {
       exceptions.push({ file: `src/content/fulltexts/${item.slug}.json`, reason: 'no fulltext and excerpt empty; skipped synthesize' });
       continue;

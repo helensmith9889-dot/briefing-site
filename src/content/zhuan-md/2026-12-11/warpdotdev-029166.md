@@ -205,8 +205,6 @@ We're excited to see what others build.
 
 [探索这份规范](https://www.warp.dev/open-source/open-factory-spec)
 
-**文中外链（Article `entities.urls`）：**
-
 - https://www.warp.dev/open-source/open-factory-spec
 - https://opensource.org/license/mit
 - https://www.warp.dev/factories/configuration

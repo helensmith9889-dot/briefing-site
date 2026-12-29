@@ -9,19 +9,40 @@
       "translation": "@xeophon 在审计了 1 万+小时后发现的 AI 基准最常见错误。（这些最近也在热门基准里被发现了）"
     },
     {
-      "type": "paragraph",
-      "original": "1. Grader not properly sandboxed from model to prevent cheating like overwriting the grader.",
-      "translation": "1. 评分器没有跟模型正确隔离，没法防止像覆盖评分器这种作弊。"
+      "type": "list",
+      "original": "Grader not properly sandboxed from model to prevent cheating like overwriting the grader.",
+      "translation": "评分器没有跟模型正确隔离，没法防止像覆盖评分器这种作弊。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Grader not properly sandboxed from model to prevent cheating like overwriting the grader.",
+          "translation": "评分器没有跟模型正确隔离，没法防止像覆盖评分器这种作弊。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "2. Using a neutered harness or harness inappropriate for a model.",
-      "translation": "2. 用了阉割过的 harness，或不适合该模型的 harness。"
+      "type": "list",
+      "original": "Using a neutered harness or harness inappropriate for a model.",
+      "translation": "用了阉割过的 harness，或不适合该模型的 harness。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Using a neutered harness or harness inappropriate for a model.",
+          "translation": "用了阉割过的 harness，或不适合该模型的 harness。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "3. Locked down / constrained internet access to prevent looking up the answer.",
-      "translation": "3. 锁死/限制网络访问，以防止去查答案。"
+      "type": "list",
+      "original": "Locked down / constrained internet access to prevent looking up the answer.",
+      "translation": "锁死/限制网络访问，以防止去查答案。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Locked down / constrained internet access to prevent looking up the answer.",
+          "translation": "锁死/限制网络访问，以防止去查答案。"
+        }
+      ]
     }
   ]
 }

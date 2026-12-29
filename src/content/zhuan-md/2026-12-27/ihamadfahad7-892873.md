@@ -144,8 +144,6 @@ Unlock exclusive perks offered by iHamadFahad7
 
 展开为引用帖：https://twitter.com/ihamadfahad7/status/2133866809367375996
 
-### 引用帖
-
 - 链接：https://x.com/iHamadFahad7/status/2133866809367375996
 - 正文来源：X API 此次只返回了开头，全文取自同一帖子的公开镜像。
 
@@ -385,8 +383,6 @@ Unlock exclusive perks offered by iHamadFahad7
 在你看来，这十种模式中，哪一种对人生最为重要？
 
 ## 附图
-
-主帖 10 张图按帖子中的图片顺序编号，与卡片右上角的 01 / 10 至 10 / 10 一致。卡片文字均可读，未见裁切。
 
 ### 01
 

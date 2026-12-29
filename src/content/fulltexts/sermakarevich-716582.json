@@ -11,7 +11,7 @@
     {
       "type": "paragraph",
       "original": "I am testing the Decision Tree idea for LLM. In ML DT helps to get more robust and accurate solution by building many trees on slightly different set of columns/rows. In case of LLM we can do the same - get outputs from many weaker models answering some variations of the task prompt and/or context and aggregating the outputs. This also can get some metrics for each item in the output - how many times it was returned, etc.",
-      "translation": "[2/4] 这带来了一个很有意思的结果。\n我想让模型就一个小功能改进提出建议，于是跑了：\n- DeepSeek 4.1 Flash 和 Muse 两个模型\n- 每个模型各跑 2 次\n- 使用 2 个措辞略有不同的提示词\n- 总计 8 次运行\n结果：8 次运行中，有 40% 的建议只出现过 1 次。"
+      "translation": "[2/4] 这带来了一个很有意思的结果。\n我想让模型就一个小功能改进提出建议，于是跑了："
     },
     {
       "type": "paragraph",
@@ -20,19 +20,48 @@
     },
     {
       "type": "paragraph",
-      "original": "I would like to get suggestions about small feature improvement. I run:\n- deepseek 4.1 flash and muse models\n- two runs each\n- on 2 slightly differently worded prompts\n- 8 runs in total",
+      "original": "I would like to get suggestions about small feature improvement. I run:",
       "translation": "[4/4] 在宽泛的开放式问题上，我看到的规律是：第 1 次运行给出的条目里，大约只有 60% 会在第 2 次运行中保留下来。"
+    },
+    {
+      "type": "list",
+      "original": "deepseek 4.1 flash and muse models\ntwo runs each\non 2 slightly differently worded prompts\n8 runs in total",
+      "translation": null,
+      "ordered": false,
+      "items": [
+        {
+          "original": "deepseek 4.1 flash and muse models",
+          "translation": null
+        },
+        {
+          "original": "two runs each",
+          "translation": null
+        },
+        {
+          "original": "on 2 slightly differently worded prompts",
+          "translation": null
+        },
+        {
+          "original": "8 runs in total",
+          "translation": null
+        }
+      ]
     },
     {
       "type": "heading",
       "original": "40% of suggestions were returned only once out of 8 runs.",
-      "translation": "配图 URL（未看画面）",
+      "translation": "",
       "level": 2
     },
     {
       "type": "paragraph",
-      "original": "[3/4 · 2135415377391988766 · 2026-12-22T16:41:14.000Z]\nAnd pretty much the same distribution for Claude Opus/Sonnet 5.6 - 40% of suggestions returned only once. Be very careful relying on a single run outputs folks.\n\n[4/4 · 2135422351030513805 · 2026-12-22T17:08:57.000Z]\non broad open question the pattern I see is that around 60% of items from run #1 remain in run #2",
-      "translation": "- DeepSeek 8 次实验分布图（帖 2）：https://pbs.twimg.com/media/HaJEDiyWoAAQcdo.png\n- Claude Opus/Sonnet 5.6 分布图（帖 3）：https://pbs.twimg.com/media/HaKEq3EbMAUrZ2H.png"
+      "original": "[3/4 · 2135415377391988766 · 2026-12-22T16:41:14.000Z]\nAnd pretty much the same distribution for Claude Opus/Sonnet 5.6 - 40% of suggestions returned only once. Be very careful relying on a single run outputs folks.",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "[4/4 · 2135422351030513805 · 2026-12-22T17:08:57.000Z]\non broad open question the pattern I see is that around 60% of items from run #1 remain in run #2",
+      "translation": null
     }
   ]
 }

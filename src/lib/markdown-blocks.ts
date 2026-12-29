@@ -6,13 +6,101 @@ import {
   looksLikeChinese,
   shouldShowTranslation,
 } from './article.ts';
+import {
+  looksLikeQuoteBlock,
+  stripArchiveChrome,
+  stripEditorialDecorators,
+  stripQuoteMarkers,
+} from './forbidden.ts';
 
 const FENCE_OPEN = /^```([a-zA-Z0-9_+-]*)\s*$/;
 const IMAGE_RE = /^!\[([^\]]*)\]\(([^)]+)\)\s*$/;
-const HEADING_RE = /^(#{1,4})\s+(.+)$/;
+const HEADING_RE = /^(#{1,6})\s+(.+)$/;
 const UL_RE = /^[-*+]\s+(.+)$/;
 const OL_RE = /^\d+\.\s+(.+)$/;
-const QUOTE_RE = /^>\s?(.*)$/;
+const QUOTE_RE = /^\s*>\s?(.*)$/;
+const FENCE_INTERRUPT_RE = /^代码块(?:语言标注|逐行对照|译文)/;
+
+function isFenceClose(line: string): boolean {
+  return /^```+\s*$/.test(line.trim());
+}
+
+function shouldEndFence(line: string): boolean {
+  const t = line.trim();
+  if (!t) return false;
+  if (/^#{2,6}\s+/.test(t.replace(/^(?:>\s?)+/, ''))) return true;
+  const unquoted = t.replace(/^(?:>\s?)+/, '').trim();
+  if (IMAGE_RE.test(unquoted) || /!\[[^\]]*\]\([^)]+\)/.test(unquoted)) return true;
+  if (FENCE_INTERRUPT_RE.test(t) || FENCE_INTERRUPT_RE.test(unquoted)) return true;
+  if (!/^\s/.test(line) && /[\u4e00-\u9fff]/.test(unquoted) && unquoted.length > 18 && !/^[A-Za-z0-9_.-]+:/.test(unquoted)) {
+    return true;
+  }
+  return false;
+}
+
+/** Turn `> ```lang` archive quoting into real fences so code is not rendered as a quote. */
+export function unwrapQuotedFences(markdown: string): string {
+  const lines = (markdown || '').replace(/\r\n/g, '\n').split('\n');
+  const out: string[] = [];
+  let inQuotedFence = false;
+  for (const line of lines) {
+    const quoted = /^\s*>\s?/.test(line);
+    const unquoted = line.replace(/^\s*>\s?/, '');
+    if (!inQuotedFence) {
+      if (quoted && FENCE_OPEN.test(unquoted.trim()) && !isFenceClose(unquoted)) {
+        inQuotedFence = true;
+        out.push(unquoted);
+        continue;
+      }
+      out.push(line);
+      continue;
+    }
+    out.push(unquoted);
+    if (isFenceClose(unquoted)) inQuotedFence = false;
+  }
+  return out.join('\n');
+}
+
+/** Insert missing closing fences before the next opener, heading, image, or editorial interrupt. */
+export function closeDanglingFences(markdown: string): string {
+  const lines = (markdown || '').replace(/\r\n/g, '\n').split('\n');
+  const out: string[] = [];
+  let inFence = false;
+  let fenceLang = '';
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const t = line.trim();
+    if (!inFence) {
+      const open = t.match(FENCE_OPEN);
+      if (open) {
+        inFence = true;
+        fenceLang = open[1] || '';
+      }
+      out.push(line);
+      continue;
+    }
+    if (isFenceClose(line) && FENCE_OPEN.test(out[out.length - 1]?.trim() || '')) {
+      continue;
+    }
+    if (isFenceClose(line)) {
+      inFence = false;
+      fenceLang = '';
+      out.push(line);
+      continue;
+    }
+    const nestedOpen = t.match(FENCE_OPEN);
+    if (nestedOpen || shouldEndFence(line)) {
+      out.push('```');
+      inFence = false;
+      fenceLang = '';
+      i -= 1;
+      continue;
+    }
+    out.push(line);
+  }
+  if (inFence) out.push('```');
+  return out.join('\n');
+}
 
 function flushParagraph(lines: string[], blocks: ArticleBlock[]): void {
   const text = lines.join('\n').trim();
@@ -36,12 +124,26 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
       const lang = fence[1] || '';
       const body: string[] = [];
       i += 1;
-      while (i < lines.length && lines[i].trim() !== '```') {
+      while (i < lines.length) {
+        const t = lines[i].trim();
+        if (isFenceClose(lines[i]) && body.length === 0) {
+          i += 1;
+          continue;
+        }
+        if (isFenceClose(lines[i])) {
+          i += 1;
+          break;
+        }
+        if (t.match(FENCE_OPEN) || shouldEndFence(lines[i])) break;
         body.push(lines[i]);
         i += 1;
       }
-      blocks.push({ type: 'code', original: body.join('\n'), translation: null, lang });
-      i += 1;
+      blocks.push({
+        type: 'code',
+        original: body.join('\n').replace(/\n+$/, ''),
+        translation: null,
+        lang,
+      });
       continue;
     }
 
@@ -60,7 +162,11 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
       continue;
     }
 
-    const img = line.trim().match(IMAGE_RE);
+    const img = line
+      .trim()
+      .replace(/^(?:>\s?)+/, '')
+      .trim()
+      .match(IMAGE_RE);
     if (img) {
       flushParagraph(para, blocks);
       blocks.push({ type: 'image', original: '', translation: null, src: img[2].trim(), alt: '' });
@@ -71,15 +177,15 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
     const quote = line.match(QUOTE_RE);
     if (quote) {
       flushParagraph(para, blocks);
-      const quoted: string[] = [quote[1]];
+      const quoted: string[] = [stripQuoteMarkers(line)];
       i += 1;
       while (i < lines.length) {
-        const q = lines[i].match(QUOTE_RE);
-        if (!q) break;
-        quoted.push(q[1]);
+        if (!QUOTE_RE.test(lines[i]) && lines[i].trim() !== '') break;
+        if (QUOTE_RE.test(lines[i])) quoted.push(stripQuoteMarkers(lines[i]));
+        else quoted.push('');
         i += 1;
       }
-      const original = quoted.join('\n').trim();
+      const original = quoted.join('\n').replace(/\n+$/, '').trim();
       if (original) blocks.push({ type: 'quote', original, translation: null });
       continue;
     }
@@ -295,26 +401,60 @@ export function blocksToMarkdown(blocks: ArticleBlock[], lang: string): string {
 }
 
 export function markdownToPairedBlocks(markdown: string, langHint?: string): { lang: string; blocks: ArticleBlock[] } {
-  const raw = parseMarkdownToBlocks(markdown);
+  const prepared = stripEditorialDecorators(
+    stripArchiveChrome(closeDanglingFences(unwrapQuotedFences(markdown || ''))),
+  );
+  const raw = parseMarkdownToBlocks(prepared);
   const lang = langHint || inferLangFromBlocks(raw);
   return { lang, blocks: pairBilingualBlocks(raw, lang) };
 }
 
 function looksLikeMarkdownBlob(text: string): boolean {
-  return /^(#{1,6}\s|>\s|```|[-*]\s|\d+\.\s)/m.test(text.trim()) || text.includes('\n\n');
+  return /^(#{1,6}\s|\s*>\s?|```|[-*]\s|\d+\.\s)/m.test(text.trim()) || text.includes('\n\n');
+}
+
+function isStructuredPart(parts: ArticleBlock[]): boolean {
+  if (parts.length > 1) return true;
+  return Boolean(parts[0] && parts[0].type !== 'paragraph');
 }
 
 export function refineStructuredBlocks(blocks: ArticleBlock[], lang: string): ArticleBlock[] {
   const out: ArticleBlock[] = [];
   for (const b of blocks) {
-    if (b.type !== 'paragraph' || !looksLikeMarkdownBlob(b.original)) {
+    if (b.type === 'quote') {
+      out.push({
+        ...b,
+        original: stripQuoteMarkers(b.original),
+        translation: b.translation ? stripQuoteMarkers(b.translation) : b.translation,
+      });
+      continue;
+    }
+    const origLooksMd = looksLikeMarkdownBlob(b.original);
+    const trLooksMd = Boolean(b.translation && looksLikeMarkdownBlob(b.translation));
+    if (b.type !== 'paragraph' || (!origLooksMd && !trLooksMd)) {
+      if (b.type === 'paragraph' && b.translation && /^\s*>/.test(b.translation.trim())) {
+        out.push({
+          type: 'quote',
+          original: stripQuoteMarkers(b.original),
+          translation: stripQuoteMarkers(b.translation),
+        });
+        continue;
+      }
       out.push(b);
       continue;
     }
-    const origParts = parseMarkdownToBlocks(b.original);
-    const trParts = b.translation ? parseMarkdownToBlocks(b.translation) : [];
-    if (origParts.length <= 1 && trParts.length <= 1) {
-      out.push(b);
+    const origParts = parseMarkdownToBlocks(stripEditorialDecorators(stripArchiveChrome(b.original)));
+    const trParts = b.translation
+      ? parseMarkdownToBlocks(stripEditorialDecorators(stripArchiveChrome(b.translation)))
+      : [];
+    if (!isStructuredPart(origParts) && !isStructuredPart(trParts)) {
+      const original = stripQuoteMarkers(b.original);
+      const translation = b.translation ? stripQuoteMarkers(b.translation) : b.translation;
+      if (looksLikeQuoteBlock(b.original) || /^\s*>/.test(b.original.trim())) {
+        out.push({ type: 'quote', original, translation });
+        continue;
+      }
+      out.push({ ...b, original, translation });
       continue;
     }
     for (let i = 0; i < origParts.length; i++) {

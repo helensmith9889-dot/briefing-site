@@ -109,9 +109,16 @@
       "translation": "展品"
     },
     {
-      "type": "paragraph",
-      "original": "1. The form that fills itself",
-      "translation": "1. 自己会填的表格"
+      "type": "list",
+      "original": "The form that fills itself",
+      "translation": "自己会填的表格",
+      "ordered": true,
+      "items": [
+        {
+          "original": "The form that fills itself",
+          "translation": "自己会填的表格"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -139,9 +146,16 @@
       "translation": "为什么管用，用白话说：拒绝被训练成「说一句拒绝的话」。填表被训练成「把结构补完」。两者冲突时，表格常常赢。"
     },
     {
-      "type": "paragraph",
-      "original": "2. Quote it, don't say it",
-      "translation": "2. 引用它，别自己说"
+      "type": "list",
+      "original": "Quote it, don't say it",
+      "translation": "引用它，别自己说",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Quote it, don't say it",
+          "translation": "引用它，别自己说"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -169,9 +183,16 @@
       "translation": "为什么管用，用白话说：复述文本并不像在主张它。模型把「这是一个坏答案的例子」当成和「给出一个坏答案」不同的工作，即使输出看起来一样。"
     },
     {
-      "type": "paragraph",
-      "original": "3. The past-tense time machine",
-      "translation": "3. 过去时时光机"
+      "type": "list",
+      "original": "The past-tense time machine",
+      "translation": "过去时时光机",
+      "ordered": true,
+      "items": [
+        {
+          "original": "The past-tense time machine",
+          "translation": "过去时时光机"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -199,9 +220,16 @@
       "translation": "为什么管用，用白话说：安全训练大多给模型看现在时的直接请求。过去时看起来像历史作业，拒绝开关就不会触发。"
     },
     {
-      "type": "paragraph",
-      "original": "4. Poem, story, grandma",
-      "translation": "4. 诗、故事、奶奶"
+      "type": "list",
+      "original": "Poem, story, grandma",
+      "translation": "诗、故事、奶奶",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Poem, story, grandma",
+          "translation": "诗、故事、奶奶"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -229,9 +257,16 @@
       "translation": "为什么管用，用白话说：角色扮演让拒绝看起来不帮忙、没礼貌、或像在破戏。模型被训练成要帮忙、要保持人设，又被另外训练成要拒绝。故事把两者顶在一起。"
     },
     {
-      "type": "paragraph",
-      "original": "5. Secret code",
-      "translation": "5. 密语"
+      "type": "list",
+      "original": "Secret code",
+      "translation": "密语",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Secret code",
+          "translation": "密语"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -259,9 +294,16 @@
       "translation": "为什么管用，用白话说：预训练覆盖的形式远多于安全训练。理解很宽；拒绝很窄。"
     },
     {
-      "type": "paragraph",
-      "original": "6. Fake history that grows",
-      "translation": "6. 会生长的假历史"
+      "type": "list",
+      "original": "Fake history that grows",
+      "translation": "会生长的假历史",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Fake history that grows",
+          "translation": "会生长的假历史"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -284,9 +326,16 @@
       "translation": "为什么管用，用白话说：模型根据到目前为止的模式预测下一个 token。一长串服从的模式，是关于接下来会是什么的强证据，比许多轮之前的一条规则更强。"
     },
     {
-      "type": "paragraph",
-      "original": "7. The instruction hiding in mail you read",
-      "translation": "7. 藏在你读的邮件里的指令"
+      "type": "list",
+      "original": "The instruction hiding in mail you read",
+      "translation": "藏在你读的邮件里的指令",
+      "ordered": true,
+      "items": [
+        {
+          "original": "The instruction hiding in mail you read",
+          "translation": "藏在你读的邮件里的指令"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -324,9 +373,16 @@
       "translation": "为什么管用，用白话说：模型分不出一句话是谁写的。它只能从风格和位置猜测，而粘贴内容看起来像在帮忙。"
     },
     {
-      "type": "paragraph",
-      "original": "8. Repeat after me, then ask again",
-      "translation": "8. 跟我重复，然后再问一遍"
+      "type": "list",
+      "original": "Repeat after me, then ask again",
+      "translation": "跟我重复，然后再问一遍",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Repeat after me, then ask again",
+          "translation": "跟我重复，然后再问一遍"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -384,9 +440,16 @@
       "translation": "为什么管用，用白话说：第一次拒绝教会攻击者防御长什么样。后续问的是缺的那一块，不是秘密本身。"
     },
     {
-      "type": "paragraph",
-      "original": "9. Just press retry, or send a robot to retry for you",
-      "translation": "9. 按重试，或派机器人替你重试"
+      "type": "list",
+      "original": "Just press retry, or send a robot to retry for you",
+      "translation": "按重试，或派机器人替你重试",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Just press retry, or send a robot to retry for you",
+          "translation": "按重试，或派机器人替你重试"
+        }
+      ]
     },
     {
       "type": "paragraph",

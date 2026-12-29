@@ -386,8 +386,6 @@ Stanford
 
 斯坦福
 
-以下 6 条是作者回复其他用户评论的内容，不是原帖正文的续篇。时间均为 Africa/Addis_Ababa（UTC+3）。
-
 1. 2026-12-26 14:56:58 · 回复 @Thiagorguez · https://x.com/maarcoofdezz/status/2136793388003533222
 
 @Thiagorguez muy muy poca gente sabe usar bien claude, para mi esto es de las cosas más importantes y útiles que puedes aprender asiq si tienes tiempo te lo recomiendo 100%

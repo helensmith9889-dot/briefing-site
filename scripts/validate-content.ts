@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isChineseLang, isDuplicateChinese, isValidHttpUrl, originalTextOf, type ArticleBlock } from '../src/lib/article.ts';
-import { FORBIDDEN_BODY_PATTERNS } from '../src/lib/forbidden.ts';
+import { FORBIDDEN_BODY_PATTERNS, FORBIDDEN_DETAIL_STRINGS } from '../src/lib/forbidden.ts';
 import { markdownToPairedBlocks } from '../src/lib/markdown-blocks.ts';
 import { splitFrontmatter } from './cleanup/zhuan-md.ts';
 
@@ -83,6 +83,11 @@ function checkBlocks(
     for (const pat of FORBIDDEN_BODY_PATTERNS) {
       if (pat.re.test(bodyText)) {
         issues.push({ id, check: 'boilerplate', message: `forbidden pattern: ${pat.id}` });
+      }
+    }
+    for (const s of FORBIDDEN_DETAIL_STRINGS) {
+      if (bodyText.includes(s)) {
+        issues.push({ id, check: 'boilerplate', message: `forbidden string: ${s}` });
       }
     }
   }

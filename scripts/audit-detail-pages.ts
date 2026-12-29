@@ -1,20 +1,20 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FORBIDDEN_DETAIL_STRINGS } from '../src/lib/forbidden.ts';
+import {
+  LITERAL_QUOTE_PREFIX_RE,
+  UNRENDERED_MD_BOLD_RE,
+  UNRENDERED_MD_CODE_RE,
+  UNRENDERED_MD_LINK_RE,
+} from '../src/lib/inline-markdown.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const DIST = path.join(ROOT, 'dist');
 
 const FORBIDDEN = [
-  '目录大纲',
-  '核心要点',
-  '版权归原作者',
-  '逐段中英对照全文',
-  '归档原文 · 未改写成摘要',
-  '图文归档 · 版权归原作者',
-  '本站仅作双语工程归档',
-  '本站按用户归档日展示转 MD',
+  ...FORBIDDEN_DETAIL_STRINGS,
   '媒体汇总',
   '素材清单',
   '媒体清单',
@@ -48,11 +48,21 @@ function isDetailPage(file: string): boolean {
   return parts.includes('zhuan') || parts.length >= 3;
 }
 
-function auditPage(file: string): PageResult {
-  const raw = readFileSync(file, 'utf8');
-  const html = raw.replace(/<head[\s\S]*?<\/head>/i, '');
-  const rel = path.relative(DIST, file);
-  const url = '/' + rel.replace(/index\.html$/, '').replace(/\\/g, '/').replace(/\/$/, '');
+function textOutsideCode(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<pre[\s\S]*?<\/pre>/gi, ' ')
+    .replace(/<code[\s\S]*?<\/code>/gi, ' ')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"');
+}
+
+export function auditPageHtml(htmlRaw: string, url = ''): string[] {
+  const html = htmlRaw.replace(/<head[\s\S]*?<\/head>/i, '');
   const issues: string[] = [];
 
   if (!/<h1[\s\S]*?>[\s\S]+?<\/h1>/.test(html)) issues.push('missing title h1');
@@ -81,6 +91,33 @@ function auditPage(file: string): PageResult {
   if (/<figcaption[\s>]/.test(html)) issues.push('image caption present');
   if (/class="[^"]*article-footer-note[^"]*"/.test(html)) issues.push('footer copyright present');
 
+  const visible = textOutsideCode(html);
+  if (LITERAL_QUOTE_PREFIX_RE.test(visible)) issues.push('literal blockquote prefix');
+  if (UNRENDERED_MD_LINK_RE.test(visible)) issues.push('unrendered markdown link');
+  if (UNRENDERED_MD_BOLD_RE.test(visible)) issues.push('unrendered markdown bold');
+  if (UNRENDERED_MD_CODE_RE.test(visible)) issues.push('unrendered markdown code');
+
+  for (const pre of html.matchAll(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi)) {
+    const inner = pre[0]
+      .replace(/<[^>]+>/g, '\n')
+      .replace(/&gt;/g, '>')
+      .replace(/&lt;/g, '<')
+      .replace(/&amp;/g, '&');
+    if (/^#{2,6}\s/m.test(inner) || /!\[[^\]]*\]\([^)]+\)/.test(inner) || /(?:^|\n)```/.test(inner)) {
+      issues.push('runaway code block');
+      break;
+    }
+  }
+
+  if (url && issues.length) issues.push(`url:${url}`);
+  return issues.filter((i) => !i.startsWith('url:'));
+}
+
+function auditPage(file: string): PageResult {
+  const raw = readFileSync(file, 'utf8');
+  const rel = path.relative(DIST, file);
+  const url = '/' + rel.replace(/index\.html$/, '').replace(/\\/g, '/').replace(/\/$/, '');
+  const issues = auditPageHtml(raw, url);
   return { file: rel, url, ok: issues.length === 0, issues };
 }
 

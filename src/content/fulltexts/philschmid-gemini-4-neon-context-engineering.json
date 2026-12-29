@@ -193,9 +193,32 @@
       "translation": "为 Gemini 4 Neon 更新智能体配置时，一层一层把上下文简化："
     },
     {
-      "type": "paragraph",
-      "original": "- User-level rules: keep your global GEMINI.md short. Stick to universal safety habits and reply preferences, and replace code-style bans with judgment cues.\n- Tool and script interfaces: if you build custom agents, put each tool rule once inside its JSON schema with typed parameters and enums, and delete few-shot examples and repeated system rules. For daily coding agents, design clear CLI flags and helper scripts the same way.\n- Project files and skills: delete bloated project-level AGENTS.md and GEMINI.md files, keep only genuine codebase gotchas, and move domain workflows into lightweight skills split into linked files when they grow long.\n- Visual references and checks: pass reference screenshots or short screen recordings for visual work, and make the agent inspect its rendered outputs directly before finishing.\n- Session handoffs: avoid mid-task compaction by writing a short handoff file between phases or forking the session when a second track branches off.",
-      "translation": "- 用户级规则：把全局 GEMINI.md 写短。只留通用安全习惯和回复偏好，把代码风格禁令换成判断提示。\n- 工具和脚本接口：如果自建智能体，把每条工具规则只写一遍，放进带类型参数和枚举的 JSON schema，并删掉少样本示例和重复的系统规则。日常编程智能体也一样，把 CLI 开关和辅助脚本设计清楚。\n- 项目文件和技能：删掉臃肿的项目级 AGENTS.md 和 GEMINI.md，只留代码库里真正的坑点，并把领域工作流挪进轻量技能；技能变长时再拆成互相链接的文件。\n- 视觉参考和检查：视觉工作传入参考截图或短屏幕录像，并让智能体在收工前直接检查自己渲染出的结果。\n- 会话交接：任务做到一半不要压缩，阶段之间写一份短交接文件；第二条线分叉出去时，直接分叉会话。"
+      "type": "list",
+      "original": "User-level rules: keep your global GEMINI.md short. Stick to universal safety habits and reply preferences, and replace code-style bans with judgment cues.\nTool and script interfaces: if you build custom agents, put each tool rule once inside its JSON schema with typed parameters and enums, and delete few-shot examples and repeated system rules. For daily coding agents, design clear CLI flags and helper scripts the same way.\nProject files and skills: delete bloated project-level AGENTS.md and GEMINI.md files, keep only genuine codebase gotchas, and move domain workflows into lightweight skills split into linked files when they grow long.\nVisual references and checks: pass reference screenshots or short screen recordings for visual work, and make the agent inspect its rendered outputs directly before finishing.\nSession handoffs: avoid mid-task compaction by writing a short handoff file between phases or forking the session when a second track branches off.",
+      "translation": "用户级规则：把全局 GEMINI.md 写短。只留通用安全习惯和回复偏好，把代码风格禁令换成判断提示。\n工具和脚本接口：如果自建智能体，把每条工具规则只写一遍，放进带类型参数和枚举的 JSON schema，并删掉少样本示例和重复的系统规则。日常编程智能体也一样，把 CLI 开关和辅助脚本设计清楚。\n项目文件和技能：删掉臃肿的项目级 AGENTS.md 和 GEMINI.md，只留代码库里真正的坑点，并把领域工作流挪进轻量技能；技能变长时再拆成互相链接的文件。\n视觉参考和检查：视觉工作传入参考截图或短屏幕录像，并让智能体在收工前直接检查自己渲染出的结果。\n会话交接：任务做到一半不要压缩，阶段之间写一份短交接文件；第二条线分叉出去时，直接分叉会话。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "User-level rules: keep your global GEMINI.md short. Stick to universal safety habits and reply preferences, and replace code-style bans with judgment cues.",
+          "translation": "用户级规则：把全局 GEMINI.md 写短。只留通用安全习惯和回复偏好，把代码风格禁令换成判断提示。"
+        },
+        {
+          "original": "Tool and script interfaces: if you build custom agents, put each tool rule once inside its JSON schema with typed parameters and enums, and delete few-shot examples and repeated system rules. For daily coding agents, design clear CLI flags and helper scripts the same way.",
+          "translation": "工具和脚本接口：如果自建智能体，把每条工具规则只写一遍，放进带类型参数和枚举的 JSON schema，并删掉少样本示例和重复的系统规则。日常编程智能体也一样，把 CLI 开关和辅助脚本设计清楚。"
+        },
+        {
+          "original": "Project files and skills: delete bloated project-level AGENTS.md and GEMINI.md files, keep only genuine codebase gotchas, and move domain workflows into lightweight skills split into linked files when they grow long.",
+          "translation": "项目文件和技能：删掉臃肿的项目级 AGENTS.md 和 GEMINI.md，只留代码库里真正的坑点，并把领域工作流挪进轻量技能；技能变长时再拆成互相链接的文件。"
+        },
+        {
+          "original": "Visual references and checks: pass reference screenshots or short screen recordings for visual work, and make the agent inspect its rendered outputs directly before finishing.",
+          "translation": "视觉参考和检查：视觉工作传入参考截图或短屏幕录像，并让智能体在收工前直接检查自己渲染出的结果。"
+        },
+        {
+          "original": "Session handoffs: avoid mid-task compaction by writing a short handoff file between phases or forking the session when a second track branches off.",
+          "translation": "会话交接：任务做到一半不要压缩，阶段之间写一份短交接文件；第二条线分叉出去时，直接分叉会话。"
+        }
+      ]
     },
     {
       "type": "paragraph",

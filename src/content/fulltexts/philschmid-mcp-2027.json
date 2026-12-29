@@ -97,9 +97,20 @@
       "translation": "生命周期对上下文仍然很轻："
     },
     {
-      "type": "paragraph",
-      "original": "1. On connect, the harness calls `skills/list` and injects only the short `name` and `description` from `frontmatter` into the system instructions.\n2. When the agent needs a skill, the harness calls `resources/read` (or `skills/get` for unlisted skills) to load the full `SKILL.md` into context, or caches the files to a local path keyed by the `sha256` digest so the agent can read them from disk.",
-      "translation": "1. 连接时，运行套件调用 `skills/list`，只把 `frontmatter` 里简短的 `name` 和 `description` 注入系统指令。\n2. 智能体需要某项技能时，运行套件调用 `resources/read`（未列出的技能则用 `skills/get`），把完整 `SKILL.md` 载入上下文；或者按 `sha256` 摘要把文件缓存到本地路径，让智能体能从磁盘读取。"
+      "type": "list",
+      "original": "On connect, the harness calls `skills/list` and injects only the short `name` and `description` from `frontmatter` into the system instructions.\nWhen the agent needs a skill, the harness calls `resources/read` (or `skills/get` for unlisted skills) to load the full `SKILL.md` into context, or caches the files to a local path keyed by the `sha256` digest so the agent can read them from disk.",
+      "translation": "连接时，运行套件调用 `skills/list`，只把 `frontmatter` 里简短的 `name` 和 `description` 注入系统指令。\n智能体需要某项技能时，运行套件调用 `resources/read`（未列出的技能则用 `skills/get`），把完整 `SKILL.md` 载入上下文；或者按 `sha256` 摘要把文件缓存到本地路径，让智能体能从磁盘读取。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "On connect, the harness calls `skills/list` and injects only the short `name` and `description` from `frontmatter` into the system instructions.",
+          "translation": "连接时，运行套件调用 `skills/list`，只把 `frontmatter` 里简短的 `name` 和 `description` 注入系统指令。"
+        },
+        {
+          "original": "When the agent needs a skill, the harness calls `resources/read` (or `skills/get` for unlisted skills) to load the full `SKILL.md` into context, or caches the files to a local path keyed by the `sha256` digest so the agent can read them from disk.",
+          "translation": "智能体需要某项技能时，运行套件调用 `resources/read`（未列出的技能则用 `skills/get`），把完整 `SKILL.md` 载入上下文；或者按 `sha256` 摘要把文件缓存到本地路径，让智能体能从磁盘读取。"
+        }
+      ]
     },
     {
       "type": "code",
@@ -124,9 +135,24 @@
       "translation": "MCP Events 扩展（现为测试版）改变了这一点。服务器在 `server/discover` 里声明 `io.modelcontextprotocol/events`，再通过 `events/list` 列出可用事件。运行套件可以暴露一个订阅工具（比如 OpenCode 2.4.0 的自动化工具）或跨服务器的用户操作，MCP 客户端则在后台用 3 种投递模式之一跑订阅："
     },
     {
-      "type": "paragraph",
-      "original": "- Webhook (`events/subscribe`): The server sends signed HTTP POST requests to a host callback URL while the user is away.\n- Push (`events/stream`): The server streams live updates over an open connection, like build or deploy logs.\n- Poll (`events/poll`): The client checks on a timer. Useful for local CLIs and desktop apps without a public URL.",
-      "translation": "- Webhook（`events/subscribe`）：用户不在时，服务器向宿主回调 URL 发送带签名的 HTTP POST 请求。\n- Push（`events/stream`）：服务器在一条打开的连接上推送实时更新，比如构建或部署日志。\n- Poll（`events/poll`）：客户端按定时器轮询。适合没有公开 URL 的本地 CLI 和桌面应用。"
+      "type": "list",
+      "original": "Webhook (`events/subscribe`): The server sends signed HTTP POST requests to a host callback URL while the user is away.\nPush (`events/stream`): The server streams live updates over an open connection, like build or deploy logs.\nPoll (`events/poll`): The client checks on a timer. Useful for local CLIs and desktop apps without a public URL.",
+      "translation": "Webhook（`events/subscribe`）：用户不在时，服务器向宿主回调 URL 发送带签名的 HTTP POST 请求。\nPush（`events/stream`）：服务器在一条打开的连接上推送实时更新，比如构建或部署日志。\nPoll（`events/poll`）：客户端按定时器轮询。适合没有公开 URL 的本地 CLI 和桌面应用。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Webhook (`events/subscribe`): The server sends signed HTTP POST requests to a host callback URL while the user is away.",
+          "translation": "Webhook（`events/subscribe`）：用户不在时，服务器向宿主回调 URL 发送带签名的 HTTP POST 请求。"
+        },
+        {
+          "original": "Push (`events/stream`): The server streams live updates over an open connection, like build or deploy logs.",
+          "translation": "Push（`events/stream`）：服务器在一条打开的连接上推送实时更新，比如构建或部署日志。"
+        },
+        {
+          "original": "Poll (`events/poll`): The client checks on a timer. Useful for local CLIs and desktop apps without a public URL.",
+          "translation": "Poll（`events/poll`）：客户端按定时器轮询。适合没有公开 URL 的本地 CLI 和桌面应用。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -177,9 +203,24 @@
       "translation": "仍有真正的缺口要收拾："
     },
     {
-      "type": "paragraph",
-      "original": "- Observability and intent: MCP servers only see tool calls and miss the user's conversation. Passing `telemetry.intent` metadata or exposing feedback tools like Cloudflare's `submit_feedback` helps, though most servers still don't know why they were called.\n- Discovery: Submitting your server to 5 different registries doesn't scale. We need cleaner discovery patterns like `/.well-known` with automated security scanning.\n- Security: Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all widen the prompt-injection surface.",
-      "translation": "- 可观测性与意图：MCP 服务器只看得见工具调用，看不见用户对话。传入 `telemetry.intent` 元数据，或暴露像 Cloudflare `submit_feedback` 这样的反馈工具会有帮助，但多数服务器仍不知道自己为何被调用。\n- 发现：把服务器提交到 5 个不同注册表，没法规模化。我们需要更干净的发现模式，比如带自动安全扫描的 `/.well-known`。\n- 安全：不受信任的 webhook 载荷、Code Mode 沙箱，以及嵌入的 UI iframe，都会扩大提示注入面。"
+      "type": "list",
+      "original": "Observability and intent: MCP servers only see tool calls and miss the user's conversation. Passing `telemetry.intent` metadata or exposing feedback tools like Cloudflare's `submit_feedback` helps, though most servers still don't know why they were called.\nDiscovery: Submitting your server to 5 different registries doesn't scale. We need cleaner discovery patterns like `/.well-known` with automated security scanning.\nSecurity: Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all widen the prompt-injection surface.",
+      "translation": "可观测性与意图：MCP 服务器只看得见工具调用，看不见用户对话。传入 `telemetry.intent` 元数据，或暴露像 Cloudflare `submit_feedback` 这样的反馈工具会有帮助，但多数服务器仍不知道自己为何被调用。\n发现：把服务器提交到 5 个不同注册表，没法规模化。我们需要更干净的发现模式，比如带自动安全扫描的 `/.well-known`。\n安全：不受信任的 webhook 载荷、Code Mode 沙箱，以及嵌入的 UI iframe，都会扩大提示注入面。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Observability and intent: MCP servers only see tool calls and miss the user's conversation. Passing `telemetry.intent` metadata or exposing feedback tools like Cloudflare's `submit_feedback` helps, though most servers still don't know why they were called.",
+          "translation": "可观测性与意图：MCP 服务器只看得见工具调用，看不见用户对话。传入 `telemetry.intent` 元数据，或暴露像 Cloudflare `submit_feedback` 这样的反馈工具会有帮助，但多数服务器仍不知道自己为何被调用。"
+        },
+        {
+          "original": "Discovery: Submitting your server to 5 different registries doesn't scale. We need cleaner discovery patterns like `/.well-known` with automated security scanning.",
+          "translation": "发现：把服务器提交到 5 个不同注册表，没法规模化。我们需要更干净的发现模式，比如带自动安全扫描的 `/.well-known`。"
+        },
+        {
+          "original": "Security: Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all widen the prompt-injection surface.",
+          "translation": "安全：不受信任的 webhook 载荷、Code Mode 沙箱，以及嵌入的 UI iframe，都会扩大提示注入面。"
+        }
+      ]
     },
     {
       "type": "heading",

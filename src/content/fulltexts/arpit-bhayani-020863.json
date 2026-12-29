@@ -30,8 +30,13 @@
     },
     {
       "type": "paragraph",
-      "original": "Classic software engineering best practice :) Hope this helps.\n\n---",
+      "original": "Classic software engineering best practice :) Hope this helps.",
       "translation": "经典的软件工程最佳实践 :) 希望能帮到大家。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
     }
   ]
 }

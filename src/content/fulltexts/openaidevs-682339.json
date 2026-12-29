@@ -71,7 +71,7 @@
     {
       "type": "paragraph",
       "original": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review",
-      "translation": "报告会指向相关代码位置，并标出缺少证据的地方。\n\n文档（未抓）：https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review"
+      "translation": "报告会指向相关代码位置，并标出缺少证据的地方。"
     }
   ]
 }

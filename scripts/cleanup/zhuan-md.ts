@@ -2,7 +2,17 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectLang, originalTextOf } from '../../src/lib/article.ts';
-import { markdownToPairedBlocks } from '../../src/lib/markdown-blocks.ts';
+import {
+  isArchiveChromeLine,
+  META_LINE_RE,
+  stripArchiveChrome,
+  stripEditorialDecorators,
+} from '../../src/lib/forbidden.ts';
+import {
+  closeDanglingFences,
+  markdownToPairedBlocks,
+  unwrapQuotedFences,
+} from '../../src/lib/markdown-blocks.ts';
 import { yamlQuote, yamlScalar } from '../digest-import/yaml.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -23,8 +33,7 @@ const IMAGE_SECTION_RE = /^(配图|图片|封面|文章封面|图中文字转录
 const KEEP_SECTION_HINT =
   /正文|引用帖|作者.*回复|作者同线程|作者同会话|线程|X Article|文章正文|帖文/;
 
-const META_LINE_RE =
-  /^\s*(?:[-*]\s+)?(?:\*\*)?(作者(?:简介|\/公众号)?|原始标题|副标题|发布时间|抓取时间|抓取方式|原链接|规范\s*URL|规范键|官方 X Article|文章标题|正文完整状态|正文状态|媒体汇总|媒体状态|媒体|归档说明|线程|帖子类型|回复对象|作者同会话自回复|分类|互动|语言|引用帖|原文出处|帖文可见正文|可见正文|中文主标题)(?:\*\*)?(?:[：:]|（|\/)/;
+const DROP_HEADING_RE_EXTRA = /^(文中外链|原文中的外链|配图 URL)/;
 
 const CHROME_LINE_RE =
   /^\s*(?:短链(?:展开)?[：:]|帖内(?:图片|引用)?链接[：:]|t\.co\/|https:\/\/t\.co\/)/i;
@@ -210,6 +219,8 @@ function isOtherUserSection(title: string): boolean {
 function isDropHeading(title: string): boolean {
   const t = title.replace(/[：:]\s*$/, '').trim();
   if (DROP_HEADING_RE.test(t)) return true;
+  if (DROP_HEADING_RE_EXTRA.test(t)) return true;
+  if (/entities\.urls/.test(t)) return true;
   if (isOtherUserSection(t)) return true;
   return false;
 }
@@ -266,7 +277,7 @@ function cleanPreamble(preamble: string, title: string, removals: Record<Removal
       removals['metadata-bold-list'] += 1;
       continue;
     }
-    if (inMetaList && META_LINE_RE.test(line)) {
+    if (inMetaList && (META_LINE_RE.test(line) || isArchiveChromeLine(line))) {
       removals['metadata-bold-list'] += 1;
       continue;
     }
@@ -275,6 +286,10 @@ function cleanPreamble(preamble: string, title: string, removals: Record<Removal
       continue;
     }
     if (line.trim()) inMetaList = false;
+    if (isArchiveChromeLine(line) || META_LINE_RE.test(line)) {
+      removals['metadata-bold-list'] += 1;
+      continue;
+    }
     if (CHROME_LINE_RE.test(line) || /^短链展开：/.test(line.trim())) {
       removals['chrome-line'] += 1;
       continue;
@@ -309,7 +324,7 @@ function cleanKeptSection(section: string, heading: string, removals: Record<Rem
   if (isImageSection(heading)) text = cleanImageSection(text, removals);
   const lines: string[] = [];
   for (const line of text.split('\n')) {
-    if (META_LINE_RE.test(line)) {
+    if (META_LINE_RE.test(line) || isArchiveChromeLine(line)) {
       removals['metadata-bold-list'] += 1;
       continue;
     }
@@ -343,7 +358,7 @@ export function cleanZhuanBody(
   const localFiles = localMediaFiles(opts.repoRoot, opts.date, opts.slug);
   const driveMap = buildDriveMap(body, localFiles, publicPrefix);
   const rewritten = rewriteDriveImages(body, driveMap, localFiles, publicPrefix);
-  let text = rewritten.text;
+  let text = stripEditorialDecorators(rewritten.text);
   removals['drive-rewrite'] = rewritten.count;
 
   text = stripNestedFrontmatter(text, removals);
@@ -383,7 +398,7 @@ export function cleanZhuanBody(
       parts.push(cleaned);
     } else if (KEEP_SECTION_HINT.test(heading) || !DROP_HEADING_RE.test(heading)) {
       const keepHeading =
-        !/^(帖子正文|帖文正文|正文|文章正文)(?:\s|[（(]|$)/.test(heading) &&
+        !/^(帖子正文|帖文正文|正文|文章正文|线程)(?:\s|[（(]|$)/.test(heading) &&
         !/作者.*(?:回复|续帖|同线程|同会话)/.test(heading);
       parts.push(keepHeading ? `## ${heading}\n\n${cleaned}` : cleaned);
     }
@@ -470,7 +485,8 @@ function finalSanitize(text: string, removals: Record<RemovalCategory, number>):
     }
     lines.push(line);
   }
-  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  const joined = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return closeDanglingFences(unwrapQuotedFences(stripArchiveChrome(joined)));
 }
 
 export function renderZhuanMarkdown(fields: Record<string, string>, body: string): string {
@@ -545,10 +561,13 @@ export function cleanupZhuanFile(
   }
 }
 
+const SKIP_DATES = new Set(['2026-12-10', '2026-12-19', '2026-12-20', '2026-12-21']);
+
 export function listZhuanFiles(repoRoot = DEFAULT_ROOT): string[] {
   const root = path.join(repoRoot, 'src/content/zhuan-md');
   const out: string[] = [];
   for (const dateDir of readdirSync(root)) {
+    if (SKIP_DATES.has(dateDir)) continue;
     const dir = path.join(root, dateDir);
     for (const name of readdirSync(dir)) {
       if (name.endsWith('.md')) out.push(path.join(dir, name));

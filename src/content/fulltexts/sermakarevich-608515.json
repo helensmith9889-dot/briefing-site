@@ -5,13 +5,62 @@
   "blocks": [
     {
       "type": "paragraph",
-      "original": "My harness agnostic AI setup:\n- harness md just references INSTRUCTIONS file in knowledge base\n- INSTRUCTIONS file references clis available",
-      "translation": "我的 Harness 无关（harness-agnostic）AI 配置方案：\n- Harness 自己的 markdown 配置文件只引用知识库（knowledge base）里的 `INSTRUCTIONS` 文件\n- `INSTRUCTIONS` 文件再引用可用的命令行工具（CLIs）"
+      "original": "My harness agnostic AI setup:",
+      "translation": "我的 Harness 无关（harness-agnostic）AI 配置方案："
+    },
+    {
+      "type": "list",
+      "original": "harness md just references INSTRUCTIONS file in knowledge base\nINSTRUCTIONS file references clis available",
+      "translation": "Harness 自己的 markdown 配置文件只引用知识库（knowledge base）里的 `INSTRUCTIONS` 文件\n`INSTRUCTIONS` 文件再引用可用的命令行工具（CLIs）",
+      "ordered": false,
+      "items": [
+        {
+          "original": "harness md just references INSTRUCTIONS file in knowledge base",
+          "translation": "Harness 自己的 markdown 配置文件只引用知识库（knowledge base）里的 `INSTRUCTIONS` 文件"
+        },
+        {
+          "original": "INSTRUCTIONS file references clis available",
+          "translation": "`INSTRUCTIONS` 文件再引用可用的命令行工具（CLIs）"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "original": "So to migrate to a new harness / computer I just need to:\n- sync 2 repoes:\n  -- knowledge base\n  -- ai clis\n- install clis\n- reference INSTRUCTIONS file in main harness md file",
-      "translation": "因此，要迁移到新的 Harness 或新电脑时，我只需要：\n- 同步 2 个代码仓库：\n  - 知识库（knowledge base）\n  - AI 命令行工具集（ai clis）\n- 安装这些 CLI\n- 在主 Harness 的 markdown 文件里引用 `INSTRUCTIONS` 文件"
+      "original": "So to migrate to a new harness / computer I just need to:",
+      "translation": "因此，要迁移到新的 Harness 或新电脑时，我只需要："
+    },
+    {
+      "type": "list",
+      "original": "sync 2 repoes:",
+      "translation": "同步 2 个代码仓库：",
+      "ordered": false,
+      "items": [
+        {
+          "original": "sync 2 repoes:",
+          "translation": "同步 2 个代码仓库："
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "-- knowledge base\n  -- ai clis",
+      "translation": null
+    },
+    {
+      "type": "list",
+      "original": "install clis\nreference INSTRUCTIONS file in main harness md file",
+      "translation": "安装这些 CLI\n在主 Harness 的 markdown 文件里引用 `INSTRUCTIONS` 文件",
+      "ordered": false,
+      "items": [
+        {
+          "original": "install clis",
+          "translation": "安装这些 CLI"
+        },
+        {
+          "original": "reference INSTRUCTIONS file in main harness md file",
+          "translation": "在主 Harness 的 markdown 文件里引用 `INSTRUCTIONS` 文件"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -30,8 +79,13 @@
     },
     {
       "type": "paragraph",
-      "original": "Repo: https://t.co/F9SHuYmzaA\n\n---",
+      "original": "Repo: https://t.co/F9SHuYmzaA",
       "translation": "仓库：https://t.co/F9SHuYmzaA"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
     }
   ]
 }

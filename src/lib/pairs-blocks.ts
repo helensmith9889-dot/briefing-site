@@ -1,18 +1,28 @@
 import type { ArticleBlock } from './article.ts';
 import { detectLang, isChineseLang } from './article.ts';
-import { stripEditorialHeadings } from './forbidden.ts';
+import { isArchiveUrlListLine, stripArchiveChrome, stripEditorialDecorators } from './forbidden.ts';
 import { parseFulltextPairs } from './fulltext.ts';
+import { refineStructuredBlocks } from './markdown-blocks.ts';
 import type { FullPair } from './briefs.ts';
 
 const STRAY_SYMBOL_RE = /[\uFFFD\uFFFE\uFFFF]/g;
 
 export function cleanPairText(text: string): string {
-  let t = stripEditorialHeadings(text || '');
+  let t = stripEditorialDecorators(stripArchiveChrome(text || ''));
   t = t.replace(/^(?:#{1,6}\s+)*(?:Key takeaways|核心要点)[：:]\s*/gim, '');
   t = t.replace(STRAY_SYMBOL_RE, '');
   t = t.replace(/[ \t]+\n/g, '\n');
   t = t.replace(/\n{3,}/g, '\n\n');
-  return t.trim();
+  t = t.trim();
+  const nonempty = t.split('\n').filter((l) => l.trim());
+  if (
+    nonempty.length > 0 &&
+    nonempty.every((l) => isArchiveUrlListLine(l)) &&
+    /pbs\.twimg\.com|cdn-images-1\.medium\.com|twimg\.com\/media/i.test(t)
+  ) {
+    return '';
+  }
+  return t;
 }
 
 export function cleanPairs(pairs: FullPair[]): FullPair[] {
@@ -58,5 +68,5 @@ export function pairsToBlocks(pairs: FullPair[], langHint?: string): { lang: str
       translation: zhLang ? null : b.zh,
     });
   }
-  return { lang, blocks };
+  return { lang, blocks: refineStructuredBlocks(blocks, lang) };
 }

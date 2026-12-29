@@ -3,6 +3,7 @@ import Base from '../../../../layouts/Base.astro';
 import ArticleBody from '../../../../components/ArticleBody.astro';
 import { getZhuanSorted } from '../../../../lib/zhuan-md';
 import { markdownToPairedBlocks } from '../../../../lib/markdown-blocks';
+import { renderInlineMarkdown } from '../../../../lib/inline-markdown';
 
 export async function getStaticPaths() {
   const all = await getZhuanSorted();
@@ -38,7 +39,7 @@ const { lang, blocks } = markdownToPairedBlocks(entry.body || '', langHint);
 
   <article class="reader-article" data-lang={lang}>
     <header class="article-header">
-      <h1>{title}</h1>
+      <h1 set:html={renderInlineMarkdown(title)} />
     </header>
     <ArticleBody blocks={blocks} lang={lang} />
   </article>
