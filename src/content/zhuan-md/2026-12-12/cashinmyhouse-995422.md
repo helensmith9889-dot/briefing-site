@@ -8,19 +8,8 @@ authorName: "CASH 卡师"
 sourceUrl: "https://x.com/cashinmyhouse"
 originalFilename: "AI什么都能做了为什么你反而该学点艺术.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# AI 什么都能做了，为什么你反而该学点艺术？
-
-- **原始标题：** AI 什么都能做了，为什么你反而该学点艺术？
-- **作者：** CASH 卡师（@cashinmyhouse）
-- **发布时间：** 2026-12-12 11:55:40（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-12T08:55:40.000Z）
-- **抓取时间：** 2026-12-12 18:49:45（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/cashinmyhouse/status/2131674333860995422
-- **原链接：** https://x.com/cashinmyhouse/status/2131674333860995422
-- **官方 X Article：** https://x.com/i/article/2131547527459778560
-- **文章标题：** AI 什么都能做了，为什么你反而该学点艺术？
-- **正文完整状态：** 完整。帖文为中文导语加 Article 链接，全文见下方。Article 正文为中文原文，按规则不重复翻译。正文按文章块结构照录，包含 1 个提示词代码块（代码块不在 `plain_text` 中，取自文章块结构）和 1 条嵌入帖。Article 的 `plain_text` 与文章块结构在第 08 节有两处不同：`plain_text` 为「如果你没太看懂，不妨对照上述的每一步，」和「每一步你都会经历，别妄想跳步，这会是一个美妙绝伦的过程。…」，文章块结构为「如果你没太看懂，不妨用胡子哥这篇写作建议，对照上述的每一步，看看是不是有异曲同工之妙。」和「以上每一步你都会经历，别妄想跳步，相信我，这会是一个美妙绝伦的过程。…」。正文采用与嵌入帖位置相符的文章块版本，`plain_text` 的两行原文另在文末「版本差异」中照录。其余文本行两者一致。嵌入帖为 Roland（@ChainEpic）的中文长帖，接口 `text` 被截断，全文取自 `note_tweet`。
 
 **帖文正文：**
 
@@ -28,18 +17,7 @@ classification: "待整理"
 
 我花了两年 70w 学费在芝加哥艺术学院学到的创作焚绝，都在这里了，希望可以对你的创作有一点点帮助。 https://t.co/ffLy2vBWIE
 
-短链展开：`https://t.co/ffLy2vBWIE` → https://x.com/i/article/2131547527459778560
-
-**本帖官方 X Article 全文（中文原文）：**
-
-**文章封面：**
-
-![封面：米白色布纹背景上的蓝色大写衬线字母「ART」，左侧斜放一个红色木质画框](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/cover-HZTIk96bUAA1k38.jpg)
-  - 本地保存副本：[media/cover-HZTIk96bUAA1k38.jpg](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/cover-HZTIk96bUAA1k38.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1rwkqOnPQJVkHnaAJb9r6wLo898e7HuVL/view
-  - Drive文件ID：1rwkqOnPQJVkHnaAJb9r6wLo898e7HuVL
-  - 源地址：https://pbs.twimg.com/media/HZTIk96bUAA1k38.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1983×793 JPEG，173407 字节）
+![](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/cover-HZTIk96bUAA1k38.jpg)
 
 ## AI 什么都能做了，为什么你反而该学点艺术？
 
@@ -47,12 +25,7 @@ classification: "待整理"
 
 这篇文章，我斗胆，带你学艺术。
 
-![配图 1：白色展厅中，一名穿深色外套的人背对镜头坐在透明椅子（椅背印有白色箭头图案）上，面前白色台座上放着一台老式电视机，屏幕显示一张黑白人像](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/01-HZTIsqBawAAG9Wl.jpg)
-  - 本地保存副本：[media/01-HZTIsqBawAAG9Wl.jpg](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/01-HZTIsqBawAAG9Wl.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1DYjyM1S4hQMW-YucVg8EkBzWua9hAXOd/view
-  - Drive文件ID：1DYjyM1S4hQMW-YucVg8EkBzWua9hAXOd
-  - 源地址：https://pbs.twimg.com/media/HZTIsqBawAAG9Wl.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 1，位于开头两段之后、第 01 节之前，官方 orig，1080×1080 JPEG，53121 字节）
+![](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/01-HZTIsqBawAAG9Wl.jpg)
 
 ## 01｜AI 的天花板，还不够 “有趣”
 
@@ -102,12 +75,7 @@ AI 的天马行空，来自于 “随机”，而人类的创意，来自于 “
 
 负责任的说，人类 90% 留下的创意，都是 “应变”。创意是为了解决需求诞生的，而需求，来自于匮乏。你的 AI 匮乏过吗？它打着人类历史上最富裕的仗，几千年的智慧为它所用，没什么好应变的。
 
-![配图 2：黑白插画，一个机器人伸手指向文字「Are you a ROBOT — OR DO YOU THINK FOR YOURSELF?」](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/02-HZTIzlsaAAAEfty.png)
-  - 本地保存副本：[media/02-HZTIzlsaAAAEfty.png](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/02-HZTIzlsaAAAEfty.png)
-  - Drive素材链接：https://drive.google.com/file/d/1PIFfPUAtQ9bgv6Lz1Df3yHCTBUuDXj1C/view
-  - Drive文件ID：1PIFfPUAtQ9bgv6Lz1Df3yHCTBUuDXj1C
-  - 源地址：https://pbs.twimg.com/media/HZTIzlsaAAAEfty.png
-  - 保存状态：已保存（本帖官方 X Article 配图 2，位于第 04 节末尾、第 05 节之前，官方 orig，900×880 PNG，349622 字节）
+![](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/02-HZTIzlsaAAAEfty.png)
 
 ## 05｜为什么你该学点艺术了？
 
@@ -119,12 +87,7 @@ AI 的天马行空，来自于 “随机”，而人类的创意，来自于 “
 
 艺术家这个职业，是 “用自己的眼睛看世界，再带别人看一次”。梵高的星空是旋转的，莫奈的草垛里有十几种颜色。不是天空和草垛的问题，是艺术家通过看星空和草垛，看清了自己的偏爱，并有底气坚持选择它。
 
-![配图 3：夜间户外，一个穿西装的人坐在购物车里，头部被一个黄色乐高积木人头造型盖住](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/03-HZTKywCagAAKuL6.png)
-  - 本地保存副本：[media/03-HZTKywCagAAKuL6.png](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/03-HZTKywCagAAKuL6.png)
-  - Drive素材链接：https://drive.google.com/file/d/1_Pyp8OCm3HdH_LHYy_qIQ2LVqJrEY_AL/view
-  - Drive文件ID：1_Pyp8OCm3HdH_LHYy_qIQ2LVqJrEY_AL
-  - 源地址：https://pbs.twimg.com/media/HZTKywCagAAKuL6.png
-  - 保存状态：已保存（本帖官方 X Article 配图 3，位于第 05 节末尾、第 06 节之前，官方 orig，500×500 PNG，276346 字节）
+![](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/03-HZTKywCagAAKuL6.png)
 
 ---
 
@@ -249,20 +212,13 @@ Kanye 说，如果每次有人问你问题，你都想说出正确答案，那�
 
 下一篇，我们聊聊：如何用艺术家的思维做自媒体。
 
-![配图 4：红色纸面背景上，一条透明胶带贴着黑色字样「Do.」](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/04-HZUrheKasAEFFF8.jpg)
-  - 本地保存副本：[media/04-HZUrheKasAEFFF8.jpg](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/04-HZUrheKasAEFFF8.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1KOchulRjhLwSr_ugmCIRo2iHzv3aULxa/view
-  - Drive文件ID：1KOchulRjhLwSr_ugmCIRo2iHzv3aULxa
-  - 源地址：https://pbs.twimg.com/media/HZUrheKasAEFFF8.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 4，位于文章末尾，官方 orig，1062×1200 JPEG，189359 字节）
+![](/images/zhuan-md/2026-12-12/cashinmyhouse-995422/media/04-HZUrheKasAEFFF8.jpg)
 
 **版本差异（Article `plain_text` 第 08 节原文照录）：**
 
 > 如果你没太看懂，不妨对照上述的每一步，
 >
 > 每一步你都会经历，别妄想跳步，这会是一个美妙绝伦的过程。至于这套方法靠不靠谱，我的老师 Nick Cave 刚刚拿了今年威尼斯双年展金狮奖，我想应该还是有点参考价值的。
-
-**媒体汇总：**
 
 - 已保存静态图 5 张：Article 封面 1 + 配图 4。
 - 视频：无。嵌入帖无媒体。

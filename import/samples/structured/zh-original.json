@@ -1,0 +1,28 @@
+{
+  "canonicalUrl": "https://x.com/dotey/status/2137437601707487394",
+  "lang": "zh",
+  "date": "2026-12-28",
+  "title": "让 AI 列出提示词里没写明的审美和设计取舍",
+  "authorHandle": "dotey",
+  "authorName": "@dotey",
+  "sourceUrl": "https://x.com/dotey",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Thariq 分享了一条提示词，说是最近喜欢用它来避免 slop。",
+      "translation": null
+    },
+    {
+      "type": "quote",
+      "original": "做的过程中，把那些我没有在提示词里写明、需要你来决定的审美和设计取舍，随时记成一份清单。",
+      "translation": null
+    },
+    {
+      "type": "image",
+      "src": "/images/zhuan-md/2026-12-28/dotey-487394/media/01-photo.jpg",
+      "alt": "",
+      "original": "",
+      "translation": null
+    }
+  ]
+}

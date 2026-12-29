@@ -8,19 +8,8 @@ authorName: "Jenzin"
 sourceUrl: "https://x.com/zujingpgg"
 originalFilename: "Mitchell-Hashimoto谈如何在AI时代成为顶尖工程师.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
-
-- **原始标题：** 无（普通长帖，无独立标题）；首行「Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》」用作中文主标题
-- **作者：** Jenzin（@zujingpgg）
-- **发布时间：** 2026-12-15 06:47:22（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-15T03:47:22.000Z）
-- **抓取时间：** 2026-12-15 18:11:03（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/zujingpgg/status/2132683910668841092
-- **原链接：** https://x.com/zujingpgg/status/2132683910668841092
-- **正文完整状态：** 完整。接口 `text` 只显示开头三段；全文取自长帖 `note_tweet`，与公开镜像返回的全文逐字一致。中文原帖，不重复翻译。线程：按 `conversation_id` 检索并翻完所有页，本帖是会话首帖，作者没有续写线程；作者在会话中回复其他用户的 1 条回复附在文末，并附上它所回复的评论以便理解上下文。媒体：1 个视频（约 73 分钟，转自 @ryanlpeterman 的帖子 2132476956428194011），按默认不下载；视频预览图已保存。
-
-**帖文可见正文（接口 `text`，截断）：**
 
 Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
 
@@ -54,8 +43,6 @@ Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
 
 第二，把 AI 和 Agent 集群用到极致。这会是这一代工程师最能拉开差距的地方
 
-短链展开：`https://t.co/BnFelZ8Vv9` → https://x.com/ryanlpeterman/status/2132476956428194011/video/1 （本帖附带的视频，来源帖为 @ryanlpeterman 的 2132476956428194011）
-
 ## 视频
 
 - 视频：1 个，时长约 73 分 16 秒（4395516 毫秒），3840×2160。**未下载**（默认不下载视频）。
@@ -63,17 +50,13 @@ Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
 - 视频页面：https://x.com/ryanlpeterman/status/2132476956428194011/video/1
 - 视频预览图：
 
-![视频预览图：一位穿深红色毛衣的男士坐在麦克风前讲话，画面左侧字幕为「But when I review it,」。](https://pbs.twimg.com/amplify_video_thumb/2132422626299588608/img/h5SKgUOLJpPNPtux.jpg)
+![](https://pbs.twimg.com/amplify_video_thumb/2132422626299588608/img/h5SKgUOLJpPNPtux.jpg)
 
 - 预览图画面字幕（英文原文 + 中文翻译）：
 
 But when I review it,
 
 但当我审查它时，
-
-- 预览图状态：**已保存** → [media/video-preview-h5SKgUOLJpPNPtux.jpg](https://drive.google.com/file/d/12e5sFlZwz74IsRUV35gXQqe9huq-u2LO/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2132422626299588608/img/h5SKgUOLJpPNPtux.jpg）
-
-## 同一会话中作者回复其他用户的评论
 
 - 投喂猫（@guochen622）评论，2026-12-15 07:19:14（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/guochen622/status/2132691932908494938 ：
 
@@ -84,8 +67,5 @@ But when I review it,
 > @guochen622 必须慢慢啃。
 > 云原生时代的大神，在AI时代依然是这么牛逼。
 
-**媒体汇总：**
-
 - 图片：1 张（视频预览图），已保存。
-  - `video-preview-h5SKgUOLJpPNPtux.jpg`：**已保存** → https://drive.google.com/file/d/12e5sFlZwz74IsRUV35gXQqe9huq-u2LO/view
 - 视频：1 个，未下载，保留源链接。

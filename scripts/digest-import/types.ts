@@ -1,3 +1,5 @@
+import type { ArticleBlock } from '../../src/lib/article.ts';
+
 export type BriefImage = {
   src: string;
   alt: string;
@@ -22,6 +24,8 @@ export type PublicItem = {
   summary: string[];
   images: BriefImage[];
   pairs: FullPair[];
+  lang: string;
+  blocks: ArticleBlock[];
 };
 
 export type FilteredItem = {

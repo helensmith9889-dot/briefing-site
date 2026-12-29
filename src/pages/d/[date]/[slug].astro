@@ -1,8 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import ArticleBody from '../../../components/ArticleBody.astro';
 import { getAllItemPaths, getFulltextBySlug } from '../../../lib/briefs';
-import { parseFulltextPairs } from '../../../lib/fulltext';
-import { listedSourcePath } from '../../../lib/sources';
+import { emptyAltImage, type ArticleBlock } from '../../../lib/article';
+import { cleanPairText, pairsToBlocks } from '../../../lib/pairs-blocks';
+import { refineStructuredBlocks } from '../../../lib/markdown-blocks';
 
 export async function getStaticPaths() {
   const paths = await getAllItemPaths();
@@ -13,315 +15,49 @@ export async function getStaticPaths() {
 }
 
 const { item, date } = Astro.props;
-const sourcePath = listedSourcePath(item.sourceId);
-const sourceHref = sourcePath ?? item.sourceUrl;
-const sourceExternal = !sourcePath;
 const fulltext = await getFulltextBySlug(item.slug);
-const pairs = fulltext?.data.pairs ?? [];
-const { blocks, headings } = parseFulltextPairs(pairs);
-const images = item.images ?? [];
-const leadImage = images[0];
-const extraImages = images.slice(1);
-
-// Compute block indices after which extra images are interleaved for balanced reading flow.
-const imageSlots = new Map<number, typeof extraImages>();
-if (extraImages.length > 0 && blocks.length > 0) {
-  extraImages.forEach((img, idx) => {
-    const pos = Math.min(
-      blocks.length - 1,
-      Math.max(0, Math.floor(((idx + 1) * blocks.length) / (extraImages.length + 1)) - 1),
-    );
-    const list = imageSlots.get(pos) ?? [];
-    list.push(img);
-    imageSlots.set(pos, list);
-  });
+let blocks: ArticleBlock[] = [];
+let lang = 'en';
+if (fulltext?.data.blocks?.length) {
+  blocks = fulltext.data.blocks as ArticleBlock[];
+  lang = fulltext.data.lang || 'en';
+} else if (item.excerpt) {
+  const converted = pairsToBlocks([{ original: item.excerpt, zh: item.excerptZh || item.excerpt }]);
+  blocks = converted.blocks;
+  lang = converted.lang;
 }
-let figureCounter = leadImage ? 1 : 0;
+blocks = refineStructuredBlocks(blocks, lang);
+const imageBlocks: ArticleBlock[] = (item.images ?? []).map((img) => emptyAltImage(img.src));
+const stream = [...imageBlocks, ...blocks];
 ---
 <Base
   title={`${item.theme} · X/站早报归档`}
-  description={`${item.sourceName}：逐段中英对照全文与图文归档。`}
+  description={cleanPairText(item.excerptZh || item.excerpt).slice(0, 220)}
   variant="reader"
 >
   <header class="reader-bar" slot="reader-bar">
     <div class="wrap reader-bar-inner">
-      <div class="reader-bar-left">
-        <a class="reader-brand-desktop" href="/">X/站早报归档</a>
-        <span class="reader-sep-desktop" aria-hidden="true">/</span>
-        <a class="reader-back" href={`/d/${date}`}>← 返回 {date}</a>
-      </div>
-
-      <div class="reader-controls">
-        <div class="segmented" role="group" aria-label="阅读语言模式">
-          <button type="button" data-mode="bilingual" aria-pressed="true">中英</button>
-          <button type="button" data-mode="zh" aria-pressed="false">仅中</button>
-          <button type="button" data-mode="en" aria-pressed="false">仅英</button>
-        </div>
-
-        <div class="segmented desktop-only-control" role="group" aria-label="桌面端排版模式">
-          <button type="button" data-layout="interleaved" aria-pressed="true">逐段</button>
-          <button type="button" data-layout="columns" aria-pressed="false">双栏</button>
-        </div>
-
-        <a
-          class="link-inline desktop-only-control"
-          href={item.canonicalUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          查看原文 ↗
-        </a>
-      </div>
+      <a class="reader-back" href={`/d/${date}`}>← 返回 {date}</a>
+      <a
+        class="link-inline canonical-link"
+        href={item.canonicalUrl}
+        rel="noopener noreferrer"
+        target="_blank"
+        data-canonical-url={item.canonicalUrl}
+      >
+        查看原文 ↗
+      </a>
     </div>
-    <div class="reader-progress" id="reader-progress" aria-hidden="true"></div>
   </header>
 
-  <div class="reader-shell">
-    <aside class="reader-outline" aria-label="文章大纲">
-      <p class="rail-heading">目录大纲</p>
-      <ul class="outline-list">
-        {item.summary?.length > 0 && (
-          <li><a href="#takeaways">核心要点</a></li>
-        )}
-        <li><a href="#fulltext">全文对照</a></li>
-        {headings.map((h) => (
-          <li><a href={`#${h.id}`}>{h.zh}</a></li>
-        ))}
-      </ul>
-
-      <dl class="outline-meta">
-        <div class="outline-meta-row">
-          <dt>来源</dt>
-          <dd>
-            <a href={sourceHref} rel={sourceExternal ? 'noopener noreferrer' : undefined} target={sourceExternal ? '_blank' : undefined}>
-              {item.sourceName}
-            </a>
-          </dd>
-        </div>
-        <div class="outline-meta-row">
-          <dt>日期</dt>
-          <dd><a href={`/d/${date}`}>{date}</a></dd>
-        </div>
-        <div class="outline-meta-row">
-          <dt>声明</dt>
-          <dd>版权归原作者</dd>
-        </div>
-      </dl>
-    </aside>
-
-    <article
-      class="reader-article"
-      id="reader-article"
-      data-reading-mode="bilingual"
-      data-reading-layout="interleaved"
-    >
-      <header class="article-header">
-        <p class="mono-meta">
-          <a href={sourceHref} rel={sourceExternal ? 'noopener noreferrer' : undefined} target={sourceExternal ? '_blank' : undefined}>
-            {item.sourceName}
-          </a>
-          <span aria-hidden="true"> · </span>
-          <a href={`/d/${date}`}>{date}</a>
-          <span aria-hidden="true"> · </span>
-          <a href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">原文 ↗</a>
-        </p>
-        <h1>{item.theme}</h1>
-        <p class="article-subtitle">逐段中英对照全文 · 图文归档 · 版权归原作者</p>
-      </header>
-
-      {leadImage && (
-        <figure class="editorial-figure" id="lead-figure">
-          <div class="editorial-figure-frame">
-            <a href={leadImage.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-              <img
-                src={leadImage.src}
-                alt={leadImage.alt || item.theme}
-                fetchpriority="high"
-                decoding="async"
-                sizes="(min-width: 1024px) 64ch, 100vw"
-              />
-            </a>
-          </div>
-          <figcaption>
-            图 1 · {leadImage.alt || '原文配图'} · 图片版权归原作者 ·{' '}
-            <a href={leadImage.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-              查看原文 ↗
-            </a>
-          </figcaption>
-        </figure>
-      )}
-
-      {item.summary?.length > 0 && (
-        <aside class="takeaways-callout" id="takeaways" aria-label="核心要点">
-          <h2>核心要点</h2>
-          <ul>
-            {item.summary.map((s) => <li>{s}</li>)}
-          </ul>
-        </aside>
-      )}
-
-      {blocks.length === 0 ? (
-        <div class="empty-state" id="fulltext">
-          <p>这条尚未写入对照全文。请以原文为准。</p>
-          <p>
-            <a class="btn-outline" href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-              打开原文 ↗
-            </a>
-          </p>
-        </div>
-      ) : (
-        <section class="bilingual-stream" id="fulltext" aria-label="逐段中英对照全文">
-          {blocks.map((block, idx) => {
-            const slotImgs = imageSlots.get(idx) ?? [];
-            return (
-              <>
-                {block.kind === 'heading' && (
-                  <div class="bilingual-heading" id={block.id}>
-                    {block.level === 2 && <h2 class="pair-zh">{block.zh}</h2>}
-                    {block.level === 3 && <h3 class="pair-zh">{block.zh}</h3>}
-                    {block.level >= 4 && <h4 class="pair-zh">{block.zh}</h4>}
-                    <p class="pair-en" lang="en">{block.original}</p>
-                  </div>
-                )}
-
-                {block.kind === 'pair' && (
-                  <div class="bilingual-pair">
-                    <p class="pair-zh">{block.zh}</p>
-                    <p class="pair-en" lang="en">{block.original}</p>
-                  </div>
-                )}
-
-                {block.kind === 'code' && (
-                  <figure class="code-figure">
-                    <figcaption id={block.id} class="code-head">
-                      <span>Code · Original</span>
-                      <span>{block.lang}</span>
-                    </figcaption>
-                    <pre role="region" aria-labelledby={block.id} tabindex="0"><code>{block.code}</code></pre>
-                  </figure>
-                )}
-
-                {block.kind === 'link' && (
-                  <p class="ref-link-row">
-                    <a class="ref-link" href={block.url} rel="noopener noreferrer" target="_blank">
-                      {block.url} ↗
-                    </a>
-                  </p>
-                )}
-
-                {slotImgs.map((img) => {
-                  figureCounter += 1;
-                  return (
-                    <figure class="editorial-figure">
-                      <div class="editorial-figure-frame">
-                        <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                          <img src={img.src} alt={img.alt || item.theme} loading="lazy" decoding="async" />
-                        </a>
-                      </div>
-                      <figcaption>
-                        图 {figureCounter} · {img.alt || '原文配图'} · 图片版权归原作者 ·{' '}
-                        <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                          查看原文 ↗
-                        </a>
-                      </figcaption>
-                    </figure>
-                  );
-                })}
-              </>
-            );
-          })}
-        </section>
-      )}
-
-      {blocks.length === 0 && extraImages.length > 0 && (
-        <div class="item-images">
-          {extraImages.map((img) => {
-            figureCounter += 1;
-            return (
-              <figure class="editorial-figure">
-                <div class="editorial-figure-frame">
-                  <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                    <img src={img.src} alt={img.alt || item.theme} loading="lazy" decoding="async" />
-                  </a>
-                </div>
-                <figcaption>
-                  图 {figureCounter} · {img.alt || '原文配图'} · 图片版权归原作者 ·{' '}
-                  <a href={img.canonicalUrl || item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-                    查看原文 ↗
-                  </a>
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
-      )}
-
-      <footer class="article-footer">
-        <div class="entry-actions">
-          <a class="btn-primary" href={`/d/${date}`}>返回 {date} 概览</a>
-          <a class="btn-outline" href={item.canonicalUrl} rel="noopener noreferrer" target="_blank">
-            查看原文 ↗
-          </a>
-        </div>
-        <p class="article-footer-note">
-          版权归原作者 {item.sourceName} 所有，本站仅作双语工程归档与学习对照。
-        </p>
-      </footer>
-    </article>
-  </div>
-
-  <script is:inline>
-    (function () {
-      const article = document.getElementById('reader-article');
-      if (!article) return;
-
-      const modeBtns = document.querySelectorAll('[data-mode]');
-      const layoutBtns = document.querySelectorAll('[data-layout]');
-
-      const setMode = (mode) => {
-        if (!['bilingual', 'zh', 'en'].includes(mode)) return;
-        article.setAttribute('data-reading-mode', mode);
-        modeBtns.forEach((btn) => {
-          btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === mode ? 'true' : 'false');
-        });
-        try {
-          localStorage.setItem('briefing-reading-mode', mode);
-        } catch {}
-      };
-
-      const setLayout = (layout) => {
-        if (!['interleaved', 'columns'].includes(layout)) return;
-        article.setAttribute('data-reading-layout', layout);
-        layoutBtns.forEach((btn) => {
-          btn.setAttribute('aria-pressed', btn.getAttribute('data-layout') === layout ? 'true' : 'false');
-        });
-      };
-
-      try {
-        const saved = localStorage.getItem('briefing-reading-mode');
-        if (saved) setMode(saved);
-      } catch {}
-
-      modeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode') || 'bilingual'));
-      });
-
-      layoutBtns.forEach((btn) => {
-        btn.addEventListener('click', () => setLayout(btn.getAttribute('data-layout') || 'interleaved'));
-      });
-
-      if (!CSS.supports('animation-timeline', 'scroll()')) {
-        const bar = document.getElementById('reader-progress');
-        if (bar) {
-          const update = () => {
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-            bar.style.transform = `scaleX(${ratio})`;
-          };
-          update();
-          window.addEventListener('scroll', update, { passive: true });
-        }
-      }
-    })();
-  </script>
+  <article class="reader-article" data-lang={lang}>
+    <header class="article-header">
+      <h1>{item.theme}</h1>
+    </header>
+    {stream.length === 0 ? (
+      <p>这条尚未写入原文。</p>
+    ) : (
+      <ArticleBody blocks={stream} lang={lang} />
+    )}
+  </article>
 </Base>

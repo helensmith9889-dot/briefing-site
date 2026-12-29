@@ -8,25 +8,8 @@ authorName: "@loi_jinli"
 sourceUrl: "https://x.com/loi_jinli"
 originalFilename: "10位经典作家的60条残酷人性洞察.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 10 位经典作家的 60 条残酷人性洞察
-
-原始标题：本帖没有单独标题。正文首句为「人性最大的骗局，是你以为自己很了解人性。」
-
-## 元信息
-
-- 作者：锦鲤同学（@loi_jinli）
-- 发布时间：2026-12-28 12:33:00（Africa/Addis_Ababa，UTC+3）；接口原始时间 2026-12-28T09:33:00.000Z
-- 原链接：https://x.com/loi_jinli/status/2137481934465085737?P7=a8c5khzoSI_gh_uqF7I&s=09
-- 规范 URL：https://x.com/loi_jinli/status/2137481934465085737
-- 规范键：x:status:2137481934465085737
-- 抓取时间：2026-12-28 18:36（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整。帖子正文、本帖 10 张中文图内文字、引用帖正文及引用帖 10 张英文图内文字均已收录。
-- 媒体状态：本帖 10 张图片已保存；引用帖 10 张图片已保存。无视频，无音频。
-- 语言：原帖为中文，不重复翻译。引用帖及英文图为英文，按一行原文一行中文翻译排列。
-- 引用帖：Megha Singh（@Humanoholic），https://x.com/Humanoholic/status/2136896231503024610
-- 线程：同会话没有作者续写正文的自回复。作者对他人的 2 条回复附于文末，不并入正文。
 
 ## 原帖正文
 
@@ -91,9 +74,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 01](https://drive.google.com/file/d/1sw0d9mJjZB0TtFGxs9Ow7izF6-j-qFg3/view)
-
-状态：已保存。Drive 副本：[01-photo.jpg](https://drive.google.com/file/d/1sw0d9mJjZB0TtFGxs9Ow7izF6-j-qFg3/view)。源链接：https://pbs.twimg.com/media/HajXpTKXwAAoMgL.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/01-photo.jpg)
 
 ### 图 2（02/10）
 
@@ -141,9 +122,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 02](https://drive.google.com/file/d/1J5eZsvwBqm5XPIP4sU4SkJnl3y2vSCJL/view)
-
-状态：已保存。Drive 副本：[02-photo.jpg](https://drive.google.com/file/d/1J5eZsvwBqm5XPIP4sU4SkJnl3y2vSCJL/view)。源链接：https://pbs.twimg.com/media/HajXpWiXgAADDux.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/02-photo.jpg)
 
 ### 图 3（03/10）
 
@@ -191,9 +170,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 03](https://drive.google.com/file/d/19eKTgxNDpTSQBAfQMWxChm0oqM2sqH3L/view)
-
-状态：已保存。Drive 副本：[03-photo.jpg](https://drive.google.com/file/d/19eKTgxNDpTSQBAfQMWxChm0oqM2sqH3L/view)。源链接：https://pbs.twimg.com/media/HajXpWTW8AAeGCa.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/03-photo.jpg)
 
 ### 图 4（04/10）
 
@@ -241,9 +218,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 04](https://drive.google.com/file/d/1aISrm6_y4fF4pQ2r5oIK9ZENy_Lpx7TQ/view)
-
-状态：已保存。Drive 副本：[04-photo.jpg](https://drive.google.com/file/d/1aISrm6_y4fF4pQ2r5oIK9ZENy_Lpx7TQ/view)。源链接：https://pbs.twimg.com/media/HajXpV1WQAAjbxL.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/04-photo.jpg)
 
 ### 图 5（05/10）
 
@@ -292,9 +267,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 05](https://drive.google.com/file/d/1xBQ9z8E_VU7EFuD6_8IH7iIGwdcXX9QS/view)
-
-状态：已保存。Drive 副本：[05-photo.jpg](https://drive.google.com/file/d/1xBQ9z8E_VU7EFuD6_8IH7iIGwdcXX9QS/view)。源链接：https://pbs.twimg.com/media/HajXpWyWUAARxaG.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/05-photo.jpg)
 
 ### 图 6（06/10）
 
@@ -343,9 +316,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 06](https://drive.google.com/file/d/1qIZuoDOVmgHu8QCyCtIHcySGeT1Gb1Yx/view)
-
-状态：已保存。Drive 副本：[06-photo.jpg](https://drive.google.com/file/d/1qIZuoDOVmgHu8QCyCtIHcySGeT1Gb1Yx/view)。源链接：https://pbs.twimg.com/media/HajXpUEWMAALD11.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/06-photo.jpg)
 
 ### 图 7（07/10）
 
@@ -393,9 +364,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 07](https://drive.google.com/file/d/1D6qbBB83w6-ABWIyAU9vxGWWXzQ-zDri/view)
-
-状态：已保存。Drive 副本：[07-photo.jpg](https://drive.google.com/file/d/1D6qbBB83w6-ABWIyAU9vxGWWXzQ-zDri/view)。源链接：https://pbs.twimg.com/media/HajXpUqXAAAj220.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/07-photo.jpg)
 
 ### 图 8（08/10）
 
@@ -444,9 +413,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 08](https://drive.google.com/file/d/1LtV2TXmO3UUm8OTifyeSDMI197nq5B1q/view)
-
-状态：已保存。Drive 副本：[08-photo.jpg](https://drive.google.com/file/d/1LtV2TXmO3UUm8OTifyeSDMI197nq5B1q/view)。源链接：https://pbs.twimg.com/media/HajXpVnWcAAv4X-.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/08-photo.jpg)
 
 ### 图 9（09/10）
 
@@ -494,9 +461,7 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 09](https://drive.google.com/file/d/1S9JZDGBJghz5ryPBFdqu2xBvBx8LV7If/view)
-
-状态：已保存。Drive 副本：[09-photo.jpg](https://drive.google.com/file/d/1S9JZDGBJghz5ryPBFdqu2xBvBx8LV7If/view)。源链接：https://pbs.twimg.com/media/HajXpV_WQAES8Gv.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/09-photo.jpg)
 
 ### 图 10（10/10）
 
@@ -545,14 +510,10 @@ Humanoholic
 
 —— 中文译本　锦鲤同学 loi_jinli ——
 
-![本帖图 10](https://drive.google.com/file/d/1Xr_CS_jpkQ-DkSikw5YHu0pKO0HVx5CL/view)
-
-状态：已保存。Drive 副本：[10-photo.jpg](https://drive.google.com/file/d/1Xr_CS_jpkQ-DkSikw5YHu0pKO0HVx5CL/view)。源链接：https://pbs.twimg.com/media/HajXpTuWQAAzF7V.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/10-photo.jpg)
 
 ## 引用帖
 
-- 作者：Megha Singh（@Humanoholic）
-- 发布时间：2026-12-26 21:45:37（Africa/Addis_Ababa，UTC+3）；接口原始时间 2026-12-26T18:45:37.000Z
 - 链接：https://x.com/Humanoholic/status/2136896231503024610
 
 10 classic authors, 10 brutal ways to see human nature.
@@ -562,13 +523,10 @@ Humanoholic
 
 以下为引用帖 @Humanoholic 的 10 张英文原图文字。图内换行已按语义合并为完整句子，用词未改。
 
-![引用图 01](https://drive.google.com/file/d/1jSboUYHgm098Ll-L-Uwc-rLFCeRw8iTl/view)
-
-状态：已保存。Drive 副本：[11-quoted-photo.jpg](https://drive.google.com/file/d/1jSboUYHgm098Ll-L-Uwc-rLFCeRw8iTl/view)。源链接：https://pbs.twimg.com/media/HafHrWdbIAAq05Z.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/11-quoted-photo.jpg)
 
 ### 引用图 01/10　Fyodor Dostoevsky
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 01/10
@@ -580,7 +538,6 @@ Fyodor Dostoevsky
 The psychology of the human soul.
 人类灵魂的心理世界。
 
-1821–1881
 1821–1881
 
 Russian novelist
@@ -652,13 +609,10 @@ No matter how far a person falls, Dostoevsky leaves us with a quiet but powerful
 People are not fixed; they can be transformed.
 人不是一成不变的；人可以被改变。
 
-![引用图 02](https://drive.google.com/file/d/1JR58sc8lX2seRA19sq7zN5z-GRbRIMzH/view)
-
-状态：已保存。Drive 副本：[12-quoted-photo.jpg](https://drive.google.com/file/d/1JR58sc8lX2seRA19sq7zN5z-GRbRIMzH/view)。源链接：https://pbs.twimg.com/media/HafHsSyaEAACxey.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/12-quoted-photo.jpg)
 
 ### 引用图 02/10　Franz Kafka
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 02/10
@@ -670,7 +624,6 @@ Franz Kafka
 The absurdity of modern life.
 现代生活的荒诞。
 
-1883–1924
 1883–1924
 
 Prague-born writer
@@ -742,13 +695,10 @@ Perhaps Kafka’s most unsettling insight is how quickly people learn to accept 
 Humans can get used to almost anything.
 人几乎什么都能习惯。
 
-![引用图 03](https://drive.google.com/file/d/1NmsC42OC09jVMgVhR-8l35C6J27mJy43/view)
-
-状态：已保存。Drive 副本：[13-quoted-photo.jpg](https://drive.google.com/file/d/1NmsC42OC09jVMgVhR-8l35C6J27mJy43/view)。源链接：https://pbs.twimg.com/media/HafHs-jakAA7qjK.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/13-quoted-photo.jpg)
 
 ### 引用图 03/10　Jane Austen
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 03/10
@@ -760,7 +710,6 @@ Jane Austen
 Social status, manners and hidden motives.
 社会地位、礼仪与隐秘动机。
 
-1775–1817
 1775–1817
 
 English novelist
@@ -832,13 +781,10 @@ Austen reminds us that true nature isn’t in grand gestures, but in consistent 
 In the end, patterns reveal the person.
 到头来，反复出现的行为模式会显出一个人是谁。
 
-![引用图 04](https://drive.google.com/file/d/1xEeLmMAl5i33NubgiNKC_Ib9PymKhcjD/view)
-
-状态：已保存。Drive 副本：[14-quoted-photo.jpg](https://drive.google.com/file/d/1xEeLmMAl5i33NubgiNKC_Ib9PymKhcjD/view)。源链接：https://pbs.twimg.com/media/HafHt8gbcAE_HTU.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/14-quoted-photo.jpg)
 
 ### 引用图 04/10　Albert Camus
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 04/10
@@ -850,7 +796,6 @@ Albert Camus
 The absurd, freedom and human dignity.
 荒诞、自由与人的尊严。
 
-1913–1960
 1913–1960
 
 French novelist and philosopher
@@ -922,13 +867,10 @@ Camus doesn’t ask us to find a grand purpose, but to live awake — with clari
 A meaningful life is not a given, but a decision.
 有意义的人生不是既定的，而是一个决定。
 
-![引用图 05](https://drive.google.com/file/d/1kunuofOF1IJAirPYuAFg5XiRT9cp5_kq/view)
-
-状态：已保存。Drive 副本：[15-quoted-photo.jpg](https://drive.google.com/file/d/1kunuofOF1IJAirPYuAFg5XiRT9cp5_kq/view)。源链接：https://pbs.twimg.com/media/HafHu4bbIAAUuVe.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/15-quoted-photo.jpg)
 
 ### 引用图 05/10　Leo Tolstoy
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 05/10
@@ -940,7 +882,6 @@ Leo Tolstoy
 Morality, ego and the search for a meaningful life.
 道德、自我与对有意义人生的追寻。
 
-1828–1910
 1828–1910
 
 Russian novelist
@@ -1012,13 +953,10 @@ Again and again, Tolstoy shows us that people are not beyond transformation. Awa
 It’s never too late to live a more honest life.
 什么时候开始更诚实地生活，都不算晚。
 
-![引用图 06](https://drive.google.com/file/d/1MoMXsGbZagnYAzHifAICCxmGDJfcJjYx/view)
-
-状态：已保存。Drive 副本：[16-quoted-photo.jpg](https://drive.google.com/file/d/1MoMXsGbZagnYAzHifAICCxmGDJfcJjYx/view)。源链接：https://pbs.twimg.com/media/HafHvs1aYAE8uvy.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/16-quoted-photo.jpg)
 
 ### 引用图 06/10　Friedrich Nietzsche
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 06/10
@@ -1030,7 +968,6 @@ Friedrich Nietzsche
 Power, resentment and the art of self-mastery.
 权力、怨恨与自我驾驭的艺术。
 
-1844–1900
 1844–1900
 
 German philosopher
@@ -1102,13 +1039,10 @@ True freedom, for Nietzsche, isn’t doing whatever we want, but having the cour
 A freer life is a more responsible life.
 更自由的生活，是更负责任的生活。
 
-![引用图 07](https://drive.google.com/file/d/1FSgACmr4eaBCi2KYL8nADziY8cfaM-an/view)
-
-状态：已保存。Drive 副本：[17-quoted-photo.jpg](https://drive.google.com/file/d/1FSgACmr4eaBCi2KYL8nADziY8cfaM-an/view)。源链接：https://pbs.twimg.com/media/HafHwXvbQAAbuiH.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/17-quoted-photo.jpg)
 
 ### 引用图 07/10　George Orwell
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 07/10
@@ -1120,7 +1054,6 @@ George Orwell
 Language, power and the psychology of control.
 语言、权力与控制的心理。
 
-1903–1950
 1903–1950
 
 English writer
@@ -1192,13 +1125,10 @@ Orwell doesn’t just describe a dystopia; he reminds us that it can emerge anyw
 Freedom is not a given — it is something we must defend.
 自由不是既定的——它是我们必须守护的东西。
 
-![引用图 08](https://drive.google.com/file/d/1OYmrovrhWvl1mhD9xQmfZ8H8rAsdCgtX/view)
-
-状态：已保存。Drive 副本：[18-quoted-photo.jpg](https://drive.google.com/file/d/1OYmrovrhWvl1mhD9xQmfZ8H8rAsdCgtX/view)。源链接：https://pbs.twimg.com/media/HafHxI_aUAA-n99.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/18-quoted-photo.jpg)
 
 ### 引用图 08/10　Marcus Aurelius
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 08/10
@@ -1210,7 +1140,6 @@ Marcus Aurelius
 Emotional detachment and a clearer way to live.
 与情绪拉开距离，活得更清醒。
 
-121–180
 121–180
 
 Roman emperor and philosopher
@@ -1282,13 +1211,10 @@ For Aurelius, peace, clarity and courage aren’t achieved once, but through sma
 A meaningful life is built in the everyday.
 有意义的人生，是在日常里建成的。
 
-![引用图 09](https://drive.google.com/file/d/1CnulIRtLara5dc-G1YiGfHJFQgF3MQtA/view)
-
-状态：已保存。Drive 副本：[19-quoted-photo.jpg](https://drive.google.com/file/d/1CnulIRtLara5dc-G1YiGfHJFQgF3MQtA/view)。源链接：https://pbs.twimg.com/media/HafHxyXa0AIoQGu.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/19-quoted-photo.jpg)
 
 ### 引用图 09/10　Osamu Dazai
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 09/10
@@ -1300,7 +1226,6 @@ Osamu Dazai
 Masking, loneliness and the fear of being real.
 伪装、孤独与做真实自己的恐惧。
 
-1909–1948
 1909–1948
 
 Japanese novelist
@@ -1372,13 +1297,10 @@ Despite the darkness, Dazai’s work is deeply human because it dares to be hone
 Even in hopelessness, there is a kind of truth — and a quiet call for understanding.
 即使在无望之中，也有一种真实——以及一声轻声的、希望被理解的呼唤。
 
-![引用图 10](https://drive.google.com/file/d/1altbvp_cIM0_0tru1FrE6X2HKuwIhEsY/view)
-
-状态：已保存。Drive 副本：[20-quoted-photo.jpg](https://drive.google.com/file/d/1altbvp_cIM0_0tru1FrE6X2HKuwIhEsY/view)。源链接：https://pbs.twimg.com/media/HafHylgaUAA5YCm.jpg
+![](/images/zhuan-md/2026-12-28/loijinli-085737/media/20-quoted-photo.jpg)
 
 ### 引用图 10/10　Niccolò Machiavelli
 
-Humanoholic
 Humanoholic
 
 10 Classic Authors, 10 Brutal Ways to See Human Nature — 10/10
@@ -1390,7 +1312,6 @@ Niccolò Machiavelli
 Power, strategy and the real nature of people.
 权力、策略与人的真面目。
 
-1469–1527
 1469–1527
 
 Italian political philosopher
@@ -1461,50 +1382,3 @@ Machiavelli emphasises planning, timing and understanding human nature. Good int
 
 A stable and meaningful outcome requires strategy, not just virtue.
 要得到稳固而有意义的结果，需要策略，而不只是美德。
-
-## 同会话附注（不并入正文）
-
-以下 4 条来自同一会话。其中 2 条是其他账号的回复，2 条是作者对这些回复的回应，都不是正文续篇。
-
-1. Amelia Nicole Murphy（@R3iTv0Xt3307），2026-12-28 13:12:14（Africa/Addis_Ababa，UTC+3），回复本帖：
-
-@loi_jinli “吃过亏之后再读”这句才是重点吧，说明没吃亏前看这些图也就扫一眼划走了。
-
-2. 锦鲤同学（@loi_jinli），2026-12-28 16:04:18（Africa/Addis_Ababa，UTC+3），回复上条：
-
-@R3iTv0Xt3307 那或许是因为生活给你的领悟不够深刻
-
-3. 猫投鹰 (鹰哥)（@ThanksuTrump），2026-12-28 16:48:55（Africa/Addis_Ababa，UTC+3），回复本帖：
-
-@loi_jinli 陀氏那张第1条写“为错事找借口”，其实《地下室手记》比《罪与罚》更对症，还短，一天能读完。
-
-4. 锦鲤同学（@loi_jinli），2026-12-28 17:12:04（Africa/Addis_Ababa，UTC+3），回复上条：
-
-@ThanksuTrump 说实话，这两本我都还没读过。。。。。
-
-会话检索第二页结果数为 0，未见更多回复。
-
-## 媒体汇总
-
-| 序号 | 文件 | 归属 | 类型 | 状态 | Drive 链接 | 源链接 | 本地字节 | SHA256 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1sw0d9mJjZB0TtFGxs9Ow7izF6-j-qFg3/view | https://pbs.twimg.com/media/HajXpTKXwAAoMgL.jpg | 569455 | 01a2205c6f6d8ada78096b6d807010675624061e0d2df43379c34a06a8d085ad |
-| 02 | 02-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1J5eZsvwBqm5XPIP4sU4SkJnl3y2vSCJL/view | https://pbs.twimg.com/media/HajXpWiXgAADDux.jpg | 648830 | 353f641aac7e225f09d79fe71e9382fbfd7dc5b6f8aa6c9768f8f8990c73eec8 |
-| 03 | 03-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/19eKTgxNDpTSQBAfQMWxChm0oqM2sqH3L/view | https://pbs.twimg.com/media/HajXpWTW8AAeGCa.jpg | 606287 | bdc7c2a879da6272d60580d4b87a37dfe0aa3558bc5ee37c5b91eafaafa740d6 |
-| 04 | 04-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1aISrm6_y4fF4pQ2r5oIK9ZENy_Lpx7TQ/view | https://pbs.twimg.com/media/HajXpV1WQAAjbxL.jpg | 632061 | 3f1d9146199adafe417f3533a0a200d735e5bafbf5d7d028bc08fe244dbc5b85 |
-| 05 | 05-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1xBQ9z8E_VU7EFuD6_8IH7iIGwdcXX9QS/view | https://pbs.twimg.com/media/HajXpWyWUAARxaG.jpg | 633629 | fdd423e60606c2ab9215a20c3090beb92deef5dfefe0cef02353546606b8ded6 |
-| 06 | 06-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1qIZuoDOVmgHu8QCyCtIHcySGeT1Gb1Yx/view | https://pbs.twimg.com/media/HajXpUEWMAALD11.jpg | 658168 | 0965b2b7ed4ca857bace2e971c8e4d37e4558229bec114b67ad4cd0622f54dd0 |
-| 07 | 07-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1D6qbBB83w6-ABWIyAU9vxGWWXzQ-zDri/view | https://pbs.twimg.com/media/HajXpUqXAAAj220.jpg | 565945 | cd437e729910ca406237b3024cfd71e683b4e0c09aa0f0bee60dc244008fe1a9 |
-| 08 | 08-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1LtV2TXmO3UUm8OTifyeSDMI197nq5B1q/view | https://pbs.twimg.com/media/HajXpVnWcAAv4X-.jpg | 672810 | 8a2a3af786e32a712419309974703a9aedb11662e91b3c331d39e7fc8c48adf1 |
-| 09 | 09-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1S9JZDGBJghz5ryPBFdqu2xBvBx8LV7If/view | https://pbs.twimg.com/media/HajXpV_WQAES8Gv.jpg | 578835 | 49f77825f1a965f984f941eed262b6d4b6b87f5c413e537d5a38ef8f84d98171 |
-| 10 | 10-photo.jpg | 本帖中文图 | 图片 JPEG 1272×3768 | 已保存 | https://drive.google.com/file/d/1Xr_CS_jpkQ-DkSikw5YHu0pKO0HVx5CL/view | https://pbs.twimg.com/media/HajXpTuWQAAzF7V.jpg | 698832 | 56e9c175e14670cf5634285c9f0280b61e0b2e599db43f0481d2e5db7b8f10f6 |
-| 11 | 11-quoted-photo.jpg | 引用帖英文图 01/10 | 图片 JPEG 728×2159 | 已保存 | https://drive.google.com/file/d/1jSboUYHgm098Ll-L-Uwc-rLFCeRw8iTl/view | https://pbs.twimg.com/media/HafHrWdbIAAq05Z.jpg | 319362 | 3ad83ea303931f18fc6369dba4a5d9c48308232c1d2f86a3cab64b57ebce8c5d |
-| 12 | 12-quoted-photo.jpg | 引用帖英文图 02/10 | 图片 JPEG 728×2159 | 已保存 | https://drive.google.com/file/d/1JR58sc8lX2seRA19sq7zN5z-GRbRIMzH/view | https://pbs.twimg.com/media/HafHsSyaEAACxey.jpg | 306972 | b08786e0925e41cb5f5db6cabb1cba72b8585fcaf96bd5b84aeff8c77119aca6 |
-| 13 | 13-quoted-photo.jpg | 引用帖英文图 03/10 | 图片 JPEG 728×2159 | 已保存 | https://drive.google.com/file/d/1NmsC42OC09jVMgVhR-8l35C6J27mJy43/view | https://pbs.twimg.com/media/HafHs-jakAA7qjK.jpg | 334329 | 78fef42f2d7f29dad8ad1f4e13207348fedfd7571b6238c1a8ef61a5250b18d4 |
-| 14 | 14-quoted-photo.jpg | 引用帖英文图 04/10 | 图片 JPEG 728×2159 | 已保存 | https://drive.google.com/file/d/1xEeLmMAl5i33NubgiNKC_Ib9PymKhcjD/view | https://pbs.twimg.com/media/HafHt8gbcAE_HTU.jpg | 317394 | 81c67aa893b1cfbc75f17bcfc562f77031d9bfb39ecac66bdaa936c3272a4589 |
-| 15 | 15-quoted-photo.jpg | 引用帖英文图 05/10 | 图片 JPEG 729×2158 | 已保存 | https://drive.google.com/file/d/1kunuofOF1IJAirPYuAFg5XiRT9cp5_kq/view | https://pbs.twimg.com/media/HafHu4bbIAAUuVe.jpg | 340429 | 39f303439c0feb468b5410a226c980321835610dacc832134973a61fd9960566 |
-| 16 | 16-quoted-photo.jpg | 引用帖英文图 06/10 | 图片 JPEG 729×2157 | 已保存 | https://drive.google.com/file/d/1MoMXsGbZagnYAzHifAICCxmGDJfcJjYx/view | https://pbs.twimg.com/media/HafHvs1aYAE8uvy.jpg | 344011 | 472579368bf6674172f93b549e64aa6f67522a92cf6c2d9443706e403b76bc50 |
-| 17 | 17-quoted-photo.jpg | 引用帖英文图 07/10 | 图片 JPEG 729×2158 | 已保存 | https://drive.google.com/file/d/1FSgACmr4eaBCi2KYL8nADziY8cfaM-an/view | https://pbs.twimg.com/media/HafHwXvbQAAbuiH.jpg | 323948 | 0ddf0bc5e1a27966a48f8f08e0acca83fbcdb69f0980ccf996fbec9a544b7902 |
-| 18 | 18-quoted-photo.jpg | 引用帖英文图 08/10 | 图片 JPEG 729×2158 | 已保存 | https://drive.google.com/file/d/1OYmrovrhWvl1mhD9xQmfZ8H8rAsdCgtX/view | https://pbs.twimg.com/media/HafHxI_aUAA-n99.jpg | 332684 | ebb978dfbfbb7cb2dae67e00a98c166c28479e87a1adeba266bb33becdf7dfe3 |
-| 19 | 19-quoted-photo.jpg | 引用帖英文图 09/10 | 图片 JPEG 729×2158 | 已保存 | https://drive.google.com/file/d/1CnulIRtLara5dc-G1YiGfHJFQgF3MQtA/view | https://pbs.twimg.com/media/HafHxyXa0AIoQGu.jpg | 327694 | 45cc1c2e6cf042f33a758c02a2afbf4ce18b9b939283e77e100240e43dfe54a6 |
-| 20 | 20-quoted-photo.jpg | 引用帖英文图 10/10 | 图片 JPEG 729×2158 | 已保存 | https://drive.google.com/file/d/1altbvp_cIM0_0tru1FrE6X2HKuwIhEsY/view | https://pbs.twimg.com/media/HafHylgaUAA5YCm.jpg | 361971 | 328882fe882207a0e0bce93d1d4601a042ea186bdb31d641a45a2a4949daedb5 |

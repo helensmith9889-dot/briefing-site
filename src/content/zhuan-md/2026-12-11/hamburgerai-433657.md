@@ -8,41 +8,14 @@ authorName: "蛋黄堡"
 sourceUrl: "https://x.com/Hamburgerai"
 originalFilename: "让研究能力强到可怕-直接喂给AI的16条法则-Paul-Klay中文翻译.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 让研究能力强到可怕：直接喂给 AI 的 16 条法则
-
-- **原始标题：** [译] 让研究能力强到可怕：直接喂给AI的16条法则
-- **作者：** 蛋黄堡（@Hamburgerai）
-- **发布时间：** 2026-12-11 10:43:19（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-11T07:43:19.000Z）
-- **抓取时间：** 2026-12-11 16:52:36（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/Hamburgerai/status/2131293738903433657
-- **原链接：** https://x.com/Hamburgerai/status/2131293738903433657
-- **官方 X Article：** https://x.com/i/article/2130848839448076288
-- **文章标题：** [译] 让研究能力强到可怕：直接喂给AI的16条法则
-- **原文出处：** 原文作者 Paul Klay（@PaulKlayVC），原帖 https://x.com/PaulKlayVC/status/2130079456899252582 ，原帖挂载官方 X Article《how to become dangerously good at research (16 golden rules)》。文中「查看原文」链接指向该原帖。原帖未被本文嵌入（Article `entities.tweets` 为空），故此处仅记录作者、标题与链接，不收录英文原文。
-- **正文完整状态：** 完整。可见 `text`（中文短评加短链，无 `note_tweet`/`note_post` 截断）已完整收录。短链 `https://t.co/lX1VCDl8vk` 首个 Location 为官方 X Article https://x.com/i/article/2130848839448076288 。Article 的 `plain_text`（7468 字符，165 段）已全文收录，不编造缺失正文。中文译写正文，不另附中文翻译。Article 结构（标题、引用、列表、加粗、斜体、链接）取自公开的文章块结构，其 165 个块与 `plain_text` 的 165 段逐段一致；其中「15」「16」两节标题在源结构中为普通段落，按原文照录为普通段落。该 Article 仅有封面 1 张，无其他配图（`media_entities` 为空）。
-
-**帖文可见正文：**
 
 越读越拍大腿——难怪很多人用 AI 做 Deep Research，最后产出全是一堆看似专业、实则没用的文字垃圾。
 
 AI 时代最稀缺的早不是搜集资料，而是从噪音里筛出真洞察。 https://t.co/lX1VCDl8vk
 
-短链展开：`https://t.co/lX1VCDl8vk` → https://x.com/i/article/2130848839448076288
-
-**本帖官方 X Article 全文（中文原文，不另附翻译）：**
-
-**文章封面：**
-
-![封面：黑白拼贴风格，戴墨镜的卷发男子托腮沉思，面前是贴着放大镜搜索图标的笔记本电脑，两侧堆满书本，背景为红色几何色块，无可见文字](/images/zhuan-md/2026-12-11/hamburgerai-433657/media/cover-HZJLv_ragAAdSNb.jpg)
-  - 本地保存副本：[media/cover-HZJLv_ragAAdSNb.jpg](/images/zhuan-md/2026-12-11/hamburgerai-433657/media/cover-HZJLv_ragAAdSNb.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1vt7DNw206BteT99b9BTDCYuhKB_JmH6G/view
-  - Drive文件ID：1vt7DNw206BteT99b9BTDCYuhKB_JmH6G
-  - 源地址：https://pbs.twimg.com/media/HZJLv_ragAAdSNb.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1200×480 JPEG，88565 字节）
-
-原文作者：Paul Klay（@PaulKlayVC）｜[查看原文](https://x.com/PaulKlayVC/status/2130079456899252582)
+![](/images/zhuan-md/2026-12-11/hamburgerai-433657/media/cover-HZJLv_ragAAdSNb.jpg)
 
 > 没错，你可以直接把这篇文章贴给你的 AI Agent，它的研究水平立刻就能上一个大台阶。但我更建议你自己至少通读一遍——先搞明白“好研究”到底好在哪儿，以及为什么这些法则真的管用。
 
@@ -366,8 +339,6 @@ AI 时代最稀缺的早不是搜集资料，而是从噪音里筛出真洞察�
 说到底，既然一条真正过硬的洞察能顶得上一份 40 页的白皮书，那多花点时间把这条洞察彻底坐实，怎么算都值。
 
 我是蛋黄堡（@Hamburgerai），谢谢支持。 持续分享：高质量 AI 提示词与视觉美学拆解｜实用开源 AI Skill 与自动化工作流｜自媒体与 𝕏 提效工具一线实测。
-
-**媒体汇总：**
 
 - 已保存静态图 1 张：本帖 Article 封面 1。
 - 未下载视频：无。

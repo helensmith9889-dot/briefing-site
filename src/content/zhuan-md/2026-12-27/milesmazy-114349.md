@@ -8,79 +8,32 @@ authorName: "@miles_mazy"
 sourceUrl: "https://x.com/miles_mazy"
 originalFilename: "如何用AI Agent逆向拆解任何东西.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 如何用 AI Agent 逆向拆解任何东西
-
-原始标题 / 帖子原文：
 
 Greg 大佬亲自下场，教你如何用 AI 逆向拆解任何东西
 
 图册标题（图 01）：如何用 AI Agent 逆向拆解任何东西
 
-## 元信息
-
-- 作者：Miles Ma（@miles_mazy）
-- 发布时间：2026-12-26 12:49:11（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T09:49:11.000Z
-- 原链接：https://x.com/miles_mazy/status/2136761231432114349?I9=JRChF-qPXpyK3AuPv7A&s=09
-- 规范 URL：https://x.com/miles_mazy/status/2136761231432114349
-- 规范键：x:status:2136761231432114349
-- 抓取时间：2026-12-27 04:09（Africa/Addis_Ababa，UTC+3）
-- 语言：中文。帖子正文与 10 张图册均为中文，照录，不重复翻译。图中夹有的英文术语（AI Agent、REA、MCP 等）保留原样。
-- 正文状态：完整。帖子文字为短帖全文；主要内容在 10 张长图（图册第 1/10 至 10/10 页）中，已逐张查看并转录。作者在同一会话中没有自回复。会话中的回复均来自其他账号，未并入正文。
-- 引用帖：无。帖子本身未引用其他帖。图册页脚写明「根据 @gregisenberg 原帖整理」。
-- 帖内链接：https://t.co/IVjnVOaJmH 指向本帖第 1 张图片（https://twitter.com/miles_mazy/status/2136761231432114349/photo/1），不是外部文章。
-- 媒体：10 张图片，全部已保存到 media/。无视频、无音频。图片无 alt 说明。
-- 分类：个人 / Agent（内容是用 AI Agent 逆向拆解产品、功能、内容与转化漏斗的图册教程）
-- 转录说明：图中文字未见被裁切或不可读之处。黄色高亮按原文照录，未另行标记。
-
-## 帖子正文
-
 Greg 大佬亲自下场，教你如何用 AI 逆向拆解任何东西
 
-## 图片
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/01-HadMwmLXMAAF38C.jpg)
 
-![图 01：封面与目录，1/10](https://drive.google.com/file/d/15c4LU1M2vkeHu8CYfkt4gn8sjRakz-Az/view)
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/02-HadMwokXoAAsMjs.jpg)
 
-图 01 已保存：[01-HadMwmLXMAAF38C.jpg](https://drive.google.com/file/d/15c4LU1M2vkeHu8CYfkt4gn8sjRakz-Az/view)；源图：https://pbs.twimg.com/media/HadMwmLXMAAF38C.jpg
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/03-HadMwmKW0AAd7wW.jpg)
 
-![图 02：第 2 章 为什么现在行得通，2/10](https://drive.google.com/file/d/1yiUPpvqyWNxt23BvowW4_Tk17Ml8BRNc/view)
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/04-HadMwmMW4AA9QYi.jpg)
 
-图 02 已保存：[02-HadMwokXoAAsMjs.jpg](https://drive.google.com/file/d/1yiUPpvqyWNxt23BvowW4_Tk17Ml8BRNc/view)；源图：https://pbs.twimg.com/media/HadMwokXoAAsMjs.jpg
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/05-HadMwmOWYAAbktv.jpg)
 
-![图 03：第 3 章 两种深度：先看，再用，3/10](https://drive.google.com/file/d/1bUThnj_BJdT6fXrjqSv6hb07z8ez_Vv-/view)
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/06-HadMwotXMAAj6Hc.jpg)
 
-图 03 已保存：[03-HadMwmKW0AAd7wW.jpg](https://drive.google.com/file/d/1bUThnj_BJdT6fXrjqSv6hb07z8ez_Vv-/view)；源图：https://pbs.twimg.com/media/HadMwmKW0AAd7wW.jpg
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/07-HadMwnGXEAATt31.jpg)
 
-![图 04：第 4 章 搭好你的拆解 Agent，4/10](https://drive.google.com/file/d/13uoeS3NHonLbxSe7_XvJCUezW_wYNKJd/view)
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/08-HadMwouW0AAyTmD.jpg)
 
-图 04 已保存：[04-HadMwmMW4AA9QYi.jpg](https://drive.google.com/file/d/13uoeS3NHonLbxSe7_XvJCUezW_wYNKJd/view)；源图：https://pbs.twimg.com/media/HadMwmMW4AA9QYi.jpg
-
-![图 05：第 5 章 工具箱，5/10](https://drive.google.com/file/d/1qJ9mK7gl20c4prxns0GCpUZdihZGil-l/view)
-
-图 05 已保存：[05-HadMwmOWYAAbktv.jpg](https://drive.google.com/file/d/1qJ9mK7gl20c4prxns0GCpUZdihZGil-l/view)；源图：https://pbs.twimg.com/media/HadMwmOWYAAbktv.jpg
-
-![图 06：第 6 章 拆解一个功能，6/10](https://drive.google.com/file/d/1lV7UN4yF6Q8-DOPHHU0RdxN4ej_XmS5R/view)
-
-图 06 已保存：[06-HadMwotXMAAj6Hc.jpg](https://drive.google.com/file/d/1lV7UN4yF6Q8-DOPHHU0RdxN4ej_XmS5R/view)；源图：https://pbs.twimg.com/media/HadMwotXMAAj6Hc.jpg
-
-![图 07：第 7 章 拆解内容，7/10](https://drive.google.com/file/d/1Cwa7Nx6NhajDZTTIycBpUGXmKVtJZ6dt/view)
-
-图 07 已保存：[07-HadMwnGXEAATt31.jpg](https://drive.google.com/file/d/1Cwa7Nx6NhajDZTTIycBpUGXmKVtJZ6dt/view)；源图：https://pbs.twimg.com/media/HadMwnGXEAATt31.jpg
-
-![图 08：第 8 章 拆解转化漏斗，8/10](https://drive.google.com/file/d/1CDscEe3tMQF-ITOBikXqhwslz__KlSHC/view)
-
-图 08 已保存：[08-HadMwouW0AAyTmD.jpg](https://drive.google.com/file/d/1CDscEe3tMQF-ITOBikXqhwslz__KlSHC/view)；源图：https://pbs.twimg.com/media/HadMwouW0AAyTmD.jpg
-
-![图 09：第 9 章 五个可以直接复制的提示词，9/10](https://drive.google.com/file/d/1gRqSZkkjLzM3z0XmOe4Sqib1QAgqDVAu/view)
-
-图 09 已保存：[09-HadMwovXAAA0Qso.jpg](https://drive.google.com/file/d/1gRqSZkkjLzM3z0XmOe4Sqib1QAgqDVAu/view)；源图：https://pbs.twimg.com/media/HadMwovXAAA0Qso.jpg
-
-![图 10：第 10 章 什么看得见，什么看不见，10/10](https://drive.google.com/file/d/1k1chYr13QbkU0vH41cA6V5d2LQXqfmKq/view)
-
-图 10 已保存：[10-HadMwouW0AEZo7x.jpg](https://drive.google.com/file/d/1k1chYr13QbkU0vH41cA6V5d2LQXqfmKq/view)；源图：https://pbs.twimg.com/media/HadMwouW0AEZo7x.jpg
-
-## 图片文字转录
+![](/images/zhuan-md/2026-12-27/milesmazy-114349/media/09-HadMwovXAAA0Qso.jpg)
 
 ### 图 01（1/10）封面与目录
 
@@ -585,20 +538,3 @@ teardown-skill.md
 **练习**　画出你的那条线。列出线上面的五样东西，和线下面的五样东西。如果线下面凑不够五样，就选一样，从这个季度开始做起来。
 
 页脚：根据 @gregisenberg 原帖整理　　10 / 10
-
-## 媒体汇总
-
-| 编号 | 文件 | 类型 | 状态 | Drive 链接 | 源链接 | 尺寸 | 字节 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-HadMwmLXMAAF38C.jpg | 图片 | 已保存 | https://drive.google.com/file/d/15c4LU1M2vkeHu8CYfkt4gn8sjRakz-Az/view | https://pbs.twimg.com/media/HadMwmLXMAAF38C.jpg | 2160×3686 | 604084 |
-| 02 | 02-HadMwokXoAAsMjs.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1yiUPpvqyWNxt23BvowW4_Tk17Ml8BRNc/view | https://pbs.twimg.com/media/HadMwokXoAAsMjs.jpg | 2160×3734 | 670504 |
-| 03 | 03-HadMwmKW0AAd7wW.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1bUThnj_BJdT6fXrjqSv6hb07z8ez_Vv-/view | https://pbs.twimg.com/media/HadMwmKW0AAd7wW.jpg | 2160×3648 | 650896 |
-| 04 | 04-HadMwmMW4AA9QYi.jpg | 图片 | 已保存 | https://drive.google.com/file/d/13uoeS3NHonLbxSe7_XvJCUezW_wYNKJd/view | https://pbs.twimg.com/media/HadMwmMW4AA9QYi.jpg | 2160×3742 | 552737 |
-| 05 | 05-HadMwmOWYAAbktv.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1qJ9mK7gl20c4prxns0GCpUZdihZGil-l/view | https://pbs.twimg.com/media/HadMwmOWYAAbktv.jpg | 2160×3608 | 545212 |
-| 06 | 06-HadMwotXMAAj6Hc.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1lV7UN4yF6Q8-DOPHHU0RdxN4ej_XmS5R/view | https://pbs.twimg.com/media/HadMwotXMAAj6Hc.jpg | 2160×3588 | 620297 |
-| 07 | 07-HadMwnGXEAATt31.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1Cwa7Nx6NhajDZTTIycBpUGXmKVtJZ6dt/view | https://pbs.twimg.com/media/HadMwnGXEAATt31.jpg | 2160×3590 | 609312 |
-| 08 | 08-HadMwouW0AAyTmD.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1CDscEe3tMQF-ITOBikXqhwslz__KlSHC/view | https://pbs.twimg.com/media/HadMwouW0AAyTmD.jpg | 2160×3746 | 671863 |
-| 09 | 09-HadMwovXAAA0Qso.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1gRqSZkkjLzM3z0XmOe4Sqib1QAgqDVAu/view | https://pbs.twimg.com/media/HadMwovXAAA0Qso.jpg | 2160×3944 | 552822 |
-| 10 | 10-HadMwouW0AEZo7x.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1k1chYr13QbkU0vH41cA6V5d2LQXqfmKq/view | https://pbs.twimg.com/media/HadMwouW0AEZo7x.jpg | 2116×4096 | 585860 |
-
-视频：无。音频：无。

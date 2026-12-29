@@ -7,22 +7,8 @@ authorHandle: "WorkSightHQ"
 authorName: "@WorkSightHQ"
 sourceUrl: "https://x.com/WorkSightHQ"
 originalFilename: "斯坦福大学：如何构建AI智能体（汉字版）.md"
+lang: "zh"
 ---
-
-# 斯坦福大学：如何构建AI智能体（汉字版）
-
-## 元信息
-
-- 作者：职场阅见｜WorkSight（@WorkSightHQ）
-- 发布时间：2026-12-26 05:02:24（Africa/Addis_Ababa，UTC+3）
-- 原始链接：https://x.com/WorkSightHQ/status/2136643762285879555?2N=B4UihL4XRST0ZPprK3A&s=09
-- 规范 URL：https://x.com/WorkSightHQ/status/2136643762285879555
-- 规范键：x:status:2136643762285879555
-- 抓取时间：2026-12-27 04:21（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整。帖文本身只有一句中文标题和图片链接；主体内容在 14 张讲义图中，已逐张查看并转录。无 note_tweet，无 X Article，无引用帖。会话中另有 2 条他人回复，不是作者同线程续帖，未并入正文。
-- 语言：中文原帖及中文讲义，照录，不重复翻译。图中夹杂的英文专名、产品名和代码标识按原样保留。
-- 原始标题：斯坦福大学：如何构建Ai智能体（汉字版）
-- 讲义页眉标题：如何用斯坦福的方法构建 AI 智能体
 
 ## 帖文原文
 
@@ -35,10 +21,6 @@ originalFilename: "斯坦福大学：如何构建AI智能体（汉字版）.md"
 以下按图片顺序转录。每张图是左右两页的跨页。页码为讲义右上角页码。
 
 ### 图 01（讲义封面与第 1 页）
-
-已保存：[01.jpg](https://drive.google.com/file/d/166pg1zS0JL7fKyopqn20iETP2dwZlG-p/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3XbQAAsfbW.jpg
 
 如何用
 
@@ -74,10 +56,6 @@ originalFilename: "斯坦福大学：如何构建AI智能体（汉字版）.md"
 把 ReAct 拆开，可以看到五部分：LLM 核心、规划与推理（思考）、记忆（已有轨迹）、工具（行动），以及
 
 ### 图 02（讲义第 2 页）
-
-已保存：[02.jpg](https://drive.google.com/file/d/1x8Uix-YlsYi42JSKMAojDhvjsvWqznLI/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3YawAAdkhy.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　2
 
@@ -122,10 +100,6 @@ AI 系统由三大支柱支撑。系统是模型、工作流或智能体。数�
 路由。先对输入分类，再交给对应的处理路径。简单请求交给更便宜的模型，可以同时省钱和省时间。
 
 ### 图 03（讲义第 3 页）
-
-已保存：[03.jpg](https://drive.google.com/file/d/1WNncx1xB6xx1otRMoXVrp59sRWn84DIH/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3XboAA5Viw.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　3
 
@@ -175,10 +149,6 @@ CodeAct 主张用代码表达行动。在多个模型上，相比 JSON 或纯文
 
 ### 图 04（讲义第 4 页）
 
-已保存：[04.jpg](https://drive.google.com/file/d/1SiNQgrWBUQbFOx1Be6E0-jksnNjOzD7z/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3YbEAAM9E_.jpg
-
 页眉：如何用斯坦福的方法构建 AI 智能体　　4
 
 会回答“周四上午 9 点”。检索容易更新，也更容易解释，因为回答可以标明来源。
@@ -215,10 +185,6 @@ BM25 根据词频、稀有程度和长度打分，仍然是广泛使用的检索
 再对候选结果重排。交叉编码器把查询和段落一起输入，使用完整注意力。它的准确度高，但每 1,000 段约需 10.7 秒，难以扫描整个语料库。ColBERT 为每个 token 保留一个向量，并用 MaxSim 评分。
 
 ### 图 05（讲义第 5 页）
-
-已保存：[05.jpg](https://drive.google.com/file/d/12Vo5709ib9mALTR8bd7kenPeNF_NoCsJ/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3gbQAAAYHH.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　5
 
@@ -268,10 +234,6 @@ BM25 根据词频、稀有程度和长度打分，仍然是广泛使用的检索
 标准接口替代了逐个 API 的微调。入站鉴权决定谁能调用 MCP 服务器，出站鉴权则负责服务器访问 API 的密钥，两者应分开。可用 BFCL 检查相关性判断，例如只提供加法工具时，乘法
 
 ### 图 06（讲义第 6 页）
-
-已保存：[06.jpg](https://drive.google.com/file/d/1X7WFsW_0zMmvToA9jR9V4z8ihm0N4LRG/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3eaIAEtMjN.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　6
 
@@ -354,10 +316,6 @@ LLM 摘要：
 
 ### 图 07（讲义第 7 页）
 
-已保存：[07.jpg](https://drive.google.com/file/d/1hU40QhOR3GZaMiMZ1S4l-phUv8LDXF_6/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3ZaUAA4K3J.jpg
-
 页眉：如何用斯坦福的方法构建 AI 智能体　　7
 
 | 运行框架 | 关键设计选择 |
@@ -408,10 +366,6 @@ SWE-agent 把这一概念称为智能体与计算机的接口。让 GPT-4 直接
 
 ### 图 08（讲义第 8 页）
 
-已保存：[08.jpg](https://drive.google.com/file/d/1rMQRkTJr58frAv2Vd_dHlChinSkgPZLy/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3ZbAAAga6m.jpg
-
 页眉：如何用斯坦福的方法构建 AI 智能体　　8
 
 所消耗的时间和 token，以及交接丢失信息、行动相互冲突、错误传播和系统变复杂。有时，单个智能体的效果更好。
@@ -449,10 +403,6 @@ Carlini 的 C 编译器智能体群还给出几项经验：用扎实的测试引
 DSPy 将任务定义和实现方式分开。签名定义输入、输出，比如从消息中抽取姓名、邮件和意图。Predict、ChainOfThought、BestOfN 和 ReAct 等模块可以组合。优化器按选定指标调整提示词或权重。MIPROv2 先生成能通过评估的示例并提出有依据的指令，再用贝叶斯搜索比较指令和示例的组合。
 
 ### 图 09（讲义第 9 页）
-
-已保存：[09.jpg](https://drive.google.com/file/d/1G-AJh71UyxujoN9xGDKk4kYNvc13nG7a/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3abAAEVYdB.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　9
 
@@ -498,10 +448,6 @@ GEPA 分析运行轨迹，改写提示词，并沿帕累托前沿筛选候选方
 
 ### 图 10（讲义第 10 页）
 
-已保存：[10.jpg](https://drive.google.com/file/d/1P5z5OegTHMQSaatNKizhfNUuuF60uN8w/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3aaAAA8E4A.jpg
-
 页眉：如何用斯坦福的方法构建 AI 智能体　　10
 
 图示：筛选漏斗
@@ -543,10 +489,6 @@ Terminal-Bench 将每项任务打包成一个目录。让指令和验证器一�
 好的基准有挑战、贴近真实任务、能区分能力、容易运行和验证、便于解释，也经得住走捷径的尝试。为了让分数可比，统一运行框架、工具、预算和尝试次数，锁定版本，并报告误差线与成本。70% 对 67% 可能仍在误差范围内，前者单次成本却是后者的三倍。避免用测试集调参，也不要只挑十次运行里最走运的一次报告。
 
 ### 图 11（讲义第 11 页）
-
-已保存：[11.jpg](https://drive.google.com/file/d/15LCpBdmNDzOZ4f-I5ZuAJu93vDd4rgsJ/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3bb0AAIAbx.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　11
 
@@ -611,10 +553,6 @@ pass@k 指 k 次尝试中至少成功一次的概率。pass^k 指所有 k 次试
 
 ### 图 12（讲义第 12 页）
 
-已保存：[12.jpg](https://drive.google.com/file/d/1EGT8xhYMdz8M5Cg3Vp9ADEBWM78YITWm/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3XaYAAX3w0.jpg
-
 页眉：如何用斯坦福的方法构建 AI 智能体　　12
 
 17%。智能体 B 总能完成其中两项，另外两项始终失败，两种指标都是 50%。当你能重试并用检查挑出成功结果时，例如带测试的编程任务，用 pass@k。每次尝试都会直接触达用户或改变外部状态时，例如客服、购买和发邮件，用 pass^k。
@@ -653,10 +591,6 @@ pass@k 指 k 次尝试中至少成功一次的概率。pass^k 指所有 k 次试
 在智能体读取不可信数据前，先定好允许的工具调用。这样能限制注入内容对执行计划的影响。
 
 ### 图 13（讲义第 13 页）
-
-已保存：[13.jpg](https://drive.google.com/file/d/1TEyTjTV_7pZITareFa7Gbg8O9dZkLUjM/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3ebwAAI0Bm.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　13
 
@@ -703,10 +637,6 @@ GUM 是一种通用用户模型。它观察屏幕，按情境完整性原则审�
 难点在于何时开口。更多上下文能让帮助更贴切，也会暴露更多信息。
 
 ### 图 14（讲义第 14 页）
-
-已保存：[14.jpg](https://drive.google.com/file/d/1mvIYL8CKYxcqHw_tDWPO1NEsQvw2Mzmy/view)
-
-源链接：https://pbs.twimg.com/media/HabiK3db0AA8s7H.jpg
 
 页眉：如何用斯坦福的方法构建 AI 智能体　　14
 
@@ -757,22 +687,3 @@ GUM 是一种通用用户模型。它观察屏幕，按情境完整性原则审�
 - 跨页句子按阅读顺序接续：左页末句接到右页或下一张图的开头，已按原句合并，未补写缺失内容。
 - 图中英文专名、公式和代码路径按原样保留。
 - 无视频、无音频。
-
-## 媒体表
-
-| 序号 | 文件 | 类型 | 状态 | Drive 链接 | 源链接 | 字节 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01.jpg | 图片 | 已保存 | https://drive.google.com/file/d/166pg1zS0JL7fKyopqn20iETP2dwZlG-p/view | https://pbs.twimg.com/media/HabiK3XbQAAsfbW.jpg | 331287 |
-| 02 | 02.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1x8Uix-YlsYi42JSKMAojDhvjsvWqznLI/view | https://pbs.twimg.com/media/HabiK3YawAAdkhy.jpg | 352993 |
-| 03 | 03.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1WNncx1xB6xx1otRMoXVrp59sRWn84DIH/view | https://pbs.twimg.com/media/HabiK3XboAA5Viw.jpg | 392194 |
-| 04 | 04.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1SiNQgrWBUQbFOx1Be6E0-jksnNjOzD7z/view | https://pbs.twimg.com/media/HabiK3YbEAAM9E_.jpg | 405352 |
-| 05 | 05.jpg | 图片 | 已保存 | https://drive.google.com/file/d/12Vo5709ib9mALTR8bd7kenPeNF_NoCsJ/view | https://pbs.twimg.com/media/HabiK3gbQAAAYHH.jpg | 424869 |
-| 06 | 06.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1X7WFsW_0zMmvToA9jR9V4z8ihm0N4LRG/view | https://pbs.twimg.com/media/HabiK3eaIAEtMjN.jpg | 378132 |
-| 07 | 07.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1hU40QhOR3GZaMiMZ1S4l-phUv8LDXF_6/view | https://pbs.twimg.com/media/HabiK3ZaUAA4K3J.jpg | 418786 |
-| 08 | 08.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1rMQRkTJr58frAv2Vd_dHlChinSkgPZLy/view | https://pbs.twimg.com/media/HabiK3ZbAAAga6m.jpg | 432353 |
-| 09 | 09.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1G-AJh71UyxujoN9xGDKk4kYNvc13nG7a/view | https://pbs.twimg.com/media/HabiK3abAAEVYdB.jpg | 469882 |
-| 10 | 10.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1P5z5OegTHMQSaatNKizhfNUuuF60uN8w/view | https://pbs.twimg.com/media/HabiK3aaAAA8E4A.jpg | 419940 |
-| 11 | 11.jpg | 图片 | 已保存 | https://drive.google.com/file/d/15LCpBdmNDzOZ4f-I5ZuAJu93vDd4rgsJ/view | https://pbs.twimg.com/media/HabiK3bb0AAIAbx.jpg | 432186 |
-| 12 | 12.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1EGT8xhYMdz8M5Cg3Vp9ADEBWM78YITWm/view | https://pbs.twimg.com/media/HabiK3XaYAAX3w0.jpg | 439583 |
-| 13 | 13.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1TEyTjTV_7pZITareFa7Gbg8O9dZkLUjM/view | https://pbs.twimg.com/media/HabiK3ebwAAI0Bm.jpg | 448132 |
-| 14 | 14.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1mvIYL8CKYxcqHw_tDWPO1NEsQvw2Mzmy/view | https://pbs.twimg.com/media/HabiK3db0AA8s7H.jpg | 330955 |

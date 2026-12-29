@@ -8,28 +8,14 @@ authorName: "eric zakariasson"
 sourceUrl: "https://x.com/ericzakariasson"
 originalFilename: "试试这个提示词-重塑仓库SDLC让编程Agent可靠交付.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# 试试这个提示词：重塑仓库 SDLC，让编程 Agent 可靠交付
-
-- **原始标题：** 无（普通长帖，无标题）；首句为「try this prompt」；中文主标题据正文内容拟定
-- **作者：** eric zakariasson（@ericzakariasson）
-- **发布时间：** 2026-12-15 01:34:49（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-14T22:34:49.000Z）
-- **抓取时间：** 2026-12-15 02:50:22（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/ericzakariasson/status/2132605256504955043
-- **原链接：** https://x.com/ericzakariasson/status/2132605256504955043
-- **引用帖：** Grok Build（@build）https://x.com/build/status/2132587857533690062 ，发布于 2026-12-15 00:25:41（非洲/亚的斯亚贝巴时间，UTC+3；取自 `created_at` 2026-12-14T21:25:41.000Z）
-- **正文完整状态：** 完整。接口 `text` 在「where」处截断，末尾附引用帖短链；全文取自长帖 `note_tweet`（6776 字符），并与公开镜像返回的全文逐字一致。引用帖全文同样取自其 `note_tweet`。英文原文按「一行原文、一行中文翻译」排列。帖内 `###`/`####` 标题、列表和编号按原文照录。该帖是会话首帖，作者在同一会话中没有后续跟帖。本帖无图片、无视频。引用帖带一个 grok.com 链接卡片预览图，已保存。
-
-**帖文可见正文（接口 `text`，截断）：**
 
 try this prompt
 
 You are helping reinvent this repository's software development lifecycle (SDLC) so coding agents can reliably ship high-quality software at scale without requiring a human to babysit every attempt.
 
 Treat this repository like a commercial kitchen where https://t.co/pV62DE5zoE
-
-短链展开：`https://t.co/pV62DE5zoE` → https://twitter.com/build/status/2132587857533690062 （引用帖）
 
 **帖文正文全文（英文原文 + 中文翻译）：**
 
@@ -230,10 +216,6 @@ This guide explains how to redesign your SDLC to scale with superintelligence, i
 
 这份指南说明如何重新设计你的 SDLC，使其能随超级智能扩展，包括让人放心信任 Agent 所需的代码库模式、验证路径和机械检查。
 
-https://t.co/0IGBT0HIqn
-
-短链展开：`https://t.co/0IGBT0HIqn` → https://grok.com/news/reinvent-the-sdlc-around-superintelligence
-
 **引用帖链接的站外页面（仅记录标题、作者、链接和简介）：**
 
 - 标题：Reinventing the SDLC around superintelligence
@@ -245,14 +227,7 @@ https://t.co/0IGBT0HIqn
 
 **引用帖链接卡片预览图：**
 
-![引用帖链接卡片预览图：浅色背景上的一个窗口，命令行中写着「Find every copied workaround」，下方是「48 agents running」和一片圆点阵列，多数为蓝色](/images/zhuan-md/2026-12-15/ericzakariasson-955043/media/quoted-card-X-7BEGTD.jpg)
-  - 本地保存副本：[media/quoted-card-X-7BEGTD.jpg](/images/zhuan-md/2026-12-15/ericzakariasson-955043/media/quoted-card-X-7BEGTD.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1grpHdq34NDPnD-NkY0_EFS12I412SMPV/view
-  - Drive文件ID：1grpHdq34NDPnD-NkY0_EFS12I412SMPV
-  - 源地址：https://pbs.twimg.com/card_img/2132564387948892160/X-7BEGTD?format=jpg&name=orig
-  - 保存状态：已保存（引用帖 @build 的 grok.com 链接卡片预览图，官方 orig，3600×1890 JPEG，205067 字节）
-
-**媒体汇总：**
+![](/images/zhuan-md/2026-12-15/ericzakariasson-955043/media/quoted-card-X-7BEGTD.jpg)
 
 - 已保存静态图 1 张：引用帖链接卡片预览图 1。
 - 本帖自身图片：无。

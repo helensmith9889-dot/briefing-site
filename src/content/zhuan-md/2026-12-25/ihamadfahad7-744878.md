@@ -8,26 +8,8 @@ authorName: "@iHamadFahad7"
 sourceUrl: "https://x.com/iHamadFahad7"
 originalFilename: "如何成为讲故事的高手.md"
 classification: "待整理"
+lang: "ar"
 ---
-
-# 如何成为讲故事的高手
-
-## 元信息
-
-- 作者：حمد بن فهد🧠（@iHamadFahad7）
-- 原始标题：كيف تصبح عبقري في سرد القصص؟
-- 原始标题中文：如何成为讲故事的高手？
-- 发布时间：2026-12-24 13:07:40（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-24T10:07:40.000Z
-- 原始链接：https://x.com/iHamadFahad7/status/2136041108190744878?s=09
-- 规范 URL：https://x.com/iHamadFahad7/status/2136041108190744878
-- 规范键：x:status:2136041108190744878
-- 抓取时间：2026-12-25 12:26:54（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整。全文取自 note_tweet.text。其中一句含 2 个源数据替换字符 U+FFFD（「المرحلة ال□□الية」），按返回原样保留，未补写。
-- 语言：阿拉伯语（lang=ar）。按一行原文、一行中文翻译排列。
-- 内容构成：阿拉伯语长帖（note_tweet），不是 X Article，无引用帖。会话 conversation_id=2136041108190744878，公开检索只有本帖，没有作者续帖或回复（reply_count=0）。附 8 张英文文字卡片，已逐张转录并配中文。图 04 与图 05 画面内容相同，但是两个不同文件。无视频、无音频。
-- 互动（抓取时）：回复 0，转发 29，点赞 217，引用 1，收藏 185，浏览 8590
-
-## 帖子正文
 
 كيف تصبح عبقري في سرد القصص؟
 如何成为讲故事的高手？
@@ -277,14 +259,9 @@ classification: "待整理"
 
 ### 图 01：封面：How to Become a Storytelling Genius
 
-- 状态：已保存
-- 已保存副本：[01-HaS-D3PXEAANmo-.jpg](https://drive.google.com/file/d/1I_YFi-mOubpfKk6EAqS6l78gcuUi76XA/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3PXEAANmo-.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/1
 
-![图 01](https://drive.google.com/file/d/1I_YFi-mOubpfKk6EAqS6l78gcuUi76XA/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/01-HaS-D3PXEAANmo-.jpg)
 
 How to
 如何
@@ -363,14 +340,9 @@ What happens next?
 
 ### 图 02：What Is a Dopamine Ladder?
 
-- 状态：已保存
-- 已保存副本：[02-HaS-D3RWgAAWox8.jpg](https://drive.google.com/file/d/1h5UlVk4mfvMesdO9wcaTcS-mv81WFz0m/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3RWgAAWox8.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/2
 
-![图 02](https://drive.google.com/file/d/1h5UlVk4mfvMesdO9wcaTcS-mv81WFz0m/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/02-HaS-D3RWgAAWox8.jpg)
 
 What Is a
 什么是
@@ -425,14 +397,9 @@ USEFUL FOR:
 
 ### 图 03：Start With a Curiosity Gap
 
-- 状态：已保存
-- 已保存副本：[03-HaS-D3QXkAAdOcf.jpg](https://drive.google.com/file/d/1o3B04V6xTCbe_4RUyN2o6LBCy3rJLj8M/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3QXkAAdOcf.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/3
 
-![图 03](https://drive.google.com/file/d/1o3B04V6xTCbe_4RUyN2o6LBCy3rJLj8M/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/03-HaS-D3QXkAAdOcf.jpg)
 
 Start With
 从
@@ -487,14 +454,9 @@ Hooks, first lines, opening scenes.
 
 ### 图 04：Give Micro-Payoffs
 
-- 状态：已保存
-- 已保存副本：[04-HaS-D3WWkAAiwes.jpg](https://drive.google.com/file/d/1mSbe7XbgJsf8UG5LvQxUX-T_otPheemD/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3WWkAAiwes.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/4
 
-![图 04](https://drive.google.com/file/d/1mSbe7XbgJsf8UG5LvQxUX-T_otPheemD/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/04-HaS-D3WWkAAiwes.jpg)
 
 Give
 给出
@@ -537,14 +499,9 @@ USEFUL FOR:
 
 ### 图 05：Give Micro-Payoffs（与图 04 画面内容相同，文件不同）
 
-- 状态：已保存
-- 已保存副本：[05-HaS-D3WWwAAOHCy.jpg](https://drive.google.com/file/d/1dzfl2ni1bzYU07i1QBQgeiigkuCJyeR9/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3WWwAAOHCy.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/5
 
-![图 05](https://drive.google.com/file/d/1dzfl2ni1bzYU07i1QBQgeiigkuCJyeR9/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/05-HaS-D3WWwAAOHCy.jpg)
 
 Give
 给出
@@ -587,14 +544,9 @@ USEFUL FOR:
 
 ### 图 06：Reopen the Loop
 
-- 状态：已保存
-- 已保存副本：[06-HaS-D3ZWAAAImQL.jpg](https://drive.google.com/file/d/1YEGTVW5-CRdZ7SxKp3O27t7Sk03B80Zy/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3ZWAAAImQL.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/6
 
-![图 06](https://drive.google.com/file/d/1YEGTVW5-CRdZ7SxKp3O27t7Sk03B80Zy/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/06-HaS-D3ZWAAAImQL.jpg)
 
 Reopen
 重新打开
@@ -613,8 +565,6 @@ QUESTION
 
 ?
 
-?
-
 PARTIAL
 部分
 
@@ -626,8 +576,6 @@ BIGGER
 
 QUESTION
 问题
-
-?
 
 ?
 
@@ -666,14 +614,9 @@ Pacing, momentum, bingeable content.
 
 ### 图 07：Raise the Stakes
 
-- 状态：已保存
-- 已保存副本：[07-HaS-D3ZW4AAZNK9.jpg](https://drive.google.com/file/d/15AAljsYHzYfwpV15UJlxGnNh-sORlr4w/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3ZW4AAZNK9.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/7
 
-![图 07](https://drive.google.com/file/d/15AAljsYHzYfwpV15UJlxGnNh-sORlr4w/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/07-HaS-D3ZW4AAZNK9.jpg)
 
 Raise
 提高
@@ -699,7 +642,6 @@ X 紧张感很少
 X Easy to ignore
 X 容易忽略
 
-→
 →
 
 HIGH STAKES
@@ -737,14 +679,9 @@ Emotion, suspense, memorable stories.
 
 ### 图 08：End With Forward Pull
 
-- 状态：已保存
-- 已保存副本：[08-HaS-D3XXwAAzd9E.jpg](https://drive.google.com/file/d/1fNUDxT5Gexs7Z_B8OfTp0qphN9opBJuW/view)
-- 源链接：https://pbs.twimg.com/media/HaS-D3XXwAAzd9E.jpg
 - 原帖图片页：https://x.com/iHamadFahad7/status/2136041108190744878/photo/8
 
-![图 08](https://drive.google.com/file/d/1fNUDxT5Gexs7Z_B8OfTp0qphN9opBJuW/view)
-
-**图中文字转录（英文原文 / 中文翻译）：**
+![](/images/zhuan-md/2026-12-25/ihamadfahad7-744878/media/08-HaS-D3XXwAAzd9E.jpg)
 
 End With
 以
@@ -799,19 +736,3 @@ USEFUL FOR:
 
 Carousels, reels, scripts, long-form.
 轮播图、短视频、脚本、长内容。
-
-
-## 素材清单
-
-| 序号 | 文件 | 状态 | Drive |
-| --- | --- | --- | --- |
-| 01 | 01-HaS-D3PXEAANmo-.jpg | 已保存 | https://drive.google.com/file/d/1I_YFi-mOubpfKk6EAqS6l78gcuUi76XA/view |
-| 02 | 02-HaS-D3RWgAAWox8.jpg | 已保存 | https://drive.google.com/file/d/1h5UlVk4mfvMesdO9wcaTcS-mv81WFz0m/view |
-| 03 | 03-HaS-D3QXkAAdOcf.jpg | 已保存 | https://drive.google.com/file/d/1o3B04V6xTCbe_4RUyN2o6LBCy3rJLj8M/view |
-| 04 | 04-HaS-D3WWkAAiwes.jpg | 已保存 | https://drive.google.com/file/d/1mSbe7XbgJsf8UG5LvQxUX-T_otPheemD/view |
-| 05 | 05-HaS-D3WWwAAOHCy.jpg | 已保存 | https://drive.google.com/file/d/1dzfl2ni1bzYU07i1QBQgeiigkuCJyeR9/view |
-| 06 | 06-HaS-D3ZWAAAImQL.jpg | 已保存 | https://drive.google.com/file/d/1YEGTVW5-CRdZ7SxKp3O27t7Sk03B80Zy/view |
-| 07 | 07-HaS-D3ZW4AAZNK9.jpg | 已保存 | https://drive.google.com/file/d/15AAljsYHzYfwpV15UJlxGnNh-sORlr4w/view |
-| 08 | 08-HaS-D3XXwAAzd9E.jpg | 已保存 | https://drive.google.com/file/d/1fNUDxT5Gexs7Z_B8OfTp0qphN9opBJuW/view |
-
-视频：无。音频：无。

@@ -8,29 +8,8 @@ authorName: "@0xSilver_Time"
 sourceUrl: "https://x.com/0xSilver_Time"
 originalFilename: "40条值得反复使用的高级AI提示词.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 40 条值得反复使用的高级 AI 提示词
-
-原始标题：帖子没有单独标题。首句原文为「40 条值得反复使用的高级 AI 提示词。」图册标题为「AI 高级指令库」。
-
-## 元信息
-
-- 作者：AI樱木（@0xSilver_Time）
-- 发布时间：2026-12-26 13:25:09（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T10:25:09.000Z
-- 原链接：https://x.com/0xSilver_Time/status/2136770283969417269?EC=E7nT5niWKKNzl8dVLyM&s=09
-- 规范 URL：https://x.com/0xSilver_Time/status/2136770283969417269
-- 规范键：x:status:2136770283969417269
-- 抓取时间：2026-12-27 04:21（Africa/Addis_Ababa，UTC+3）
-- 语言：中文。帖子正文与 5 张图册均为中文，照录，不重复翻译。图中英文小标题「AI ADVANCED PROMPTS」按一行原文、一行中文翻译排列。
-- 正文状态：完整。帖子文字为短帖全文；40 条提示词全部在 5 张图册（01/05 至 05/05）中，已逐张查看并完整转录。作者在同一会话中没有自回复。会话中的回复均来自其他账号，未并入正文。
-- 引用帖：无。
-- 帖内链接：https://t.co/rRlXvniJLy 指向本帖图片（https://x.com/0xSilver_Time/status/2136770283969417269/photo/1 至 photo/5），不是外部文章。
-- 媒体：5 张图片，全部已保存到 media/。无视频、无音频。图片无 alt 说明。
-- 分类：个人 / 待整理（内容是面向 ChatGPT、Claude、DeepSeek、Gemini 的通用高级提示词图册，不属于 Agent 或生图视频）
-- 转录说明：图中文字未见被裁切或不可读之处。方括号内的占位词按原文照录。
-
-## 帖子正文
 
 40 条值得反复使用的高级 AI 提示词。
 
@@ -38,27 +17,13 @@ classification: "待整理"
 
 ChatGPT、Claude、DeepSeek、Gemini 都可以试试。👇
 
-## 图片
+![](/images/zhuan-md/2026-12-27/0xsilvertime-417269/media/01-HadVN6naUAAnkN9.jpg)
 
-![图 01：AI 高级指令库 · 深度思考篇，01/05](https://drive.google.com/file/d/1oxIEJaudDXmVvjBeS_6ttj6e4bjDnvP4/view)
+![](/images/zhuan-md/2026-12-27/0xsilvertime-417269/media/02-HadVOLtbYAAdx52.jpg)
 
-图 01 已保存：[01-HadVN6naUAAnkN9.jpg](https://drive.google.com/file/d/1oxIEJaudDXmVvjBeS_6ttj6e4bjDnvP4/view)；源图：https://pbs.twimg.com/media/HadVN6naUAAnkN9.jpg
+![](/images/zhuan-md/2026-12-27/0xsilvertime-417269/media/03-HadVOd2asAA9UJ-.jpg)
 
-![图 02：AI 高级指令库 · 精准提问篇，02/05](https://drive.google.com/file/d/1SwXB5Td111dzbgTu8-a_ErHKzR1zbWC3/view)
-
-图 02 已保存：[02-HadVOLtbYAAdx52.jpg](https://drive.google.com/file/d/1SwXB5Td111dzbgTu8-a_ErHKzR1zbWC3/view)；源图：https://pbs.twimg.com/media/HadVOLtbYAAdx52.jpg
-
-![图 03：AI 高级指令库 · 决策分析篇，03/05](https://drive.google.com/file/d/16XJCOB2p07Bp9xTqhP5pML0U3P5ULv0c/view)
-
-图 03 已保存：[03-HadVOd2asAA9UJ-.jpg](https://drive.google.com/file/d/16XJCOB2p07Bp9xTqhP5pML0U3P5ULv0c/view)；源图：https://pbs.twimg.com/media/HadVOd2asAA9UJ-.jpg
-
-![图 04：AI 高级指令库 · 创意突破篇，04/05](https://drive.google.com/file/d/1cU8bad0jdb7dRXRvL9VHJeM9l_XwJdfR/view)
-
-图 04 已保存：[04-HadVOwrbsAEyZl7.jpg](https://drive.google.com/file/d/1cU8bad0jdb7dRXRvL9VHJeM9l_XwJdfR/view)；源图：https://pbs.twimg.com/media/HadVOwrbsAEyZl7.jpg
-
-![图 05：AI 高级指令库 · 执行落地篇，05/05](https://drive.google.com/file/d/1QhQ8-tWwR36ulG3jn9qIU5C7oXWa1K9o/view)
-
-图 05 已保存：[05-HadVPCrasAAnsod.jpg](https://drive.google.com/file/d/1QhQ8-tWwR36ulG3jn9qIU5C7oXWa1K9o/view)；源图：https://pbs.twimg.com/media/HadVPCrasAAnsod.jpg
+![](/images/zhuan-md/2026-12-27/0xsilvertime-417269/media/04-HadVOwrbsAEyZl7.jpg)
 
 ## 图册文字转录
 
@@ -306,15 +271,3 @@ AI 高级提示词
 针对[方案]设计执行、反馈、评估、改进的循环，明确每轮需要记录的数据和调整条件。
 
 页脚：AI 高级指令库 · 40 条　　33–40 / 40
-
-## 媒体汇总
-
-| 编号 | 文件 | 类型 | 状态 | Drive 链接 | 源链接 | 尺寸 | 字节 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-HadVN6naUAAnkN9.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1oxIEJaudDXmVvjBeS_6ttj6e4bjDnvP4/view | https://pbs.twimg.com/media/HadVN6naUAAnkN9.jpg | 2160×2880 | 490530 |
-| 02 | 02-HadVOLtbYAAdx52.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1SwXB5Td111dzbgTu8-a_ErHKzR1zbWC3/view | https://pbs.twimg.com/media/HadVOLtbYAAdx52.jpg | 2160×2880 | 500384 |
-| 03 | 03-HadVOd2asAA9UJ-.jpg | 图片 | 已保存 | https://drive.google.com/file/d/16XJCOB2p07Bp9xTqhP5pML0U3P5ULv0c/view | https://pbs.twimg.com/media/HadVOd2asAA9UJ-.jpg | 2160×2880 | 490316 |
-| 04 | 04-HadVOwrbsAEyZl7.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1cU8bad0jdb7dRXRvL9VHJeM9l_XwJdfR/view | https://pbs.twimg.com/media/HadVOwrbsAEyZl7.jpg | 2160×2880 | 482645 |
-| 05 | 05-HadVPCrasAAnsod.jpg | 图片 | 已保存 | https://drive.google.com/file/d/1QhQ8-tWwR36ulG3jn9qIU5C7oXWa1K9o/view | https://pbs.twimg.com/media/HadVPCrasAAnsod.jpg | 2160×2880 | 509832 |
-
-视频：无。音频：无。

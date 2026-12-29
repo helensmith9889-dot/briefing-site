@@ -8,20 +8,8 @@ authorName: "刘老板（赛博版）"
 sourceUrl: "https://x.com/boss_leo_liu"
 originalFilename: "你每天重复的事正悄悄决定你会成为什么样的人-译文.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 【译文】你每天重复的事，正悄悄决定你会成为什么样的人
-
-- **原始标题：** 【译文】你每天重复的事，正悄悄决定你会成为什么样的人
-- **作者：** 刘老板（赛博版）（@boss_leo_liu）
-- **发布时间：** 2026-12-12 20:15:32（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-12T17:15:32.000Z）
-- **抓取时间：** 2026-12-13 16:17:59（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/boss_leo_liu/status/2131800131112751500
-- **原链接：** https://x.com/boss_leo_liu/status/2131800131112751500
-- **官方 X Article：** https://x.com/i/article/2131795211370254336
-- **文章标题：** 【译文】你每天重复的事，正悄悄决定你会成为什么样的人
-- **原文出处（Article 开头注明）：** alexei（@alexeixbt）· 2026 年 8 月 8 日 · [英文原文](https://x.com/alexeixbt/status/2086051211271196886)
-- **正文完整状态：** 完整。帖文为中文导语加 Article 链接，全文见下方。Article 的 `plain_text`（6185 字符）已全文收录，且与文章块结构的全部文本行逐行一致。Article 正文为中文译文，按规则不重复翻译。Article 结构（标题、列表、加粗、分隔线、链接、视频位置）取自公开的文章块结构。文内视频未下载，保留源链接，其预览图已保存。
 
 **帖文正文：**
 
@@ -33,18 +21,7 @@ classification: "待整理"
 
 「先问我昨天要做什么，卡在哪儿，后来去干了什么。按文中打断旧习惯的办法，帮我写一句『下次一……，我就先……』。」 https://t.co/gL64rXGl0i
 
-短链展开：`https://t.co/gL64rXGl0i` → https://x.com/i/article/2131795211370254336
-
-**本帖官方 X Article 全文（中文译文）：**
-
-**文章封面：**
-
-![封面：黑色背景上，左侧为黑白点刻风格的人头侧面，头部露出大脑剖面；右侧白色大字「你每天重复的事，正悄悄决定你会成为什么样的人」](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/cover-HZWswEkaIAAff0y.jpg)
-  - 本地保存副本：[media/cover-HZWswEkaIAAff0y.jpg](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/cover-HZWswEkaIAAff0y.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1-POWBmhEhAnNC4MxSW-ur2fmm_VfY-dw/view
-  - Drive文件ID：1-POWBmhEhAnNC4MxSW-ur2fmm_VfY-dw
-  - 源地址：https://pbs.twimg.com/media/HZWswEkaIAAff0y.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1983×793 JPEG，361960 字节）
+![](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/cover-HZWswEkaIAAff0y.jpg)
 
 ## 【译文】你每天重复的事，正悄悄决定你会成为什么样的人
 
@@ -92,12 +69,7 @@ classification: "待整理"
 
 三个过程合起来，意味着你的大脑永远没有竣工的那一天。工地一直在施工，工头是你。哪怕你一天也没去管过。
 
-![文内视频预览图：三幅脑部 MRI 扫描影像（矢状面、冠状面、横断面），背景为数据字符](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/01-video-preview-jeGyzcb6tPYHvoEA.jpg)
-  - 本地保存副本：[media/01-video-preview-jeGyzcb6tPYHvoEA.jpg](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/01-video-preview-jeGyzcb6tPYHvoEA.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1GhHclguw8_XIMqYWAXhAapRVrWpuuv-t/view
-  - Drive文件ID：1GhHclguw8_XIMqYWAXhAapRVrWpuuv-t
-  - 源地址：https://pbs.twimg.com/amplify_video_thumb/2131798321295740928/img/jeGyzcb6tPYHvoEA.jpg
-  - 保存状态：已保存（文内视频的预览图，官方 orig，640×360 JPEG，87692 字节）
+![](/images/zhuan-md/2026-12-13/bossleoliu-751500/media/01-video-preview-jeGyzcb6tPYHvoEA.jpg)
 
 - 视频源地址（未下载）：时长 10.1 秒；MP4 https://video.twimg.com/amplify_video/2131798321295740928/vid/avc1/640x360/NXIs7rsO_xAUSfKp.mp4 ；HLS https://video.twimg.com/amplify_video/2131798321295740928/pl/ZNpKSWvBGMiKyBg4.m3u8
 
@@ -239,8 +211,6 @@ classification: "待整理"
 
 - https://x.com/alexeixbt
 - https://x.com/alexeixbt/status/2086051211271196886
-
-**媒体汇总：**
 
 - 已保存静态图 2 张：Article 封面 1 + 文内视频预览图 1。
 - 未下载视频：1 个（文内视频，时长 10.1 秒，已保留源链接）。

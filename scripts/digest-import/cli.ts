@@ -13,6 +13,7 @@ import {
   type EvidenceBlock,
 } from './parse.ts';
 import { renderBrief, renderFulltext } from './render.ts';
+import { loadStructuredDigestFiles } from './from-structured.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, '../..');
@@ -43,16 +44,17 @@ export function parseArgs(argv: string[], repoRoot = DEFAULT_ROOT): CliOptions {
 }
 
 export function helpText(): string {
-  return `将「X 早报」DIGEST.md 导入本仓公开归档（briefs + 可选 fulltexts）。
+  return `将「X 早报」DIGEST.md 或结构化 JSON 导入本仓公开归档（briefs + fulltexts）。
 
 用法：
   pnpm import:digest -- <DIGEST.md 或目录> [更多路径]
   pnpm import:digest -- --date 2026-12-08 import/samples
-  pnpm import:digest -- --from 2026-12-05 --to 2026-12-08 /path/to/digests
+  pnpm import:digest -- import/drop-in/x-digest/2026-12-29
   pnpm import:digest -- --dry-run import/samples/2026-12-08/DIGEST.md
 
 输入约定（不假设早报机器人箱子路径）：
-  - 单个 DIGEST.md / 某日 .md
+  - 结构化 JSON：import/drop-in/x-digest/YYYY-MM-DD/<slug>.json（推荐，见 import/README.md）
+  - 单个 DIGEST.md / 某日 .md（过渡期仍支持）
   - 含 DIGEST.md 的目录
   - 日期子目录 YYYY-MM-DD/DIGEST.md
   - x-digest-YYYY-MM-DD/DIGEST.md（若你本地仍用这个文件夹名）
@@ -86,7 +88,61 @@ export async function run(opts: CliOptions): Promise<DayResult[]> {
   const catalog = loadCatalog(briefsDir);
   const results: DayResult[] = [];
 
-  for (const ref of refs) {
+  const jsonRefs = refs.filter((r) => r.path.endsWith('.json'));
+  const mdRefs = refs.filter((r) => !r.path.endsWith('.json'));
+
+  const jsonByDate = new Map<string, string[]>();
+  for (const ref of jsonRefs) {
+    const date = opts.date || ref.date;
+    if (!date) throw new Error(`无法从 ${ref.path} 解析日期，请传 --date`);
+    const list = jsonByDate.get(date) ?? [];
+    list.push(ref.path);
+    jsonByDate.set(date, list);
+  }
+  for (const [date, files] of jsonByDate) {
+    const builtItems = loadStructuredDigestFiles(files);
+    const warnings: string[] = [];
+    const items: PublicItem[] = [];
+    for (const item of builtItems) {
+      const imgs = await materializeImages({
+        date,
+        slug: item.slug,
+        images: item.images,
+        publicDir,
+        download: opts.downloadImages,
+      });
+      warnings.push(...imgs.warnings);
+      items.push({ ...item, images: imgs.images });
+      catalog.slugByCanonical.set(item.canonicalUrl, item.slug);
+    }
+    const result: DayResult = {
+      date,
+      digestPath: files[0],
+      items,
+      filtered: [],
+      warnings,
+    };
+    results.push(result);
+    if (items.length === 0) {
+      warnings.push(`${date}：过滤后 0 条，不写空刊（也不造这一天）。`);
+      printDay(result);
+      continue;
+    }
+    if (!opts.dryRun) {
+      mkdirSync(briefsDir, { recursive: true });
+      writeFileSync(path.join(briefsDir, `${date}.md`), renderBrief(date, items));
+      if (opts.writeFulltext) {
+        mkdirSync(fulltextsDir, { recursive: true });
+        for (const item of items) {
+          if (!item.blocks.length) throw new Error(`${item.slug}: original text is missing`);
+          writeFileSync(path.join(fulltextsDir, `${item.slug}.json`), renderFulltext(item));
+        }
+      }
+    }
+    printDay(result);
+  }
+
+  for (const ref of mdRefs) {
     const parsed = parseDigestFile(ref.path, opts.date || ref.date);
     attachSidecars(parsed.evidence, ref.path);
     const built = buildDayItems({
@@ -132,7 +188,7 @@ export async function run(opts: CliOptions): Promise<DayResult[]> {
       if (opts.writeFulltext) {
         mkdirSync(fulltextsDir, { recursive: true });
         for (const item of items) {
-          if (!item.pairs.length) continue;
+          if (!item.blocks.length) throw new Error(`${item.slug}: original text is missing`);
           writeFileSync(path.join(fulltextsDir, `${item.slug}.json`), renderFulltext(item));
         }
       }

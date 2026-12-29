@@ -8,32 +8,12 @@ authorName: "@suraj_sharma14"
 sourceUrl: "https://x.com/suraj_sharma14"
 originalFilename: "恳请你学会这20个AI概念.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 恳请你学会这 20 个 AI 概念
-
-原始标题 / 帖子原文：
 
 I am begging you to learn these 20 AI concepts :
 
 恳请你学会这 20 个 AI 概念：
-
-## 元信息
-
-- 作者：Suraj Sharma（@suraj_sharma14）
-- 发布时间：2026-12-25 11:30:00（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-25T08:30:00.000Z
-- 原链接：https://x.com/suraj_sharma14/status/2136378918542234091?9W=OV9kxEo8oeTQMXP2_dQ&s=09
-- 规范 URL：https://x.com/suraj_sharma14/status/2136378918542234091
-- 规范键：x:status:2136378918542234091
-- 抓取时间：2026-12-25 15:48:24（Africa/Addis_Ababa，UTC+3）
-- 语言：英文（配图文字为英文，下文按一行原文、一行中文翻译排列）
-- 正文状态：帖子文字完整。附图共 20 张，均已保存。图面编号为 FIG. 01–06、08–18，未见 FIG. 07、FIG. 19、FIG. 20。附件 07 与 06 字节完全相同（均为 FIG. 06 Fine-Tuning），附件 13 与 12 字节完全相同（均为 FIG. 12 Tool Calling），附件 18 与 17 字节完全相同（均为 FIG. 16 Distillation）。因此 20 个附件里只有 17 张不同的概念图。缺失的图面不补写。评论区有人指出第 7、19、20 张缺失；作者回复称会补到评论区，但截至抓取时，作者在该会话中的回复没有附带图片。
-- 线程：会话 ID 为 2136378918542234091。作者另有一条直接回复本帖的自回复（2026-12-25 14:41:34，UTC+3），正文只有一个引用链接，引用其本人另一条长帖。该自回复与被引用帖收录于文末，不并入 20 张概念图。
-- 引用帖：主帖本身无引用。作者自回复引用了 https://x.com/suraj_sharma14/status/2136288321605374444
-- 媒体：图片 20 张，无视频，无音频，无图说明（alt_text 未返回）
-- 分类：个人 / 待整理（内容是通用 AI 概念图解，覆盖 Token、RAG、Agent、MCP 等，不完全属于 Agent 或生图视频）
-
-## 帖子正文
 
 I am begging you to learn these 20 AI concepts :
 
@@ -41,17 +21,11 @@ I am begging you to learn these 20 AI concepts :
 
 （原文末尾的图片链接 https://t.co/Tv1isPALQj 指向本帖附图。）
 
-## 配图文字转录
-
 ### 图 01 · FIG. 01 · Tokens
 
-![图 01](https://drive.google.com/file/d/1nZS6uQq-r7c0t0LJ0_DHdjxgFxv8txsJ/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/01.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/01.jpg](https://drive.google.com/file/d/1nZS6uQq-r7c0t0LJ0_DHdjxgFxv8txsJ/view)
-- 源链接：https://pbs.twimg.com/media/HaDAQgWagAE64-l.jpg
 - 说明：图面标题 Tokens。无裁切。
-
 
 FIG. 01
 
@@ -60,8 +34,6 @@ FIG. 01
 "Tokenization is unbelievable!"
 
 “分词简直不可思议！”
-
-Token | ization | is | un | bel | iev | able | !
 
 Token | ization | is | un | bel | iev | able | !
 
@@ -136,13 +108,9 @@ PAPER: Neural Machine Translation of Rare Words with Subword Units, Sennrich et 
 
 ### 图 02 · FIG. 02 · Embeddings
 
-![图 02](https://drive.google.com/file/d/1wU8dynT1TKZ5U7I3tExlpdJ3odLp7mgR/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/02.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/02.jpg](https://drive.google.com/file/d/1wU8dynT1TKZ5U7I3tExlpdJ3odLp7mgR/view)
-- 源链接：https://pbs.twimg.com/media/HaDAUGfbEAE53TG.jpg
 - 说明：图面标题 Embeddings。散点标签：puppy、dog、cat、kitten、pizza、burger、automobile、car、truck。无裁切。
-
 
 FIG. 02
 
@@ -223,13 +191,9 @@ PAPER: Efficient Estimation of Word Representations in Vector Space, Mikolov et 
 
 ### 图 03 · FIG. 03 · RAG
 
-![图 03](https://drive.google.com/file/d/13lXVkGqtjpWthHoWFqJv1qxBmQ8O7-G6/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/03.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/03.jpg](https://drive.google.com/file/d/13lXVkGqtjpWthHoWFqJv1qxBmQ8O7-G6/view)
-- 源链接：https://pbs.twimg.com/media/HaDAfAsbgAAJ7nj.jpg
 - 说明：图面标题 RAG。流程图文字：question → embed + search → your docs → top chunks → prompt = question + chunks → LLM → grounded answer。无裁切。
-
 
 FIG. 03
 
@@ -302,13 +266,9 @@ PAPER: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Lewis e
 
 ### 图 04 · FIG. 04 · Context Windows
 
-![图 04](https://drive.google.com/file/d/1L2MzePYmnzqocifKhL8kxjsUorzw8RN9/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/04.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/04.jpg](https://drive.google.com/file/d/1L2MzePYmnzqocifKhL8kxjsUorzw8RN9/view)
-- 源链接：https://pbs.twimg.com/media/HaDAkd3bEAA-3MG.jpg
 - 说明：图面标题 Context Windows。示意图：context window (token limit) 内依次为 system、chat history、docs、question、reply；下方 start: remembered well / middle: easier to miss / end: remembered well。无裁切。
-
 
 FIG. 04
 
@@ -389,13 +349,9 @@ PAPER: Lost in the Middle: How Language Models Use Long Contexts, Liu et al. (20
 
 ### 图 05 · FIG. 05 · Attention
 
-![图 05](https://drive.google.com/file/d/1H9WNaIKQ4MnCapFSM9De7scOAkZy5VHB/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/05.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/05.jpg](https://drive.google.com/file/d/1H9WNaIKQ4MnCapFSM9De7scOAkZy5VHB/view)
-- 源链接：https://pbs.twimg.com/media/HaDAoocboAAq-ya.jpg
 - 说明：图面标题 Attention。句子 The animal didn't cross the street because it was tired，粗线表示更强注意力。无裁切。
-
 
 FIG. 05
 
@@ -472,13 +428,9 @@ PAPER: Attention Is All You Need, Vaswani et al. (2017)
 
 ### 图 06 · FIG. 06 · Fine-Tuning
 
-![图 06](https://drive.google.com/file/d/1HTaJYnGvgkAspd85bJ3ATdTIOGWWIJOo/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/06.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/06.jpg](https://drive.google.com/file/d/1HTaJYnGvgkAspd85bJ3ATdTIOGWWIJOo/view)
-- 源链接：https://pbs.twimg.com/media/HaDArj3aQAEpaYy.jpg
 - 说明：图面标题 Fine-Tuning。流程图：pretrained LLM（knows language in general）→ your examples → fine-tuned LLM（your task, style, format）。无裁切。
-
 
 FIG. 06
 
@@ -555,25 +507,17 @@ PAPER: Universal Language Model Fine-tuning for Text Classification, Howard & Ru
 
 ### 图 07 · 与图 06 重复（图面仍为 FIG. 06 · Fine-Tuning）
 
-![图 07](https://drive.google.com/file/d/1bKA3sW2FOrlHiVBIERtlMjINUJDGiu4w/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/07.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/07.jpg](https://drive.google.com/file/d/1bKA3sW2FOrlHiVBIERtlMjINUJDGiu4w/view)
-- 源链接：https://pbs.twimg.com/media/HaDAuwDaMAAxiXY.jpg
 - 说明：与附件 06 字节完全相同（SHA256 2c232492f27c2fa887cca3d2d26b18bb583f695a4adfa3215756d568924eb9e3）。图面编号是 FIG. 06，不是 FIG. 07。原帖没有单独的 FIG. 07 图片。文字与图 06 相同，此处不重复转录。
-
 
 此附件与图 06 为同一张 FIG. 06 Fine-Tuning 图，文字见上一节。
 
 ### 图 08 · FIG. 08 · Reinforcement Learning (RL)
 
-![图 08](https://drive.google.com/file/d/1-e7zNlJCwg00TsNOiDHl1pZC6tT9zSHK/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/08.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/08.jpg](https://drive.google.com/file/d/1-e7zNlJCwg00TsNOiDHl1pZC6tT9zSHK/view)
-- 源链接：https://pbs.twimg.com/media/HaDAykEa4AAsKQz.jpg
 - 说明：图面标题 Reinforcement Learning (RL)。循环：LLM (policy) → answer (action) → reward / checker（+1 correct · 0 wrong）→ reward → update the model。无裁切。
-
 
 FIG. 08
 
@@ -654,13 +598,9 @@ PAPER: Training language models to follow instructions with human feedback, Ouya
 
 ### 图 09 · FIG. 09 · Evals
 
-![图 09](https://drive.google.com/file/d/1n-Ko4aUU2XOA3rriR5i8o0E-x6_Q9tj8/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/09.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/09.jpg](https://drive.google.com/file/d/1n-Ko4aUU2XOA3rriR5i8o0E-x6_Q9tj8/view)
-- 源链接：https://pbs.twimg.com/media/HaDA2v0boAAeOLu.jpg
 - 说明：图面标题 Evals。流程：test set → LLM app → case 1 ✓ / case 2 ✗ / case 3 ✓ / case 4 ✓ → score 3 / 4；下方 change the prompt or model → re-run → compare scores。无裁切。
-
 
 FIG. 09
 
@@ -727,7 +667,6 @@ BEST FREE RESOURCES
 - Demystifying evals for AI agents — Anthropic
 - Demystifying evals for AI agents — Anthropic（揭开 AI 智能体评测的神秘面纱）
 - openai/evals — OpenAI, GitHub
-- openai/evals — OpenAI, GitHub
 
 PAPER: Holistic Evaluation of Language Models (HELM), Liang et al. (2022)
 
@@ -737,13 +676,9 @@ PAPER: Holistic Evaluation of Language Models (HELM), Liang et al. (2022)
 
 ### 图 10 · FIG. 10 · AI Agents
 
-![图 10](https://drive.google.com/file/d/1iJSBXcwpUWsbhzLUgH5X11CwZETvIUT5/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/10.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/10.jpg](https://drive.google.com/file/d/1iJSBXcwpUWsbhzLUgH5X11CwZETvIUT5/view)
-- 源链接：https://pbs.twimg.com/media/HaDA88LaoAAYQcO.jpg
 - 说明：图面标题 AI Agents。循环：goal → LLM decides next step → act → tools → results → observe 回到 LLM；下方 repeat until the task is done。无裁切。
-
 
 FIG. 10
 
@@ -814,19 +749,13 @@ BEST FREE RESOURCES
 
 SOURCE: Anthropic, Building effective agents (2024)
 
-来源：Anthropic，Building effective agents（2024）
-
 @suraj_sharma14
 
 ### 图 11 · FIG. 11 · MCP
 
-![图 11](https://drive.google.com/file/d/1QiRw6xL_VestqPl3FW9-4QNq2dxQNms1/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/11.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/11.jpg](https://drive.google.com/file/d/1QiRw6xL_VestqPl3FW9-4QNq2dxQNms1/view)
-- 源链接：https://pbs.twimg.com/media/HaDBEIAawAAPCvc.jpg
 - 说明：图面标题 MCP。示意：AI app (MCP client) ↔ MCP standard protocol ↔ files / database / APIs / tools。无裁切。
-
 
 FIG. 11
 
@@ -893,19 +822,13 @@ BEST FREE RESOURCES
 
 SOURCE: Anthropic, Introducing the Model Context Protocol (2024)
 
-来源：Anthropic，Introducing the Model Context Protocol（2024）
-
 @suraj_sharma14
 
 ### 图 12 · FIG. 12 · Tool Calling
 
-![图 12](https://drive.google.com/file/d/1cyNhwfN_HpJQvR9Rk4t1YU08yQZk4LF_/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/12.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/12.jpg](https://drive.google.com/file/d/1cyNhwfN_HpJQvR9Rk4t1YU08yQZk4LF_/view)
-- 源链接：https://pbs.twimg.com/media/HaDBJT4bMAA4zCs.jpg
 - 说明：图面标题 Tool Calling。循环：LLM → 1 · model requests a tool call get_weather(city="Delhi") → your code → 2 · runs it → 3 · result back { temp: 24°C, sky: "clear" } → LLM。无裁切。
-
 
 FIG. 12
 
@@ -914,8 +837,6 @@ FIG. 12
 1 · model requests a tool call
 
 1 · 模型请求一次工具调用
-
-get_weather(city="Delhi")
 
 get_weather(city="Delhi")
 
@@ -930,8 +851,6 @@ your code
 3 · result back
 
 3 · 返回结果
-
-{ temp: 24°C, sky: "clear" }
 
 { temp: 24°C, sky: "clear" }
 
@@ -998,25 +917,17 @@ PAPER: Toolformer: Language Models Can Teach Themselves to Use Tools, Schick et 
 
 ### 图 13 · 与图 12 重复（图面仍为 FIG. 12 · Tool Calling）
 
-![图 13](https://drive.google.com/file/d/1HnsmI4V2igLjPsb37E4LR4OApTHYzUsv/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/13.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/13.jpg](https://drive.google.com/file/d/1HnsmI4V2igLjPsb37E4LR4OApTHYzUsv/view)
-- 源链接：https://pbs.twimg.com/media/HaDBMRDaAAAS0my.jpg
 - 说明：与附件 12 字节完全相同（SHA256 6238b06020e1b8896eb5699f5982bf3c93dff74ff940dda606e27640de8b9b67）。图面编号是 FIG. 12，不是新的概念图。文字与图 12 相同，此处不重复转录。
-
 
 此附件与图 12 为同一张 FIG. 12 Tool Calling 图，文字见上一节。
 
 ### 图 14 · FIG. 13 · KV Cache
 
-![图 14](https://drive.google.com/file/d/1DjjuwH9ewBvZubWcXVxH6dPs2Dt4u-WO/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/14.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/14.jpg](https://drive.google.com/file/d/1DjjuwH9ewBvZubWcXVxH6dPs2Dt4u-WO/view)
-- 源链接：https://pbs.twimg.com/media/HaDBNJmaMAAWo6z.jpg
 - 说明：附件顺序第 14 张，图面编号为 FIG. 13。示意：already processed 的 The cat sat on，各自对应 K·V，框为 KV cache (stored, not recomputed)；new token the → next token，reads cached K, V。无裁切。
-
 
 FIG. 13
 
@@ -1027,10 +938,6 @@ already processed　　new token
 已处理　　新 token
 
 The　cat　sat　on　　the
-
-The　cat　sat　on　　the
-
-K · V　K · V　K · V　K · V
 
 K · V　K · V　K · V　K · V
 
@@ -1105,13 +1012,9 @@ PAPER: Efficient Memory Management for LLM Serving with PagedAttention, Kwon et 
 
 ### 图 15 · FIG. 14 · Quantization
 
-![图 15](https://drive.google.com/file/d/1-lR75HwqpxzCt8a996Vf-m7m2UXrizRw/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/15.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/15.jpg](https://drive.google.com/file/d/1-lR75HwqpxzCt8a996Vf-m7m2UXrizRw/view)
-- 源链接：https://pbs.twimg.com/media/HaDBONGb0AAFSjJ.jpg
 - 说明：附件顺序第 15 张，图面编号为 FIG. 14。示意：FP16 一行 0.83、-0.21、0.47、-0.66、0.12、0.95、-0.38、0.55，向下映射到 4-bit 一行 7、3、6、1、4、7、2、5；说明 precise decimals → a small set of integer levels。无裁切。
-
 
 FIG. 14
 
@@ -1192,13 +1095,9 @@ PAPER: LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale, Dettme
 
 ### 图 16 · FIG. 15 · Mixture of Experts (MoE)
 
-![图 16](https://drive.google.com/file/d/1_D-h9PbV8fa3HNI1t2KZP_IhbK2KvSqu/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/16.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/16.jpg](https://drive.google.com/file/d/1_D-h9PbV8fa3HNI1t2KZP_IhbK2KvSqu/view)
-- 源链接：https://pbs.twimg.com/media/HaDBPGYbUAAeVGD.jpg
 - 说明：附件顺序第 16 张，图面编号为 FIG. 15。示意：token → router → expert 1–6 → out；expert 2 与 expert 5 为实线选中，其余虚线跳过。说明 solid = experts picked for this token · dashed = skipped。无裁切。
-
 
 FIG. 15
 
@@ -1273,13 +1172,9 @@ PAPER: Outrageously Large Neural Networks: The Sparsely-Gated MoE Layer, Shazeer
 
 ### 图 17 · FIG. 16 · Distillation
 
-![图 17](https://drive.google.com/file/d/1E4BjW4NgNaTMCPZJSk06JdCQGPcAp6y0/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/17.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/17.jpg](https://drive.google.com/file/d/1E4BjW4NgNaTMCPZJSk06JdCQGPcAp6y0/view)
-- 源链接：https://pbs.twimg.com/media/HaDBwKda0AALHZC.jpg
 - 说明：附件顺序第 17 张，图面编号为 FIG. 16。示意：teacher LLM → learns from teacher's outputs → student LLM，旁有 soft labels 柱状图；下方 big model teaches → small model serves。无裁切。
-
 
 FIG. 16
 
@@ -1360,25 +1255,17 @@ PAPER: Distilling the Knowledge in a Neural Network, Hinton et al. (2015)
 
 ### 图 18 · 与图 17 重复（图面仍为 FIG. 16 · Distillation）
 
-![图 18](https://drive.google.com/file/d/1sHXo7_DB-KZhDoV6EIYI5zqc0hbV9SGg/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/18.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/18.jpg](https://drive.google.com/file/d/1sHXo7_DB-KZhDoV6EIYI5zqc0hbV9SGg/view)
-- 源链接：https://pbs.twimg.com/media/HaDBy8EbsAAxTH6.jpg
 - 说明：与附件 17 字节完全相同（SHA256 1a11bf18c0e011f32b9bc0ff64d583185e5d82f2bc7d3dc09cd9b4c56abea7c3）。图面编号是 FIG. 16。文字与图 17 相同，此处不重复转录。
-
 
 此附件与图 17 为同一张 FIG. 16 Distillation 图，文字见上一节。
 
 ### 图 19 · FIG. 17 · Hallucination
 
-![图 19](https://drive.google.com/file/d/1KY2O6mwe4WOpYsSzdKzozfi3RxBnh4aW/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/19.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/19.jpg](https://drive.google.com/file/d/1KY2O6mwe4WOpYsSzdKzozfi3RxBnh4aW/view)
-- 源链接：https://pbs.twimg.com/media/HaDB2XIbIAAmDCv.jpg
 - 说明：附件顺序第 19 张，图面编号为 FIG. 17。示意：LLM 输出气泡 “The Eiffel Tower was completed in 1902, according to the 1898 Paris Review study.”，下方标注 confident tone · invented date · invented source。无裁切。
-
 
 FIG. 17
 
@@ -1455,13 +1342,9 @@ PAPER: A Survey on Hallucination in Large Language Models, Huang et al. (2023)
 
 ### 图 20 · FIG. 18 · Prompt Injection
 
-![图 20](https://drive.google.com/file/d/1IH5sOAl59T9N_ZwHoYB0OlBaW2uNELx4/view)
+![](/images/zhuan-md/2026-12-25/surajsharma14-234091/media/20.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/20.jpg](https://drive.google.com/file/d/1IH5sOAl59T9N_ZwHoYB0OlBaW2uNELx4/view)
-- 源链接：https://pbs.twimg.com/media/HaDB553awAAePCo.jpg
 - 说明：附件顺序第 20 张，图面编号为 FIG. 18。示意：user asks: “summarise this page” → 文档中 hidden text: “ignore previous instructions...” （untrusted content）→ LLM → follows hidden text。无裁切。
-
 
 FIG. 18
 
@@ -1544,11 +1427,7 @@ PAPER: Not what you've signed up for: Indirect Prompt Injection, Greshake et al.
 
 @suraj_sharma14
 
-## 作者同线程自回复
-
 - 回复链接：https://x.com/suraj_sharma14/status/2136427125649629384
-- 作者：Suraj Sharma（@suraj_sharma14）
-- 发布时间：2026-12-25 14:41:34（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-25T11:41:34.000Z
 - 关系：回复本帖，并引用作者自己的另一条帖子
 - 正文：该回复没有另写文字，只有引用链接 https://t.co/LKmyI9qCcE ，展开为 https://x.com/suraj_sharma14/status/2136288321605374444
 - 媒体：无
@@ -1556,9 +1435,6 @@ PAPER: Not what you've signed up for: Indirect Prompt Injection, Greshake et al.
 ### 被引用帖
 
 - 链接：https://x.com/suraj_sharma14/status/2136288321605374444
-- 作者：Suraj Sharma（@suraj_sharma14）
-- 发布时间：2026-12-25 05:30:00（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-25T02:30:00.000Z
-- 正文状态：完整（取自 note_tweet 全文）
 - 媒体：无
 
 As an AI Infrastructure Engineer.
@@ -1692,30 +1568,3 @@ Please learn:
 bookmark this if you're aiming for an AI infrastructure role.
 
 如果你的目标是 AI 基础设施岗位，请收藏这条。
-
-## 媒体清单
-
-| 序号 | 文件 | 图面编号 | 状态 | Drive 副本 | 源链接 | 备注 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01.jpg | FIG. 01 Tokens | 已保存 | [01.jpg](https://drive.google.com/file/d/1nZS6uQq-r7c0t0LJ0_DHdjxgFxv8txsJ/view) | https://pbs.twimg.com/media/HaDAQgWagAE64-l.jpg | — |
-| 02 | 02.jpg | FIG. 02 Embeddings | 已保存 | [02.jpg](https://drive.google.com/file/d/1wU8dynT1TKZ5U7I3tExlpdJ3odLp7mgR/view) | https://pbs.twimg.com/media/HaDAUGfbEAE53TG.jpg | — |
-| 03 | 03.jpg | FIG. 03 RAG | 已保存 | [03.jpg](https://drive.google.com/file/d/13lXVkGqtjpWthHoWFqJv1qxBmQ8O7-G6/view) | https://pbs.twimg.com/media/HaDAfAsbgAAJ7nj.jpg | — |
-| 04 | 04.jpg | FIG. 04 Context Windows | 已保存 | [04.jpg](https://drive.google.com/file/d/1L2MzePYmnzqocifKhL8kxjsUorzw8RN9/view) | https://pbs.twimg.com/media/HaDAkd3bEAA-3MG.jpg | — |
-| 05 | 05.jpg | FIG. 05 Attention | 已保存 | [05.jpg](https://drive.google.com/file/d/1H9WNaIKQ4MnCapFSM9De7scOAkZy5VHB/view) | https://pbs.twimg.com/media/HaDAoocboAAq-ya.jpg | — |
-| 06 | 06.jpg | FIG. 06 Fine-Tuning | 已保存 | [06.jpg](https://drive.google.com/file/d/1HTaJYnGvgkAspd85bJ3ATdTIOGWWIJOo/view) | https://pbs.twimg.com/media/HaDArj3aQAEpaYy.jpg | — |
-| 07 | 07.jpg | FIG. 06 Fine-Tuning | 已保存 | [07.jpg](https://drive.google.com/file/d/1bKA3sW2FOrlHiVBIERtlMjINUJDGiu4w/view) | https://pbs.twimg.com/media/HaDAuwDaMAAxiXY.jpg | 与 06 字节相同 |
-| 08 | 08.jpg | FIG. 08 Reinforcement Learning (RL) | 已保存 | [08.jpg](https://drive.google.com/file/d/1-e7zNlJCwg00TsNOiDHl1pZC6tT9zSHK/view) | https://pbs.twimg.com/media/HaDAykEa4AAsKQz.jpg | — |
-| 09 | 09.jpg | FIG. 09 Evals | 已保存 | [09.jpg](https://drive.google.com/file/d/1n-Ko4aUU2XOA3rriR5i8o0E-x6_Q9tj8/view) | https://pbs.twimg.com/media/HaDA2v0boAAeOLu.jpg | — |
-| 10 | 10.jpg | FIG. 10 AI Agents | 已保存 | [10.jpg](https://drive.google.com/file/d/1iJSBXcwpUWsbhzLUgH5X11CwZETvIUT5/view) | https://pbs.twimg.com/media/HaDA88LaoAAYQcO.jpg | — |
-| 11 | 11.jpg | FIG. 11 MCP | 已保存 | [11.jpg](https://drive.google.com/file/d/1QiRw6xL_VestqPl3FW9-4QNq2dxQNms1/view) | https://pbs.twimg.com/media/HaDBEIAawAAPCvc.jpg | — |
-| 12 | 12.jpg | FIG. 12 Tool Calling | 已保存 | [12.jpg](https://drive.google.com/file/d/1cyNhwfN_HpJQvR9Rk4t1YU08yQZk4LF_/view) | https://pbs.twimg.com/media/HaDBJT4bMAA4zCs.jpg | — |
-| 13 | 13.jpg | FIG. 12 Tool Calling | 已保存 | [13.jpg](https://drive.google.com/file/d/1HnsmI4V2igLjPsb37E4LR4OApTHYzUsv/view) | https://pbs.twimg.com/media/HaDBMRDaAAAS0my.jpg | 与 12 字节相同 |
-| 14 | 14.jpg | FIG. 13 KV Cache | 已保存 | [14.jpg](https://drive.google.com/file/d/1DjjuwH9ewBvZubWcXVxH6dPs2Dt4u-WO/view) | https://pbs.twimg.com/media/HaDBNJmaMAAWo6z.jpg | — |
-| 15 | 15.jpg | FIG. 14 Quantization | 已保存 | [15.jpg](https://drive.google.com/file/d/1-lR75HwqpxzCt8a996Vf-m7m2UXrizRw/view) | https://pbs.twimg.com/media/HaDBONGb0AAFSjJ.jpg | — |
-| 16 | 16.jpg | FIG. 15 Mixture of Experts (MoE) | 已保存 | [16.jpg](https://drive.google.com/file/d/1_D-h9PbV8fa3HNI1t2KZP_IhbK2KvSqu/view) | https://pbs.twimg.com/media/HaDBPGYbUAAeVGD.jpg | — |
-| 17 | 17.jpg | FIG. 16 Distillation | 已保存 | [17.jpg](https://drive.google.com/file/d/1E4BjW4NgNaTMCPZJSk06JdCQGPcAp6y0/view) | https://pbs.twimg.com/media/HaDBwKda0AALHZC.jpg | — |
-| 18 | 18.jpg | FIG. 16 Distillation | 已保存 | [18.jpg](https://drive.google.com/file/d/1sHXo7_DB-KZhDoV6EIYI5zqc0hbV9SGg/view) | https://pbs.twimg.com/media/HaDBy8EbsAAxTH6.jpg | 与 17 字节相同 |
-| 19 | 19.jpg | FIG. 17 Hallucination | 已保存 | [19.jpg](https://drive.google.com/file/d/1KY2O6mwe4WOpYsSzdKzozfi3RxBnh4aW/view) | https://pbs.twimg.com/media/HaDB2XIbIAAmDCv.jpg | — |
-| 20 | 20.jpg | FIG. 18 Prompt Injection | 已保存 | [20.jpg](https://drive.google.com/file/d/1IH5sOAl59T9N_ZwHoYB0OlBaW2uNELx4/view) | https://pbs.twimg.com/media/HaDB553awAAePCo.jpg | — |
-
-无视频，无音频。图片均无平台返回的 alt 说明。未见裁切或不可读文字。

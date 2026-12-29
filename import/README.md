@@ -1,4 +1,56 @@
-# DIGEST 导入流水线
+# 导入流水线
+
+把「X 早报」与「链接转 MD」写入本仓公开归档。早报**不再靠邮件交付**；**网站是唯一公开出口**。
+
+## 上游结构化 JSON（现行交接格式）
+
+`X 早报` 与 `链接转 MD` 请按下面的 JSON 交文件。机器可读 schema：[`schema/article.v1.json`](schema/article.v1.json)。样例：[`samples/structured/`](samples/structured/)。
+
+### 每个条目一份 JSON
+
+公共字段（两套流水线共用）：
+
+| 字段 | 规则 |
+| --- | --- |
+| `canonicalUrl` | 必填，合法 `http://` / `https://` 原文链接。站点详情页只渲染这一条。 |
+| `lang` | 必填。原文语言，如 `"en"` `"ja"` `"zh"`。原文已是中文时必须 `"zh"`，且 `translation` 一律 `null`（禁止把中文再译一遍）。 |
+| `blocks` | 必填、有序。只允许下面的 `type`。缺原文、缺合法 `canonicalUrl`、或非中文缺译文时导入**硬失败**，不会静默丢掉段落。 |
+
+每个 block：
+
+| `type` | 必填字段 | 说明 |
+| --- | --- | --- |
+| `paragraph` | `original`, `translation` | 一段正文。`lang` 为 `"zh"` 时 `translation` 必须是 `null`。 |
+| `heading` | `original`, `translation`, `level` (`2`/`3`/`4`) | 文章标题，不是归档元数据。 |
+| `quote` | `original`, `translation` | 原帖引用。 |
+| `list` | `items[]`（每项 `original` + `translation`）, `ordered` | 列表。 |
+| `code` | `original`, `lang`（围栏语言，可空） | 代码。`translation` 可为 `null`。 |
+| `image` | `src` | 原帖配图路径或 URL。不要写图注。 |
+| `thread_break` | （无正文） | 作者续帖分隔。 |
+
+**禁止写入：** 目录/大纲、来源/作者/日期/版权栏、核心要点、图注、媒体汇总/媒体清单/素材清单/媒体表/配图清单、他人回复备忘、嵌套 frontmatter、Drive 浏览页链接。
+
+### 落点（drop-in）
+
+```
+import/drop-in/x-digest/YYYY-MM-DD/<slug>.json     # X 早报
+import/drop-in/zhuan-md/YYYY-MM-DD/<slug>.json     # 链接转 MD
+```
+
+- 早报 JSON 可另含：`date`、`theme`、`excerpt`、`excerptZh`、`summary`、`images`、`sourceId`（可选；不要为了上架把名单外作者写进 `src/lib/sources.ts`）。
+- 转 MD JSON 另含：`date`、`title`、`authorHandle`、`authorName`、`sourceUrl`。`date`/`slug`/`title` 决定 URL，不要事后改。
+
+```bash
+pnpm import:digest -- import/drop-in/x-digest/2026-12-29
+pnpm import:zhuan-md -- --date 2026-12-29 import/drop-in/zhuan-md/2026-12-29
+pnpm validate   # 构建闸门，pnpm build / CI 会跑
+```
+
+过渡期仍接受旧 `DIGEST.md` 与旧「链接转 MD」目录（含 `manifest.json`）。新条目请改交 JSON。
+
+---
+
+# DIGEST 导入流水线（遗留 Markdown）
 
 把「X 早报」写出的 `DIGEST.md` 转成本站公开归档。早报**不再靠邮件交付**；**网站是唯一公开出口**。
 

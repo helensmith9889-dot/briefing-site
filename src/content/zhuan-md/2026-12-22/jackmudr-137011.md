@@ -8,21 +8,8 @@ authorName: "Jack"
 sourceUrl: "https://x.com/Jackmudr"
 originalFilename: "谷歌开源Harness²-让AI自己优化提示词记忆和Skills.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 谷歌开源 Harness²：让 AI 自己优化提示词、记忆和 Skills
-
-- **原始标题：** 无（普通长帖，无标题）。正文首句「谷歌开源了一个能让AI自己优化提示词、记忆和Skills的框架，连模型权重都不用改，Agent干活的能力就能往上涨！」
-- **作者：** Jack（@Jackmudr）
-- **发布时间：** 2026-12-18 17:21:01（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-18T14:21:01.000Z）
-- **抓取时间：** 2026-12-22 03:22:13（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/Jackmudr/status/2133930537526137011
-- **原链接：** https://x.com/Jackmudr/status/2133930537526137011
-- **正文完整状态：** 完整。这是长帖，接口 `text` 只含开头，完整正文取自 `note_tweet.text`；无 `article`（非 X Article）。原帖为中文，按原文照录，不重复翻译。主帖无图片、视频或音频附件。
-- **线程：** 按 `conversation_id:2133930537526137011` 检索会话，共 62 条（含主帖），第 4 页无结果。作者没有发布延续正文的追加帖；作者在会话中的 5 条回复（均为中文简短回应）按时间附在文末「作者在会话中的回复」，并附上各自回复的评论作为上下文。其余为其他用户的评论及 Grok、Grok Bot 的回复，不并入正文。
-- **归档说明：** 正文段落按原文分段照录。原文中单独成行的三个小标题「自己找出最合适的配置」「吃过的亏不用再吃一遍」「不换模型也能提升能力」以三级标题呈现。原文中的提示词引文（「……」）以引用块呈现。两个短链后以括号标注接口给出的展开地址，短链本身保留。
-
-## 帖文正文（中文原文）
 
 谷歌开源了一个能让AI自己优化提示词、记忆和Skills的框架，连模型权重都不用改，Agent干活的能力就能往上涨！
 
@@ -47,10 +34,8 @@ classification: "Agent"
 目前支持 Codex 和 OpenCode，官方还提供了不需要API Key就能运行的本地Demo。
 
 GitHub开源仓库：  
-https://t.co/wN6Kmx27JG （展开：https://github.com/google-research/harness2）
 
 研究论文：  
-https://t.co/rFmt99dTzm （展开：https://arxiv.org/abs/2610.14224）
 
 想体验的兄弟，直接把仓库地址和下面这段提示词丢给Codex：
 
@@ -65,8 +50,6 @@ https://t.co/rFmt99dTzm （展开：https://arxiv.org/abs/2610.14224）
 这玩意最值得折腾的地方，是以后那些天天需要重复执行的任务，AI可以自己琢磨怎么干得更好，而不是每次都等着你去改提示词。
 
 很多时候真没必要急着花钱换模型，先看看自己的Agent到底配成了什么样。
-
-## 作者在会话中的回复（按时间）
 
 以下为作者 @Jackmudr 在本帖会话中的回复，按时间排列。它们是对其他用户评论的回应，不是正文的延续。
 
@@ -99,8 +82,6 @@ https://t.co/rFmt99dTzm （展开：https://arxiv.org/abs/2610.14224）
 被回复的评论（@aldnlog）：我AGENTS.md都几十条了，它自己改靠谱吗
 
 @aldnlog 还得是定期人工精简才行
-
-**媒体汇总：**
 
 - 图片：无。
 - 视频：无。

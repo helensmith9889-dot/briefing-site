@@ -8,49 +8,10 @@ authorName: "Addy Osmani"
 sourceUrl: "https://x.com/addyosmani"
 originalFilename: "给编程Agent做测试.md"
 classification: "Agent"
+lang: "en"
 ---
 
-# 给编程 Agent 做测试
-
-- **原始标题：** Testing for coding agents
-- **作者：** Addy Osmani（@addyosmani）
-- **发布时间：** 2026-12-18 10:07:02（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-18T07:07:02.000Z）
-- **抓取时间：** 2026-12-22 03:28:09（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/addyosmani/status/2133821323004760171
-- **原链接：** https://x.com/addyosmani/status/2133821323004760171
-- **官方 X Article：** https://x.com/i/article/2133335290442067968
-- **文章标题：** Testing for coding agents
-- **正文完整状态：** 完整。当前帖由公开 X API 返回的可见 `text` 仅为短链 `https://t.co/WykMiJ4ElP`（23 字符），无 `note_tweet`/`note_post` 截断。该短链展开为官方 X Article https://x.com/i/article/2133335290442067968。Article 的 `plain_text`（13792 字符，116 段 / 67 段非空）已全文收录，不编造缺失正文。英文原文逐段附中文翻译。无引用帖。`plain_text` 中没有配图插入标记（无 FFFC），即未提供配图插入偏移；封面置于文首，8 张正文配图按 `media_entities` 顺序列在正文之后，并附各自图面文字的转录与翻译，不把图注编造为正文位置。文末 Pangram 分析图（配图 1）的位置未由 API 给出。本帖与此前已归档的两条 addyosmani 帖 `x:status:2128026328871952420`、`x:status:2119332146485891501` ID 不同，新建独立条目，不覆盖旧档。
-- **线程：** 按 `conversation_id:2133821323004760171` 检索会话，共 186 条（含主帖），第 9 页无结果。作者在会话中有 5 条回复，均为对评论的简短回应，不是文章正文的延续，按时间附在文末「作者在会话中的回复」，并附上各自回复的评论作为上下文。其余为其他用户的评论及 bot、Grok 的回复，不并入正文。
-
-> 来源层次（同一份用户帖 Markdown）：
-> 1. **X 帖** @addyosmani（本条目规范 URL）：可见正文仅为指向官方 X Article 的短链。
-> 2. **本帖挂载的官方 X Article**《Testing for coding agents》：全文 `plain_text` 与 9 张官方配图（封面 1 + media_entities 8）。
->
-> 英文逐行原文 + 中文对照。专有名词、产品名、命令与标识符（如 CLAUDE.md、Playwright、fast-check、TLA+、sed）与 @handle 保留。
-
-**帖文可见正文：**
-
-https://t.co/WykMiJ4ElP
-
-短链展开：`https://t.co/WykMiJ4ElP` → https://x.com/i/article/2133335290442067968
-
-**官方 X Article 全文（英文原文逐段附中文翻译）：**
-
-**文章封面：**
-
-![封面：左侧标题 Testing for coding agents，右侧阶梯状排列六类检查](https://drive.google.com/file/d/1Mxc0Ae4g6CZ77ZSngmNO5NBCiAg9sRvZ/view)
-
-  - 本地保存副本：[media/article/cover-HZy7mYNbUAA7Emz.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/cover-HZy7mYNbUAA7Emz.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1Mxc0Ae4g6CZ77ZSngmNO5NBCiAg9sRvZ/view
-  - Drive文件ID：1Mxc0Ae4g6CZ77ZSngmNO5NBCiAg9sRvZ
-  - 源地址：https://pbs.twimg.com/media/HZy7mYNbUAA7Emz.jpg
-  - 保存状态：已保存（官方 orig，102112 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - TLA+ / property-based / end-to-end / integration / unit / types, lint, build  
-      TLA+ / 基于属性 / 端到端 / 集成 / 单元 / 类型、lint、构建
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/cover-HZy7mYNbUAA7Emz.jpg)
 
 The most effective thing you can do to improve agent performance is to give it a way to check its work.  This lets it self-correct. The more automated validation you can run, the more you can give to agents. I'm going to cover how I think different kinds of tests fit in agentic coding.  
 提升 Agent 性能最有效的一件事，就是给它一种检验自己工作的方式。这让它能够自我纠正。你能运行的自动化校验越多，能交给 Agent 的事情就越多。本文将介绍我对各类测试如何融入 Agent 编程的看法。
@@ -261,201 +222,21 @@ If you don’t know where to begin, pick a critical user journey that you don’
 The quality of your test suite decides how much you can safely offload to agents, and you can also use them to write the tests you’re missing.  
 你的测试套件的质量，决定了你能安全地交给 Agent 多少工作，而且你也可以用 Agent 来编写你缺少的测试。
 
-**文章官方配图（`media_entities` 顺序；`plain_text` 未提供插入偏移，故不把图注编造为正文位置，一律在此列出并指向已保存副本。封面已在文首给出，此处不再重复）：**
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/01-HZy29tYbEAA_XfL.png)
 
-**配图 1：Pangram 分析条**
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/02-HZy8vH0a0AAnAnz.jpg)
 
-![配图 1：Pangram 分析条](https://drive.google.com/file/d/131t1_JeS8WgVegsn4aGcUIyUnqvHHEzl/view)
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/03-HZy7aCla0AAO6QM.jpg)
 
-  - 本地保存副本：[media/article/01-HZy29tYbEAA_XfL.png](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/01-HZy29tYbEAA_XfL.png)
-  - Drive素材链接：https://drive.google.com/file/d/131t1_JeS8WgVegsn4aGcUIyUnqvHHEzl/view
-  - Drive文件ID：131t1_JeS8WgVegsn4aGcUIyUnqvHHEzl
-  - 源地址：https://pbs.twimg.com/media/HZy29tYbEAA_XfL.png
-  - 保存状态：已保存（官方 orig，35286 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Human-Written  
-      人工撰写
-    - AI 4% · AI-assisted 0% · Human 96%  
-      AI 4% · AI 辅助 0% · 人工 96%
-    - Analysis by Pangram suggests that most of this text was written by a human.  
-      Pangram 的分析表明，这段文字大部分由人工撰写。
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/04-HZy9zwwbQAAi6dy.jpg)
 
-**配图 2：unit tests（单元测试）示意图**
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/05-HZy9PPjaQAAw-21.jpg)
 
-![配图 2：unit tests（单元测试）示意图](https://drive.google.com/file/d/1xxJIlkQ_S2dTPMlk6iXGhu-lzG18_MjK/view)
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/06-HZy9BKIb0AA1ZEP.jpg)
 
-  - 本地保存副本：[media/article/02-HZy8vH0a0AAnAnz.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/02-HZy8vH0a0AAnAnz.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1xxJIlkQ_S2dTPMlk6iXGhu-lzG18_MjK/view
-  - Drive文件ID：1xxJIlkQ_S2dTPMlk6iXGhu-lzG18_MjK
-  - 源地址：https://pbs.twimg.com/media/HZy8vH0a0AAnAnz.jpg
-  - 保存状态：已保存（官方 orig，148198 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - unit tests  
-      单元测试
-    - Tests isolated parts with known inputs and outputs  
-      用已知的输入和输出测试孤立的部分
-    - $101 → applyDiscount() → $90.90  
-      $101 → applyDiscount() → $90.90
-    - The test gives one function a known input and checks its output  
-      测试给一个函数一个已知输入，并检查它的输出
-    - @addyosmani  
-      @addyosmani
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/07-HZy9byha4AExteV.jpg)
 
-**配图 3：测试金字塔总览**
-
-![配图 3：测试金字塔总览](https://drive.google.com/file/d/1Q8inEwftKxiLLJgaLfeWHP_ChxnzM0Vo/view)
-
-  - 本地保存副本：[media/article/03-HZy7aCla0AAO6QM.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/03-HZy7aCla0AAO6QM.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1Q8inEwftKxiLLJgaLfeWHP_ChxnzM0Vo/view
-  - Drive文件ID：1Q8inEwftKxiLLJgaLfeWHP_ChxnzM0Vo
-  - 源地址：https://pbs.twimg.com/media/HZy7aCla0AAO6QM.jpg
-  - 保存状态：已保存（官方 orig，198785 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - TLA+ — Checks every possible order of steps in a system's design  
-      TLA+ — 检查系统设计中每一种可能的步骤顺序
-    - property-based — Checks that a rule holds for many generated inputs  
-      基于属性 — 检查一条规则对大量生成的输入都成立
-    - end-to-end — Tests a complete user workflow in the running app  
-      端到端 — 在运行中的应用里测试完整的用户工作流
-    - integration — Tests that separate parts work correctly together  
-      集成 — 测试相互独立的部分能否正确协同工作
-    - unit — Tests isolated parts with known inputs and outputs  
-      单元 — 用已知的输入和输出测试孤立的部分
-    - types, lint, build — Catches errors without running the code  
-      类型、lint、构建 — 不运行代码就能发现错误
-    - @addyosmani  
-      @addyosmani
-
-**配图 4：types, lint, build（类型、lint、构建）示意图**
-
-![配图 4：types, lint, build（类型、lint、构建）示意图](https://drive.google.com/file/d/1F63_ho43Ub7JsMUeBlwa80zJKIfa6Fqo/view)
-
-  - 本地保存副本：[media/article/04-HZy9zwwbQAAi6dy.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/04-HZy9zwwbQAAi6dy.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1F63_ho43Ub7JsMUeBlwa80zJKIfa6Fqo/view
-  - Drive文件ID：1F63_ho43Ub7JsMUeBlwa80zJKIfa6Fqo
-  - 源地址：https://pbs.twimg.com/media/HZy9zwwbQAAi6dy.jpg
-  - 保存状态：已保存（官方 orig，166622 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - types, lint, build  
-      类型、lint、构建
-    - Catches errors without running the code  
-      不运行代码就能发现错误
-    - 1 function total(cart) { / 2   const sum: number = "45" / 3   return sum / 4 }  
-      1 function total(cart) { / 2   const sum: number = "45" / 3   return sum / 4 }
-    - Type 'string' is not assignable to type 'number'  
-      类型「string」不能赋值给类型「number」
-    - 0 lines run  
-      运行了 0 行
-    - The type checker finds the error before the code runs  
-      类型检查器在代码运行之前就发现了错误
-    - @addyosmani  
-      @addyosmani
-
-**配图 5：end-to-end tests（端到端测试）示意图**
-
-![配图 5：end-to-end tests（端到端测试）示意图](https://drive.google.com/file/d/1fFZfjp1LSAhnIGLJY3LbPevpo2YHbdsN/view)
-
-  - 本地保存副本：[media/article/05-HZy9PPjaQAAw-21.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/05-HZy9PPjaQAAw-21.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1fFZfjp1LSAhnIGLJY3LbPevpo2YHbdsN/view
-  - Drive文件ID：1fFZfjp1LSAhnIGLJY3LbPevpo2YHbdsN
-  - 源地址：https://pbs.twimg.com/media/HZy9PPjaQAAw-21.jpg
-  - 保存状态：已保存（官方 orig，161624 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - end-to-end tests  
-      端到端测试
-    - Tests a complete user workflow in the running app  
-      在运行中的应用里测试完整的用户工作流
-    - find a product → add to cart → pay  
-      找到商品 → 加入购物车 → 付款
-    - ✓ Order confirmed  
-      ✓ 订单已确认
-    - The test follows a user from the first click to order confirmation  
-      测试跟随用户从第一次点击一直到订单确认
-    - @addyosmani  
-      @addyosmani
-
-**配图 6：integration tests（集成测试）示意图**
-
-![配图 6：integration tests（集成测试）示意图](https://drive.google.com/file/d/1uTkiX31dEfcXyyASJfQDeHJuX252FPJJ/view)
-
-  - 本地保存副本：[media/article/06-HZy9BKIb0AA1ZEP.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/06-HZy9BKIb0AA1ZEP.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1uTkiX31dEfcXyyASJfQDeHJuX252FPJJ/view
-  - Drive文件ID：1uTkiX31dEfcXyyASJfQDeHJuX252FPJJ
-  - 源地址：https://pbs.twimg.com/media/HZy9BKIb0AA1ZEP.jpg
-  - 保存状态：已保存（官方 orig，147047 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - integration tests  
-      集成测试
-    - Tests that separate parts work correctly together  
-      测试相互独立的部分能否正确协同工作
-    - cart — checked here — payments；cart — database — payments  
-      cart — 在此检查 — payments；cart — database — payments
-    - The test checks how the cart and payment services exchange data  
-      测试检查购物车服务与支付服务之间如何交换数据
-    - @addyosmani  
-      @addyosmani
-
-**配图 7：property-based（基于属性）示意图**
-
-![配图 7：property-based（基于属性）示意图](https://drive.google.com/file/d/1PLA2PtjxjKukOoj7A2N3oleQolEpqBRo/view)
-
-  - 本地保存副本：[media/article/07-HZy9byha4AExteV.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/07-HZy9byha4AExteV.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1PLA2PtjxjKukOoj7A2N3oleQolEpqBRo/view
-  - Drive文件ID：1PLA2PtjxjKukOoj7A2N3oleQolEpqBRo
-  - 源地址：https://pbs.twimg.com/media/HZy9byha4AExteV.jpg
-  - 保存状态：已保存（官方 orig，172033 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - property-based  
-      基于属性
-    - Checks that a rule holds for many generated inputs  
-      检查一条规则对大量生成的输入都成立
-    - rule: total ≥ 0, for every cart  
-      规则：对每一个购物车，total ≥ 0
-    - generated inputs  
-      生成的输入
-    - no items, 1¢ coupon / total = -1¢  
-      没有商品，1 美分优惠券 / total = -1¢
-    - The tool reduces a failing input to the simplest case that fails  
-      工具把失败的输入缩减到会失败的最简单情形
-    - @addyosmani  
-      @addyosmani
-
-**配图 8：TLA+ 示意图**
-
-![配图 8：TLA+ 示意图](https://drive.google.com/file/d/1GA15Yl8E9i3wzFl_A62srcs4celD53kJ/view)
-
-  - 本地保存副本：[media/article/08-HZy9m87bwAAaxG7.jpg](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/08-HZy9m87bwAAaxG7.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1GA15Yl8E9i3wzFl_A62srcs4celD53kJ/view
-  - Drive文件ID：1GA15Yl8E9i3wzFl_A62srcs4celD53kJ
-  - 源地址：https://pbs.twimg.com/media/HZy9m87bwAAaxG7.jpg
-  - 保存状态：已保存（官方 orig，143451 字节）
-  - 图面可见文字（英文原文 + 中文翻译）：
-    - Testing for coding agents  
-      给编程 Agent 做测试
-    - TLA+  
-      TLA+
-    - Checks every possible order of steps in a system's design  
-      检查系统设计中每一种可能的步骤顺序
-    - start … bad state  
-      start（起点）…… bad state（坏状态）
-    - TLA+ explores every path and finds the one that reaches a bad state  
-      TLA+ 探索每一条路径，并找出那条会到达坏状态的路径
-    - @addyosmani  
-      @addyosmani
-
-## 作者在会话中的回复
+![](/images/zhuan-md/2026-12-22/addyosmani-760171/media/article/08-HZy9m87bwAAaxG7.jpg)
 
 - 2133822821205975065（2026-12-18 10:12:59 UTC+3），回复 GargeyaS 的评论：
 
@@ -497,17 +278,6 @@ The quality of your test suite decides how much you can safely offload to agents
   @Shashwat_web3 Thanks! Forcing the agent to restate the acceptance criteria and get a quick confirm before it writes any code or tests has been useful.  
   @Shashwat_web3 谢谢！让 Agent 在写任何代码或测试之前先复述验收标准并快速确认一下，一直很有用。
 
-**媒体汇总：**
-
 - 已保存静态图 9 张：文章封面 1 张 + 正文配图 8 张。本帖无独立配图附件（可见正文仅为 Article 短链）。
-  - 封面 `media/article/cover-HZy7mYNbUAA7Emz.jpg`：**已保存** → https://drive.google.com/file/d/1Mxc0Ae4g6CZ77ZSngmNO5NBCiAg9sRvZ/view
-  - 配图 1 `media/article/01-HZy29tYbEAA_XfL.png`：**已保存** → https://drive.google.com/file/d/131t1_JeS8WgVegsn4aGcUIyUnqvHHEzl/view
-  - 配图 2 `media/article/02-HZy8vH0a0AAnAnz.jpg`：**已保存** → https://drive.google.com/file/d/1xxJIlkQ_S2dTPMlk6iXGhu-lzG18_MjK/view
-  - 配图 3 `media/article/03-HZy7aCla0AAO6QM.jpg`：**已保存** → https://drive.google.com/file/d/1Q8inEwftKxiLLJgaLfeWHP_ChxnzM0Vo/view
-  - 配图 4 `media/article/04-HZy9zwwbQAAi6dy.jpg`：**已保存** → https://drive.google.com/file/d/1F63_ho43Ub7JsMUeBlwa80zJKIfa6Fqo/view
-  - 配图 5 `media/article/05-HZy9PPjaQAAw-21.jpg`：**已保存** → https://drive.google.com/file/d/1fFZfjp1LSAhnIGLJY3LbPevpo2YHbdsN/view
-  - 配图 6 `media/article/06-HZy9BKIb0AA1ZEP.jpg`：**已保存** → https://drive.google.com/file/d/1uTkiX31dEfcXyyASJfQDeHJuX252FPJJ/view
-  - 配图 7 `media/article/07-HZy9byha4AExteV.jpg`：**已保存** → https://drive.google.com/file/d/1PLA2PtjxjKukOoj7A2N3oleQolEpqBRo/view
-  - 配图 8 `media/article/08-HZy9m87bwAAaxG7.jpg`：**已保存** → https://drive.google.com/file/d/1GA15Yl8E9i3wzFl_A62srcs4celD53kJ/view
 - 未下载视频：无（本帖与文章附件均为静态图）。
 - 音频：无。

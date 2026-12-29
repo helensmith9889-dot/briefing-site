@@ -8,74 +8,28 @@ authorName: "Stanley"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "10本顶级表达写作与审美神书-10张长图书单拆解.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 10本顶级表达写作与审美神书（10 张长图书单拆解）
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文为「10本顶级表达写作与审美神书」。10 张图片页眉编号为 BOOK 01 OF 10 至 BOOK 10 OF 10，页脚题名「好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法」；各图书名依次为《写作这回事》《故事》《风格的要素》《设计心理学》《写给大家的设计书》《美的历程》《疯传》《谈话的力量》《演讲的力量》《创意的生成》。
-- **作者：** Stanley（@Stanleysobest）
-- **发布时间：** 2026-12-24 03:59:40（Africa/Addis_Ababa 时间，UTC+3；取自 X 帖 `created_at` 2026-12-24T00:59:40.000Z）
-- **抓取时间：** 2026-12-24 18:48:38（Africa/Addis_Ababa 时间，UTC+3）
-- **规范键：** x:status:2135903198003249453
-- **规范URL：** https://x.com/Stanleysobest/status/2135903198003249453
-- **原链接：** https://x.com/Stanleysobest/status/2135903198003249453?AN=sqJNnu6pZqBD4ckQJBk&s=09
-- **正文状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）、无引用帖。帖文主体内容是 10 张中文长图（每张 1680×3160 像素），10 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字。原帖和图片均为中文，按原文照录，不重复翻译（图片中的英文标签与英文书名亦照录）。
-- **线程：** 按 `conversation_id:2135903198003249453` 检索会话，共 7 条（含主帖）。作者回复 1 条：回复 @JOEJOO0 的「喜欢就好」（2026-12-24 06:11:07 UTC+3），无实质内容，不并入正文。其余 5 条为其他用户或 @grok 的评论；其中 @grok 的回复列出了 10 本书名，与图片一致，见文末「会话记录」。
-- **归档说明：** 图中文字为把每张长图切成 4 段带重叠的分段后逐段查看转录。每张图结构相同：页眉、书封插图、书名与作者、金句、简介、四个数据栏（含「表达必读指数」方块）、深色栏「全书五大精华拆解 · FIVE KEY TAKEAWAYS」及心法编号范围、五条心法（第 01 条为全书核心破局点，标题、正文、小图标题、示意图）、「合上书立刻做」行动提示、页脚。示意图只转录图中文字标签，并用文字说明图形类型；勾选清单中的 ☒／☑ 按图照录。
-
-## 帖文正文（中文原文）
 
 10本顶级表达写作与审美神书 https://t.co/tTXCKF4fZc
 
-短链：`https://t.co/tTXCKF4fZc` → 本帖的 10 张图片（https://x.com/Stanleysobest/status/2135903198003249453/photo/1 至 /photo/10）
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/01-HaPcNSmakAEb_mP.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/02-HaPcNStbQAAo4t8.jpg)
 
-![图片 1/10：《写作这回事》](https://drive.google.com/file/d/1aBTdcm8Q4qcpYr1eax7x7fQA5TyN2puT/view)
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/03-HaPcNSnacAA88eW.jpg)
 
-- 图片 1：`01-HaPcNSmakAEb_mP.jpg`，图片状态：**已保存** → [media/01-HaPcNSmakAEb_mP.jpg](https://drive.google.com/file/d/1aBTdcm8Q4qcpYr1eax7x7fQA5TyN2puT/view)（来源：https://pbs.twimg.com/media/HaPcNSmakAEb_mP.jpg）
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/04-HaPcNS1asAAQZ3N.jpg)
 
-![图片 2/10：《故事》](https://drive.google.com/file/d/1qQYEczkUZ6DgbjMdBwp1yIgzeIPlMwSy/view)
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/05-HaPcOcwbQAAhQw6.jpg)
 
-- 图片 2：`02-HaPcNStbQAAo4t8.jpg`，图片状态：**已保存** → [media/02-HaPcNStbQAAo4t8.jpg](https://drive.google.com/file/d/1qQYEczkUZ6DgbjMdBwp1yIgzeIPlMwSy/view)（来源：https://pbs.twimg.com/media/HaPcNStbQAAo4t8.jpg）
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/06-HaPcOeuacAA6rzK.jpg)
 
-![图片 3/10：《风格的要素》](https://drive.google.com/file/d/15fkOBAmhBhtEjEzdppLQK9wwVSRLAZ-L/view)
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/07-HaPcOhBaUAA8085.jpg)
 
-- 图片 3：`03-HaPcNSnacAA88eW.jpg`，图片状态：**已保存** → [media/03-HaPcNSnacAA88eW.jpg](https://drive.google.com/file/d/15fkOBAmhBhtEjEzdppLQK9wwVSRLAZ-L/view)（来源：https://pbs.twimg.com/media/HaPcNSnacAA88eW.jpg）
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/08-HaPcOhCbkAAOS6j.jpg)
 
-![图片 4/10：《设计心理学》](https://drive.google.com/file/d/1s2NQOoa-vztnzyOha_w_OBBncY9a6Vnk/view)
-
-- 图片 4：`04-HaPcNS1asAAQZ3N.jpg`，图片状态：**已保存** → [media/04-HaPcNS1asAAQZ3N.jpg](https://drive.google.com/file/d/1s2NQOoa-vztnzyOha_w_OBBncY9a6Vnk/view)（来源：https://pbs.twimg.com/media/HaPcNS1asAAQZ3N.jpg）
-
-![图片 5/10：《写给大家的设计书》](https://drive.google.com/file/d/1CJrGPUVrGFc_8AqLQmai7aBM52Uh2uyi/view)
-
-- 图片 5：`05-HaPcOcwbQAAhQw6.jpg`，图片状态：**已保存** → [media/05-HaPcOcwbQAAhQw6.jpg](https://drive.google.com/file/d/1CJrGPUVrGFc_8AqLQmai7aBM52Uh2uyi/view)（来源：https://pbs.twimg.com/media/HaPcOcwbQAAhQw6.jpg）
-
-![图片 6/10：《美的历程》](https://drive.google.com/file/d/1XE0hVaznwpL8D32lRL6-dFXIasRxaDD4/view)
-
-- 图片 6：`06-HaPcOeuacAA6rzK.jpg`，图片状态：**已保存** → [media/06-HaPcOeuacAA6rzK.jpg](https://drive.google.com/file/d/1XE0hVaznwpL8D32lRL6-dFXIasRxaDD4/view)（来源：https://pbs.twimg.com/media/HaPcOeuacAA6rzK.jpg）
-
-![图片 7/10：《疯传》](https://drive.google.com/file/d/1PqlYwR9acHbyAikmvBxylFCWvWYbOYvY/view)
-
-- 图片 7：`07-HaPcOhBaUAA8085.jpg`，图片状态：**已保存** → [media/07-HaPcOhBaUAA8085.jpg](https://drive.google.com/file/d/1PqlYwR9acHbyAikmvBxylFCWvWYbOYvY/view)（来源：https://pbs.twimg.com/media/HaPcOhBaUAA8085.jpg）
-
-![图片 8/10：《谈话的力量》](https://drive.google.com/file/d/1KlLU4ZNWcCmUdYnH2jxAeZ5LPHFKwlld/view)
-
-- 图片 8：`08-HaPcOhCbkAAOS6j.jpg`，图片状态：**已保存** → [media/08-HaPcOhCbkAAOS6j.jpg](https://drive.google.com/file/d/1KlLU4ZNWcCmUdYnH2jxAeZ5LPHFKwlld/view)（来源：https://pbs.twimg.com/media/HaPcOhCbkAAOS6j.jpg）
-
-![图片 9/10：《演讲的力量》](https://drive.google.com/file/d/184n-PpW9TUY9XNv83bZoDYUuKvIDhY8q/view)
-
-- 图片 9：`09-HaPcPdPbsAAmT12.jpg`，图片状态：**已保存** → [media/09-HaPcPdPbsAAmT12.jpg](https://drive.google.com/file/d/184n-PpW9TUY9XNv83bZoDYUuKvIDhY8q/view)（来源：https://pbs.twimg.com/media/HaPcPdPbsAAmT12.jpg）
-
-![图片 10/10：《创意的生成》](https://drive.google.com/file/d/135kGs0NeYtx2WFffsD8UPaoeRGpP6hf3/view)
-
-- 图片 10：`10-HaPcPoSbEAAs324.jpg`，图片状态：**已保存** → [media/10-HaPcPoSbEAAs324.jpg](https://drive.google.com/file/d/135kGs0NeYtx2WFffsD8UPaoeRGpP6hf3/view)（来源：https://pbs.twimg.com/media/HaPcPoSbEAAs324.jpg）
-
-## 图片文字转录（中文原文）
-
-### 图片 1：《写作这回事》
-
-已保存副本：[media/01-HaPcNSmakAEb_mP.jpg](https://drive.google.com/file/d/1aBTdcm8Q4qcpYr1eax7x7fQA5TyN2puT/view)
+![](/images/zhuan-md/2026-12-24/stanleysobest-249453/media/09-HaPcPdPbsAAmT12.jpg)
 
 BOOK 01 OF 10 · BOOK 10 ｜ WRITING CRAFT · 写作圣经
 
@@ -139,10 +93,6 @@ BOOK 01 OF 10 · BOOK 10 ｜ WRITING CRAFT · 写作圣经
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 01 / 10
 
-### 图片 2：《故事》
-
-已保存副本：[media/02-HaPcNStbQAAo4t8.jpg](https://drive.google.com/file/d/1qQYEczkUZ6DgbjMdBwp1yIgzeIPlMwSy/view)
-
 BOOK 02 OF 10 · BOOK 10 ｜ STORYTELLING · 叙事圣经
 
 书封插图文字：CLASSIC ／ 故事 ／ 罗伯特·麦基
@@ -204,10 +154,6 @@ BOOK 02 OF 10 · BOOK 10 ｜ STORYTELLING · 叙事圣经
 **合上书立刻做**　下次讲案例前先抛一个反常意外，打破听众预期后再亮出你的核心解法。
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 02 / 10
-
-### 图片 3：《风格的要素》
-
-已保存副本：[media/03-HaPcNSnacAA88eW.jpg](https://drive.google.com/file/d/15fkOBAmhBhtEjEzdppLQK9wwVSRLAZ-L/view)
 
 BOOK 03 OF 10 · BOOK 10 ｜ STYLE GUIDE · 极简文风
 
@@ -271,10 +217,6 @@ BOOK 03 OF 10 · BOOK 10 ｜ STYLE GUIDE · 极简文风
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 03 / 10
 
-### 图片 4：《设计心理学》
-
-已保存副本：[media/04-HaPcNS1asAAQZ3N.jpg](https://drive.google.com/file/d/1s2NQOoa-vztnzyOha_w_OBBncY9a6Vnk/view)
-
 BOOK 04 OF 10 · BOOK 10 ｜ DESIGN THINKING · 交互圣经
 
 书封插图文字：CLASSIC ／ 设计 心理学 ／ 唐·诺曼
@@ -336,10 +278,6 @@ BOOK 04 OF 10 · BOOK 10 ｜ DESIGN THINKING · 交互圣经
 **合上书立刻做**　观察今天让你卡顿的一次App或家电操作，用一句话写下怎样改才能一看就懂。
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 04 / 10
-
-### 图片 5：《写给大家的设计书》
-
-已保存副本：[media/05-HaPcOcwbQAAhQw6.jpg](https://drive.google.com/file/d/1CJrGPUVrGFc_8AqLQmai7aBM52Uh2uyi/view)
 
 BOOK 05 OF 10 · BOOK 10 ｜ VISUAL DESIGN · 排版宝典
 
@@ -403,10 +341,6 @@ BOOK 05 OF 10 · BOOK 10 ｜ VISUAL DESIGN · 排版宝典
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 05 / 10
 
-### 图片 6：《美的历程》
-
-已保存副本：[media/06-HaPcOeuacAA6rzK.jpg](https://drive.google.com/file/d/1XE0hVaznwpL8D32lRL6-dFXIasRxaDD4/view)
-
 BOOK 06 OF 10 · BOOK 10 ｜ CHINESE AESTHETICS · 审美通史
 
 书封插图文字：CLASSIC ／ 美的历程 ／ 李泽厚
@@ -468,10 +402,6 @@ BOOK 06 OF 10 · BOOK 10 ｜ CHINESE AESTHETICS · 审美通史
 **合上书立刻做**　今晚找一幅宋代山水画凝视三分钟，试着感受画面留白处藏着什么声音与心境。
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 06 / 10
-
-### 图片 7：《疯传》
-
-已保存副本：[media/07-HaPcOhBaUAA8085.jpg](https://drive.google.com/file/d/1PqlYwR9acHbyAikmvBxylFCWvWYbOYvY/view)
 
 BOOK 07 OF 10 · BOOK 10 ｜ VIRAL MARKETING · 爆款密码
 
@@ -535,10 +465,6 @@ BOOK 07 OF 10 · BOOK 10 ｜ VIRAL MARKETING · 爆款密码
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 07 / 10
 
-### 图片 8：《谈话的力量》
-
-已保存副本：[media/08-HaPcOhCbkAAOS6j.jpg](https://drive.google.com/file/d/1KlLU4ZNWcCmUdYnH2jxAeZ5LPHFKwlld/view)
-
 BOOK 08 OF 10 · BOOK 10 ｜ CONVERSATION · 聊天高手
 
 书封插图文字：CLASSIC ／ 谈话的 力量 ／ 艾伦·加纳
@@ -601,10 +527,6 @@ BOOK 08 OF 10 · BOOK 10 ｜ CONVERSATION · 聊天高手
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 08 / 10
 
-### 图片 9：《演讲的力量》
-
-已保存副本：[media/09-HaPcPdPbsAAmT12.jpg](https://drive.google.com/file/d/184n-PpW9TUY9XNv83bZoDYUuKvIDhY8q/view)
-
 BOOK 09 OF 10 · BOOK 10 ｜ PUBLIC SPEAKING · TED心法
 
 书封插图文字：CLASSIC ／ 演讲的 力量 ／ 克里斯·安德森
@@ -666,10 +588,6 @@ TED掌门人安德森公开官方指南，揭秘如何在十八分钟内用一�
 **合上书立刻做**　下次上台汇报前，先在纸上用15字写出整场唯一想让听众带走的一句话。
 
 好书典藏志 · 10 本顶级表达、写作与审美神书 · 50 条输出心法 ｜ By@Stanley ｜ 09 / 10
-
-### 图片 10：《创意的生成》
-
-已保存副本：[media/10-HaPcPoSbEAAs324.jpg](https://drive.google.com/file/d/135kGs0NeYtx2WFffsD8UPaoeRGpP6hf3/view)
 
 BOOK 10 OF 10 · BOOK 10 ｜ CREATIVITY · 灵感公式
 
@@ -743,8 +661,6 @@ BOOK 10 OF 10 · BOOK 10 ｜ CREATIVITY · 灵感公式
 | 2135949599831695624 | @lisanbao40 | 2026-12-24 07:04:03 | @Stanleysobest 把这些书的名字发给我 @grok |
 | 2135949703107727554 | @grok | 2026-12-24 07:04:27 | @lisanbao40 @Stanleysobest 1. 《写作这回事》斯蒂芬·金 2. 《故事》罗伯特·麦基 3. 《风格的要素》斯特伦克/怀特 4. 《设计心理学》唐·诺曼 5. 《写给大家的设计书》罗宾·威廉姆斯 6. 《美的历程》李泽厚 7. 《疯传》乔纳·伯杰 8. 《谈话的力量》艾伦·加纳 9. 《演讲的力量》克里斯·安德森 10. 《创意的生成》詹姆斯·韦伯·扬 |
 | 2136121117274481051 | @JMkernt | 2026-12-24 18:25:36 | @Stanleysobest 求个书单，想看看你觉得哪本最审美在线 |
-
-**媒体汇总：**
 
 - 图片：10 张，全部已保存到本条目 `media/`，并逐张转录。
 

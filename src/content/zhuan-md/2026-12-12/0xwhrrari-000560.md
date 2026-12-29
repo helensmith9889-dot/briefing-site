@@ -7,36 +7,10 @@ authorHandle: "0xwhrrari"
 authorName: "rari🈀"
 sourceUrl: "https://x.com/0xwhrrari"
 originalFilename: "Harness工程-如何构建不会散架的AI-Agent.md"
+lang: "en"
 ---
 
-# Harness 工程：如何构建不会散架的 AI Agent
-
-- **原始标题：** Harness Engineering: How to Build AI Agents That Don't Fall Apart
-- **作者：** rari🈀（@0xwhrrari）
-- **发布时间：** 2026-08-29 16:00:03（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-08-29T13:00:03.000Z）
-- **抓取时间：** 2026-12-12 13:54:47（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/0xwhrrari/status/2093685107534000560
-- **原链接：** https://x.com/0xwhrrari/status/2093685107534000560
-- **官方 X Article：** https://x.com/i/article/2093441687989186560
-- **文章标题：** Harness Engineering: How to Build AI Agents That Don't Fall Apart
-- **正文完整状态：** 完整。可见 `text` 仅为短链 `https://t.co/3ANIWs48lJ`（23 字符），无 `note_tweet`/`note_post` 截断。短链首个 Location 为官方 X Article https://x.com/i/article/2093441687989186560 。Article 的 `plain_text`（8161 字符）已全文收录，不编造缺失正文。Article 内 16 个代码块不在 `plain_text` 中，其全文取自 Article `entities.code` 与文章块结构，按原文代码块格式收录。英文原文按「一行原文、一行中文翻译」排列；代码块先照录原文代码块，再附中文译文代码块（JSON 键名保留原文并加中文注释）。Article 结构（标题、引用、加粗、分隔线、链接、代码块）与配图位置取自公开的文章块结构；`plain_text` 中的空行对应分隔线、代码块、配图和嵌入帖的位置，其余文本行与块内容一致。文中嵌入官方帖 @claudeai https://x.com/claudeai/status/2041927687460024721 ，其正文已收录并附中文翻译；该帖视频未下载，保留源链接，预览图已保存。文中 Substack 订阅链接已去除 utm 跟踪参数。
-
-**帖文可见正文：**
-
-https://t.co/3ANIWs48lJ
-
-短链展开：`https://t.co/3ANIWs48lJ` → https://x.com/i/article/2093441687989186560
-
-**本帖官方 X Article 全文（英文原文 + 中文翻译）：**
-
-**文章封面：**
-
-![封面：「HARNESS ENGINEERING — HOW TO BUILD AI AGENTS THAT DON'T FALL APART」，示意图：REQUEST 进入 THE AGENT HARNESS（CONTRACT、CONTEXT、STATE、TOOLS、PERMISSIONS、EVIDENCE 围绕 MODEL），输出 RESULT；底部 CONTRACT / CONTEXT / TOOLS / POLICY / RECOVERY](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/cover-HQ1mN7uXgAA5EmN.jpg)
-  - 本地保存副本：[media/cover-HQ1mN7uXgAA5EmN.jpg](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/cover-HQ1mN7uXgAA5EmN.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1P-faUfuq_eFV42P8XJiuD3aRPCA-cG19/view
-  - Drive文件ID：1P-faUfuq_eFV42P8XJiuD3aRPCA-cG19
-  - 源地址：https://pbs.twimg.com/media/HQ1mN7uXgAA5EmN.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1500×600 JPEG，63690 字节）
+![](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/cover-HQ1mN7uXgAA5EmN.jpg)
 
 Harness Engineering: How to Build AI Agents That Don't Fall Apart
 
@@ -195,12 +169,7 @@ Inspect the system around the model
 
 ## 生产级 harness 有七项职责
 
-![配图 1：「SEVEN JOBS OF THE AGENT HARNESS」，七个环节：01 CONTRACT、02 CONTEXT、03 TOOLS、04 STATE、05 SENSORS、06 POLICY、07 TRACES](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/01-HQ1oAGxWsAAttaT.jpg)
-  - 本地保存副本：[media/01-HQ1oAGxWsAAttaT.jpg](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/01-HQ1oAGxWsAAttaT.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1FheXRYjrq4074oGjoRds2dA0g8r7yukZ/view
-  - Drive文件ID：1FheXRYjrq4074oGjoRds2dA0g8r7yukZ
-  - 源地址：https://pbs.twimg.com/media/HQ1oAGxWsAAttaT.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 1，位于「A production harness has seven jobs」标题之后，官方 orig，1500×720 JPEG，67775 字节）
+![](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/01-HQ1oAGxWsAAttaT.jpg)
 
 ---
 
@@ -601,12 +570,7 @@ Structured artifacts preserve continuity across sessions, while a separate evalu
 
 ## 失败应当升级系统
 
-![配图 2：「FAILURE BECOMES INFRASTRUCTURE」，流程 RUN → OBSERVE → CLASSIFY → REPAIR → VERIFY → ACCEPT，失败时回到 CLASSIFY 重试，并向下形成 PERMANENT HARNESS UPDATE](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/02-HQ1pxJvWAAAXXOY.jpg)
-  - 本地保存副本：[media/02-HQ1pxJvWAAAXXOY.jpg](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/02-HQ1pxJvWAAAXXOY.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1yzn75JKv3d8eQdLZoXS_L0WXPYZGij-1/view
-  - Drive文件ID：1yzn75JKv3d8eQdLZoXS_L0WXPYZGij-1
-  - 源地址：https://pbs.twimg.com/media/HQ1pxJvWAAAXXOY.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 2，位于「Failure should upgrade the system」标题之后，官方 orig，1500×720 JPEG，61673 字节）
+![](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/02-HQ1pxJvWAAAXXOY.jpg)
 
 Most people repair the current output
 大多数人修复的是当前的输出
@@ -709,12 +673,7 @@ If a task resumes, a new session can reconstruct the state from artifacts and tr
 >
 > 视频（未下载，保留源链接）：时长 59.0 秒；MP4 https://video.twimg.com/amplify_video/2041916153136603136/vid/avc1/1920x1080/g98uJH0IZITToAdK.mp4 ；HLS https://video.twimg.com/amplify_video/2041916153136603136/pl/BrOhy51Mx1PjLdMb.m3u8
 
-![嵌入帖视频预览图：Claude Managed Agents 会话界面「Build investment thesis for BuyCo」，显示 Transcript 时间线与 Orchestrator 等子 Agent 的运行记录](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/03-embedded-video-preview-HFZiwfuWkAEHrrV.jpg)
-  - 本地保存副本：[media/03-embedded-video-preview-HFZiwfuWkAEHrrV.jpg](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/03-embedded-video-preview-HFZiwfuWkAEHrrV.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1IkFrJyaZ4HToJbxOBqpWSpZEHB4mmNZG/view
-  - Drive文件ID：1IkFrJyaZ4HToJbxOBqpWSpZEHB4mmNZG
-  - 源地址：https://pbs.twimg.com/media/HFZiwfuWkAEHrrV.jpg
-  - 保存状态：已保存（嵌入帖视频预览图，官方 orig，3840×2160 JPEG，329035 字节）
+![](/images/zhuan-md/2026-12-12/0xwhrrari-000560/media/03-embedded-video-preview-HFZiwfuWkAEHrrV.jpg)
 
 The important part is not the vendor
 重要的不是厂商
@@ -959,8 +918,6 @@ That is harness engineering
 - https://www.anthropic.com/engineering/harness-design-long-running-apps
 - https://t.me/+qqS3Qn-x1305ZmUy
 - https://whrrari.substack.com/subscribe?next=https%3A%2F%2Fsubstack.com%2F%40whrrari%2Fnotes&just_signed_up=true
-
-**媒体汇总：**
 
 - 已保存静态图 4 张：Article 封面 1 + 配图 2 + 嵌入帖视频预览图 1。
 - 未下载视频：1 个（嵌入帖 @claudeai 的视频，已保留源链接）。

@@ -8,21 +8,8 @@ authorName: "Miles Ma"
 sourceUrl: "https://x.com/miles_mazy"
 originalFilename: "用Claude Opus 5.6搭建你的第一支AI智能体团队.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文首句「今晚别看黄片了，赶紧把这段代码粘贴到 Claude Opus 5.6 里……」；8 张图片为系列指南「AI 智能体团队 · 用 CLAUDE OPUS 5.6 搭建」，页脚题名「独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月」；各图标题依次为「团队蓝图」「负责人」「专员子智能体」「交接约定」「审核评分表」「审批关」「试运行」「每周复盘」
-- **作者：** Miles Ma（@miles_mazy）
-- **发布时间：** 2026-12-22 17:00:53（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-22T14:00:53.000Z）
-- **抓取时间：** 2026-12-23 03:17:50（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/miles_mazy/status/2135375021371531305
-- **原链接：** https://x.com/miles_mazy/status/2135375021371531305?a=x8579_eVSiESPXVkSag&s=09
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 8 张中文长图（每张 4096 像素高），8 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字。原帖和图片均为中文，按原文照录，不重复翻译。
-- **线程：** 按 `conversation_id:2135375021371531305` 检索会话，共 23 条（含主帖），第 2 页无结果。作者在会话中没有回复，只有主帖。其余为其他用户的评论及一条 Grok 回复，不并入正文。
-- **归档说明：** 图中文字为把每张长图切成带重叠的分段后逐段查看转录。每张图结构相同：页眉、编号与三个层级标签、标题与导语、团队构成角色条、流程图、图注、团队角色、怎么用、什么时候用/别用、适合拿来做、数据条、团队规则、可复制的提示词、页脚。流程图中的步骤用缩进和「 → 」表示，流程编号（1）（2）（3）保留；角色条与数据条转成表格；提示词框内文字逐字照录。评论区有用户称图片模糊，但下载的原图文字清晰可辨。
-
-## 帖文正文（中文原文）
 
 今晚别看黄片了，赶紧把这段代码粘贴到 Claude Opus 5.6 里……  
 
@@ -30,47 +17,19 @@ classification: "Agent"
 
 趁大家都用上之前，赶紧跑过来： https://t.co/STDOYT1iSH
 
-短链：`https://t.co/STDOYT1iSH` → 本帖的 8 张图片（https://x.com/miles_mazy/status/2135375021371531305/photo/1 至 /photo/8）
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/01-HaJf8qzXwAAMu_k.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/02-HaJf8nMWYAAbhyN.jpg)
 
-![图片 1/8：团队蓝图](https://drive.google.com/file/d/1YP66vq0OOHVJtWOHGTzQnirW61VExOK6/view)
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/03-HaJf8nNXcAAGKtH.jpg)
 
-- 图片 1：`01-HaJf8qzXwAAMu_k.jpg`，图片状态：**已保存** → [media/01-HaJf8qzXwAAMu_k.jpg](https://drive.google.com/file/d/1YP66vq0OOHVJtWOHGTzQnirW61VExOK6/view)（来源：https://pbs.twimg.com/media/HaJf8qzXwAAMu_k.jpg）
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/04-HaJf8nQXoAEtQh-.jpg)
 
-![图片 2/8：负责人](https://drive.google.com/file/d/1TLiDq8bgy3hQwvg-Phe3xuZqNQ4_BGz1/view)
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/05-HaJf8nHXoAA_ReS.jpg)
 
-- 图片 2：`02-HaJf8nMWYAAbhyN.jpg`，图片状态：**已保存** → [media/02-HaJf8nMWYAAbhyN.jpg](https://drive.google.com/file/d/1TLiDq8bgy3hQwvg-Phe3xuZqNQ4_BGz1/view)（来源：https://pbs.twimg.com/media/HaJf8nMWYAAbhyN.jpg）
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/06-HaJf8oxXEAEK2xl.jpg)
 
-![图片 3/8：专员子智能体](https://drive.google.com/file/d/1_EMfBGgX1ATaOj20gz0o_r90QULA0uWM/view)
-
-- 图片 3：`03-HaJf8nNXcAAGKtH.jpg`，图片状态：**已保存** → [media/03-HaJf8nNXcAAGKtH.jpg](https://drive.google.com/file/d/1_EMfBGgX1ATaOj20gz0o_r90QULA0uWM/view)（来源：https://pbs.twimg.com/media/HaJf8nNXcAAGKtH.jpg）
-
-![图片 4/8：交接约定](https://drive.google.com/file/d/1fdiqFgsk8NkS5-yFQHbjD_qzqwPLd-KG/view)
-
-- 图片 4：`04-HaJf8nQXoAEtQh-.jpg`，图片状态：**已保存** → [media/04-HaJf8nQXoAEtQh-.jpg](https://drive.google.com/file/d/1fdiqFgsk8NkS5-yFQHbjD_qzqwPLd-KG/view)（来源：https://pbs.twimg.com/media/HaJf8nQXoAEtQh-.jpg）
-
-![图片 5/8：审核评分表](https://drive.google.com/file/d/1hexH56jv2ta9aYMs8D-hVZsie-lWCkZZ/view)
-
-- 图片 5：`05-HaJf8nHXoAA_ReS.jpg`，图片状态：**已保存** → [media/05-HaJf8nHXoAA_ReS.jpg](https://drive.google.com/file/d/1hexH56jv2ta9aYMs8D-hVZsie-lWCkZZ/view)（来源：https://pbs.twimg.com/media/HaJf8nHXoAA_ReS.jpg）
-
-![图片 6/8：审批关](https://drive.google.com/file/d/1meSvC3OOK3-YQTLl8CzPbURhMax_cMT0/view)
-
-- 图片 6：`06-HaJf8oxXEAEK2xl.jpg`，图片状态：**已保存** → [media/06-HaJf8oxXEAEK2xl.jpg](https://drive.google.com/file/d/1meSvC3OOK3-YQTLl8CzPbURhMax_cMT0/view)（来源：https://pbs.twimg.com/media/HaJf8oxXEAEK2xl.jpg）
-
-![图片 7/8：试运行](https://drive.google.com/file/d/1X5mZQEne2DxvgCuGALlfQs1Couoa1I2h/view)
-
-- 图片 7：`07-HaJf8q6XMAAVNrn.jpg`，图片状态：**已保存** → [media/07-HaJf8q6XMAAVNrn.jpg](https://drive.google.com/file/d/1X5mZQEne2DxvgCuGALlfQs1Couoa1I2h/view)（来源：https://pbs.twimg.com/media/HaJf8q6XMAAVNrn.jpg）
-
-![图片 8/8：每周复盘](https://drive.google.com/file/d/1PVzVUqvYGfCcs-r6Opfe1wTVHJqIZ85W/view)
-
-- 图片 8：`08-HaJf8q4WoAA3qEh.jpg`，图片状态：**已保存** → [media/08-HaJf8q4WoAA3qEh.jpg](https://drive.google.com/file/d/1PVzVUqvYGfCcs-r6Opfe1wTVHJqIZ85W/view)（来源：https://pbs.twimg.com/media/HaJf8q4WoAA3qEh.jpg）
-
-## 图片文字转录（中文原文）
-
-### 图片 1：团队蓝图
-
-已保存副本：[media/01-HaJf8qzXwAAMu_k.jpg](https://drive.google.com/file/d/1YP66vq0OOHVJtWOHGTzQnirW61VExOK6/view)
+![](/images/zhuan-md/2026-12-23/milesmazy-531305/media/07-HaJf8q6XMAAVNrn.jpg)
 
 AI 智能体团队 ｜ 搭建你的第一支团队 · 01 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
@@ -82,6 +41,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 01 / 08
 - 共享项目文件
 
 ## 团队蓝图
+
 **一个文件夹，一个负责人，三个专员。**
 
 你的第一支智能体团队，就是 Claude Code 里的一个项目文件夹。`CLAUDE.md` 写团队规则，跑在 Claude Opus 5.6 上的负责人负责规划和分派，三个专员一人管一件事，每次交接都落成一个文件。没有你点头，任何东西都出不了这个文件夹。
@@ -147,10 +107,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 01 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 1 / 8
 
-### 图片 2：负责人
-
-已保存副本：[media/02-HaJf8nMWYAAbhyN.jpg](https://drive.google.com/file/d/1TLiDq8bgy3hQwvg-Phe3xuZqNQ4_BGz1/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 02 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -160,6 +116,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 02 / 08
 - 共享项目文件
 
 ## 负责人
+
 **一个目标进去，一份清楚的任务队列出来。**
 
 负责人是唯一一个跟你对话的智能体。它先读 `CLAUDE.md`，把还没说清楚的地方问明白，然后写 `tasks/queue.json`：一行一个任务，每个任务只有一个负责人、一个输入文件和一个完成标准（done-check）。它负责汇总结果，但从不亲自改专员交上来的东西。
@@ -226,10 +183,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 02 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 2 / 8
 
-### 图片 3：专员子智能体
-
-已保存副本：[media/03-HaJf8nNXcAAGKtH.jpg](https://drive.google.com/file/d/1_EMfBGgX1ATaOj20gz0o_r90QULA0uWM/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 03 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -239,6 +192,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 03 / 08
 - 共享项目文件
 
 ## 专员子智能体
+
 **一个智能体一个文件，一人只干一件事。**
 
 每个专员都是 `.claude/agents/` 里的一个 markdown 文件。文件开头设定它的名字、描述和允许用的工具，正文写清楚它的输入、步骤、输出文件，以及绝对不能做的事。职责越窄的智能体，越好测，也越好修。
@@ -308,10 +262,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 03 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 3 / 8
 
-### 图片 4：交接约定
-
-已保存副本：[media/04-HaJf8nQXoAEtQh-.jpg](https://drive.google.com/file/d/1fdiqFgsk8NkS5-yFQHbjD_qzqwPLd-KG/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 04 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -321,6 +271,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 04 / 08
 - 共享项目文件
 
 ## 交接约定
+
 **每个结果，都用文件来传。**
 
 大多数团队都是栽在交接上：一个智能体丢给下一个一段含糊的总结。在这里，每次交接都是 `handoffs/` 里的一个文件，字段全部一样。下一个智能体开工前，会先有一个小脚本来检查这些字段。
@@ -399,10 +350,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 04 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 4 / 8
 
-### 图片 5：审核评分表
-
-已保存副本：[media/05-HaJf8nHXoAA_ReS.jpg](https://drive.google.com/file/d/1hexH56jv2ta9aYMs8D-hVZsie-lWCkZZ/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 05 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -412,6 +359,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 05 / 08
 - 共享项目文件
 
 ## 审核评分表
+
 **你看到之前，先给活打个分。**
 
 审核员是单独的一个智能体，草稿不是它写的，所以它是在评判这份活，而不是替它辩护。它按 `evals/rubric.yaml` 给每份草稿打分，逐条对照出处核查说法，然后写一份评分文件，每项检查都写明通过还是不过。
@@ -480,10 +428,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 05 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 5 / 8
 
-### 图片 6：审批关
-
-已保存副本：[media/06-HaJf8oxXEAEK2xl.jpg](https://drive.google.com/file/d/1meSvC3OOK3-YQTLl8CzPbURhMax_cMT0/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 06 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -494,6 +438,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 06 / 08
 - 共享项目文件
 
 ## 审批关
+
 **没有你点头，什么都出不去。**
 
 在文件夹里写草稿是安全的，但发送、发布、付款和删除就不一样了。所以这些操作都列在 `config/permissions.yaml` 里，一律停下来等你。文件夹里只要有一个 `STOP.flag` 文件，整支团队就会在下一步停下来。
@@ -571,10 +516,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 06 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 6 / 8
 
-### 图片 7：试运行
-
-已保存副本：[media/07-HaJf8q6XMAAVNrn.jpg](https://drive.google.com/file/d/1X5mZQEne2DxvgCuGALlfQs1Couoa1I2h/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 07 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -584,6 +525,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 07 / 08
 - 共享项目文件
 
 ## 试运行
+
 **正式干活之前，先把团队「折腾」一遍。**
 
 团队碰真活之前，先拿存在 `evals/cases/` 里的测试用例跑一遍。每个用例都写明输入是什么、应该发生什么。试运行全程不出文件夹，每个结果都对照评分表打分并记录下来。
@@ -654,10 +596,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 07 / 08
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 7 / 8
 
-### 图片 8：每周复盘
-
-已保存副本：[media/08-HaJf8q4WoAA3qEh.jpg](https://drive.google.com/file/d/1PVzVUqvYGfCcs-r6Opfe1wTVHJqIZ85W/view)
-
 AI 智能体团队 ｜ 搭建你的第一支团队 · 08 / 08
 用 CLAUDE OPUS 5.6 搭建 ｜ Claude Opus 5.6 · 负责人 · 3 个专员 · 审批关
 
@@ -667,6 +605,7 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 08 / 08
 - 共享项目文件
 
 ## 每周复盘
+
 **好用的留下，改动必须你点头。**
 
 团队跑起来之后，需要定期检查。每周负责人会读 `logs/runs.csv`、审核记录，以及你亲手改过的地方。它提出几条修改建议，你逐条决定批准还是跳过，批准的修改要重新测过才会保留。
@@ -734,8 +673,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 08 / 08
 ---
 [1] 智能体之间用文件交接，不用聊天　[2] 每条说法都要有出处　[3] 先测过，再放心用　[4] 把这几张图交给 Claude Code 里的 Claude Opus 5.6，一次给一张
 独立指南 · 用 Claude Opus 5.6 搭建你的第一支 AI 智能体团队 · 2026 年 12 月 ｜ 8 / 8
-
-**媒体汇总：**
 
 - 图片：8 张，全部已保存到本条目 `media/`。
 - 视频：无。

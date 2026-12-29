@@ -1,4 +1,4 @@
-import type { FullPair } from './briefs';
+import type { FullPair } from './briefs.ts';
 
 export type ParsedBlock =
   | { kind: 'heading'; level: number; zh: string; original: string; id: string }

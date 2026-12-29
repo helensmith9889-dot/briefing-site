@@ -8,47 +8,8 @@ authorName: "@kenpusney"
 sourceUrl: "https://x.com/kenpusney"
 originalFilename: "防止VibeCoding代码腐化把历史经验沉淀成持续演进的规则集.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 防止 Vibe Coding 代码腐化：把历史经验沉淀成持续演进的规则集
-
-> 中文文件名：防止VibeCoding代码腐化把历史经验沉淀成持续演进的规则集.md
-> 原始标题：防止 Vibe Coding 代码腐化 —— 把历史经验沉淀成持续演进的规则集
-
-## 元信息
-
-- 作者：Kimmy（@kenpusney）
-- 作者简介：
-
-  一切问题的根源在于路径依赖。Path dependency is the root of all evil.
-
-  prev. @thoughtworks & @CloudKitchens
-
-  曾任 @thoughtworks 与 @CloudKitchens
-
-- 原始标题：防止 Vibe Coding 代码腐化 —— 把历史经验沉淀成持续演进的规则集
-- 帖子文字：
-
-  Histories make agents wise.
-
-  历史让智能体变得明智。
-
-- 发布时间：2026-12-28 10:12:57（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T07:12:57.000Z
-- 原链接：https://x.com/kenpusney/status/2137446691565396367?9W=pylMm1R1Um6BIrW-gbQ&s=09
-- 规范 URL：https://x.com/kenpusney/status/2137446691565396367
-- 规范键：x:status:2137446691565396367
-- 帖子类型：X Article（文章 ID 2137441131449421824，https://x.com/i/article/2137441131449421824）。帖子本身只有一句英文加文章链接，主体内容是文章全文。
-- 抓取时间：2026-12-28 18:43（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id 按 ID 取 article 字段（标题、plain_text、代码块、封面与正文图片）；search_posts_all 按 conversation_id 查同会话回复。文章块结构（标题层级、列表、加粗、图片与代码块位置）参照公开镜像 api.fxtwitter.com 返回的同一文章内容块。图片从 pbs.twimg.com 公开原图下载。
-- 正文状态：完整。文章全文按 X 接口 article.plain_text 收录，未截断；4 个代码块按接口原文收录。首次读取时接口在“老仓库——刚一上规则”处把第二个破折号返回为 3 个乱码占位符（U+FFFD），再次读取同一接口时该处为正常的“——”，本文采用正常版本。另：公开镜像 api.fxtwitter.com 在“元规则”一节有一句与 X 接口不同（镜像作“把这类规则当协作式的契约，而不是最终裁判”，X 接口作“把这类规则当成绊马索（Tripwire），而不是终审法官”），本文以 X 接口原文为准。
-- 语言：文章正文为中文，不重复翻译；帖子英文文字、英文代码块及图内英文按“一行原文 + 一行中文翻译”排列。
-- 引用帖：无
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无。同会话检索共 2 条：本帖与 1 条其他账号回复（附于文末）。
-- 媒体状态：图片 4 张（封面 1 张、正文配图 3 张），全部已保存到本条目 media/。无视频，无音频。接口未返回 alt 文本。
-- 互动（抓取时）：回复 1，转发 4，引用 0，点赞 28，收藏 30，浏览 1651
-
-## 帖子正文
 
 Histories make agents wise.
 
@@ -56,9 +17,7 @@ Histories make agents wise.
 
 文章链接：https://x.com/i/article/2137441131449421824
 
-封面图（已保存）：[01-cover.jpg](https://drive.google.com/file/d/1PJO4LWcyYnJqPbY4UzknF6SXcywgN9aU/view)　源：https://pbs.twimg.com/media/Ham8C0HbIAEjcgd.jpg
-
-![封面图](https://drive.google.com/file/d/1PJO4LWcyYnJqPbY4UzknF6SXcywgN9aU/view)
+![](/images/zhuan-md/2026-12-28/kenpusney-396367/media/01-cover.jpg)
 
 封面为插画，无图内文字。
 
@@ -78,9 +37,7 @@ AI 写代码普及以后，软件工程里最让人头疼的矛盾其实已经�
 
 而 ast-grep 的思路其实非常直接：它的底层是 **Tree-sitter**，先把源码解析成具象语法树（CST / AST），再在树结构上做匹配。
 
-正文配图 1（已保存）：[02-photo.jpg](https://drive.google.com/file/d/1lPCUWkmSisumxi4eOt8d7E43Dv3rf_7I/view)　源：https://pbs.twimg.com/media/Ham3kR0bQAAvuvL.jpg
-
-![正文配图 1：ast-grep 工作原理](https://drive.google.com/file/d/1lPCUWkmSisumxi4eOt8d7E43Dv3rf_7I/view)
+![](/images/zhuan-md/2026-12-28/kenpusney-396367/media/02-photo.jpg)
 
 图内文字转录：
 
@@ -200,8 +157,6 @@ id：core-no-upward-import（核心层禁止向上导入）
 
 language: typescript
 
-语言：typescript
-
 severity: error
 
 严重级别：error（错误）
@@ -211,8 +166,6 @@ message: "core/ must stay independent of features/ to keep the dependency DAG un
 提示信息：“core/ 必须保持独立于 features/，以保证依赖 DAG（有向无环图）单向（#142）。”
 
 files:
-
-文件：
 
   - "src/core/**/*.ts"
 
@@ -281,9 +234,7 @@ invalid:
 
 真正能活下来的规则集，一定是逐步精化（Ratchet / 棘轮）出来的。按来源划分，它通常会自然沉淀成三层：
 
-正文配图 2（已保存）：[03-photo.jpg](https://drive.google.com/file/d/1rje7xReuJHxUI_PQ6Dxrlb9dlRhX97Uy/view)　源：https://pbs.twimg.com/media/Ham3s_9boAAJjCr.jpg
-
-![正文配图 2：规则集三层金字塔](https://drive.google.com/file/d/1rje7xReuJHxUI_PQ6Dxrlb9dlRhX97Uy/view)
+![](/images/zhuan-md/2026-12-28/kenpusney-396367/media/03-photo.jpg)
 
 图内文字转录：
 
@@ -371,8 +322,6 @@ id：ast-grep-rule-message-requires-ref（ast-grep 规则的 message 必须带�
 
 language: yaml
 
-语言：yaml
-
 severity: error
 
 严重级别：error（错误）
@@ -382,8 +331,6 @@ message: "Rule `message:` must cite a short commit hash or `#<num>` reference ex
 提示信息：“规则的 `message:` 必须引用一个短 commit hash 或 `#<num>` 编号，说明它为何存在（#201）。”
 
 files:
-
-文件：
 
   - "tools/ast-grep/rules/*.yml"
 
@@ -437,8 +384,6 @@ id：ast-grep-ignore-requires-reason-comment（ast-grep 忽略项必须带原因
 
 language: yaml
 
-语言：yaml
-
 severity: error
 
 严重级别：error（错误）
@@ -448,8 +393,6 @@ message: "Every `ignores:` entry must carry an inline `# Reason:` comment (#201)
 提示信息：“每个 `ignores:` 条目都必须带有行内 `# Reason:` 注释（#201）。”
 
 files:
-
-文件：
 
   - "tools/ast-grep/rules/*.yml"
 
@@ -519,9 +462,7 @@ rule:
 
 把 ast-grep 放进 Vibe Coding 的工作流之后，整个开发循环就不再是“写完就烂”，而是一个会自我加固的闭环：
 
-正文配图 3（已保存）：[04-photo.jpg](https://drive.google.com/file/d/1SkIE8ZrGNwJ01zXYMSnu-hFerOeuDlmF/view)　源：https://pbs.twimg.com/media/Ham3v8Mb0AABMu3.jpg
-
-![正文配图 3：架构棘轮闭环](https://drive.google.com/file/d/1SkIE8ZrGNwJ01zXYMSnu-hFerOeuDlmF/view)
+![](/images/zhuan-md/2026-12-28/kenpusney-396367/media/04-photo.jpg)
 
 图内文字转录：
 
@@ -600,20 +541,3 @@ rule:
    - 在项目的 Agent 规范文件（如 `AGENTS.md`）中补充简洁指引：说明规则与测试的位置、运行方式，以及“规则棘轮”原则——后续在 `refactor`、`fix` 或 Review 中发现可机械判定的边界问题或逃生门时，在同一 PR 中补充规则与配对测试；遇到合理例外时显式记录 `# Reason:` 或修订规则。
    - 最后汇总：新增了哪些规则及其出处、当前代码扫描结果（修复了什么或冻结了哪些基线）、工具链与 Agent 规范如何衔接，以及后续演进方式。
 ```
-
-## 同会话其他账号回复（附注，不并入正文）
-
-- 代码之力（@ShiningRay），2026-12-28 10:39:32（Africa/Addis_Ababa，UTC+3），回复本帖：[查看回复](https://x.com/ShiningRay/status/2137453378515112295)
-
-  @kenpusney 支持
-
-## 媒体汇总
-
-| 序号 | 文件 | 内容 | 类型 | 状态 | Drive 链接 | 源链接 | 本地字节 | SHA256 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-cover.jpg | 文章封面（插画，无图内文字） | 图片 JPEG 2688×1512 | 已保存 | https://drive.google.com/file/d/1PJO4LWcyYnJqPbY4UzknF6SXcywgN9aU/view | https://pbs.twimg.com/media/Ham8C0HbIAEjcgd.jpg | 2799284 | e258b0739f21586e13884ae5582e128f0708a9c3df99dc961561750d6a3fee39 |
-| 02 | 02-photo.jpg | 正文配图 1：ast-grep 工作原理 | 图片 JPEG 1344×756 | 已保存 | https://drive.google.com/file/d/1lPCUWkmSisumxi4eOt8d7E43Dv3rf_7I/view | https://pbs.twimg.com/media/Ham3kR0bQAAvuvL.jpg | 162602 | fe4cb2e88cabbcdad54b88c082461606e31c7eb17c7fdbe8795f4f334ca5af20 |
-| 03 | 03-photo.jpg | 正文配图 2：规则集三层金字塔 | 图片 JPEG 1344×756 | 已保存 | https://drive.google.com/file/d/1rje7xReuJHxUI_PQ6Dxrlb9dlRhX97Uy/view | https://pbs.twimg.com/media/Ham3s_9boAAJjCr.jpg | 117060 | ba88241ca30c1dfbb2174b0ce6567b55a375c455940412a749ab133486cf06c3 |
-| 04 | 04-photo.jpg | 正文配图 3：架构棘轮闭环 | 图片 JPEG 1344×756 | 已保存 | https://drive.google.com/file/d/1SkIE8ZrGNwJ01zXYMSnu-hFerOeuDlmF/view | https://pbs.twimg.com/media/Ham3v8Mb0AABMu3.jpg | 114958 | 884bfc42c53493757cd970ab18b17164c391b1a163a361e021886fc2d54e6790 |
-
-无视频，无音频。

@@ -1,30 +1,37 @@
 {
   "slug": "sermakarevich-608515",
   "canonicalUrl": "https://x.com/sermakarevich/status/2137071799804608515",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
-      "original": "### 帖 1（2026-12-27 09:23:16 Africa/Addis_Ababa）\nMy harness agnostic AI setup:\n- harness md just references INSTRUCTIONS file in knowledge base\n- INSTRUCTIONS file references clis available",
-      "zh": "### 帖 1（2026-12-27 09:23:16 Africa/Addis_Ababa）\n我的 Harness 无关（harness-agnostic）AI 配置方案：\n- Harness 自己的 markdown 配置文件只引用知识库（knowledge base）里的 `INSTRUCTIONS` 文件\n- `INSTRUCTIONS` 文件再引用可用的命令行工具（CLIs）"
+      "type": "paragraph",
+      "original": "My harness agnostic AI setup:\n- harness md just references INSTRUCTIONS file in knowledge base\n- INSTRUCTIONS file references clis available",
+      "translation": "我的 Harness 无关（harness-agnostic）AI 配置方案：\n- Harness 自己的 markdown 配置文件只引用知识库（knowledge base）里的 `INSTRUCTIONS` 文件\n- `INSTRUCTIONS` 文件再引用可用的命令行工具（CLIs）"
     },
     {
+      "type": "paragraph",
       "original": "So to migrate to a new harness / computer I just need to:\n- sync 2 repoes:\n  -- knowledge base\n  -- ai clis\n- install clis\n- reference INSTRUCTIONS file in main harness md file",
-      "zh": "因此，要迁移到新的 Harness 或新电脑时，我只需要：\n- 同步 2 个代码仓库：\n  - 知识库（knowledge base）\n  - AI 命令行工具集（ai clis）\n- 安装这些 CLI\n- 在主 Harness 的 markdown 文件里引用 `INSTRUCTIONS` 文件"
+      "translation": "因此，要迁移到新的 Harness 或新电脑时，我只需要：\n- 同步 2 个代码仓库：\n  - 知识库（knowledge base）\n  - AI 命令行工具集（ai clis）\n- 安装这些 CLI\n- 在主 Harness 的 markdown 文件里引用 `INSTRUCTIONS` 文件"
     },
     {
+      "type": "paragraph",
       "original": "No other instructions in harness specific md files, no harness specific skills, no harness specific mcp setup, nothing is loaded into context by default except for INSTRUCTIONS file which is 30 lines long. Everything else is harness agnostic with progressive disclosure - both knowledge base and clis.",
-      "zh": "Harness 专有 markdown 文件里不写其他指令，不配 Harness 专有技能（skills），不做 Harness 专有 MCP 配置；默认情况下除了这份 30 行的 `INSTRUCTIONS` 文件外，什么都不预加载进上下文。其余所有内容（无论是知识库还是 CLI）都保持 Harness 无关，并采用渐进式披露（progressive disclosure）按需加载。"
+      "translation": "Harness 专有 markdown 文件里不写其他指令，不配 Harness 专有技能（skills），不做 Harness 专有 MCP 配置；默认情况下除了这份 30 行的 `INSTRUCTIONS` 文件外，什么都不预加载进上下文。其余所有内容（无论是知识库还是 CLI）都保持 Harness 无关，并采用渐进式披露（progressive disclosure）按需加载。"
     },
     {
-      "original": "### 帖 2（2026-12-27 10:10:29 Africa/Addis_Ababa）\nAnd here is my agentic factory setup, also harness agnostic.",
-      "zh": "### 帖 2（2026-12-27 10:10:29 Africa/Addis_Ababa）\n这里是我的 Agentic Factory（代理工厂）配置，同样保持 Harness 无关。"
+      "type": "paragraph",
+      "original": "And here is my agentic factory setup, also harness agnostic.",
+      "translation": "这里是我的 Agentic Factory（代理工厂）配置，同样保持 Harness 无关。"
     },
     {
+      "type": "paragraph",
       "original": "Few interesting tricks with session id to make harness native session continuation after restart and auto compaction to avoid hitting context limits.",
-      "zh": "里面用了一些围绕 session ID（会话标识）的实用技巧，用来在重启后实现 Harness 原生会话续接（native session continuation），并配合自动压缩（auto compaction）避免撞上上下文上限。"
+      "translation": "里面用了一些围绕 session ID（会话标识）的实用技巧，用来在重启后实现 Harness 原生会话续接（native session continuation），并配合自动压缩（auto compaction）避免撞上上下文上限。"
     },
     {
-      "original": "### 帖 2 自回复续帖（2026-12-27 10:10:56 Africa/Addis_Ababa）\nRepo: https://t.co/F9SHuYmzaA\n\n---",
-      "zh": "### 帖 2 自回复续帖（2026-12-27 10:10:56 Africa/Addis_Ababa）\n仓库：https://t.co/F9SHuYmzaA"
+      "type": "paragraph",
+      "original": "Repo: https://t.co/F9SHuYmzaA\n\n---",
+      "translation": "仓库：https://t.co/F9SHuYmzaA"
     }
   ]
 }

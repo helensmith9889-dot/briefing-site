@@ -9,9 +9,14 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4321",
-    "build": "astro build",
+    "validate": "node --disable-warning=ExperimentalWarning scripts/validate-content.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test scripts/tests/*.test.ts",
+    "build": "pnpm validate && astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "astro": "astro",
+    "audit:pages": "node --disable-warning=ExperimentalWarning scripts/audit-detail-pages.ts",
+    "cleanup:zhuan-md": "node --disable-warning=ExperimentalWarning scripts/cleanup/zhuan-md.ts",
+    "cleanup:fulltexts": "node --disable-warning=ExperimentalWarning scripts/cleanup/fulltexts.ts",
     "import:digest": "node --disable-warning=ExperimentalWarning scripts/import-digest.ts",
     "import:zhuan-md": "node --disable-warning=ExperimentalWarning scripts/import-zhuan-md.ts"
   },

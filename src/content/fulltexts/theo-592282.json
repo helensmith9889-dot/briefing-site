@@ -1,22 +1,17 @@
 {
   "slug": "theo-592282",
   "canonicalUrl": "https://x.com/theo/status/2137680009653592282",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
-      "original": "### 1. `@theo` 主帖（`2137680009653592282`）",
-      "zh": "### 1. `@theo` 主帖（`2137680009653592282`）"
-    },
-    {
+      "type": "paragraph",
       "original": "> Story time! Here's why I don't like working with Mistral.\n>\n> > Run popular coding app called T3 Code\n> > Enable Claude Code and ChatGPT Codex support with official methods (Agent SDK and Codex App Server)\n> > ACP appears as official standard for controlling agents\n> > Add ACP support\n> > Enable dozens of other providers through ACP support\n> > Antigravity, Copilot, Devin, and even Mistral all now work in T3 Code\n> > Some providers are great and well maintained (Antigravity), others are not (Mistral)\n> > Community is upset\n> > Community wants better Mistral support\n> > Community realizes they can ignore the ACP bindings and call the Mistral server directly\n> > Probably a ToS violation\n> > They do it anyways\n> > One files a PR to T3 Code, codifying this workaround\n> > 9k lines of code\n> > To support Mistral\n> > By breaking their ToS\n> > You close PR\n> > Community freaks out\n> > \"What's the point of open source if you're not merging things like this??\"\n> > Remember nobody actually uses Mistral\n> > Take another look anyways\n> > Confirm this PR is working around their broken ACP bindings and likely violating their ToS\n> > Reply saying this\n> > They're still not happy\n> > Someone tags an employee in to clarify\n> > \"Can 3rd party apps use the app server instead of ACP?\"\n> > Finally get a reply\n> > \"ACP is supported\"\n> > Literally doesn't answer the question\n> > At all\n> > Ugh\n> > Reminds you of how it feels to use Mistral models\n> > Realize you don't want your users dealing with this crap\n> > Send a prompt\n> > \"Hey Opus, go through all issues and PRs related to Mistral on T3 Code repo\"\n> > \"Close them.\"\n>\n> Sorry Mistral fans, these guys are impossible to work with still.",
-      "zh": "> 讲个故事！这就是我为什么不喜欢和 Mistral 打交道。\n> - 运营一款叫 T3 Code 的热门编码应用；\n> - 用官方方式接入了 Claude Code 和 ChatGPT Codex（分别是 Agent SDK 和 Codex App Server）；\n> - 随后 ACP 作为控制 Agent 的官方标准出现，我们接入了 ACP 支持；\n> - 通过 ACP 一次接入了数十家其他提供方：Antigravity、Copilot、Devin，甚至 Mistral 现在都能在 T3 Code 里跑；\n> - 有些提供方维护得很好（如 Antigravity），有些则不然（如 Mistral）；\n> - 社区不满，想要更好的 Mistral 支持；\n> - 社区发现可以绕开 ACP 绑定、直接调用 Mistral 的服务端——这大概率违反其服务条款（ToS），但他们还是做了；\n> - 有人往 T3 Code 提了一个 9,000 行代码的 PR，把这套绕过方案固化进来；\n> - 你关掉了这个 PR，社区炸了：“不合这种东西开源还有什么意义？”；\n> - 你又复核了一遍，确认该 PR 确实是在绕过坏掉的 ACP 绑定且可能违反 ToS，于是回复说明原因，他们依然不买账；\n> - 有人艾特了 Mistral 员工请求澄清：“第三方应用能不能绕过 ACP 直接用 app server？”；\n> - 终于等到回复：“ACP 是受支持的”——完全没有回答核心问题；\n> - 意识到不想让用户承受这种糟心体验，于是发了条提示词：“嘿 Opus，把 T3 Code 仓库里所有和 Mistral 相关的 issue 和 PR 过一遍，全关掉。”\n> 抱歉 Mistral 粉丝，这家公司依然没法合作。"
+      "translation": "> 讲个故事！这就是我为什么不喜欢和 Mistral 打交道。\n> - 运营一款叫 T3 Code 的热门编码应用；\n> - 用官方方式接入了 Claude Code 和 ChatGPT Codex（分别是 Agent SDK 和 Codex App Server）；\n> - 随后 ACP 作为控制 Agent 的官方标准出现，我们接入了 ACP 支持；\n> - 通过 ACP 一次接入了数十家其他提供方：Antigravity、Copilot、Devin，甚至 Mistral 现在都能在 T3 Code 里跑；\n> - 有些提供方维护得很好（如 Antigravity），有些则不然（如 Mistral）；\n> - 社区不满，想要更好的 Mistral 支持；\n> - 社区发现可以绕开 ACP 绑定、直接调用 Mistral 的服务端——这大概率违反其服务条款（ToS），但他们还是做了；\n> - 有人往 T3 Code 提了一个 9,000 行代码的 PR，把这套绕过方案固化进来；\n> - 你关掉了这个 PR，社区炸了：“不合这种东西开源还有什么意义？”；\n> - 你又复核了一遍，确认该 PR 确实是在绕过坏掉的 ACP 绑定且可能违反 ToS，于是回复说明原因，他们依然不买账；\n> - 有人艾特了 Mistral 员工请求澄清：“第三方应用能不能绕过 ACP 直接用 app server？”；\n> - 终于等到回复：“ACP 是受支持的”——完全没有回答核心问题；\n> - 意识到不想让用户承受这种糟心体验，于是发了条提示词：“嘿 Opus，把 T3 Code 仓库里所有和 Mistral 相关的 issue 和 PR 过一遍，全关掉。”\n> 抱歉 Mistral 粉丝，这家公司依然没法合作。"
     },
     {
-      "original": "### 2. `@IsidorN`（Mistral 员工）被引用原帖（`2137623820538143156`）",
-      "zh": "### 2. `@IsidorN`（Mistral 员工）被引用原帖（`2137623820538143156`）"
-    },
-    {
+      "type": "paragraph",
       "original": "> Hi Theo - I hope you are well, some time since we last spoke while I was working on VS Code. At Mistral we are actively working on improving the ACP support - if you have some feedback let me know. ACP is not violating the ToS. Let me know if there is anything else I can help with.\n\n---",
-      "zh": "> 嗨 Theo——希望你近来一切安好，自从我在 VS Code 工作时聊过之后有段时间没联系了。我们在 Mistral 正在积极改进 ACP 支持——如果你有任何反馈请告诉我。使用 ACP 并不违反服务条款（ToS）。如果还有什么需要帮忙的请随时说。"
+      "translation": "> 嗨 Theo——希望你近来一切安好，自从我在 VS Code 工作时聊过之后有段时间没联系了。我们在 Mistral 正在积极改进 ACP 支持——如果你有任何反馈请告诉我。使用 ACP 并不违反服务条款（ToS）。如果还有什么需要帮忙的请随时说。"
     }
   ]
 }

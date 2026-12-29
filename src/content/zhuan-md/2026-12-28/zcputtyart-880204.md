@@ -8,28 +8,10 @@ authorName: "@zcputtyart"
 sourceUrl: "https://x.com/zcputtyart"
 originalFilename: "十大战略家十条权力与人性法则.md"
 classification: "待整理"
+lang: "zh"
 ---
 
-# 十大战略家，十条权力与人性法则
-
-原始标题：本帖无独立标题；正文首句为「十大战略家，十条权力与人性法则。」
 Original title: 本帖无独立标题 / no separate title
-
-## 元信息
-
-- 作者：欧大川（@zcputtyart）
-- 发布时间：2026-12-28 15:00:05（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T12:00:05.000Z
-- 原链接：https://x.com/zcputtyart/status/2137518949889880204?RO=Nlh-2iPDE36ElSIeKrU&s=09
-- 规范 URL：https://x.com/zcputtyart/status/2137518949889880204
-- 规范键：x:status:2137518949889880204
-- 抓取时间：2026-12-28 18:45（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整（帖子正文为短帖，全文已取得；10 张配图为中文图卡，图内文字已逐张转录；引用帖正文及 10 张英文图卡一并收录）
-- 线程：同会话共 4 条回复，均来自其他账号，作者无自回复续写，未并入正文；他人回复附于文末
-- 引用帖：Megha Singh（@Humanoholic）https://x.com/Humanoholic/status/2137192693453459839
-- 媒体状态：本帖图片 10 张已保存；引用帖图片 10 张已保存；无视频、无音频
-- 语言说明：本帖正文与本帖图卡为中文，不重复翻译；引用帖正文与引用帖图卡为英文，按一行原文一行中文翻译排列
-
-## 正文
 
 十大战略家，十条权力与人性法则。
 
@@ -39,11 +21,8 @@ Original title: 本帖无独立标题 / no separate title
 
 ### 图 01：尼科洛·马基雅维利（01/10）
 
-![图 01 尼科洛·马基雅维利](https://drive.google.com/file/d/1boiiMEo2AXuW-8CSUElVlKX1bAAIWkGt/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/01-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[01-photo.jpg](https://drive.google.com/file/d/1boiiMEo2AXuW-8CSUElVlKX1bAAIWkGt/view)
-- 源链接：https://pbs.twimg.com/media/HanosCTbYAAmPj3.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/1
 
 图内文字转录：
@@ -92,11 +71,8 @@ Humanoholic
 
 ### 图 02：孙子（02/10）
 
-![图 02 孙子](https://drive.google.com/file/d/10J2NiLvY35eyL4zS0gN4NetWm1MAhb2k/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/02-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[02-photo.jpg](https://drive.google.com/file/d/10J2NiLvY35eyL4zS0gN4NetWm1MAhb2k/view)
-- 源链接：https://pbs.twimg.com/media/HanosCXakAAufEL.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/2
 
 图内文字转录：
@@ -143,11 +119,8 @@ Humanoholic
 
 ### 图 03：罗伯特·格林（03/10）
 
-![图 03 罗伯特·格林](https://drive.google.com/file/d/1zv1fT-YH2WTkI2tlGU5Rstm3gtWscEKn/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/03-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[03-photo.jpg](https://drive.google.com/file/d/1zv1fT-YH2WTkI2tlGU5Rstm3gtWscEKn/view)
-- 源链接：https://pbs.twimg.com/media/HanosCTagAAGmRP.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/3
 
 图内文字转录：
@@ -194,11 +167,8 @@ Humanoholic
 
 ### 图 04：巴尔塔萨·葛拉西安（04/10）
 
-![图 04 巴尔塔萨·葛拉西安](https://drive.google.com/file/d/1C-aGCldlco8SFJn3gQcSJ5cOdT0MiO0-/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/04-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[04-photo.jpg](https://drive.google.com/file/d/1C-aGCldlco8SFJn3gQcSJ5cOdT0MiO0-/view)
-- 源链接：https://pbs.twimg.com/media/HanosCUaIAAmkov.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/4
 
 图内文字转录：
@@ -247,11 +217,8 @@ Humanoholic
 
 ### 图 05：马可·奥勒留（05/10）
 
-![图 05 马可·奥勒留](https://drive.google.com/file/d/1Mphyl2y_xNzJbSJRDb66c17aZukMdCvB/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/05-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[05-photo.jpg](https://drive.google.com/file/d/1Mphyl2y_xNzJbSJRDb66c17aZukMdCvB/view)
-- 源链接：https://pbs.twimg.com/media/HanosCUasAAjKX9.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/5
 
 图内文字转录：
@@ -298,11 +265,8 @@ Humanoholic
 
 ### 图 06：考底利耶（06/10）
 
-![图 06 考底利耶](https://drive.google.com/file/d/1t4S1T2amsBW9MwUSZ_Qlc6dXi9lSiGMd/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/06-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[06-photo.jpg](https://drive.google.com/file/d/1t4S1T2amsBW9MwUSZ_Qlc6dXi9lSiGMd/view)
-- 源链接：https://pbs.twimg.com/media/HanosCVbcAE-q99.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/6
 
 图内文字转录：
@@ -349,11 +313,8 @@ Humanoholic
 
 ### 图 07：宫本武藏（07/10）
 
-![图 07 宫本武藏](https://drive.google.com/file/d/1bLyyQ63bxp1VXd7SMrfAfZPD0BRgOZV6/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/07-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[07-photo.jpg](https://drive.google.com/file/d/1bLyyQ63bxp1VXd7SMrfAfZPD0BRgOZV6/view)
-- 源链接：https://pbs.twimg.com/media/HanosFebEAA52FV.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/7
 
 图内文字转录：
@@ -400,11 +361,8 @@ Humanoholic
 
 ### 图 08：塞涅卡（08/10）
 
-![图 08 塞涅卡](https://drive.google.com/file/d/12JC4qwMEhITp0DkBrkRPz1ogxECCBH5Q/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/08-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[08-photo.jpg](https://drive.google.com/file/d/12JC4qwMEhITp0DkBrkRPz1ogxECCBH5Q/view)
-- 源链接：https://pbs.twimg.com/media/HanosFdbUAAZNkT.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/8
 
 图内文字转录：
@@ -451,11 +409,8 @@ Humanoholic
 
 ### 图 09：亚瑟·叔本华（09/10）
 
-![图 09 亚瑟·叔本华](https://drive.google.com/file/d/1_wNhm-5j1cS6Xz1-1IYwR7iVClNZz0-3/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/09-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[09-photo.jpg](https://drive.google.com/file/d/1_wNhm-5j1cS6Xz1-1IYwR7iVClNZz0-3/view)
-- 源链接：https://pbs.twimg.com/media/HanosFebsAALiek.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/9
 
 图内文字转录：
@@ -502,11 +457,8 @@ Humanoholic
 
 ### 图 10：卡尔·荣格（10/10）
 
-![图 10 卡尔·荣格](https://drive.google.com/file/d/1KEQKmnueHc2ZDFJKJKrAy7PAnOVpo86l/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/10-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[10-photo.jpg](https://drive.google.com/file/d/1KEQKmnueHc2ZDFJKJKrAy7PAnOVpo86l/view)
-- 源链接：https://pbs.twimg.com/media/HanosFibAAAJJZU.jpg?name=orig
 - 帖内图片页：https://x.com/zcputtyart/status/2137518949889880204/photo/10
 
 图内文字转录：
@@ -553,8 +505,6 @@ Humanoholic
 
 ## 引用帖
 
-- 作者：Megha Singh（@Humanoholic）
-- 发布时间：2026-12-27 17:23:39（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T14:23:39.000Z
 - 链接：https://x.com/Humanoholic/status/2137192693453459839
 
 > 10 historical strategists, 10 brutal laws of power and human nature.
@@ -565,17 +515,13 @@ Humanoholic
 
 #### 图 11：Niccolò Machiavelli（尼科洛·马基雅维利）（01/10）
 
-![图 11 Niccolò Machiavelli（尼科洛·马基雅维利）](https://drive.google.com/file/d/1LyIjMbAa-7obrEEwoyJ-w1ZEB62DEume/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/11-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[11-quoted-photo.jpg](https://drive.google.com/file/d/1LyIjMbAa-7obrEEwoyJ-w1ZEB62DEume/view)
-- 源链接：https://pbs.twimg.com/media/HajVSVlaIAAEXoS.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/1
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -596,7 +542,6 @@ the real nature of people.
 人性的真实面目。
 
 1469–1527  
-1469–1527
 
 Italian political strategist  
 意大利政治谋略家
@@ -700,17 +645,13 @@ A stable and lasting outcome often requires difficult choices.
 
 #### 图 12：Sun Tzu（孙子）（02/10）
 
-![图 12 Sun Tzu（孙子）](https://drive.google.com/file/d/1Y-V61kTdqpapMGQbicapHnj3LvnTPruS/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/12-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[12-quoted-photo.jpg](https://drive.google.com/file/d/1Y-V61kTdqpapMGQbicapHnj3LvnTPruS/view)
-- 源链接：https://pbs.twimg.com/media/HajVTTuaQAAK5VG.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/2
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -833,17 +774,13 @@ Flexibility turns uncertainty into opportunity.
 
 #### 图 13：Robert Greene（罗伯特·格林）（03/10）
 
-![图 13 Robert Greene（罗伯特·格林）](https://drive.google.com/file/d/121SperJAL-HzmBcq7iLEy9rVkEGBuRWN/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/13-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[13-quoted-photo.jpg](https://drive.google.com/file/d/121SperJAL-HzmBcq7iLEy9rVkEGBuRWN/view)
-- 源链接：https://pbs.twimg.com/media/HajVUNfboAAt-mz.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/3
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -970,17 +907,13 @@ Lasting power comes from strategy, not impatience.
 
 #### 图 14：Baltasar Gracián（巴尔塔萨·葛拉西安）（04/10）
 
-![图 14 Baltasar Gracián（巴尔塔萨·葛拉西安）](https://drive.google.com/file/d/12b_h4yGFk7m4otq1_Q_TC9yobUEGaI94/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/14-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[14-quoted-photo.jpg](https://drive.google.com/file/d/12b_h4yGFk7m4otq1_Q_TC9yobUEGaI94/view)
-- 源链接：https://pbs.twimg.com/media/HajVVHra0AAPR6q.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/4
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1001,7 +934,6 @@ the art of navigating people.
 与人周旋的艺术。
 
 1601–1658  
-1601–1658
 
 Spanish Jesuit and moral strategist  
 西班牙耶稣会士与道德谋略家
@@ -1103,17 +1035,13 @@ The greatest advantage is a mind that is not easily disturbed.
 
 #### 图 15：Marcus Aurelius（马可·奥勒留）（05/10）
 
-![图 15 Marcus Aurelius（马可·奥勒留）](https://drive.google.com/file/d/1ED-rRSabfzBMWMDAhYk5o9-RESshWIp9/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/15-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[15-quoted-photo.jpg](https://drive.google.com/file/d/1ED-rRSabfzBMWMDAhYk5o9-RESshWIp9/view)
-- 源链接：https://pbs.twimg.com/media/HajVWM7aIAAaWFA.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/5
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1134,7 +1062,6 @@ a clearer way to live.
 一种更澄明的活法。
 
 121–180  
-121–180
 
 Roman emperor and philosopher  
 罗马皇帝与哲学家
@@ -1240,17 +1167,13 @@ not despair.
 
 #### 图 16：Chanakya（考底利耶）（06/10）
 
-![图 16 Chanakya（考底利耶）](https://drive.google.com/file/d/1NQm5A8CcQldrErY6QwNZC8FiKAqiX2MO/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/16-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[16-quoted-photo.jpg](https://drive.google.com/file/d/1NQm5A8CcQldrErY6QwNZC8FiKAqiX2MO/view)
-- 源链接：https://pbs.twimg.com/media/HajVW-vaIAAyv8C.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/6
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1364,17 +1287,13 @@ Plan for generations, not just for today.
 
 #### 图 17：Miyamoto Musashi（宫本武藏）（07/10）
 
-![图 17 Miyamoto Musashi（宫本武藏）](https://drive.google.com/file/d/1mEwlhFbtojUa0-FsKbADmHUm8KFaz8qz/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/17-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[17-quoted-photo.jpg](https://drive.google.com/file/d/1mEwlhFbtojUa0-FsKbADmHUm8KFaz8qz/view)
-- 源链接：https://pbs.twimg.com/media/HajVX_2bsAEAGrX.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/7
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1498,17 +1417,13 @@ Think in decades, not in moments.
 
 #### 图 18：Seneca（塞涅卡）（08/10）
 
-![图 18 Seneca（塞涅卡）](https://drive.google.com/file/d/1l7eEFE2aYYP2E8-jDMKKfzVjmTl_ZJyN/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/18-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[18-quoted-photo.jpg](https://drive.google.com/file/d/1l7eEFE2aYYP2E8-jDMKKfzVjmTl_ZJyN/view)
-- 源链接：https://pbs.twimg.com/media/HajVY2GakAAuVs6.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/8
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1631,17 +1546,13 @@ Remember, you own nothing, you only hold it for a time.
 
 #### 图 19：Arthur Schopenhauer（亚瑟·叔本华）（09/10）
 
-![图 19 Arthur Schopenhauer（亚瑟·叔本华）](https://drive.google.com/file/d/1ZeqAP71R1pxOL1fP_7V-XgLacV6cVUtE/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/19-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[19-quoted-photo.jpg](https://drive.google.com/file/d/1ZeqAP71R1pxOL1fP_7V-XgLacV6cVUtE/view)
-- 源链接：https://pbs.twimg.com/media/HajVZ1NbsAA04ce.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/9
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1662,7 +1573,6 @@ the art of a clear-eyed life.
 清醒生活的艺术。
 
 1788–1860  
-1788–1860
 
 German philosopher  
 德国哲学家
@@ -1768,17 +1678,13 @@ stronger and more humane.
 
 #### 图 20：Carl Jung（卡尔·荣格）（10/10）
 
-![图 20 Carl Jung（卡尔·荣格）](https://drive.google.com/file/d/16B8gJ_9An_5zOacUu87x0gQk4ILRk167/view)
+![](/images/zhuan-md/2026-12-28/zcputtyart-880204/media/20-quoted-photo.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[20-quoted-photo.jpg](https://drive.google.com/file/d/16B8gJ_9An_5zOacUu87x0gQk4ILRk167/view)
-- 源链接：https://pbs.twimg.com/media/HajVaqqb0AAR7CW.jpg?name=orig
 - 帖内图片页：https://x.com/Humanoholic/status/2137192693453459839/photo/10
 
 图内文字转录（一行原文，一行中文翻译）：
 
 Humanoholic  
-Humanoholic
 
 10 Historical Strategists, 10 Brutal  
 10位历史谋略家，10条残酷的
@@ -1799,7 +1705,6 @@ and the path to wholeness.
 与通往整全的道路。
 
 1875–1961  
-1875–1961
 
 Swiss psychiatrist and thinker  
 瑞士精神科医生与思想家
@@ -1901,41 +1806,4 @@ have a role — they push us toward a deeper understanding
 of ourselves.  
 自己。  
 The challenges you face are often part of your becoming.  
-你所面对的挑战，常常是你成为自己的一部分。  
-
-## 附注：同会话其他账号的回复（不并入正文）
-
-- Lucas Nguyen（@Lucas_Nguyen686），2026-12-28 15:01:10（UTC+3）：https://x.com/Lucas_Nguyen686/status/2137519222721065300
-  - Từ động cơ quyền lực đến tính người, phân tích thẳng thật thú vị
-  - 译文：从权力的动机到人性，分析得直白，真有意思
-- 高胜寒（@GaoXiaoxiao2022），2026-12-28 15:05:07（UTC+3）：https://x.com/GaoXiaoxiao2022/status/2137520215390851531
-  - @zcputtyart 十条法则，条条扎心
-- 长辉·冷知识（@zhnghu210390372），2026-12-28 16:04:46（UTC+3）：https://x.com/zhnghu210390372/status/2137535229334368577
-  - @zcputtyart 马基雅维利讲“以果断心，莫听言辞”，孙子讲“上兵伐谋，不战而胜”——一个防人心、一个算全局，放在一起看正好互补。你觉得这十位里，谁的法则放到今天最容易被误用？
-- LuLu（@lulustoryol），2026-12-28 17:40:40（UTC+3）：https://x.com/lulustoryol/status/2137559362872934510
-  - @zcputtyart 看完只想说：老板看了会沉默，员工看了会流泪
-
-## 媒体汇总
-
-| 序号 | 文件 | 所属 | 类型 | Drive 链接 | 源链接 | 状态 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1boiiMEo2AXuW-8CSUElVlKX1bAAIWkGt/view) | https://pbs.twimg.com/media/HanosCTbYAAmPj3.jpg | 已保存 |
-| 02 | 02-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/10J2NiLvY35eyL4zS0gN4NetWm1MAhb2k/view) | https://pbs.twimg.com/media/HanosCXakAAufEL.jpg | 已保存 |
-| 03 | 03-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1zv1fT-YH2WTkI2tlGU5Rstm3gtWscEKn/view) | https://pbs.twimg.com/media/HanosCTagAAGmRP.jpg | 已保存 |
-| 04 | 04-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1C-aGCldlco8SFJn3gQcSJ5cOdT0MiO0-/view) | https://pbs.twimg.com/media/HanosCUaIAAmkov.jpg | 已保存 |
-| 05 | 05-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1Mphyl2y_xNzJbSJRDb66c17aZukMdCvB/view) | https://pbs.twimg.com/media/HanosCUasAAjKX9.jpg | 已保存 |
-| 06 | 06-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1t4S1T2amsBW9MwUSZ_Qlc6dXi9lSiGMd/view) | https://pbs.twimg.com/media/HanosCVbcAE-q99.jpg | 已保存 |
-| 07 | 07-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1bLyyQ63bxp1VXd7SMrfAfZPD0BRgOZV6/view) | https://pbs.twimg.com/media/HanosFebEAA52FV.jpg | 已保存 |
-| 08 | 08-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/12JC4qwMEhITp0DkBrkRPz1ogxECCBH5Q/view) | https://pbs.twimg.com/media/HanosFdbUAAZNkT.jpg | 已保存 |
-| 09 | 09-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1_wNhm-5j1cS6Xz1-1IYwR7iVClNZz0-3/view) | https://pbs.twimg.com/media/HanosFebsAALiek.jpg | 已保存 |
-| 10 | 10-photo.jpg | 本帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1KEQKmnueHc2ZDFJKJKrAy7PAnOVpo86l/view) | https://pbs.twimg.com/media/HanosFibAAAJJZU.jpg | 已保存 |
-| 11 | 11-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1LyIjMbAa-7obrEEwoyJ-w1ZEB62DEume/view) | https://pbs.twimg.com/media/HajVSVlaIAAEXoS.jpg | 已保存 |
-| 12 | 12-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1Y-V61kTdqpapMGQbicapHnj3LvnTPruS/view) | https://pbs.twimg.com/media/HajVTTuaQAAK5VG.jpg | 已保存 |
-| 13 | 13-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/121SperJAL-HzmBcq7iLEy9rVkEGBuRWN/view) | https://pbs.twimg.com/media/HajVUNfboAAt-mz.jpg | 已保存 |
-| 14 | 14-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/12b_h4yGFk7m4otq1_Q_TC9yobUEGaI94/view) | https://pbs.twimg.com/media/HajVVHra0AAPR6q.jpg | 已保存 |
-| 15 | 15-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1ED-rRSabfzBMWMDAhYk5o9-RESshWIp9/view) | https://pbs.twimg.com/media/HajVWM7aIAAaWFA.jpg | 已保存 |
-| 16 | 16-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1NQm5A8CcQldrErY6QwNZC8FiKAqiX2MO/view) | https://pbs.twimg.com/media/HajVW-vaIAAyv8C.jpg | 已保存 |
-| 17 | 17-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1mEwlhFbtojUa0-FsKbADmHUm8KFaz8qz/view) | https://pbs.twimg.com/media/HajVX_2bsAEAGrX.jpg | 已保存 |
-| 18 | 18-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1l7eEFE2aYYP2E8-jDMKKfzVjmTl_ZJyN/view) | https://pbs.twimg.com/media/HajVY2GakAAuVs6.jpg | 已保存 |
-| 19 | 19-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/1ZeqAP71R1pxOL1fP_7V-XgLacV6cVUtE/view) | https://pbs.twimg.com/media/HajVZ1NbsAA04ce.jpg | 已保存 |
-| 20 | 20-quoted-photo.jpg | 引用帖 | 图片 image/jpeg | [打开](https://drive.google.com/file/d/16B8gJ_9An_5zOacUu87x0gQk4ILRk167/view) | https://pbs.twimg.com/media/HajVaqqb0AAR7CW.jpg | 已保存 |
+你所面对的挑战，常常是你成为自己的一部分。

@@ -8,6 +8,7 @@ authorName: "@Shijie_MiniMax"
 sourceUrl: "https://x.com/Shijie_MiniMax"
 originalFilename: "Prompt围栏每代作废这9个经典原理一直管用-v2.md"
 classification: "Agent"
+lang: "zh"
 ---
 
 ---
@@ -27,26 +28,6 @@ metrics: likes=418 bookmarks=477 replies=66 reposts=49 quotes=11 impressions=257
 ---
 
 # Prompt围栏每代作废，这9个经典原理一直管用
-
-> 原始标题：Prompt 围栏每代作废，这 9 个经典原理一直管用（信息图标题；帖文无单独标题字段）
-
-> 版本说明：本文件为修正版（v2）。前版 [Prompt围栏每代作废这9个经典原理一直管用.md](https://drive.google.com/file/d/1fYmfeiUlAV9Um8DXvTtm4KLR3GwIQE43/view) 的配图转录有若干图示标签与原图不一致，已按原图重录。前版文件保留，未覆盖。
-
-
-## 元信息
-
-| 字段 | 值 |
-| --- | --- |
-| 作者 | ShiJie Xie（[@Shijie_MiniMax](https://x.com/Shijie_MiniMax)） |
-| 发布时间 | 2026-12-28T12:32:40+03:00（Africa/Addis_Ababa，UTC+3） |
-| 原链接 | https://x.com/Shijie_MiniMax/status/2137481852168368361 |
-| 规范 URL | https://x.com/Shijie_MiniMax/status/2137481852168368361 |
-| 抓取时间 | 2026-12-28T18:29:12+03:00（Africa/Addis_Ababa，UTC+3） |
-| 正文状态 | 完整（`note_tweet.text`） |
-| 媒体状态 | 配图 1 张已保存；无视频/音频 |
-| 提及 | [@MiniMax_Code](https://x.com/MiniMax_Code) |
-
-## 正文
 
 经典的设计常看常新，经典的原理不会过时——放在 AI 时代尤其明显。
 
@@ -87,15 +68,9 @@ AGENTS·md 和 Skill 越写越长，问模型哪条有用，它一定说都有�
 
 模型越强，一条条教步骤的规则越容易过时；真正一直管用的，是你拿什么原则去定义问题、验收结果、积累自己的判断。
 
-## 配图
-
 ### 01-photo.jpg（已保存）
 
-![](https://drive.google.com/file/d/1U20gPAtY-7yN1m5bK9kRS6zW9L7EFjq7/view)
-
-源链接：https://pbs.twimg.com/media/HancOlqbUAAwJt8.jpg（尺寸 3296×2096）
-
-#### 图内文字转录
+![](/images/zhuan-md/2026-12-28/shijieminimax-368361/media/01-photo.jpg)
 
 以下按配图可见文字忠实转录（中文原图，不另译）。
 
@@ -107,8 +82,6 @@ Agent 会话原则 · 来自 10,000+ 条对话
 @Shijie_MiniMax · MiniMax Code
 
 **主标题：** Prompt 围栏每代作废，这 9 个经典原理一直管用
-
-**副标题：** 最近半年上万条真实对话归纳 · 十次看几个字调出整套做法，交流时一眼看出哪里做错
 
 ---
 
@@ -231,8 +204,6 @@ Agent 爱加不爱删，先查复用、少引概念，能删就删
 
 同一纠正说两次就进复利手册，换了模型也不用重教
 
-## 作者同会话回复附注
-
 以下为作者 `@Shijie_MiniMax` 在本会话下对其它账号回复的短评，**不并入正文**，按时间升序附注：
 
 | 时间（UTC+3） | 帖子 ID | 回复对象 | 内容 |
@@ -247,9 +218,3 @@ Agent 爱加不爱删，先查复用、少引概念，能删就删
 | 2026-12-28T14:30:57+03:00 | 2137511617030213930 | @VeyraWithAI | Code for the deterministic. Models for the fuzzy.<br>确定的事用代码。模糊的事用模型。 |
 | 2026-12-28T15:26:02+03:00 | 2137525480136098018 | @YeungByman | 没问题的, 回归本质 |
 | 2026-12-28T15:26:26+03:00 | 2137525582326059079 | @lonesheep2 | 你可以把帖子发给 agent, 让 agent 给你写下🤣 |
-
-## 媒体汇总
-
-| # | 文件 | 类型 | 状态 | 源链接 | Drive |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-photo.jpg | photo / JPEG 3296×2096 | 已保存 | https://pbs.twimg.com/media/HancOlqbUAAwJt8.jpg | [https://drive.google.com/file/d/1U20gPAtY-7yN1m5bK9kRS6zW9L7EFjq7/view](https://drive.google.com/file/d/1U20gPAtY-7yN1m5bK9kRS6zW9L7EFjq7/view) |

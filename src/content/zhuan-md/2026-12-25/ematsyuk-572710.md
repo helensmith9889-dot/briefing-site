@@ -8,21 +8,8 @@ authorName: "Evgenii Matsiuk"
 sourceUrl: "https://x.com/e_matsyuk"
 originalFilename: "单元测试已死，而且这样也挺好.md"
 classification: "Agent"
+lang: "ru"
 ---
-
-# 单元测试已死，而且这样也挺好
-
-- **原始标题：** Unit Tests Are Dead. And That’s Fine
-- **作者：** Evgenii Matsiuk（@e_matsyuk）
-- **发布时间：** 2026-12-23 21:16:02（Africa/Addis_Ababa 时间，UTC+3；取自 X 帖 `created_at` 2026-12-23T18:16:02.000Z）
-- **抓取时间：** 2026-12-25 15:48:54（Africa/Addis_Ababa 时间，UTC+3）
-- **规范 URL（查重键）：** https://x.com/e_matsyuk/status/2135801619799572710
-- **原链接：** https://x.com/e_matsyuk/status/2135801619799572710?9W=J4OypqmERjHajAFpsR4&s=09
-- **官方 X Article：** https://x.com/i/article/2135762822361432064
-- **文章标题：** Unit Tests Are Dead. And That’s Fine
-- **正文状态：** 完整。帖文可见正文为 “What do you think about Unit Tests?” 加指向官方 X Article 的短链。Article 的 `article.plain_text` 已全文收录；配图位置、分隔线和内嵌链接按公开文章块结构还原，不编造缺失正文。英文原文逐段附中文翻译。无引用帖。同一会话中作者对评论的 19 条回复按时间附在文末，并附上各自回复的评论作为上下文。
-- **分类：** 个人 / Agent。文章讨论 AI 时代编码 Agent 写出代码后，经典单元测试、契约集成测试、E2E 与安全部署的取舍，属于 Agent 编程与测试主题。
-- **媒体：** 文章封面 1 张 + 正文配图 2 张，全部已保存到 `media/`。另有一条评论附 GIF：GIF 本身未下载，预览图已保存。无音频。
 
 > 英文逐行原文 + 中文对照。专有名词、产品名与 @handle 保留。
 
@@ -32,22 +19,11 @@ What do you think about Unit Tests? https://t.co/hgPuQAvxvk
 
 你怎么看单元测试？ https://t.co/hgPuQAvxvk
 
-短链展开：`https://t.co/hgPuQAvxvk` → https://x.com/i/article/2135762822361432064
-
 ## 官方 X Article 全文
 
-**文章标题：** Unit Tests Are Dead. And That’s Fine
+![](/images/zhuan-md/2026-12-25/ematsyuk-572710/media/01-cover.jpg)
 
-**文章标题（中文）：** 单元测试已死，而且这样也挺好
-
-### 封面
-
-![封面：墓碑上写着 R.I.P. UNIT TESTS](https://drive.google.com/file/d/1WJwDx0lqwwXDI3zdzDTWP1BF67V5VRFx/view)
-
-- 图片 `01-cover.jpg`：文章封面，图片状态：**已保存** → [media/01-cover.jpg](https://drive.google.com/file/d/1WJwDx0lqwwXDI3zdzDTWP1BF67V5VRFx/view)
 - Drive 文件 ID：`1WJwDx0lqwwXDI3zdzDTWP1BF67V5VRFx`
-- 源地址：https://pbs.twimg.com/media/HaPAQh0XkAAGwLr.jpg
-- 图面可见文字：
   - R.I.P.
     安息吧
   - UNIT TESTS
@@ -73,12 +49,9 @@ But over the last year or so, the industry has made such a leap that things whic
 
 ## 我们当初为什么需要单元测试
 
-![配图 02：经典测试金字塔](https://drive.google.com/file/d/1dIR8tjxvtbG3-GAYyr7h03iJH3HjfRaT/view)
+![](/images/zhuan-md/2026-12-25/ematsyuk-572710/media/02.jpg)
 
-- 图片 `02.jpg`：正文配图，位于小节标题 “Why we needed unit tests in the first place” 之后，图片状态：**已保存** → [media/02.jpg](https://drive.google.com/file/d/1dIR8tjxvtbG3-GAYyr7h03iJH3HjfRaT/view)
 - Drive 文件 ID：`1dIR8tjxvtbG3-GAYyr7h03iJH3HjfRaT`
-- 源地址：https://pbs.twimg.com/media/HaPARC-W8AAcmV9.jpg
-- 图面可见文字：
   - The Classic Testing Pyramid
     经典测试金字塔
   - E2E tests
@@ -194,12 +167,9 @@ The testing pyramid was built for a world where humans wrote code slowly and exp
 
 测试金字塔是为这样一个世界建立的：人类缓慢而昂贵地编写代码。那个世界已经不在了。
 
-![配图 03：AI 时代的测试金字塔](https://drive.google.com/file/d/1T4tOm3f_vsxTazTiy6DXlgUZkJphV0AW/view)
+![](/images/zhuan-md/2026-12-25/ematsyuk-572710/media/03.jpg)
 
-- 图片 `03.jpg`：正文配图，位于 “The testing pyramid was built for a world where humans wrote code slowly and expensively. That world is gone.” 之后、 “Classic unit tests have had their day, and honestly, that's fine.” 之前，图片状态：**已保存** → [media/03.jpg](https://drive.google.com/file/d/1T4tOm3f_vsxTazTiy6DXlgUZkJphV0AW/view)
 - Drive 文件 ID：`1T4tOm3f_vsxTazTiy6DXlgUZkJphV0AW`
-- 源地址：https://pbs.twimg.com/media/HaPARkLXMAA1Yqg.jpg
-- 图面可见文字：
   - The Testing Pyramid in the AI Era
     AI 时代的测试金字塔
   - The bottom line: what stays and what gets cut
@@ -242,8 +212,6 @@ Classic unit tests have had their day, and honestly, that's fine.
 Do you still write unit tests in the AI era? Or have you stopped reading them too?
 
 在 AI 时代，你还写单元测试吗？还是你也已经不再读它们了？
-
-## 作者在会话中的回复
 
 按 `conversation_id:2135801619799572710` 检索作者 @e_matsyuk 在该会话中的帖子，共 20 条（含主帖）。其余 19 条都是作者对评论的回复，不是文章正文的延续，按时间附在这里，并附上各自回复的评论。时间均为 Africa/Addis_Ababa（UTC+3）。
 
@@ -357,9 +325,7 @@ Do you still write unit tests in the AI era? Or have you stopped reading them to
    >
    > 该评论没有文字，只有一张 GIF。GIF 未下载。源链接：https://video.twimg.com/tweet_video/HaQhNAIW8AAEm9s.mp4
    >
-   > 预览图状态：**已保存** → [media/04-comment-gif-preview.jpg](https://drive.google.com/file/d/1nzqm19XOe3iml42Lt2SMV777GZakfaVM/view)
-   >
-   > ![评论 GIF 预览图：一个穿黄衣的小男孩](https://drive.google.com/file/d/1nzqm19XOe3iml42Lt2SMV777GZakfaVM/view)
+   > ![](/images/zhuan-md/2026-12-25/ematsyuk-572710/media/04-comment-gif-preview.jpg)
    >
    > 预览图上没有文字。
    >
@@ -562,17 +528,3 @@ Do you still write unit tests in the AI era? Or have you stopped reading them to
     @OnewaytripInv 我也是 😅 只要 E2E 和告警能给我兜底。
 
     https://x.com/e_matsyuk/status/2136176872664740316
-
-## 媒体汇总
-
-| 编号 | 文件 | 内容 | 状态 | Drive 链接 | 源地址 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | `01-cover.jpg` | 文章封面：R.I.P. UNIT TESTS | 已保存 | https://drive.google.com/file/d/1WJwDx0lqwwXDI3zdzDTWP1BF67V5VRFx/view | https://pbs.twimg.com/media/HaPAQh0XkAAGwLr.jpg |
-| 02 | `02.jpg` | 正文配图：The Classic Testing Pyramid | 已保存 | https://drive.google.com/file/d/1dIR8tjxvtbG3-GAYyr7h03iJH3HjfRaT/view | https://pbs.twimg.com/media/HaPARC-W8AAcmV9.jpg |
-| 03 | `03.jpg` | 正文配图：The Testing Pyramid in the AI Era | 已保存 | https://drive.google.com/file/d/1T4tOm3f_vsxTazTiy6DXlgUZkJphV0AW/view | https://pbs.twimg.com/media/HaPARkLXMAA1Yqg.jpg |
-| 04 | `04-comment-gif-preview.jpg` | 评论 @Marsianin781177 所附 GIF 的预览图；GIF 未下载 | 已保存（预览图） | https://drive.google.com/file/d/1nzqm19XOe3iml42Lt2SMV777GZakfaVM/view | https://pbs.twimg.com/tweet_video_thumb/HaQhNAIW8AAEm9s.jpg |
-
-- 文章静态图 3 张：已保存。
-- 评论 GIF：未下载，预览图已保存。GIF 源：https://video.twimg.com/tweet_video/HaQhNAIW8AAEm9s.mp4
-- 音频：无。
-- 图面文字均清晰可读，没有被边缘裁切或字迹过小而无法转录的情况。

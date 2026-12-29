@@ -54,7 +54,8 @@ export function renderFulltext(item: PublicItem): string {
     {
       slug: item.slug,
       canonicalUrl: item.canonicalUrl,
-      pairs: item.pairs.map((p) => ({ original: p.original, zh: p.zh })),
+      lang: item.lang,
+      blocks: item.blocks,
     },
     null,
     2,

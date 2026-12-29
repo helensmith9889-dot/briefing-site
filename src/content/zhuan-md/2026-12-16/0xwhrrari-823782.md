@@ -8,22 +8,8 @@ authorName: "rari🈀"
 sourceUrl: "https://x.com/0xwhrrari"
 originalFilename: "更少人工审批更少回退-Anthropic代码审查流水线6个部分.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# 更少人工审批、更少回退：Anthropic 代码审查流水线的 6 个部分
-
-- **原始标题：** This Anthropic code review paper is f*cking gold（长帖首行，英文；帖文没有单独标题）  
-  中文：这篇 Anthropic 代码审查文章简直是金子般的好东西
-- **作者：** rari🈀（@0xwhrrari）
-- **发布时间：** 2026-12-16 16:40:21（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-16T13:40:21.000Z）
-- **抓取时间：** 2026-12-16 19:21:41（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/0xwhrrari/status/2133195528682823782
-- **原链接：** https://x.com/0xwhrrari/status/2133195528682823782
-- **引用帖：** akari（@akarixbt），https://x.com/akarixbt/status/2129927765109416007 ，2026-12-07 16:15:26（UTC+3），附官方 X Article「Harness, Loop and Graph: The Three Layers Every AI Agent Runs On」：https://x.com/i/article/2129790390777548800
-- **正文完整状态：** 完整。主帖是英文长帖（不是 X Article），接口 `text` 在第三段被截断，完整正文取自内置 X 工具 `get_posts_by_id` 返回的 `note_tweet.text`（请求字段 `note_post`）。帖文附 1 个视频（24 秒），并引用 akari 的 X Article 帖。引用帖所附文章正文取自 `article.plain_text`（35046 字符），`plain_text` 不含的 58 个代码块/表格按文章块结构补回，内容与官方 `article.entities.code` 一致（块结构取自公开接口 fxtwitter，仅用于还原标题层级、代码块、分隔线、图片和嵌入帖位置）。全文为英文，按「一行原文、一行中文翻译」附中文翻译；代码块保留原始排版，并在代码块后附译文（代码与配置只译注释和提示词字符串）。文章内嵌 44 条他人帖子，已在原位置收录全文并翻译；其中嵌入帖引用或回复的 10 条帖子也一并收录并翻译。3 条嵌入帖本身是 X Article，已收录其帖文和文章全文（`article.plain_text`）并翻译，文章中的代码块、表格和图片按块结构补回。线程：按 `conversation_id` 检索，共 13 条（主帖 + 12 条他人回复），作者在该会话中没有续写；其中 stackledger 的回复在会话检索的 `text` 中被截断，已按 ID 重新读取 `note_tweet.text` 取得全文。媒体：主帖视频预览图 1 张、引用文章封面 1 张、引用文章插图 11 张、嵌入帖及被引用帖的图片和视频预览图 30 张、嵌入帖所附文章的封面和插图 15 张，共 58 张，均已保存到本条目 media/。视频均未下载，保留源链接。
-- **归档说明：** 图片中的文字为逐张查看图片后转录，附在对应图片下方，英文一行、中文翻译一行。部分嵌入帖图片字号很小或为录屏画面，只记录画面说明，未逐字转录。
-
-## 帖文正文
 
 This Anthropic code review paper is f*cking gold  
 这篇 Anthropic 代码审查文章简直是金子般的好东西
@@ -114,14 +100,9 @@ Then read the article below ↓
 ## 帖文视频
 
 - 视频：1 个，时长 24 秒，media_key `13_2133195123043311616`，尺寸 1800×2600。
-- 源链接：https://x.com/0xwhrrari/status/2133195528682823782/video/1
 - 视频状态：**未下载**（按默认规则不下载视频）。
 
-### 视频预览图
-
-![主帖视频预览图：Harness Notes 2026 年 12 月刊，更少的人工，更少的回退。](https://pbs.twimg.com/amplify_video_thumb/2133195123043311616/img/hQ4Yfum18-pmIg2B.jpg)
-
-- 图片状态：**已保存** → [media/video-preview-hQ4Yfum18-pmIg2B.jpg](https://drive.google.com/file/d/1rddbkYFpDVV2gojmLKWaQgQdZFaa237u/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2133195123043311616/img/hQ4Yfum18-pmIg2B.jpg）
+![](https://pbs.twimg.com/amplify_video_thumb/2133195123043311616/img/hQ4Yfum18-pmIg2B.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -272,7 +253,6 @@ independent notes, not affiliated with Anthropic
 独立笔记，与 Anthropic 无关联
 
 source: claude.dev/blog/our-prs-doubled-every-45-days  
-来源：claude.dev/blog/our-prs-doubled-every-45-days
 
 预览图中的提示词（清单 1，共 20 行）：
 
@@ -362,11 +342,7 @@ Harness、Loop 与 Graph：每个 AI Agent 都运行于其上的三层
 - 文章链接：https://x.com/i/article/2129790390777548800
 - 文章作者：akari（@akarixbt）
 
-### 文章封面
-
-![引用文章封面：Harness, Loop, Graph 实地指南。](https://pbs.twimg.com/media/HY6JQg9WYAAYppI.jpg)
-
-- 图片状态：**已保存** → [media/quoted-cover-HY6JQg9WYAAYppI.jpg](https://drive.google.com/file/d/1_cRcV1TK6eWm_-IP81Vu9nZgt7JaW79t/view)（来源：https://pbs.twimg.com/media/HY6JQg9WYAAYppI.jpg）
+![](https://pbs.twimg.com/media/HY6JQg9WYAAYppI.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -454,13 +430,10 @@ OpenRouter 的 Alex Atallah 对这种「周围的一切」的描述，比我见�
 > 「其实差异化空间很大。AI 有入门级的基础需求，就像当年网页有入门级的基础需求一样。」
 >
 > @alexatallah @amasad  
-> @alexatallah @amasad
 >
 > （该帖媒体：视频（83.7 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2128965075365228544/img/TMycGp-CVNiOmGet.jpg)
->
-> - 图片状态：**已保存** → [media/e01-2128965103479660630-video-TMycGp-CVNiOmGet.jpg](https://drive.google.com/file/d/18bqnxzr6PsJTRXpFmakBW9poa206UnQo/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2128965075365228544/img/TMycGp-CVNiOmGet.jpg）
+> ![](https://pbs.twimg.com/amplify_video_thumb/2128965075365228544/img/TMycGp-CVNiOmGet.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -519,9 +492,7 @@ Claude Code 的负责人 Boris Cherny 用三行话概括了整个想法
 > >
 > > 短链展开：`https://t.co/eUUYfOlppH` → https://x.com/bcherny/status/2107532985897771152/photo/1  
 > >
-> > ![该帖的附图。](https://pbs.twimg.com/media/HT92FNObkAAJlae.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e26-ref2107532985897771152-photo-HT92FNObkAAJlae.jpg](https://drive.google.com/file/d/1loBCOb8_zrZQSPzxNsjEhnjNOh0rRvW5/view)（来源：https://pbs.twimg.com/media/HT92FNObkAAJlae.jpg）
+> > ![](https://pbs.twimg.com/media/HT92FNObkAAJlae.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -712,9 +683,7 @@ In April 2023 Andrej Karpathy described the direction before most people had a w
 > >
 > > （该帖媒体：视频（73.8 秒）。视频未下载，按图片规则保存预览图。）
 > >
-> > ![该帖的视频预览图。](https://pbs.twimg.com/ext_tw_video_thumb/1642180776287703042/pu/img/vPXSTwinqnjf2rHX.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e27-ref1642181498278408193-video-vPXSTwinqnjf2rHX.jpg](https://drive.google.com/file/d/1KhcQq5745Mzl-mSXN8ScUV1hR8PguhqH/view)（来源：https://pbs.twimg.com/ext_tw_video_thumb/1642180776287703042/pu/img/vPXSTwinqnjf2rHX.jpg）
+> > ![](https://pbs.twimg.com/ext_tw_video_thumb/1642180776287703042/pu/img/vPXSTwinqnjf2rHX.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -849,7 +818,6 @@ OpenAI 描述了如今每个这类产品都在做的分工
 > 他们的应用程序掌控界面、上下文、工具和审批，而 harness 负责处理 Agent loop。
 >
 > https://t.co/shi2vwqxh4  
-> https://t.co/shi2vwqxh4
 >
 > 短链展开：`https://t.co/shi2vwqxh4` → https://developers.openai.com/blog/codex-as-a-platform  
 >
@@ -888,9 +856,7 @@ GRAPH    = 结构      存在哪些步骤、步骤之间流动什么、由谁选
 The three are not competitors, they nest  
 三者不是竞争关系，而是嵌套关系
 
-![引用文章插图 1。](https://pbs.twimg.com/media/HY6KTBGX0AAcAWN.jpg)
-
-- 图片状态：**已保存** → [media/quoted-01-HY6KTBGX0AAcAWN.jpg](https://drive.google.com/file/d/1Sq_JfPDDtymy7B5Mg2Cg3nXO0x9IdA4l/view)（来源：https://pbs.twimg.com/media/HY6KTBGX0AAcAWN.jpg）
+![](https://pbs.twimg.com/media/HY6KTBGX0AAcAWN.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -1087,9 +1053,7 @@ The session is what actually happened
 If they are the same thing, every compaction, crash and restart deletes part of your agent's history  
 如果两者是同一个东西，那么每次压缩、崩溃和重启都会删掉你 Agent 历史的一部分
 
-![引用文章插图 2。](https://pbs.twimg.com/media/HY6LBzwXYAAscRV.jpg)
-
-- 图片状态：**已保存** → [media/quoted-02-HY6LBzwXYAAscRV.jpg](https://drive.google.com/file/d/1uLFB6VEWl074V_sI789QkUxUhEZkVe1k/view)（来源：https://pbs.twimg.com/media/HY6LBzwXYAAscRV.jpg）
+![](https://pbs.twimg.com/media/HY6LBzwXYAAscRV.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -1498,9 +1462,7 @@ DATA   schema + ranges + freshness
 > >
 > > 短链展开：`https://t.co/K97VHyLvIX` → https://x.com/rishi_desai2/status/2062930906818769356/photo/1  
 > >
-> > ![该帖的附图。](https://pbs.twimg.com/media/HKEAujfbMAEESsy.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e28-ref2062930906818769356-photo-HKEAujfbMAEESsy.jpg](https://drive.google.com/file/d/16jyuhtZLduzsu72wtnvCDZ01RbqXB4xu/view)（来源：https://pbs.twimg.com/media/HKEAujfbMAEESsy.jpg）
+> > ![](https://pbs.twimg.com/media/HKEAujfbMAEESsy.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -1546,9 +1508,7 @@ It needs a real browser, and in December every big product has one: Claude in Ch
 >
 > （该帖媒体：视频（94.9 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/media/HYaGjHGakAAiYER.jpg)
->
-> - 图片状态：**已保存** → [media/e02-2127535412822659537-video-HYaGjHGakAAiYER.jpg](https://drive.google.com/file/d/1eydfHiMsJ9oVr37OSaQsVD2y1cB7kkFJ/view)（来源：https://pbs.twimg.com/media/HYaGjHGakAAiYER.jpg）
+> ![](https://pbs.twimg.com/media/HYaGjHGakAAiYER.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1594,9 +1554,7 @@ A rule that blocks git push origin main before it runs is a rule
 >
 > 短链展开：`https://t.co/2qyoFYggPH` → https://x.com/OpenAIDevs/status/2123129469447880885/photo/1  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HXbeaDuWQAAg5c7.png)
->
-> - 图片状态：**已保存** → [media/e03-2123129469447880885-photo-HXbeaDuWQAAg5c7.png](https://drive.google.com/file/d/1mUKZtCIjiLSl3OdS2vpL88I6kMyybAPk/view)（来源：https://pbs.twimg.com/media/HXbeaDuWQAAg5c7.png）
+> ![](https://pbs.twimg.com/media/HXbeaDuWQAAg5c7.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1708,9 +1666,7 @@ Lauren Tan, who works on Grok Bot at SpaceXSI, turned this into an order of pref
 >
 > 短链展开：`https://t.co/u9xIlN3eN0` → https://github.com/cursor/plugins/tree/main/pstack  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HUw_sHsboAARf-5.jpg)
->
-> - 图片状态：**已保存** → [media/e04-2111133080526495985-photo-HUw_sHsboAARf-5.jpg](https://drive.google.com/file/d/1nt9g-sbX5q31idz_R90ZJuZZtr57GGmC/view)（来源：https://pbs.twimg.com/media/HUw_sHsboAARf-5.jpg）
+> ![](https://pbs.twimg.com/media/HUw_sHsboAARf-5.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1720,9 +1676,7 @@ Lauren Tan, who works on Grok Bot at SpaceXSI, turned this into an order of pref
 > codebase / static analysis / prose / human review  
 > 代码库 / 静态分析 / 文字说明 / 人工审查
 >
-![引用文章插图 3。](https://pbs.twimg.com/media/HY6Mb-cXUAAGhbj.jpg)
-
-- 图片状态：**已保存** → [media/quoted-03-HY6Mb-cXUAAGhbj.jpg](https://drive.google.com/file/d/1Co9p67x9Jn5lBEnbztGRNiW1Lv4D0xpO/view)（来源：https://pbs.twimg.com/media/HY6Mb-cXUAAGhbj.jpg）
+![](https://pbs.twimg.com/media/HY6Mb-cXUAAGhbj.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -1811,9 +1765,7 @@ Lauren 也是这样构建的：四天做一个副业游戏，约 1,150 个 PR，
 > • comments are banned by a lint rule. if code needs explaining, the fix is a better name or a test  
 > • lint 规则禁止写注释。如果代码需要解释，解决办法是更好的命名或一个测试
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HWE_v_LaMAADmkY.jpg)
->
-> - 图片状态：**已保存** → [media/e05-2117043478140276847-photo-HWE_v_LaMAADmkY.jpg](https://drive.google.com/file/d/1RFsT6T3P9eYOk6D5DmaHJo2v1vTPjd1U/view)（来源：https://pbs.twimg.com/media/HWE_v_LaMAADmkY.jpg）
+> ![](https://pbs.twimg.com/media/HWE_v_LaMAADmkY.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1822,17 +1774,13 @@ Lauren 也是这样构建的：四天做一个副业游戏，约 1,150 个 PR，
 >
 > 画面为深色背景的两块状态机/流程图，带红色标注框和底部三条编号说明，字号很小，未逐字转录。  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HWE_xiHasAABpoV.jpg)
->
-> - 图片状态：**已保存** → [media/e06-2117043478140276847-photo-HWE_xiHasAABpoV.jpg](https://drive.google.com/file/d/1hBQB4LM2bXDsjRRHwEcS2z6mWyvbIcrr/view)（来源：https://pbs.twimg.com/media/HWE_xiHasAABpoV.jpg）
+> ![](https://pbs.twimg.com/media/HWE_xiHasAABpoV.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
 > 画面为深色背景的大型流程图，分多个区块，字号很小，未逐字转录。  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HWE8dRMawAE9vMM.png)
->
-> - 图片状态：**已保存** → [media/e07-2117043478140276847-photo-HWE8dRMawAE9vMM.png](https://drive.google.com/file/d/1_s2xvX5hwwvfkRbL2-olijUXTF72N2hk/view)（来源：https://pbs.twimg.com/media/HWE8dRMawAE9vMM.png）
+> ![](https://pbs.twimg.com/media/HWE8dRMawAE9vMM.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1845,9 +1793,7 @@ Lauren 也是这样构建的：四天做一个副业游戏，约 1,150 个 PR，
 > Oct 28, 2026, 9:07 PM PDT  
 > 2026 年 10 月 28 日，晚上 9:07（太平洋夏令时间）
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HWE_yjgaUAAeSc2.png)
->
-> - 图片状态：**已保存** → [media/e08-2117043478140276847-photo-HWE_yjgaUAAeSc2.png](https://drive.google.com/file/d/1F0VJyKa2YdI9RmFvIA-Dp1NtXoapXzDl/view)（来源：https://pbs.twimg.com/media/HWE_yjgaUAAeSc2.png）
+> ![](https://pbs.twimg.com/media/HWE_yjgaUAAeSc2.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -1865,7 +1811,6 @@ Lauren 也是这样构建的：四天做一个副业游戏，约 1,150 个 PR，
 > > 如果我做对了，你应该也能在 X 里面玩它
 > >
 > > https://t.co/diV7PyPaqv  
-> > https://t.co/diV7PyPaqv
 > >
 > > 短链展开：`https://t.co/diV7PyPaqv` → https://tibo.dog  
 > >
@@ -1980,9 +1925,7 @@ In November two people at two different labs said the same thing from the other 
 > **该嵌入帖所附 X Article 全文：** 5 Habits i changed when working with Gemini 4 Neon  
 > 正文取自内置 X 工具返回的 `article.plain_text`（8077 字符）；标题层级、代码块、表格和图片位置按文章块结构补回（块结构取自公开接口 fxtwitter）。
 >
-> ![嵌套文章封面：5 Habits i changed when working with Gemini 4 Neon](https://pbs.twimg.com/media/HX-S_DCWkAAXcQ4.jpg)
->
-> - 图片状态：**已保存** → [media/n1-cover-HX-S_DCWkAAXcQ4.jpg](https://drive.google.com/file/d/1F2jYMwKHxVns-eQDsWwN_3H8EHwzjyky/view)（来源：https://pbs.twimg.com/media/HX-S_DCWkAAXcQ4.jpg）
+> ![](https://pbs.twimg.com/media/HX-S_DCWkAAXcQ4.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2016,9 +1959,7 @@ In November two people at two different labs said the same thing from the other 
 > When instructions conflict, Gemini 4 Neon spends extra thinking tokens trying to resolve them and often follows the older rule instead of my current request. I deleted rigid code-style bans and replaced them with simple judgment cues, such as asking the model to match the surrounding codebase style, naming, and comment density. That cut wasted thinking and raised accuracy.  
 > 当指令冲突时，Gemini 4 Neon 会花费额外的思考 token 试图解决冲突，而且常常遵循旧规则，而不是我当前的请求。我删掉了死板的代码风格禁令，换成简单的判断提示，例如让模型与周围代码库的风格、命名和注释密度保持一致。这减少了浪费的思考，并提高了准确率。
 >
-> ![嵌套文章插图 1。](https://pbs.twimg.com/media/HX-SFAtXcAAMicU.jpg)
->
-> - 图片状态：**已保存** → [media/n1-01-HX-SFAtXcAAMicU.jpg](https://drive.google.com/file/d/1tGYrwcV6xZLG2X4JEeVFi_-9Iynh-UPE/view)（来源：https://pbs.twimg.com/media/HX-SFAtXcAAMicU.jpg）
+> ![](https://pbs.twimg.com/media/HX-SFAtXcAAMicU.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2240,9 +2181,7 @@ In November two people at two different labs said the same thing from the other 
 > Now I keep a project instruction file short: a brief summary of what the repo does, plus real gotchas the model cannot infer from code, such as a non-standard test command or a single file where all shared types must live. I moved domain workflows like long-form editing, UI guidelines, API reviews, and CLI guides into skills with a 1-line description in an index.  
 > 现在我让项目指令文件保持简短：一段关于仓库用途的简要概述，加上模型无法从代码推断出的真实坑点，例如一个非标准的测试命令，或所有共享类型必须存放的那个唯一文件。我把长文编辑、UI 规范、API 审查和 CLI 指南等领域工作流移到了技能中，并在索引里给每个技能写一行描述。
 >
-> ![嵌套文章插图 2。](https://pbs.twimg.com/media/HX-SdN_XEAA-YRM.jpg)
->
-> - 图片状态：**已保存** → [media/n1-02-HX-SdN_XEAA-YRM.jpg](https://drive.google.com/file/d/1Xs3ktha1uheGK3VEIgv0p73_ImoPt5b2/view)（来源：https://pbs.twimg.com/media/HX-SdN_XEAA-YRM.jpg）
+> ![](https://pbs.twimg.com/media/HX-SdN_XEAA-YRM.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2297,9 +2236,7 @@ In November two people at two different labs said the same thing from the other 
 > Even with a 1M token context window, long coding sessions still get noisy, slow down, and eventually need compaction. Compaction always hurts. When an agent summarizes a session mid-task, it breaks the prompt cache, drops line-level details, and forces the model to spend its next turns re-reading files it already opened.  
 > 即使有 100 万 token 的上下文窗口，长时间的编码会话仍然会变得嘈杂、变慢，并最终需要压缩。压缩总会带来损失。当 Agent 在任务中途总结会话时，会破坏提示词缓存，丢掉逐行的细节，并迫使模型在接下来的轮次里重新读取它已经打开过的文件。
 >
-> ![嵌套文章插图 3。](https://pbs.twimg.com/media/HX-ShK-W8AAv3ZE.jpg)
->
-> - 图片状态：**已保存** → [media/n1-03-HX-ShK-W8AAv3ZE.jpg](https://drive.google.com/file/d/1Fq2nyb5NyYDByyy7FY9QQUF4xtWLQp5R/view)（来源：https://pbs.twimg.com/media/HX-ShK-W8AAv3ZE.jpg）
+> ![](https://pbs.twimg.com/media/HX-ShK-W8AAv3ZE.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2513,9 +2450,7 @@ loop 分等级，每一级都包裹着下面一级
 Climb only when the level below is solid  
 只有下面一级稳固了才往上爬
 
-![引用文章插图 4。](https://pbs.twimg.com/media/HY6NEIcWQAASTGM.jpg)
-
-- 图片状态：**已保存** → [media/quoted-04-HY6NEIcWQAASTGM.jpg](https://drive.google.com/file/d/1Lr5aias692ys45lLPfGrqydXZR73QOv1/view)（来源：https://pbs.twimg.com/media/HY6NEIcWQAASTGM.jpg）
+![](https://pbs.twimg.com/media/HY6NEIcWQAASTGM.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -2669,7 +2604,6 @@ The check is deterministic: a test, a type checker, a linter, a build
 > > 这是我们在构建和使用编码 Agent 过程中学到的东西。
 > >
 > > https://t.co/PuBtYuhyhd  
-> > https://t.co/PuBtYuhyhd
 > >
 > > 短链展开：`https://t.co/PuBtYuhyhd` → https://cursor.com/blog/agent-best-practices  
 > >
@@ -2724,9 +2658,7 @@ How much review is worth is a live debate inside the labs
 >
 > （该帖媒体：视频（44.5 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2031087443961851904/img/djTbAdaklBTC4hQE.jpg)
->
-> - 图片状态：**已保存** → [media/e09-2031088171262554195-video-djTbAdaklBTC4hQE.jpg](https://drive.google.com/file/d/1-JFUHrth6OvlEE_IHKcLNoiBvSA80D-5/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2031087443961851904/img/djTbAdaklBTC4hQE.jpg）
+> ![](https://pbs.twimg.com/amplify_video_thumb/2031087443961851904/img/djTbAdaklBTC4hQE.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2823,7 +2755,6 @@ The older version is a clock
 > Agent 的 while 循环来了！
 >
 > https://t.co/vi2B1Bdemk  
-> https://t.co/vi2B1Bdemk
 >
 > 短链展开：`https://t.co/vi2B1Bdemk` → https://code.claude.com/docs/en/scheduled-tasks  
 >
@@ -2854,9 +2785,7 @@ The newer version wakes on the thing itself
 >
 > （该帖媒体：视频（14.6 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2042332212532596736/img/YwBOHFk1xJkZQG0B.jpg)
->
-> - 图片状态：**已保存** → [media/e10-2042332268450963774-video-YwBOHFk1xJkZQG0B.jpg](https://drive.google.com/file/d/1z1gmXlt7Vv3VMYBpWSNamWV_HlD8Osjw/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2042332212532596736/img/YwBOHFk1xJkZQG0B.jpg）
+> ![](https://pbs.twimg.com/amplify_video_thumb/2042332212532596736/img/YwBOHFk1xJkZQG0B.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2880,9 +2809,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 >
 > （该帖媒体：视频（25.4 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg)
->
-> - 图片状态：**已保存** → [media/e11-2127825509849743636-video-ZmKwtTDndagWQjTL.jpg](https://drive.google.com/file/d/10sAMJOqWPpJUtAj__DMVWa6GFcjCfi8U/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg）
+> ![](https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2907,14 +2834,11 @@ Grok Bot 在 12 月 1 日做了同样的转变
 > 「@bot 更新我的例行任务」
 >
 > https://t.co/76Xv7DQpF7 https://t.co/POdv64oY9D  
-> https://t.co/76Xv7DQpF7 https://t.co/POdv64oY9D
 >
 > 短链展开：`https://t.co/76Xv7DQpF7` → https://x.com/bot/status/2127825509849743636  
 > 短链展开：`https://t.co/POdv64oY9D` → https://x.com/ericzakariasson/status/2127826563123278297/photo/6  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO0sYaAAALAJE.jpg)
->
-> - 图片状态：**已保存** → [media/e12-2127826563123278297-photo-HYeO0sYaAAALAJE.jpg](https://drive.google.com/file/d/10PefKaadrHi_TYVJ-_okwvn9xDLto5sT/view)（来源：https://pbs.twimg.com/media/HYeO0sYaAAALAJE.jpg）
+> ![](https://pbs.twimg.com/media/HYeO0sYaAAALAJE.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2937,9 +2861,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 >
 > 1.4.0  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO2KRbIAEiZMd.jpg)
->
-> - 图片状态：**已保存** → [media/e13-2127826563123278297-photo-HYeO2KRbIAEiZMd.jpg](https://drive.google.com/file/d/1emoVs1EhKl8KiazMBbU1ZMmxiaq4FFTK/view)（来源：https://pbs.twimg.com/media/HYeO2KRbIAEiZMd.jpg）
+> ![](https://pbs.twimg.com/media/HYeO2KRbIAEiZMd.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2956,9 +2878,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 >
 > 1.4.0  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO0DyaYAAR5iE.jpg)
->
-> - 图片状态：**已保存** → [media/e14-2127826563123278297-photo-HYeO0DyaYAAR5iE.jpg](https://drive.google.com/file/d/1Q9_UKhfLTGLbjVj0z3TTCOAZJaujtMIB/view)（来源：https://pbs.twimg.com/media/HYeO0DyaYAAR5iE.jpg）
+> ![](https://pbs.twimg.com/media/HYeO0DyaYAAR5iE.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2972,9 +2892,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 > 36 public updates  
 > 36 项公开更新
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO3qrbMAA0zId.jpg)
->
-> - 图片状态：**已保存** → [media/e15-2127826563123278297-photo-HYeO3qrbMAA0zId.jpg](https://drive.google.com/file/d/1Zs9uA-OCjnHPVpYYKOwVD6qke6uuUuoE/view)（来源：https://pbs.twimg.com/media/HYeO3qrbMAA0zId.jpg）
+> ![](https://pbs.twimg.com/media/HYeO3qrbMAA0zId.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -2994,9 +2912,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 >
 > 1.4.0  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO25mbYAEhj3f.jpg)
->
-> - 图片状态：**已保存** → [media/e16-2127826563123278297-photo-HYeO25mbYAEhj3f.jpg](https://drive.google.com/file/d/1_JFrqT0WEKWHw4W-6GoxMF8lTuahQa6h/view)（来源：https://pbs.twimg.com/media/HYeO25mbYAEhj3f.jpg）
+> ![](https://pbs.twimg.com/media/HYeO25mbYAEhj3f.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3016,9 +2932,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 >
 > 1.4.0  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HYeO1bcagAAUc5c.jpg)
->
-> - 图片状态：**已保存** → [media/e17-2127826563123278297-photo-HYeO1bcagAAUc5c.jpg](https://drive.google.com/file/d/19l8qLeq8C2cXmHah6SNUW7DB9CS67ylV/view)（来源：https://pbs.twimg.com/media/HYeO1bcagAAUc5c.jpg）
+> ![](https://pbs.twimg.com/media/HYeO1bcagAAUc5c.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3050,9 +2964,7 @@ Grok Bot 在 12 月 1 日做了同样的转变
 > >
 > > （该帖媒体：视频（25.4 秒）。视频未下载，按图片规则保存预览图。）
 > >
-> > ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e11-2127825509849743636-video-ZmKwtTDndagWQjTL.jpg](https://drive.google.com/file/d/10sAMJOqWPpJUtAj__DMVWa6GFcjCfi8U/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg）
+> > ![](https://pbs.twimg.com/amplify_video_thumb/2127821559096344576/img/ZmKwtTDndagWQjTL.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -3148,9 +3060,7 @@ Boris 描述了一个在 Anthropic 内部运行的例子
 >
 > 短链展开：`https://t.co/Z70hStEBH6` → https://claude.ai/code/routines  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HPoZCdEbgAEqqfY.png)
->
-> - 图片状态：**已保存** → [media/e18-2088014489438621990-photo-HPoZCdEbgAEqqfY.png](https://drive.google.com/file/d/1ndjLEDH0dlwc854lw7kp84LK84LhDnpZ/view)（来源：https://pbs.twimg.com/media/HPoZCdEbgAEqqfY.png）
+> ![](https://pbs.twimg.com/media/HPoZCdEbgAEqqfY.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3190,9 +3100,7 @@ Boris 描述了一个在 Anthropic 内部运行的例子
 > Abstraction police | Fixes layering violations  
 > 抽象警察 | 修复分层违规
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HPoY9F3aMAASBZV.jpg)
->
-> - 图片状态：**已保存** → [media/e19-2088014489438621990-photo-HPoY9F3aMAASBZV.jpg](https://drive.google.com/file/d/13Ph3FPedC6zsVwrPnzlvtAQHY7F2Ncig/view)（来源：https://pbs.twimg.com/media/HPoY9F3aMAASBZV.jpg）
+> ![](https://pbs.twimg.com/media/HPoY9F3aMAASBZV.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3245,9 +3153,7 @@ LangChain 在他们所有的内部 Agent 上都运行同样的形态
 > **该嵌入帖所附 X Article 全文：** How to build a knowledge factory  
 > 正文取自内置 X 工具返回的 `article.plain_text`（8211 字符）；标题层级、代码块、表格和图片位置按文章块结构补回（块结构取自公开接口 fxtwitter）。
 >
-> ![嵌套文章封面：How to build a knowledge factory](https://pbs.twimg.com/media/HXqar2DbsAAs_XI.jpg)
->
-> - 图片状态：**已保存** → [media/n2-cover-HXqar2DbsAAs_XI.jpg](https://drive.google.com/file/d/1CkJQp8EK8sdUHsDikSHnCeI0caXB5FSt/view)（来源：https://pbs.twimg.com/media/HXqar2DbsAAs_XI.jpg）
+> ![](https://pbs.twimg.com/media/HXqar2DbsAAs_XI.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3312,9 +3218,7 @@ LangChain 在他们所有的内部 Agent 上都运行同样的形态
 > - Where to get current information — Data access guidance. Which sources to use, what data lives where, and how to query it.  
 >   去哪里获取最新信息 —— 数据访问指引。该使用哪些来源、什么数据存放在哪里，以及如何查询。
 >
-> ![嵌套文章插图 1。](https://pbs.twimg.com/media/HXqawXSbYAABTuC.jpg)
->
-> - 图片状态：**已保存** → [media/n2-01-HXqawXSbYAABTuC.jpg](https://drive.google.com/file/d/1Y9ZmZdR1SSEPwINaZ4v8ZMJGWIzcCFuZ/view)（来源：https://pbs.twimg.com/media/HXqawXSbYAABTuC.jpg）
+> ![](https://pbs.twimg.com/media/HXqawXSbYAABTuC.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3351,9 +3255,7 @@ LangChain 在他们所有的内部 Agent 上都运行同样的形态
 > All of this information is needed for useful agents. Don’t try to maintain it manually - that’s a herculean effort. Rather, you will want to create a system for maintaining it. Generally, the pieces look like:  
 > 有用的 Agent 需要所有这些信息。不要试图手动维护它——那是一项艰巨的工作。相反，你需要创建一个维护它的系统。一般来说，组成部分如下：
 >
-> ![嵌套文章插图 2。](https://pbs.twimg.com/media/HXqazU-bIAAhZzt.jpg)
->
-> - 图片状态：**已保存** → [media/n2-02-HXqazU-bIAAhZzt.jpg](https://drive.google.com/file/d/1yXRn_yrF7apxirpFQHrPLUPdd3AlDVbE/view)（来源：https://pbs.twimg.com/media/HXqazU-bIAAhZzt.jpg）
+> ![](https://pbs.twimg.com/media/HXqazU-bIAAhZzt.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3411,9 +3313,7 @@ LangChain 在他们所有的内部 Agent 上都运行同样的形态
 > That night, the curator agent sees the flagged issue. It also inspects the traces of the agent and notices this back and forth with our finance lead. It updates the relevant skills accordingly (to use the new column when fetching data, and to use the new header when drafting report).  
 > 那天夜里，整理者 Agent 看到了被标记的问题。它还检查了该 Agent 的轨迹，注意到它与我们财务负责人之间的这番来回。它据此更新相关技能（获取数据时使用新列，起草报告时使用新页眉）。
 >
-> ![嵌套文章插图 3。](https://pbs.twimg.com/media/HXqa3cWbMAAyfJO.jpg)
->
-> - 图片状态：**已保存** → [media/n2-03-HXqa3cWbMAAyfJO.jpg](https://drive.google.com/file/d/1QaFaiiRf_sXdsg6iF_HRf1zD1ufMMsia/view)（来源：https://pbs.twimg.com/media/HXqa3cWbMAAyfJO.jpg）
+> ![](https://pbs.twimg.com/media/HXqa3cWbMAAyfJO.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3470,9 +3370,7 @@ And earlier he shared a paper that spells out the three steps
 > 短链展开：`https://t.co/yDd4TwPKwl` → https://arxiv.org/pdf/2606.09498  
 > 短链展开：`https://t.co/a3Dv7ZVaSy` → https://github.com/langchain-ai/deepagents  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HLgjbtNb0AAoN0C.jpg)
->
-> - 图片状态：**已保存** → [media/e20-2069443268593537470-photo-HLgjbtNb0AAoN0C.jpg](https://drive.google.com/file/d/18qL8kUR2wmUTzLNCtA44x2EE8eV418NZ/view)（来源：https://pbs.twimg.com/media/HLgjbtNb0AAoN0C.jpg）
+> ![](https://pbs.twimg.com/media/HLgjbtNb0AAoN0C.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3494,9 +3392,7 @@ An improvement loop without regression tests is drift with good intentions
 A loop is only as good as its exits, and there are three honest ones  
 loop 的好坏取决于它的出口，而诚实的出口有三个
 
-![引用文章插图 5。](https://pbs.twimg.com/media/HY6OepHWkAAaO4P.jpg)
-
-- 图片状态：**已保存** → [media/quoted-05-HY6OepHWkAAaO4P.jpg](https://drive.google.com/file/d/14WYsEo-n0rQuKS8Ez_hxdfJyrs4IfemA/view)（来源：https://pbs.twimg.com/media/HY6OepHWkAAaO4P.jpg）
+![](https://pbs.twimg.com/media/HY6OepHWkAAaO4P.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -3695,9 +3591,7 @@ Harrison Chase framed the same choice almost three years ago, when he described 
 >
 > 短链展开：`https://t.co/i5vdJ9parX` → https://x.com/hwchase17/status/1749525973287289133/photo/1  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/GEeQkhIa0AAyMrE.jpg)
->
-> - 图片状态：**已保存** → [media/e21-1749525973287289133-photo-GEeQkhIa0AAyMrE.jpg](https://drive.google.com/file/d/1eQWUC78cExJPXpFrGdwvv40b7SCMnxSs/view)（来源：https://pbs.twimg.com/media/GEeQkhIa0AAyMrE.jpg）
+> ![](https://pbs.twimg.com/media/GEeQkhIa0AAyMrE.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -3773,9 +3667,7 @@ So make both visible: a router logs its input and its choice, a gate logs the ev
 Every public agent system I have read is built from four shapes  
 我读过的每个公开 Agent 系统，都是由四种形态构成的
 
-![引用文章插图 6。](https://pbs.twimg.com/media/HY6O_ZQXUAAR97n.jpg)
-
-- 图片状态：**已保存** → [media/quoted-06-HY6O_ZQXUAAR97n.jpg](https://drive.google.com/file/d/1uck2Xhzc5PFc_7bd_uADitXYvf_5tMV5/view)（来源：https://pbs.twimg.com/media/HY6O_ZQXUAAR97n.jpg）
+![](https://pbs.twimg.com/media/HY6O_ZQXUAAR97n.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -4035,9 +3927,7 @@ The products now ship this shape for you
 > >
 > > （该帖媒体：视频（82.7 秒）。视频未下载，按图片规则保存预览图。）
 > >
-> > ![该帖的视频预览图。](https://pbs.twimg.com/media/HSbyf9bWAAAV6Bd.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e29-ref2100632677904744716-video-HSbyf9bWAAAV6Bd.jpg](https://drive.google.com/file/d/19A_iuF1PV0UpIZfM-C2j60PEz8aHaiKm/view)（来源：https://pbs.twimg.com/media/HSbyf9bWAAAV6Bd.jpg）
+> > ![](https://pbs.twimg.com/media/HSbyf9bWAAAV6Bd.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -4082,9 +3972,7 @@ In Claude Code you get it by asking: mention "workflow" in a prompt and the grap
 > Mention "workflow" in a prompt and Claude will dynamically create an orchestration plan that it strictly follows, allowing you to confidently trust that every stage happens in the right order even across 100s of agents.  
 > 在提示词中提到「workflow」，Claude 就会动态创建一个它会严格遵循的编排计划，让你可以放心地相信每个阶段都会按正确顺序发生，即使涉及数百个 Agent。
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HJbIQaQXkAEnq4A.jpg)
->
-> - 图片状态：**已保存** → [media/e22-2060054180379689074-photo-HJbIQaQXkAEnq4A.jpg](https://drive.google.com/file/d/12s3fAO7HVmkKPtlq8IFwWZBkcJPUvWGE/view)（来源：https://pbs.twimg.com/media/HJbIQaQXkAEnq4A.jpg）
+> ![](https://pbs.twimg.com/media/HJbIQaQXkAEnq4A.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4178,9 +4066,7 @@ Scaling long-running autonomous coding 以及 Agent swarms and the new model eco
 链接：「Scaling long-running autonomous coding」 → https://cursor.com/blog/scaling-agents  
 链接：「Agent swarms and the new model economics」 → https://cursor.com/blog/agent-swarm-model-economics  
 
-![引用文章插图 7。](https://pbs.twimg.com/media/HY6P7MoWIAAcPr1.jpg)
-
-- 图片状态：**已保存** → [media/quoted-07-HY6P7MoWIAAcPr1.jpg](https://drive.google.com/file/d/18B2MvxtBP83zNeXtS8imoEcw9tYo8F_N/view)（来源：https://pbs.twimg.com/media/HY6P7MoWIAAcPr1.jpg）
+![](https://pbs.twimg.com/media/HY6P7MoWIAAcPr1.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -4275,9 +4161,7 @@ OpenAI 为一个狭窄的任务构建了一个
 >
 > （该帖媒体：视频（23.1 秒）。视频未下载，按图片规则保存预览图。）
 >
-> ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2123470811633762304/img/wtyVj9mVfGERxFO5.jpg)
->
-> - 图片状态：**已保存** → [media/e23-2123471880292299171-video-wtyVj9mVfGERxFO5.jpg](https://drive.google.com/file/d/1vHPitMiEzWXz12DQqQOJ2WjeZnmzh2eE/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2123470811633762304/img/wtyVj9mVfGERxFO5.jpg）
+> ![](https://pbs.twimg.com/amplify_video_thumb/2123470811633762304/img/wtyVj9mVfGERxFO5.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4395,9 +4279,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > **该嵌入帖所附 X Article 全文：** The unreasonable effectiveness of ticketing systems for agents  
 > 正文取自内置 X 工具返回的 `article.plain_text`（5504 字符）；标题层级、代码块、表格和图片位置按文章块结构补回（块结构取自公开接口 fxtwitter）。
 >
-> ![嵌套文章封面：The unreasonable effectiveness of ticketing systems for agents](https://pbs.twimg.com/media/HYymWrCbYAA5hBt.jpg)
->
-> - 图片状态：**已保存** → [media/n3-cover-HYymWrCbYAA5hBt.jpg](https://drive.google.com/file/d/10fVB8_9maCmGgPxoPNr68rLkGTSuf-Nb/view)（来源：https://pbs.twimg.com/media/HYymWrCbYAA5hBt.jpg）
+> ![](https://pbs.twimg.com/media/HYymWrCbYAA5hBt.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4433,9 +4315,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > When thinking of using a ticketing system, you can break it down into who is creating the tickets and who is doing the tickets.  
 > 在考虑使用工单系统时，你可以按谁创建工单、谁处理工单来拆分。
 >
-> ![嵌套文章插图 1。](https://pbs.twimg.com/media/HYymanba8AAcVHv.jpg)
->
-> - 图片状态：**已保存** → [media/n3-05-HYymanba8AAcVHv.jpg](https://drive.google.com/file/d/1_-nK3MiZI-sD7jbN-ShWxaiEDezFnaFE/view)（来源：https://pbs.twimg.com/media/HYymanba8AAcVHv.jpg）
+> ![](https://pbs.twimg.com/media/HYymanba8AAcVHv.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4468,9 +4348,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > Standard ticketing systems today - think Linear, Jira, IT help desks, customer support.  
 > 如今标准的工单系统——想想 Linear、Jira、IT 服务台、客户支持。
 >
-> ![嵌套文章插图 2。](https://pbs.twimg.com/media/HYyjUHTaAAAcOjw.jpg)
->
-> - 图片状态：**已保存** → [media/n3-06-HYyjUHTaAAAcOjw.jpg](https://drive.google.com/file/d/1vbkW5BfFkL864IRWCYSL1-POAqSgUKQR/view)（来源：https://pbs.twimg.com/media/HYyjUHTaAAAcOjw.jpg）
+> ![](https://pbs.twimg.com/media/HYyjUHTaAAAcOjw.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4543,9 +4421,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > Customer support is the obvious example of where this working well right now. That is in part because these ticketing systems already existing for customer support, so its easy to just plug agents in there. But you don’t need to have had an existing ticketing system to make this work for agents - you can just create one!  
 > 客户支持是这种方式目前运作良好的明显例子。部分原因是客户支持本来就有这些工单系统，所以很容易直接把 Agent 接入其中。但你并不需要已经有一个现成的工单系统才能让它为 Agent 服务——你完全可以新建一个！
 >
-> ![嵌套文章插图 3。](https://pbs.twimg.com/media/HYyjsUkakAAsqvw.jpg)
->
-> - 图片状态：**已保存** → [media/n3-01-HYyjsUkakAAsqvw.jpg](https://drive.google.com/file/d/1SEjfe5jjDmd2yq8WN-YjsHVpD96rOQcl/view)（来源：https://pbs.twimg.com/media/HYyjsUkakAAsqvw.jpg）
+> ![](https://pbs.twimg.com/media/HYyjsUkakAAsqvw.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4583,9 +4459,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > Since the agent is always on, running in the background - it needs a way to communicate the help or approvals it needs from humans. We use a ticketing system for this! Each rep has a dashboard where they can see all the tasks the agent is blocked on them for.  
 > 由于这个 Agent 始终在线、在后台运行——它需要一种方式来传达它需要人类提供的帮助或审批。我们为此使用工单系统！每位销售代表都有一个仪表盘，可以看到 Agent 因等待他们而被阻塞的所有任务。
 >
-> ![嵌套文章插图 4。](https://pbs.twimg.com/media/HYyjNjGbwAAynew.png)
->
-> - 图片状态：**已保存** → [media/n3-03-HYyjNjGbwAAynew.png](https://drive.google.com/file/d/1l78vWzvIXpswQ_WjjgAF1D7hSX7gINwO/view)（来源：https://pbs.twimg.com/media/HYyjNjGbwAAynew.png）
+> ![](https://pbs.twimg.com/media/HYyjNjGbwAAynew.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4628,9 +4502,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > Factory recently launched a new feature - workstreams. In workstreams, agents drive long running, autonomous goals, often by spawning subagents. They need a way to organize and keep track of all the work they and their subagents are doing - just doing it in context would not work well.  
 > Factory 最近推出了一项新功能——workstreams。在 workstreams 中，Agent 推动长期运行的自主目标，常常通过生成子 Agent 来实现。它们需要一种方式来组织和跟踪自己及子 Agent 正在做的所有工作——只在上下文中做这件事效果不会好。
 >
-> ![嵌套文章插图 5。](https://pbs.twimg.com/media/HYyjHB-bMAAT2oP.jpg)
->
-> - 图片状态：**已保存** → [media/n3-04-HYyjHB-bMAAT2oP.jpg](https://drive.google.com/file/d/1VYcc-6S7Jjm8K3eL6S-DFdZPJr7SFLe-/view)（来源：https://pbs.twimg.com/media/HYyjHB-bMAAT2oP.jpg）
+> ![](https://pbs.twimg.com/media/HYyjHB-bMAAT2oP.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4669,9 +4541,7 @@ Harrison Chase argued from the other end the day before: the boring structure is
 > | 解决的问题 | 评估/规格 | 异步人在回路 | 长周期状态 |  
 > | 示例 | 客户支持 | LangChain GTM Agent | Factory Workstreams |  
 >
-> ![嵌套文章插图 6。](https://pbs.twimg.com/media/HYymdrqaoAAEwR-.jpg)
->
-> - 图片状态：**已保存** → [media/n3-02-HYymdrqaoAAEwR-.jpg](https://drive.google.com/file/d/1FCuDL28tTe4_guOTuUfnbQ_VkvJgSRWE/view)（来源：https://pbs.twimg.com/media/HYymdrqaoAAEwR-.jpg）
+> ![](https://pbs.twimg.com/media/HYymdrqaoAAEwR-.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -4805,9 +4675,7 @@ The layers are about responsibility, not about which file the code lives in
 #### Relay, all three at once  
 #### Relay，三层同时在场
 
-![引用文章插图 8。](https://pbs.twimg.com/media/HY6QiRRWgAA94Jo.jpg)
-
-- 图片状态：**已保存** → [media/quoted-08-HY6QiRRWgAA94Jo.jpg](https://drive.google.com/file/d/1DX8QY_UQGruETiJn-Jraa0Z6lvswVrLg/view)（来源：https://pbs.twimg.com/media/HY6QiRRWgAA94Jo.jpg）
+![](https://pbs.twimg.com/media/HY6QiRRWgAA94Jo.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -4947,9 +4815,7 @@ When an agent is not good enough, the order matters
 A graph on top of an agent with no sensors is a more complicated agent with no sensors  
 在一个没有传感器的 Agent 上叠加 graph，只会得到一个更复杂的、没有传感器的 Agent
 
-![引用文章插图 9。](https://pbs.twimg.com/media/HY6Qz5IXIAA_kw2.jpg)
-
-- 图片状态：**已保存** → [media/quoted-09-HY6Qz5IXIAA_kw2.jpg](https://drive.google.com/file/d/1P6QRlfpZEBDodF5XUUdXD5ixSfcaiEp7/view)（来源：https://pbs.twimg.com/media/HY6Qz5IXIAA_kw2.jpg）
+![](https://pbs.twimg.com/media/HY6Qz5IXIAA_kw2.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -5135,7 +5001,6 @@ The names differ between tools, the jobs don't
 | Graph | 子 Agent、工作流、Projects | 子 Agent、自定义 Agent | 多个 bot，一个主 bot 负责路由
 
 #### Claude Code  
-#### Claude Code
 
 Hooks are where loops meet the harness  
 Hook 是 loop 与 harness 相遇的地方
@@ -5192,9 +5057,7 @@ Most teams can now write code faster than they can merge it
 > >
 > > （该帖媒体：视频（46.1 秒）。视频未下载，按图片规则保存预览图。）
 > >
-> > ![该帖的视频预览图。](https://pbs.twimg.com/amplify_video_thumb/2124957499291832320/img/5uvC76lCrhP03Rlr.jpg)
-> >
-> > - 图片状态：**已保存** → [media/e30-ref2124959436640858475-video-5uvC76lCrhP03Rlr.jpg](https://drive.google.com/file/d/1TW7XbVMFHcb-_kuYXcmX7q3UzwAqpAM7/view)（来源：https://pbs.twimg.com/amplify_video_thumb/2124957499291832320/img/5uvC76lCrhP03Rlr.jpg）
+> > ![](https://pbs.twimg.com/amplify_video_thumb/2124957499291832320/img/5uvC76lCrhP03Rlr.jpg)
 > >
 > > 图中文字（英文原文 + 中文翻译）：
 > >
@@ -5205,7 +5068,6 @@ That is the bottleneck from Boris's 388-PR thread, turned into a product: the sl
 这就是 Boris 那条 388 个 PR 的帖子串里的瓶颈，被做成了产品：大多数 Agent graph 中最慢的节点，就是审查与合并关卡
 
 #### Codex  
-#### Codex
 
 OpenAI says every Codex surface, the app, the CLI, the web app and the IDE plugins, runs on one harness  
 OpenAI 表示，每个 Codex 界面——应用、CLI、网页应用和 IDE 插件——都运行在同一个 harness 上
@@ -5222,7 +5084,6 @@ OpenAI 表示，每个 Codex 界面——应用、CLI、网页应用和 IDE 插�
 > 我们正在分享 Codex App Server 的细节，这是一个把这个 harness 暴露出来供集成的 JSON-RPC 协议。
 >
 > https://t.co/NdqI98cZpc  
-> https://t.co/NdqI98cZpc
 >
 > 短链展开：`https://t.co/NdqI98cZpc` → https://openai.com/index/unlocking-the-codex-harness  
 >
@@ -5293,7 +5154,6 @@ OpenAI 自己的团队在一个内部产品上就是这样运行 Codex 的
 > 下面是一个指挥 Codex 的小团队如何开启并合并 1,500 个拉取请求，在零手工编码的情况下交付一个供数百名内部用户使用的产品。
 >
 > https://t.co/2GaeX7We2n  
-> https://t.co/2GaeX7We2n
 >
 > 短链展开：`https://t.co/2GaeX7We2n` → https://openai.com/index/harness-engineering/  
 >
@@ -5301,7 +5161,6 @@ They called the write-up harness engineering, and the title is the finding: the 
 他们把那篇文章称为 harness 工程，标题就是结论：工程师的工作从写代码，转向构建 Codex 写代码所处的场所
 
 #### Grok Bot  
-#### Grok Bot
 
 Claude Code and Codex are harnesses you configure around a repo  
 Claude Code 和 Codex 是你围绕仓库配置的 harness
@@ -5336,7 +5195,6 @@ When a bot needs code changed, it starts a Grok Build cloud agent and checks wha
 > 我的工程师 @bot 能管理的云端 Agent 数量，是我独自能应付的 20 倍。试试看！
 >
 > https://t.co/xnEctZNWx0  
-> https://t.co/xnEctZNWx0
 >
 > 短链展开：`https://t.co/xnEctZNWx0` → https://x.ai/bot/fY1xWwCLzDDGVe3GwH78j  
 >
@@ -5382,7 +5240,6 @@ Few bots, narrow edges.
 > 还有我最喜欢的技巧：使用语音模式或转录选项！这是一次性倾倒大量信息的好办法。然后在最后，让你的 bot「用你自己的话复述一遍」，这样你就能确认它理解了你
 >
 > https://t.co/ajrjeHdzUO  
-> https://t.co/ajrjeHdzUO
 >
 > 短链展开：`https://t.co/ajrjeHdzUO` → https://x.ai/bot/_jOdbfkB16zxu7MRcmReE  
 >
@@ -5412,9 +5269,7 @@ Each stage adds one layer and is useful on its own
 If you stop after stage 2, you already have a better agent than most people run  
 如果你在第 2 阶段之后就停下来，你已经拥有一个比大多数人运行的更好的 Agent
 
-![引用文章插图 10。](https://pbs.twimg.com/media/HY6SmyXXMAAqwtw.jpg)
-
-- 图片状态：**已保存** → [media/quoted-10-HY6SmyXXMAAqwtw.jpg](https://drive.google.com/file/d/1iYUbGbNWTR5jYvbHnbXx9cPyLS-EbmkD/view)（来源：https://pbs.twimg.com/media/HY6SmyXXMAAqwtw.jpg）
+![](https://pbs.twimg.com/media/HY6SmyXXMAAqwtw.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -5623,7 +5478,6 @@ Now harden the harness
       "Bash(git push origin main*)"
     ]
   }
-}
 ```
 
 （此块为权限配置 JSON，保留原文，不另译。）
@@ -5960,9 +5814,7 @@ Relay 或任何类似系统可以预期的十六种故障，按层分组
 Each one: what you see, what to look for in the trace, what fixes it  
 每一种：你看到什么、在轨迹里找什么、什么能修复它
 
-![引用文章插图 11。](https://pbs.twimg.com/media/HY6TyRTW0AAACS8.jpg)
-
-- 图片状态：**已保存** → [media/quoted-11-HY6TyRTW0AAACS8.jpg](https://drive.google.com/file/d/1hBs_vyZtJrqmyqwN6rmzzdSVbUoyKHHe/view)（来源：https://pbs.twimg.com/media/HY6TyRTW0AAACS8.jpg）
+![](https://pbs.twimg.com/media/HY6TyRTW0AAACS8.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -5990,7 +5842,6 @@ The cures repeat. State outside the chat, checks the actor can't edit.
 16 种故障
 
 #### Harness  
-#### Harness
 
 ```plaintext
 text
@@ -6100,7 +5951,6 @@ fix    separate accounts per trust level, least privilege
 修复    按信任级别分开账号，最小权限
 
 #### Loop  
-#### Loop
 
 ```plaintext
 07 PREMATURE DONE
@@ -6209,7 +6059,6 @@ fix    caps, a token budget, a fast path for small tickets
 修复    上限、token 预算、小工单的快速通道
 
 #### Graph  
-#### Graph
 
 ```plaintext
 13 FALSE DEPENDENCY
@@ -6378,9 +6227,7 @@ Everything in this article makes agents more capable, and that is what makes the
 > Any time you combine access to private data with exposure to untrusted content and the ability to externally communicate an attacker can trick the system into stealing your data!  
 > 只要你把访问私有数据、接触不可信内容和对外通信的能力三者结合在一起，攻击者就能诱骗系统窃取你的数据！
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/GtkWaMUa0AAadOA.jpg)
->
-> - 图片状态：**已保存** → [media/e24-1934602159984984235-photo-GtkWaMUa0AAadOA.jpg](https://drive.google.com/file/d/1Tb9FpmzQSz8I36H0yGioTCfO99gn6q3c/view)（来源：https://pbs.twimg.com/media/GtkWaMUa0AAadOA.jpg）
+> ![](https://pbs.twimg.com/media/GtkWaMUa0AAadOA.jpg)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -6496,9 +6343,7 @@ Anthropic 把同样的想法作为一项功能出售
 >
 > 短链展开：`https://t.co/fRkegyMs5t` → https://x.com/claudeai/status/2042308622181339453/photo/1  
 >
-> ![该帖的附图。](https://pbs.twimg.com/media/HFe1a_PWUAACcm3.png)
->
-> - 图片状态：**已保存** → [media/e25-2042308622181339453-photo-HFe1a_PWUAACcm3.png](https://drive.google.com/file/d/1SY4b7nREfFOGelncOLOV6-aBqwKrTG7c/view)（来源：https://pbs.twimg.com/media/HFe1a_PWUAACcm3.png）
+> ![](https://pbs.twimg.com/media/HFe1a_PWUAACcm3.png)
 >
 > 图中文字（英文原文 + 中文翻译）：
 >
@@ -6605,7 +6450,6 @@ EVERY MODEL UPGRADE
 代码块译文：
 
 HARNESS  
-HARNESS
 
 [ ] every run has a contract with a done_when the model doesn't own  
 [ ] 每次运行都有一份契约，其中的 done_when 不由模型掌控
@@ -6632,7 +6476,6 @@ HARNESS
 [ ] 每次运行都留下一条你能在五分钟内读完的轨迹
 
 LOOPS  
-LOOPS
 
 [ ] a verify step the actor can't skip or edit  
 [ ] 有一个执行者无法跳过或编辑的验证步骤
@@ -6653,7 +6496,6 @@ LOOPS
 [ ] harness 改动由 Agent 提出、由人批准
 
 GRAPHS  
-GRAPHS
 
 [ ] each step has one job and a typed output  
 [ ] 每一步只有一项工作，并有带类型的输出
@@ -6814,68 +6656,3 @@ for more practical breakdowns of Grok Bot-> Follow @akarixbt
 
 @0xwhrrari Splitting review by risk is the part more teams should copy. A typo fix and a change to billing or auth shouldn't go through the same gate. And scoring on reverts and incidents beats scoring on review comments, those are just opinions.  
 @0xwhrrari 按风险分流审查是更多团队应该效仿的部分。修一个错别字和改动计费或认证，不应该走同一道关卡。而且用回退和事故来打分，胜过用审查评论来打分，后者只是观点。
-
-## 素材清单
-
-| 文件 | 状态 | Drive 链接 |
-|---|---|---|
-| media/video-preview-hQ4Yfum18-pmIg2B.jpg | 已保存 | https://drive.google.com/file/d/1rddbkYFpDVV2gojmLKWaQgQdZFaa237u/view |
-| media/quoted-cover-HY6JQg9WYAAYppI.jpg | 已保存 | https://drive.google.com/file/d/1_cRcV1TK6eWm_-IP81Vu9nZgt7JaW79t/view |
-| media/quoted-01-HY6KTBGX0AAcAWN.jpg | 已保存 | https://drive.google.com/file/d/1Sq_JfPDDtymy7B5Mg2Cg3nXO0x9IdA4l/view |
-| media/quoted-02-HY6LBzwXYAAscRV.jpg | 已保存 | https://drive.google.com/file/d/1uLFB6VEWl074V_sI789QkUxUhEZkVe1k/view |
-| media/quoted-03-HY6Mb-cXUAAGhbj.jpg | 已保存 | https://drive.google.com/file/d/1Co9p67x9Jn5lBEnbztGRNiW1Lv4D0xpO/view |
-| media/quoted-04-HY6NEIcWQAASTGM.jpg | 已保存 | https://drive.google.com/file/d/1Lr5aias692ys45lLPfGrqydXZR73QOv1/view |
-| media/quoted-05-HY6OepHWkAAaO4P.jpg | 已保存 | https://drive.google.com/file/d/14WYsEo-n0rQuKS8Ez_hxdfJyrs4IfemA/view |
-| media/quoted-06-HY6O_ZQXUAAR97n.jpg | 已保存 | https://drive.google.com/file/d/1uck2Xhzc5PFc_7bd_uADitXYvf_5tMV5/view |
-| media/quoted-07-HY6P7MoWIAAcPr1.jpg | 已保存 | https://drive.google.com/file/d/18B2MvxtBP83zNeXtS8imoEcw9tYo8F_N/view |
-| media/quoted-08-HY6QiRRWgAA94Jo.jpg | 已保存 | https://drive.google.com/file/d/1DX8QY_UQGruETiJn-Jraa0Z6lvswVrLg/view |
-| media/quoted-09-HY6Qz5IXIAA_kw2.jpg | 已保存 | https://drive.google.com/file/d/1P6QRlfpZEBDodF5XUUdXD5ixSfcaiEp7/view |
-| media/quoted-10-HY6SmyXXMAAqwtw.jpg | 已保存 | https://drive.google.com/file/d/1iYUbGbNWTR5jYvbHnbXx9cPyLS-EbmkD/view |
-| media/quoted-11-HY6TyRTW0AAACS8.jpg | 已保存 | https://drive.google.com/file/d/1hBs_vyZtJrqmyqwN6rmzzdSVbUoyKHHe/view |
-| media/e01-2128965103479660630-video-TMycGp-CVNiOmGet.jpg | 已保存 | https://drive.google.com/file/d/18bqnxzr6PsJTRXpFmakBW9poa206UnQo/view |
-| media/e02-2127535412822659537-video-HYaGjHGakAAiYER.jpg | 已保存 | https://drive.google.com/file/d/1eydfHiMsJ9oVr37OSaQsVD2y1cB7kkFJ/view |
-| media/e03-2123129469447880885-photo-HXbeaDuWQAAg5c7.png | 已保存 | https://drive.google.com/file/d/1mUKZtCIjiLSl3OdS2vpL88I6kMyybAPk/view |
-| media/e04-2111133080526495985-photo-HUw_sHsboAARf-5.jpg | 已保存 | https://drive.google.com/file/d/1nt9g-sbX5q31idz_R90ZJuZZtr57GGmC/view |
-| media/e05-2117043478140276847-photo-HWE_v_LaMAADmkY.jpg | 已保存 | https://drive.google.com/file/d/1RFsT6T3P9eYOk6D5DmaHJo2v1vTPjd1U/view |
-| media/e06-2117043478140276847-photo-HWE_xiHasAABpoV.jpg | 已保存 | https://drive.google.com/file/d/1hBQB4LM2bXDsjRRHwEcS2z6mWyvbIcrr/view |
-| media/e07-2117043478140276847-photo-HWE8dRMawAE9vMM.png | 已保存 | https://drive.google.com/file/d/1_s2xvX5hwwvfkRbL2-olijUXTF72N2hk/view |
-| media/e08-2117043478140276847-photo-HWE_yjgaUAAeSc2.png | 已保存 | https://drive.google.com/file/d/1F0VJyKa2YdI9RmFvIA-Dp1NtXoapXzDl/view |
-| media/e09-2031088171262554195-video-djTbAdaklBTC4hQE.jpg | 已保存 | https://drive.google.com/file/d/1-JFUHrth6OvlEE_IHKcLNoiBvSA80D-5/view |
-| media/e10-2042332268450963774-video-YwBOHFk1xJkZQG0B.jpg | 已保存 | https://drive.google.com/file/d/1z1gmXlt7Vv3VMYBpWSNamWV_HlD8Osjw/view |
-| media/e11-2127825509849743636-video-ZmKwtTDndagWQjTL.jpg | 已保存 | https://drive.google.com/file/d/10sAMJOqWPpJUtAj__DMVWa6GFcjCfi8U/view |
-| media/e12-2127826563123278297-photo-HYeO0sYaAAALAJE.jpg | 已保存 | https://drive.google.com/file/d/10PefKaadrHi_TYVJ-_okwvn9xDLto5sT/view |
-| media/e13-2127826563123278297-photo-HYeO2KRbIAEiZMd.jpg | 已保存 | https://drive.google.com/file/d/1emoVs1EhKl8KiazMBbU1ZMmxiaq4FFTK/view |
-| media/e14-2127826563123278297-photo-HYeO0DyaYAAR5iE.jpg | 已保存 | https://drive.google.com/file/d/1Q9_UKhfLTGLbjVj0z3TTCOAZJaujtMIB/view |
-| media/e15-2127826563123278297-photo-HYeO3qrbMAA0zId.jpg | 已保存 | https://drive.google.com/file/d/1Zs9uA-OCjnHPVpYYKOwVD6qke6uuUuoE/view |
-| media/e16-2127826563123278297-photo-HYeO25mbYAEhj3f.jpg | 已保存 | https://drive.google.com/file/d/1_JFrqT0WEKWHw4W-6GoxMF8lTuahQa6h/view |
-| media/e17-2127826563123278297-photo-HYeO1bcagAAUc5c.jpg | 已保存 | https://drive.google.com/file/d/19l8qLeq8C2cXmHah6SNUW7DB9CS67ylV/view |
-| media/e18-2088014489438621990-photo-HPoZCdEbgAEqqfY.png | 已保存 | https://drive.google.com/file/d/1ndjLEDH0dlwc854lw7kp84LK84LhDnpZ/view |
-| media/e19-2088014489438621990-photo-HPoY9F3aMAASBZV.jpg | 已保存 | https://drive.google.com/file/d/13Ph3FPedC6zsVwrPnzlvtAQHY7F2Ncig/view |
-| media/e20-2069443268593537470-photo-HLgjbtNb0AAoN0C.jpg | 已保存 | https://drive.google.com/file/d/18qL8kUR2wmUTzLNCtA44x2EE8eV418NZ/view |
-| media/e21-1749525973287289133-photo-GEeQkhIa0AAyMrE.jpg | 已保存 | https://drive.google.com/file/d/1eQWUC78cExJPXpFrGdwvv40b7SCMnxSs/view |
-| media/e22-2060054180379689074-photo-HJbIQaQXkAEnq4A.jpg | 已保存 | https://drive.google.com/file/d/12s3fAO7HVmkKPtlq8IFwWZBkcJPUvWGE/view |
-| media/e23-2123471880292299171-video-wtyVj9mVfGERxFO5.jpg | 已保存 | https://drive.google.com/file/d/1vHPitMiEzWXz12DQqQOJ2WjeZnmzh2eE/view |
-| media/e24-1934602159984984235-photo-GtkWaMUa0AAadOA.jpg | 已保存 | https://drive.google.com/file/d/1Tb9FpmzQSz8I36H0yGioTCfO99gn6q3c/view |
-| media/e25-2042308622181339453-photo-HFe1a_PWUAACcm3.png | 已保存 | https://drive.google.com/file/d/1SY4b7nREfFOGelncOLOV6-aBqwKrTG7c/view |
-| media/e26-ref2107532985897771152-photo-HT92FNObkAAJlae.jpg | 已保存 | https://drive.google.com/file/d/1loBCOb8_zrZQSPzxNsjEhnjNOh0rRvW5/view |
-| media/e27-ref1642181498278408193-video-vPXSTwinqnjf2rHX.jpg | 已保存 | https://drive.google.com/file/d/1KhcQq5745Mzl-mSXN8ScUV1hR8PguhqH/view |
-| media/e28-ref2062930906818769356-photo-HKEAujfbMAEESsy.jpg | 已保存 | https://drive.google.com/file/d/16jyuhtZLduzsu72wtnvCDZ01RbqXB4xu/view |
-| media/e29-ref2100632677904744716-video-HSbyf9bWAAAV6Bd.jpg | 已保存 | https://drive.google.com/file/d/19A_iuF1PV0UpIZfM-C2j60PEz8aHaiKm/view |
-| media/e30-ref2124959436640858475-video-5uvC76lCrhP03Rlr.jpg | 已保存 | https://drive.google.com/file/d/1TW7XbVMFHcb-_kuYXcmX7q3UzwAqpAM7/view |
-| media/n1-cover-HX-S_DCWkAAXcQ4.jpg | 已保存 | https://drive.google.com/file/d/1F2jYMwKHxVns-eQDsWwN_3H8EHwzjyky/view |
-| media/n1-01-HX-SFAtXcAAMicU.jpg | 已保存 | https://drive.google.com/file/d/1tGYrwcV6xZLG2X4JEeVFi_-9Iynh-UPE/view |
-| media/n1-02-HX-SdN_XEAA-YRM.jpg | 已保存 | https://drive.google.com/file/d/1Xs3ktha1uheGK3VEIgv0p73_ImoPt5b2/view |
-| media/n1-03-HX-ShK-W8AAv3ZE.jpg | 已保存 | https://drive.google.com/file/d/1Fq2nyb5NyYDByyy7FY9QQUF4xtWLQp5R/view |
-| media/n2-cover-HXqar2DbsAAs_XI.jpg | 已保存 | https://drive.google.com/file/d/1CkJQp8EK8sdUHsDikSHnCeI0caXB5FSt/view |
-| media/n2-01-HXqawXSbYAABTuC.jpg | 已保存 | https://drive.google.com/file/d/1Y9ZmZdR1SSEPwINaZ4v8ZMJGWIzcCFuZ/view |
-| media/n2-02-HXqazU-bIAAhZzt.jpg | 已保存 | https://drive.google.com/file/d/1yXRn_yrF7apxirpFQHrPLUPdd3AlDVbE/view |
-| media/n2-03-HXqa3cWbMAAyfJO.jpg | 已保存 | https://drive.google.com/file/d/1QaFaiiRf_sXdsg6iF_HRf1zD1ufMMsia/view |
-| media/n3-cover-HYymWrCbYAA5hBt.jpg | 已保存 | https://drive.google.com/file/d/10fVB8_9maCmGgPxoPNr68rLkGTSuf-Nb/view |
-| media/n3-01-HYyjsUkakAAsqvw.jpg | 已保存 | https://drive.google.com/file/d/1SEjfe5jjDmd2yq8WN-YjsHVpD96rOQcl/view |
-| media/n3-02-HYymdrqaoAAEwR-.jpg | 已保存 | https://drive.google.com/file/d/1FCuDL28tTe4_guOTuUfnbQ_VkvJgSRWE/view |
-| media/n3-03-HYyjNjGbwAAynew.png | 已保存 | https://drive.google.com/file/d/1l78vWzvIXpswQ_WjjgAF1D7hSX7gINwO/view |
-| media/n3-04-HYyjHB-bMAAT2oP.jpg | 已保存 | https://drive.google.com/file/d/1VYcc-6S7Jjm8K3eL6S-DFdZPJr7SFLe-/view |
-| media/n3-05-HYymanba8AAcVHv.jpg | 已保存 | https://drive.google.com/file/d/1_-nK3MiZI-sD7jbN-ShWxaiEDezFnaFE/view |
-| media/n3-06-HYyjUHTaAAAcOjw.jpg | 已保存 | https://drive.google.com/file/d/1vbkW5BfFkL864IRWCYSL1-POAqSgUKQR/view |
-
-视频：主帖 1 个视频，以及嵌入帖/被引用帖中的视频，均未下载，保留源链接；对应预览图已按图片规则保存。

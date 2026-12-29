@@ -8,22 +8,8 @@ authorName: "暴富财阀"
 sourceUrl: "https://x.com/syexiansheng"
 originalFilename: "Neon与Astra双模型协作-400多次Commit总结的编程最佳实践.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# Neon + Astra 双模型协作：400 多次 Commit 后总结的编程最佳实践
-
-- **原始标题：** Neon + Astra 双模型协作：我提交了 400 多次 Commit 后，总结出的编程最佳实践（帖文首行）
-- **作者：** 暴富财阀（@syexiansheng）
-- **发布时间：** 2026-12-17 09:44:00（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-17T06:44:00.000Z）
-- **抓取时间：** 2026-12-18 04:07:59（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/syexiansheng/status/2133453137696465220
-- **原链接：** https://x.com/syexiansheng/status/2133453137696465220
-- **正文完整状态：** 完整。中文长帖，接口 `text` 只返回开头几段，完整正文取自内置 X 工具 `get_posts_by_id` 返回的 `note_tweet.text`；返回中无 `article`（非 X Article）。原帖为中文，不重复翻译。
-- **语言：** 中文（接口 `lang` 为 zh）
-- **线程：** 按 `conversation_id:2133453137696465220` 检索会话，共 33 条（含主帖）。作者本人在会话中回复了 2 条评论，按时间附在文末；其余为其他用户的评论，不并入正文。作者没有追加的正文线程帖。
-- **归档说明：** 正文按原文逐段照录，只加 Markdown 标题层级和列表符号。原文中的角色表（「角色模型职责」起三行）没有分隔符，按内容拆成三列还原为表格，单元格文字未改。
-
-## 帖文正文（中文原文）
 
 ### Neon + Astra 双模型协作：我提交了 400 多次 Commit 后，总结出的编程最佳实践
 
@@ -180,8 +166,6 @@ Neon 负责大局观，Astra 负责工程实现，独立验收负责兜底。
 
 未来最强的程序员，不一定是最会写代码的人，而是最会调度 Agent 的人。
 
-## 同一会话中作者回复其他用户的评论（按时间）
-
 - 徐笑笑（@xuxiaoxiao666）评论，2026-12-17 09:53:56（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/xuxiaoxiao666/status/2133455639741681848 ：
 
 > @syexiansheng 不同模型互相制衡这个点挺有意思的，感觉是给 Agent 加了个 code review 流程
@@ -197,8 +181,6 @@ Neon 负责大局观，Astra 负责工程实现，独立验收负责兜底。
 - 作者回复 @someoneluan，2026-12-17 10:04:18（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/syexiansheng/status/2133458246526791938 ：
 
 > @someoneluan 相辅相成
-
-**媒体汇总：**
 
 - 图片：无。
 - 视频：无。

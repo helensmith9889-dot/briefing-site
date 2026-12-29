@@ -8,36 +8,10 @@ authorName: "Ashpreet Bedi"
 sourceUrl: "https://x.com/ashpreetbedi"
 originalFilename: "主动式Agent平台-The-Proactive-Agent-Platform.md"
 classification: "Agent"
+lang: "en"
 ---
 
-# 主动式 Agent 平台（The Proactive Agent Platform）
-
-- **原始标题：** The Proactive Agent Platform
-- **作者：** Ashpreet Bedi（@ashpreetbedi）
-- **发布时间：** 2026-12-12 20:05:22（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-12T17:05:22.000Z）
-- **抓取时间：** 2026-12-13 16:20:23（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/ashpreetbedi/status/2131797572226351178
-- **原链接：** https://x.com/ashpreetbedi/status/2131797572226351178
-- **官方 X Article：** https://x.com/i/article/2131787560892461056
-- **文章标题：** The Proactive Agent Platform
-- **正文完整状态：** 完整。帖文可见 `text` 仅为短链 `https://t.co/hLZxgSf7xT`，短链首个 Location 为官方 X Article https://x.com/i/article/2131787560892461056 。Article 的 `plain_text`（11581 字符）已全文收录，且与文章块结构的全部 113 个非空文本行逐行一致。英文原文按「一行原文、一行中文翻译」排列。Article 结构（标题、列表、引用、加粗、链接、配图位置）与图片说明取自公开的文章块结构。无代码块、无嵌入帖、无视频。
-
-**帖文可见正文：**
-
-https://t.co/hLZxgSf7xT
-
-短链展开：`https://t.co/hLZxgSf7xT` → https://x.com/i/article/2131787560892461056
-
-**本帖官方 X Article 全文（英文原文 + 中文翻译）：**
-
-**文章封面：**
-
-![封面：浅灰网格背景上，左侧黑色大字「The Proactive Agent Platform」；右侧为分层堆叠的方块平台，中间一层有 OpenAI、Gemini、Claude 等模型图标](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/cover-HZWnfjdXMAAD5Ts.png)
-  - 本地保存副本：[media/cover-HZWnfjdXMAAD5Ts.png](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/cover-HZWnfjdXMAAD5Ts.png)
-  - Drive素材链接：https://drive.google.com/file/d/1ZrBPdb4joNTnP9gzbakn_wtz7K8oL4oO/view
-  - Drive文件ID：1ZrBPdb4joNTnP9gzbakn_wtz7K8oL4oO
-  - 源地址：https://pbs.twimg.com/media/HZWnfjdXMAAD5Ts.png
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1200×480 PNG，54975 字节）
+![](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/cover-HZWnfjdXMAAD5Ts.png)
 
 ## The Proactive Agent Platform
 
@@ -134,12 +108,7 @@ What would it take to build a system that could do this?
 
 **这就是我们在 Agno 正在构建的主动式 Agent 平台。**
 
-![文内配图 1：os.agno.com/company/overview 的 Company 概览页截图，含 Super Agent 任务输入框，以及 Active goals 和 Latest projects 卡片](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/01-HZWlX1xXAAAw3YG.jpg)
-  - 本地保存副本：[media/01-HZWlX1xXAAAw3YG.jpg](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/01-HZWlX1xXAAAw3YG.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1SpDBSiL6k5xX6Fm5mttTUi0O6goXjj63/view
-  - Drive文件ID：1SpDBSiL6k5xX6Fm5mttTUi0O6goXjj63
-  - 源地址：https://pbs.twimg.com/media/HZWlX1xXAAAw3YG.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 1，官方 orig，3282×2562 JPEG，403333 字节）
+![](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/01-HZWlX1xXAAAw3YG.jpg)
   - 图注：Our agent platform at Agno.
   - 图注翻译：我们在 Agno 的 Agent 平台。
 
@@ -300,12 +269,7 @@ A Task is an individual unit of work that can be assigned to an agent, a team of
 
 Task 是一个独立的工作单元，可以分配给一个 Agent、一个 Agent 团队或一个工作流。
 
-![文内配图 2：os.agno.com/company/inbox 的 Company Inbox 页截图，「Reduce unnecessary Slack thread replies」待办带 ACCEPT 按钮，下方为 Updates 列表](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/02-HZWmPUOWoAAWFRi.jpg)
-  - 本地保存副本：[media/02-HZWmPUOWoAAWFRi.jpg](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/02-HZWmPUOWoAAWFRi.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1QcYW3govGA2TH3qaUAYPb6vYJO2lLZy2/view
-  - Drive文件ID：1QcYW3govGA2TH3qaUAYPb6vYJO2lLZy2
-  - 源地址：https://pbs.twimg.com/media/HZWmPUOWoAAWFRi.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 2，官方 orig，3282×2562 JPEG，378127 字节）
+![](/images/zhuan-md/2026-12-13/ashpreetbedi-351178/media/02-HZWmPUOWoAAWFRi.jpg)
   - 图注：CompanyOS Inbox, with a proposed Task waiting for approval and updates from coding agents.
   - 图注翻译：CompanyOS 收件箱：一个待批准的提议 Task，以及来自编程 Agent 的更新。
 
@@ -320,8 +284,6 @@ Who's keeping track of all of this? Who decides which Findings are worth sharing
 **Am I still the orchestrator?**
 
 **我还是那个编排者吗？**
-
-## Super Agent
 
 ## Super Agent
 
@@ -366,12 +328,9 @@ Here's an example of a conversation I'd like to have with Super Agent.
 下面是我希望能和 Super Agent 进行的一段对话示例。
 
 > **Super Agent**
-> **Super Agent**
->
 >
 > I found 3 GitHub issues and 2 conversations in #bugs about having to @mention an agent on every reply in a Slack thread. Even when the agent asks you a question, you have to tag it again to answer.
 > I found 3 GitHub issues and 2 conversations in #bugs about having to @mention an agent on every reply in a Slack thread. Even when the agent asks you a question, you have to tag it again to answer.（我发现了 3 个 GitHub issues 和 2 段 #bugs 里的对话，都是关于在 Slack 线程中每次回复都要 @提及 Agent 的问题。即使 Agent 向你提问，你也得再次标记它才能回答。）
->
 >
 > Should I have Claude Code add a way to continue the conversation after the first @mention?
 > Should I have Claude Code add a way to continue the conversation after the first @mention?（要不要让 Claude Code 增加一种方式，在第一次 @提及之后就能继续对话？）
@@ -392,16 +351,12 @@ A little while later, I hear back in the same thread.
 过了一会儿，我在同一个线程里收到了回复。
 
 > **Super Agent**
-> **Super Agent**
->
 >
 > Claude Code has added a reply_to_thread_after_mention setting.
 > Claude Code has added a reply_to_thread_after_mention setting.（Claude Code 添加了一个 reply_to_thread_after_mention 设置。）
 >
->
 > Once you mention the agent, you can keep talking to it in that thread without tagging it again.
 > Once you mention the agent, you can keep talking to it in that thread without tagging it again.（一旦你提及了 Agent，就可以在该线程里继续和它对话，而不必再次标记它。）
->
 >
 > Should we enable this by default or make it opt-in. I'd keep it opt-in so existing Slack apps keep behaving the way their teams expect.
 > Should we enable this by default or make it opt-in. I'd keep it opt-in so existing Slack apps keep behaving the way their teams expect.（我们应该默认启用，还是设为选择加入？我会保持选择加入，这样现有的 Slack 应用仍能按各自团队预期的方式运行。）
@@ -418,12 +373,9 @@ A little while later:
 又过了一会儿：
 
 > **Super Agent**
-> **Super Agent**
->
 >
 > The PR is ready for review. We've made thread follow-ups opt-in and tested that the agent responds to questions and corrections while staying quiet during conversations between other people.
 > The PR is ready for review. We've made thread follow-ups opt-in and tested that the agent responds to questions and corrections while staying quiet during conversations between other people.（PR 已准备好供评审。我们已将线程后续对话设为选择加入，并测试了 Agent 会回应问题和纠正，同时在其他人之间的对话中保持安静。）
->
 >
 > I've also updated the documentation and added an example.
 > I've also updated the documentation and added an example.（我还更新了文档并添加了一个示例。）
@@ -509,8 +461,6 @@ And we'd love for you to do the same.
 - https://github.com/agno-agi/agno/issues
 - https://docs.agno.com/
 - https://docs.agno.com/agent-platform/setup
-
-**媒体汇总：**
 
 - 已保存静态图 3 张：Article 封面 1 + 文内配图 2。
 - 视频：无。

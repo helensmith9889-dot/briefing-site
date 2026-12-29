@@ -8,48 +8,12 @@ authorName: "@McDonaghMatthew"
 sourceUrl: "https://x.com/McDonaghMatthew"
 originalFilename: "2027年的软件工程.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# 2027 年的软件工程
-
-> 中文文件名：2027年的软件工程.md
-> 原始标题：Software Engineering in 2027
-> 原始标题中文：2027 年的软件工程
-
-## 元信息
-
-- 作者：Matt McDonagh（@McDonaghMatthew）
-- 作者简介：
-
-  Agentic engineer, intelligent systems geek & seed investor
-
-  智能体工程师、智能系统爱好者与种子投资人
-
-- 发布时间：2026-12-26 16:46:54（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T13:46:54.000Z
-- 文章修改时间：2026-12-26 17:09:51（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T14:09:51.000Z
-- 原链接：https://x.com/McDonaghMatthew/status/2136821054131646796?R5=H5N7L9Qll8GQYbpbOkU&s=09
-- 规范 URL：https://x.com/McDonaghMatthew/status/2136821054131646796
-- 规范键：x:status:2136821054131646796
-- 文章链接：https://x.com/i/article/2136814797194723328
-- 文章 ID：2136814797194723328
-- 帖子类型：X Article。帖子正文 text 仅为短链 https://t.co/6B49TZEeEw，展开为上述文章链接。无引用帖。
-- 抓取时间：2026-12-28 18:47（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id 按 ID 取 article 字段（标题与 plain_text）；search_posts_all 按 conversation_id 翻页检索同会话回复。文章分段结构（二级标题、有序/无序列表、粗体与斜体）来自公开接口 api.fxtwitter.com 返回的 article.content.blocks；其各块文字按换行拼接后与 X 接口 article.plain_text 完全一致（均为 10115 字符）。封面图从 pbs.twimg.com 公开地址下载。
-- 正文状态：完整。文章 plain_text 全文收录，未截断，未以摘要替代。
-- 引用帖：无
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无续写。同会话中作者另有 4 条对他人的回复，不是线程续写，未并入正文，附在文末。
-- 媒体状态：文章封面图 1 张，已保存到 media/。作者回复中的动图 1 个未下载，其预览图已保存。无音频。封面图接口未返回 alt 文本。
-- 语言：英文。文章正文、封面图内文字和作者回复均按「一行原文 + 一行中文翻译」排列。
-- 分类：个人 / Agent
 
 ## 封面图
 
-![封面图](https://drive.google.com/file/d/1sZYfqp_eaveZp7a3gtvQ0BAchBvF1lso/view)
-
-- 状态：已保存 [01-cover.jpg](https://drive.google.com/file/d/1sZYfqp_eaveZp7a3gtvQ0BAchBvF1lso/view)（image/jpeg，1440x576，72,571 字节）
-- 源链接：https://pbs.twimg.com/media/HaeC8M_W0AAYdq_.jpg
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/mcdonaghmatthew-646796/media/01-cover.jpg)
 
 图内文字转录：
 
@@ -68,8 +32,6 @@ Usage & Cost
 AI spend
 
 AI 支出
-
-$8,420
 
 $8,420
 
@@ -115,29 +77,15 @@ Cumulative API spend · USD
 
 $12,000
 
-$12,000
-
 $10,000
-
-$10,000
-
-$8,000
 
 $8,000
 
 $6,000
 
-$6,000
-
-$4,000
-
 $4,000
 
 $2,000
-
-$2,000
-
-$0
 
 $0
 
@@ -187,8 +135,6 @@ Engineering
 
 82%
 
-82%
-
 Revenue Ops
 
 营收运营
@@ -196,8 +142,6 @@ Revenue Ops
 17 of 25
 
 25 个中的 17 个
-
-68%
 
 68%
 
@@ -211,8 +155,6 @@ Customer Success
 
 54%
 
-54%
-
 Finance
 
 财务
@@ -223,21 +165,15 @@ Finance
 
 33%
 
-33%
-
 What the work delivered
 
 工作交付成果
 
 MY
 
-MY
-
 My workspace
 
 我的工作区
-
-## 文章正文
 
 Software Engineering in 2027
 
@@ -559,34 +495,27 @@ They are building autonomous factory-building-factories, and merging straight to
 
 他们在建造自主的、能建造工厂的工厂，并直接合并到 main。
 
-## 文末附注：作者对他人的回复（非线程续写）
-
 以下 4 条是作者在同一会话中回复其他账号，不是原帖续写，未并入正文。按时间排列。
 
 ### 回复 1
 
 - 链接：https://x.com/McDonaghMatthew/status/2137237235552727078
 - 时间：2026-12-27 20:20:39（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T17:20:39.000Z
-- 回复对象：@xhawkCEO 的回复 https://x.com/xhawkCEO/status/2137236771020922983
-
-@xhawkCEO https://t.co/sSzK3khAwj
 
 @xhawkCEO https://t.co/sSzK3khAwj
 
 短链展开为动图页：https://x.com/McDonaghMatthew/status/2137237235552727078/photo/1
 
 - 动图状态：未下载。源文件：https://video.twimg.com/tweet_video/Haj973WW4AALJVH.mp4
-- 预览图状态：已保存 [02-reply-gif-preview.jpg](https://drive.google.com/file/d/1ueHvfUPoe2YXrkxtBqCkIaDgGbTbeDiJ/view)（image/jpeg，384x286，32,599 字节）
 - 预览图源链接：https://pbs.twimg.com/tweet_video_thumb/Haj973WW4AALJVH.jpg
 - 预览图内容：一个穿蓝色上衣的小孩坐在林间木板上，画面无可辨认文字。
 
-![回复动图预览](https://drive.google.com/file/d/1ueHvfUPoe2YXrkxtBqCkIaDgGbTbeDiJ/view)
+![](/images/zhuan-md/2026-12-28/mcdonaghmatthew-646796/media/02-reply-gif-preview.jpg)
 
 ### 回复 2
 
 - 链接：https://x.com/McDonaghMatthew/status/2137359136979394848
 - 时间：2026-12-28 04:25:03（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T01:25:03.000Z
-- 回复对象：@PagalavanArivu 的回复 https://x.com/PagalavanArivu/status/2137299901566308827
 
 @PagalavanArivu Move the audit trail from the pull request to the change itself.
 
@@ -604,7 +533,6 @@ Auditors need evidence of control, not a human clicking approve.
 
 - 链接：https://x.com/McDonaghMatthew/status/2137564775337050425
 - 时间：2026-12-28 18:02:11（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T15:02:11.000Z
-- 回复对象：@random_uuid_io 的回复 https://x.com/random_uuid_io/status/2137562141570064771
 
 @random_uuid_io It's more than 70% realized ALREADY.
 
@@ -618,17 +546,9 @@ You are a fool.
 
 - 链接：https://x.com/McDonaghMatthew/status/2137564947261309338
 - 时间：2026-12-28 18:02:52（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T15:02:52.000Z
-- 回复对象：@ashenwolf 的回复 https://x.com/ashenwolf/status/2137562190102327760
 
 @ashenwolf Skill issue :)
 
 @ashenwolf 技术不行 :)
 
 其他账号的回复未并入正文，也未逐条收录。按 conversation_id 翻页检索共得到 31 条会话帖，其中作者本人 5 条（含原帖）。
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 状态 | Drive 链接 | 源链接 | 说明 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-cover.jpg | 图片 image/jpeg，72,571 字节 | 已保存 | https://drive.google.com/file/d/1sZYfqp_eaveZp7a3gtvQ0BAchBvF1lso/view | https://pbs.twimg.com/media/HaeC8M_W0AAYdq_.jpg | 文章封面，图内文字已转录 |
-| 02 | 02-reply-gif-preview.jpg | 图片 image/jpeg，32,599 字节 | 已保存 | https://drive.google.com/file/d/1ueHvfUPoe2YXrkxtBqCkIaDgGbTbeDiJ/view | https://pbs.twimg.com/tweet_video_thumb/Haj973WW4AALJVH.jpg | 作者回复所附动图的预览图；动图本身未下载 |

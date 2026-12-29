@@ -8,18 +8,8 @@ authorName: "Lauren Tan"
 sourceUrl: "https://grok.com"
 originalFilename: "围绕超级智能重塑SDLC-代码库即记忆与Agent自我验证指南.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# 围绕超级智能重塑 SDLC
-
-- **原始标题：** Reinventing the SDLC around superintelligence
-- **副标题：** A guide to adapting the software development lifecycle for agents: the codebase as memory, verification agents can run themselves, and where judgment belongs.
-- **作者：** Lauren Tan（页面 `article:author` 与结构化数据）；栏目：Grok Build · News（grok.com）
-- **发布时间：** 2026-12-14（页面仅标注日期「14 Dec 2026」，`<time datetime="2026-12-14">`，结构化数据 `datePublished` 为 2026-12-14T00:00:00Z，未给出具体时刻，故不补时刻）
-- **抓取时间：** 2026-12-15 02:54:50（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://grok.com/news/reinvent-the-sdlc-around-superintelligence
-- **原链接：** https://grok.com/news/reinvent-the-sdlc-around-superintelligence
-- **正文完整状态：** 完整（按页面当前内容照录）。正文取自当前页面 `<article>` 的 HTML，已去掉导航、面包屑、推荐和页脚；当前页面正文与先前抓取的页面副本逐字一致，并与 WebFetch 返回的正文一致。英文原文按「一行原文、一行中文翻译」排列；代码块先照录原文代码块，再附中文注释代码块。注意：正文中有一段在页面源码里本身就止于「…make large refactors more so」，句子没有写完，此处按原样保留，未补写。倒金字塔图为页面上的 SVG 图形，其 5 个层级文字已按原文收录。本条为用户单独交付的链接，单独归档；ericzakariasson 帖档案中对该页面只记录了标题、作者、链接和简介，该档案未改动。
 
 Reinventing the SDLC around superintelligence
 
@@ -29,14 +19,7 @@ A guide to adapting the software development lifecycle for agents: the codebase 
 
 一份让软件开发生命周期适应 Agent 的指南：代码库即记忆、Agent 能自行运行的验证，以及判断应当放在哪里。
 
-**页面配图（og:image）：**
-
-![页面配图：浅色背景上的一个窗口，命令行中写着「Find every copied workaround」，下方是「48 agents running」和一片圆点阵列，多数为蓝色](/images/zhuan-md/2026-12-15/grok-reinvent-the-sdlc-around-superintelligence/media/og-sdlc-og-image-c6b007f2.png)
-  - 本地保存副本：[media/og-sdlc-og-image-c6b007f2.png](/images/zhuan-md/2026-12-15/grok-reinvent-the-sdlc-around-superintelligence/media/og-sdlc-og-image-c6b007f2.png)
-  - Drive素材链接：https://drive.google.com/file/d/1EXzQWP084GrWOqVrQoHEvimLkbqJLlGO/view
-  - Drive文件ID：1EXzQWP084GrWOqVrQoHEvimLkbqJLlGO
-  - 源地址：https://media.x.ai/v1/website/sdlc-og-image-c6b007f2.png
-  - 保存状态：已保存（页面 og:image，3600×1890 PNG，180214 字节；页面正文内没有其他图片）
+![](/images/zhuan-md/2026-12-15/grok-reinvent-the-sdlc-around-superintelligence/media/og-sdlc-og-image-c6b007f2.png)
 
 Many teams have agents writing most of their code, yet still review changes one by one. This limits the productive returns teams are actually able to realize.
 
@@ -276,8 +259,6 @@ The small loop lets engineers watch how agents work before trusting them with mo
 One morning, an engineer wakes to 20 agent-written PRs and finds that one copied an old workaround. They trace it to the example the agent followed, remove that example, and add a check that rejects the pattern. Tomorrow’s agents begin in a different codebase. None of them remembers the correction, but the codebase does. Do this enough, and a team can go from babysitting a handful of agents to trusting hundreds of them to ship high-quality code.
 
 一天早上，一位工程师醒来，看到 20 个由 Agent 编写的 PR，发现其中一个照抄了一个旧的变通做法。他们把它追溯到 Agent 所仿照的那个示例，移除那个示例，并添加一项拒绝该模式的检查。明天的 Agent 将从一个不同的代码库开始。它们谁也不记得那次纠正，但代码库记得。这样做得足够多，团队就可以从照看少数几个 Agent，转变为信任数百个 Agent 去交付高质量的代码。
-
-**媒体汇总：**
 
 - 已保存静态图 1 张：页面 og:image 1。
 - 视频：无。

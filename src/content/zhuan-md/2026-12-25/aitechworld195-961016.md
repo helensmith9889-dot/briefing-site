@@ -8,32 +8,12 @@ authorName: "@aitechworld195"
 sourceUrl: "https://x.com/aitechworld195"
 originalFilename: "8种RAG架构图解.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 8 种 RAG 架构图解
-
-原始标题 / 帖子原文：
 
 8 RAG Architectures Visually Explained.
 
 8 种 RAG 架构图解。
-
-## 元信息
-
-- 作者：Al Tech World（@aitechworld195）
-- 发布时间：2026-12-24 20:33:58（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-24T17:33:58.000Z
-- 原链接：https://x.com/aitechworld195/status/2136153423619961016?wN=Jx-QcgY9qn02a-BSPZo&s=09
-- 规范 URL：https://x.com/aitechworld195/status/2136153423619961016
-- 规范键：x:status:2136153423619961016
-- 抓取时间：2026-12-25 19:15:46（Africa/Addis_Ababa，UTC+3）
-- 语言：英文（配图文字为英文，下文按一行原文、一行中文翻译排列）
-- 正文状态：完整。帖子文字只有一句，主体内容在 9 张配图中：1 张封面加 8 张架构图。9 张均已保存，图中文字均清晰可读，未见裁切。
-- 线程：会话 ID 为 2136153423619961016。按 conversation_id 检索作者本人帖子，只有这一条，没有同线程续帖。
-- 引用帖：无
-- 媒体：图片 9 张，无视频，无音频
-- 分类：个人 / 待整理（内容是 RAG 架构图解，虽涉及 Agentic RAG，但整体是检索架构说明，不完全属于 Agent 或生图视频）
-
-## 帖子正文
 
 8 RAG Architectures Visually Explained.
 
@@ -41,24 +21,16 @@ classification: "待整理"
 
 （原文末尾的图片链接 https://t.co/lWJwo2b68q 指向本帖附图。）
 
-## 配图文字转录
-
 ### 图 01 · 封面
 
-![图 01](https://drive.google.com/file/d/10sRhzsrIvwzbBq7JMkWyGI-cBN-yMu_s/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/01.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/01.jpg](https://drive.google.com/file/d/10sRhzsrIvwzbBq7JMkWyGI-cBN-yMu_s/view)
-- 源链接：https://pbs.twimg.com/media/HaUkJrbaEAA-Q4G.jpg
 - 图说明：平台未返回 alt_text
 - 说明：封面。目录列出 8 种架构。无裁切。
-
 
 AI ENGINEERING / ARCHITECTURES / RAG
 
 AI 工程 / 架构 / RAG
-
-8
 
 8
 
@@ -104,14 +76,10 @@ Swipe to explore all 8 →
 
 ### 图 02 · 01 Naive RAG
 
-![图 02](https://drive.google.com/file/d/1w1__faUhh9wONOJCTqseMFdBjfC8E6Li/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/02.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/02.jpg](https://drive.google.com/file/d/1w1__faUhh9wONOJCTqseMFdBjfC8E6Li/view)
-- 源链接：https://pbs.twimg.com/media/HaUkKM9bUAAFycE.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 01 / 08，Naive RAG。无裁切。
-
 
 FOUNDATIONAL RAG　　01
 
@@ -175,14 +143,10 @@ AI 工程 | 01 / 08
 
 ### 图 03 · 02 Multi-Query RAG
 
-![图 03](https://drive.google.com/file/d/1FlBs78j59X_hCBE0DdFez8W_ey3q3Kyy/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/03.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/03.jpg](https://drive.google.com/file/d/1FlBs78j59X_hCBE0DdFez8W_ey3q3Kyy/view)
-- 源链接：https://pbs.twimg.com/media/HaUkKqMacAAgz8L.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 02 / 08，Multi-Query RAG。无裁切。
-
 
 QUERY OPTIMIZATION　　02
 
@@ -246,8 +210,6 @@ Unique Chunks
 
 A, B, C, D, E, F
 
-A, B, C, D, E, F
-
 Augmented Prompt
 
 增强提示词
@@ -255,8 +217,6 @@ Augmented Prompt
 Original Query + Unique Chunks
 
 原始查询 + 唯一片段
-
-LLM
 
 LLM
 
@@ -286,14 +246,10 @@ AI 工程 | 02 / 08
 
 ### 图 04 · 03 Hybrid Search RAG
 
-![图 04](https://drive.google.com/file/d/1texibsH06b_yAn4DB3Fcz3sh0ZGaA9pS/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/04.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/04.jpg](https://drive.google.com/file/d/1texibsH06b_yAn4DB3Fcz3sh0ZGaA9pS/view)
-- 源链接：https://pbs.twimg.com/media/HaUkLJcacAAtkDH.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 03 / 08，Hybrid Search RAG。无裁切。
-
 
 RETRIEVAL OPTIMIZATION　　03
 
@@ -345,8 +301,6 @@ BM25 检索 → 倒排索引 → 词面相关片段
 
 HTTP 429
 
-HTTP 429
-
 Too Many Requests
 
 请求过多
@@ -365,8 +319,6 @@ Top-k 排序片段
 
 #1　#2　#3
 
-#1　#2　#3
-
 Augmented Prompt
 
 增强提示词
@@ -374,8 +326,6 @@ Augmented Prompt
 Original Query + Top-k Chunks
 
 原始查询 + Top-k 片段
-
-LLM
 
 LLM
 
@@ -405,14 +355,10 @@ AI 工程 | 03 / 08
 
 ### 图 05 · 04 Self-RAG
 
-![图 05](https://drive.google.com/file/d/1mPDlKWNwqZT6P2xJMg4SviJPZERA2xkD/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/05.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/05.jpg](https://drive.google.com/file/d/1mPDlKWNwqZT6P2xJMg4SviJPZERA2xkD/view)
-- 源链接：https://pbs.twimg.com/media/HaUkLpAbIAAor0R.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 04 / 08，Self-RAG。图中反思标记为 Retrieve、IsREL、IsSUP、IsUSE。无裁切。
-
 
 ADAPTIVE RETRIEVAL　　04
 
@@ -433,8 +379,6 @@ User Query
 Self-RAG Model
 
 Self-RAG 模型
-
-Retrieve　IsREL　IsSUP　IsUSE
 
 Retrieve　IsREL　IsSUP　IsUSE
 
@@ -540,14 +484,10 @@ AI 工程 | 04 / 08
 
 ### 图 06 · 05 Corrective RAG
 
-![图 06](https://drive.google.com/file/d/1tgh-EQhi44wL5a-XBNk5Xuyb5kCLr4eH/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/06.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/06.jpg](https://drive.google.com/file/d/1tgh-EQhi44wL5a-XBNk5Xuyb5kCLr4eH/view)
-- 源链接：https://pbs.twimg.com/media/HaUkMHJaoAA1tL0.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 05 / 08，Corrective RAG。无裁切。
-
 
 RETRIEVAL CORRECTION　　05
 
@@ -623,8 +563,6 @@ Augmented Prompt
 
 LLM
 
-LLM
-
 Generated Answer
 
 生成的回答
@@ -651,14 +589,10 @@ AI 工程 | 05 / 08
 
 ### 图 07 · 06 GraphRAG
 
-![图 07](https://drive.google.com/file/d/1IKtppQZki_sInrPitSHMfmpHcOmXAGUN/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/07.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/07.jpg](https://drive.google.com/file/d/1IKtppQZki_sInrPitSHMfmpHcOmXAGUN/view)
-- 源链接：https://pbs.twimg.com/media/HaUkMlyaIAI2D5a.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 06 / 08，GraphRAG。知识图谱可见标签：Company A、Company B、Research Team、Product X、Market Y、Competitor Z，以及关系 acquires、has team、develops、maintains。无裁切。
-
 
 GRAPH-BASED RETRIEVAL　　06
 
@@ -697,10 +631,6 @@ Company B — develops → Product X
 Company B — 开发 → Product X
 
 Company B —（无关系文字的边）→ Market Y
-
-Company B —（无关系文字的边）→ Market Y
-
-Competitor Z
 
 Competitor Z
 
@@ -744,8 +674,6 @@ Augmented Prompt
 
 LLM
 
-LLM
-
 Generated Answer
 
 生成的回答
@@ -776,14 +704,10 @@ AI 工程 | 06 / 08
 
 ### 图 08 · 07 Agentic RAG
 
-![图 08](https://drive.google.com/file/d/16cVzA3FbW4IirSxsoFH5SRZoDWsCkuub/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/08.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/08.jpg](https://drive.google.com/file/d/16cVzA3FbW4IirSxsoFH5SRZoDWsCkuub/view)
-- 源链接：https://pbs.twimg.com/media/HaUkNIFbkAA3wkX.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 07 / 08，Agentic RAG。无裁切。
-
 
 AGENT-DRIVEN RETRIEVAL　　07
 
@@ -887,14 +811,10 @@ AI 工程 | 07 / 08
 
 ### 图 09 · 08 Multi-Hop RAG
 
-![图 09](https://drive.google.com/file/d/12BwvDvVxTQdwTSqmEjX8gkFDm4PpZSQO/view)
+![](/images/zhuan-md/2026-12-25/aitechworld195-961016/media/09.jpg)
 
-- 保存状态：已保存
-- Drive 副本：[media/09.jpg](https://drive.google.com/file/d/12BwvDvVxTQdwTSqmEjX8gkFDm4PpZSQO/view)
-- 源链接：https://pbs.twimg.com/media/HaUkNpPbgAASIZ0.jpg
 - 图说明：平台未返回 alt_text
 - 说明：架构 08 / 08，Multi-Hop RAG。无裁切。
-
 
 ITERATIVE RETRIEVAL　　08
 
@@ -990,8 +910,6 @@ Original Query + Combined Evidence
 
 LLM
 
-LLM
-
 Final Answer:
 
 最终回答：
@@ -1019,19 +937,3 @@ Supports complex information discovery, but errors in earlier retrieval steps ca
 AI ENGINEERING | 08 / 08
 
 AI 工程 | 08 / 08
-
-## 媒体清单
-
-| 序号 | 文件 | 内容 | 状态 | Drive 副本 | 源链接 | 备注 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01.jpg | 封面：8 RAG Architectures | 已保存 | [01.jpg](https://drive.google.com/file/d/10sRhzsrIvwzbBq7JMkWyGI-cBN-yMu_s/view) | https://pbs.twimg.com/media/HaUkJrbaEAA-Q4G.jpg | — |
-| 02 | 02.jpg | 01 Naive RAG | 已保存 | [02.jpg](https://drive.google.com/file/d/1w1__faUhh9wONOJCTqseMFdBjfC8E6Li/view) | https://pbs.twimg.com/media/HaUkKM9bUAAFycE.jpg | — |
-| 03 | 03.jpg | 02 Multi-Query RAG | 已保存 | [03.jpg](https://drive.google.com/file/d/1FlBs78j59X_hCBE0DdFez8W_ey3q3Kyy/view) | https://pbs.twimg.com/media/HaUkKqMacAAgz8L.jpg | — |
-| 04 | 04.jpg | 03 Hybrid Search RAG | 已保存 | [04.jpg](https://drive.google.com/file/d/1texibsH06b_yAn4DB3Fcz3sh0ZGaA9pS/view) | https://pbs.twimg.com/media/HaUkLJcacAAtkDH.jpg | — |
-| 05 | 05.jpg | 04 Self-RAG | 已保存 | [05.jpg](https://drive.google.com/file/d/1mPDlKWNwqZT6P2xJMg4SviJPZERA2xkD/view) | https://pbs.twimg.com/media/HaUkLpAbIAAor0R.jpg | — |
-| 06 | 06.jpg | 05 Corrective RAG | 已保存 | [06.jpg](https://drive.google.com/file/d/1tgh-EQhi44wL5a-XBNk5Xuyb5kCLr4eH/view) | https://pbs.twimg.com/media/HaUkMHJaoAA1tL0.jpg | — |
-| 07 | 07.jpg | 06 GraphRAG | 已保存 | [07.jpg](https://drive.google.com/file/d/1IKtppQZki_sInrPitSHMfmpHcOmXAGUN/view) | https://pbs.twimg.com/media/HaUkMlyaIAI2D5a.jpg | — |
-| 08 | 08.jpg | 07 Agentic RAG | 已保存 | [08.jpg](https://drive.google.com/file/d/16cVzA3FbW4IirSxsoFH5SRZoDWsCkuub/view) | https://pbs.twimg.com/media/HaUkNIFbkAA3wkX.jpg | — |
-| 09 | 09.jpg | 08 Multi-Hop RAG | 已保存 | [09.jpg](https://drive.google.com/file/d/12BwvDvVxTQdwTSqmEjX8gkFDm4PpZSQO/view) | https://pbs.twimg.com/media/HaUkNpPbgAASIZ0.jpg | — |
-
-无视频，无音频。图片均无平台返回的 alt 说明。

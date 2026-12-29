@@ -1,0 +1,70 @@
+---
+import { shouldShowTranslation, type ArticleBlock } from '../lib/article';
+
+interface Props {
+  blocks: ArticleBlock[];
+  lang: string;
+}
+
+const { blocks, lang } = Astro.props;
+---
+<div class="article-stream">
+  {blocks.map((block) => {
+    if (block.type === 'image') {
+      return (
+        <figure class="editorial-figure">
+          <div class="editorial-figure-frame">
+            <img src={block.src} alt="" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+      );
+    }
+    if (block.type === 'thread_break') {
+      return <hr class="thread-break" />;
+    }
+    if (block.type === 'code') {
+      return (
+        <pre class="article-code"><code>{block.original}</code></pre>
+      );
+    }
+    if (block.type === 'list') {
+      const ListTag = block.ordered ? 'ol' : 'ul';
+      return (
+        <div class="bilingual-pair">
+          <ListTag class="pair-original">
+            {block.items.map((it) => <li>{it.original}</li>)}
+          </ListTag>
+          {shouldShowTranslation(lang, block.original, block.translation) && (
+            <ListTag class="pair-translation">
+              {block.items.map((it) => <li>{it.translation}</li>)}
+            </ListTag>
+          )}
+        </div>
+      );
+    }
+    const showTr = shouldShowTranslation(lang, block.original, block.translation);
+    if (block.type === 'heading') {
+      const Tag = block.level === 3 ? 'h3' : block.level === 4 ? 'h4' : 'h2';
+      return (
+        <div class="bilingual-heading">
+          <Tag class="pair-original">{block.original}</Tag>
+          {showTr && <p class="pair-translation">{block.translation}</p>}
+        </div>
+      );
+    }
+    if (block.type === 'quote') {
+      return (
+        <div class="bilingual-pair">
+          <blockquote class="pair-original">{block.original}</blockquote>
+          {showTr && <blockquote class="pair-translation">{block.translation}</blockquote>}
+        </div>
+      );
+    }
+    return (
+      <div class="bilingual-pair">
+        <p class="pair-original">{block.original}</p>
+        {showTr && <p class="pair-translation">{block.translation}</p>}
+      </div>
+    );
+  })}
+</div>

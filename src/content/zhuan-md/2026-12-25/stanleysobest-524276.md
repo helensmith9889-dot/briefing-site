@@ -8,74 +8,28 @@ authorName: "Stanley"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "10个颠覆直觉的大脑与超级发明-10张长图百科拆解.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 10个颠覆直觉的大脑与超级发明（10 张长图百科拆解）
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文为「10个颠覆直觉的大脑与超级发明」。10 张图片页眉编号为 ENTRY 01 OF 10 至 ENTRY 10 OF 10，页脚题名「硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理」；各图主题依次为多巴胺奖赏回路、前额叶与自控力、神经可塑性重塑、记忆篡改机制、睡眠清毒系统、复式记账法、标准化集装箱、晶体管与芯片、互联网 TCP/IP、Transformer。
-- **作者：** Stanley（@Stanleysobest）
-- **发布时间：** 2026-12-24 15:37:01（Africa/Addis_Ababa 时间，UTC+3；取自 X 帖 `created_at` 2026-12-24T12:37:01.000Z）
-- **抓取时间：** 2026-12-25 03:46:31（Africa/Addis_Ababa 时间，UTC+3）
-- **规范键：** x:status:2136078691478524276
-- **规范URL：** https://x.com/Stanleysobest/status/2136078691478524276
-- **原链接：** https://x.com/Stanleysobest/status/2136078691478524276?EC=cMzzY4L_T2kPTraWu4E&s=09
-- **正文状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）、无引用帖。帖文主体内容是 10 张中文长图（每张 1680×3160 像素），10 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字。原帖和图片均为中文，按原文照录，不重复翻译（图片中的英文标签亦照录）。
-- **线程：** 按 `conversation_id:2136078691478524276` 检索会话，仅返回主帖本身（第 2 页为空）；主帖 `reply_count` 为 0。无作者回复，无其他评论。
-- **归档说明：** 图中文字为把每张长图切成 4 段带重叠的分段后逐段查看转录。每张图结构相同：页眉、图版徽章、主题标题与副标题、金句、简介、四个数据栏（含「认知震撼指数」方块）、深色栏「五大底层规律拆解 · FIVE MECHANISMS」及原理编号范围、五条原理（第 05 条为「底层终极法则 · CORE PRINCIPLE」）、小图标题与示意图、「看懂世界的底层钥匙」提示、页脚。示意图只转录图中文字标签，并用文字说明图形类型；核对清单中的 ☒／☑ 按图照录。
-
-## 帖文正文（中文原文）
 
 10个颠覆直觉的大脑与超级发明 https://t.co/xeSV3S0vfK
 
-短链：`https://t.co/xeSV3S0vfK` → 本帖的 10 张图片（https://x.com/Stanleysobest/status/2136078691478524276/photo/1 至 /photo/10）
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/01-HaTakdQaMAAfuLT.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/02-HaTakdKa8AAc_Rf.jpg)
 
-![图片 1/10：多巴胺奖赏回路](https://drive.google.com/file/d/1sGzQRmlsqKKkvQ28S7t_Uyp72sLK07Dv/view)
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/03-HaTakdQb0AAnCTM.jpg)
 
-- 图片 1：`01-HaTakdQaMAAfuLT.jpg`，图片状态：**已保存** → [media/01-HaTakdQaMAAfuLT.jpg](https://drive.google.com/file/d/1sGzQRmlsqKKkvQ28S7t_Uyp72sLK07Dv/view)（来源：https://pbs.twimg.com/media/HaTakdQaMAAfuLT.jpg）
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/04-HaTakdQbwAASaSK.jpg)
 
-![图片 2/10：前额叶与自控力](https://drive.google.com/file/d/1VgEjR0lUU_akw-JCcDj_WUcH3F8VF_R3/view)
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/05-HaTalZbboAAI6If.jpg)
 
-- 图片 2：`02-HaTakdKa8AAc_Rf.jpg`，图片状态：**已保存** → [media/02-HaTakdKa8AAc_Rf.jpg](https://drive.google.com/file/d/1VgEjR0lUU_akw-JCcDj_WUcH3F8VF_R3/view)（来源：https://pbs.twimg.com/media/HaTakdKa8AAc_Rf.jpg）
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/06-HaTalZ0a4AAEEQO.jpg)
 
-![图片 3/10：神经可塑性重塑](https://drive.google.com/file/d/1foMK-5L8GetQ8Mmb8AmDKm9CtksIsn6l/view)
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/07-HaTalaVaAAAZryA.jpg)
 
-- 图片 3：`03-HaTakdQb0AAnCTM.jpg`，图片状态：**已保存** → [media/03-HaTakdQb0AAnCTM.jpg](https://drive.google.com/file/d/1foMK-5L8GetQ8Mmb8AmDKm9CtksIsn6l/view)（来源：https://pbs.twimg.com/media/HaTakdQb0AAnCTM.jpg）
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/08-HaTala9boAAfxQG.jpg)
 
-![图片 4/10：记忆篡改机制](https://drive.google.com/file/d/19cEWDuON40tNxTPOd8ZnGg6bfQHyaL7z/view)
-
-- 图片 4：`04-HaTakdQbwAASaSK.jpg`，图片状态：**已保存** → [media/04-HaTakdQbwAASaSK.jpg](https://drive.google.com/file/d/19cEWDuON40tNxTPOd8ZnGg6bfQHyaL7z/view)（来源：https://pbs.twimg.com/media/HaTakdQbwAASaSK.jpg）
-
-![图片 5/10：睡眠清毒系统](https://drive.google.com/file/d/199frzZgTg0zUz2iMtWN8h6iJ81HPKpfz/view)
-
-- 图片 5：`05-HaTalZbboAAI6If.jpg`，图片状态：**已保存** → [media/05-HaTalZbboAAI6If.jpg](https://drive.google.com/file/d/199frzZgTg0zUz2iMtWN8h6iJ81HPKpfz/view)（来源：https://pbs.twimg.com/media/HaTalZbboAAI6If.jpg）
-
-![图片 6/10：复式记账法](https://drive.google.com/file/d/19wE87PqubameWERGQ8QCN4kq2BaMPASr/view)
-
-- 图片 6：`06-HaTalZ0a4AAEEQO.jpg`，图片状态：**已保存** → [media/06-HaTalZ0a4AAEEQO.jpg](https://drive.google.com/file/d/19wE87PqubameWERGQ8QCN4kq2BaMPASr/view)（来源：https://pbs.twimg.com/media/HaTalZ0a4AAEEQO.jpg）
-
-![图片 7/10：标准化集装箱](https://drive.google.com/file/d/1Ggi_NBZuNLi1GBbkepDvhYGG30GaKm7x/view)
-
-- 图片 7：`07-HaTalaVaAAAZryA.jpg`，图片状态：**已保存** → [media/07-HaTalaVaAAAZryA.jpg](https://drive.google.com/file/d/1Ggi_NBZuNLi1GBbkepDvhYGG30GaKm7x/view)（来源：https://pbs.twimg.com/media/HaTalaVaAAAZryA.jpg）
-
-![图片 8/10：晶体管与芯片](https://drive.google.com/file/d/1jZFdwVOd8rfBnttmvdInMSTkawuGloO6/view)
-
-- 图片 8：`08-HaTala9boAAfxQG.jpg`，图片状态：**已保存** → [media/08-HaTala9boAAfxQG.jpg](https://drive.google.com/file/d/1jZFdwVOd8rfBnttmvdInMSTkawuGloO6/view)（来源：https://pbs.twimg.com/media/HaTala9boAAfxQG.jpg）
-
-![图片 9/10：互联网 TCP/IP](https://drive.google.com/file/d/1OjWNJnk23uP6VkNDnNMk-IsOjKbYILng/view)
-
-- 图片 9：`09-HaTamSbbIAE1p0j.jpg`，图片状态：**已保存** → [media/09-HaTamSbbIAE1p0j.jpg](https://drive.google.com/file/d/1OjWNJnk23uP6VkNDnNMk-IsOjKbYILng/view)（来源：https://pbs.twimg.com/media/HaTamSbbIAE1p0j.jpg）
-
-![图片 10/10：Transformer](https://drive.google.com/file/d/10assDeA9625SVOZO47ILCI3p1WI4-gUq/view)
-
-- 图片 10：`10-HaTamVebQAAuT28.jpg`，图片状态：**已保存** → [media/10-HaTamVebQAAuT28.jpg](https://drive.google.com/file/d/10assDeA9625SVOZO47ILCI3p1WI4-gUq/view)（来源：https://pbs.twimg.com/media/HaTamVebQAAuT28.jpg）
-
-## 图片文字转录（中文原文）
-
-### 图片 1：多巴胺奖赏回路
-
-已保存副本：[media/01-HaTakdQaMAAfuLT.jpg](https://drive.google.com/file/d/1sGzQRmlsqKKkvQ28S7t_Uyp72sLK07Dv/view)
+![](/images/zhuan-md/2026-12-25/stanleysobest-524276/media/09-HaTamSbbIAE1p0j.jpg)
 
 ENTRY 01 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 欲望引擎
 
@@ -134,11 +88,6 @@ ENTRY 01 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 欲望引擎
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 01 / 10
 
-
-### 图片 2：前额叶与自控力
-
-已保存副本：[media/02-HaTakdKa8AAc_Rf.jpg](https://drive.google.com/file/d/1VgEjR0lUU_akw-JCcDj_WUcH3F8VF_R3/view)
-
 ENTRY 02 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 理性中枢
 
 图版徽章：PLATE NO.02 ／ 前额叶 ／ PREFRONTAL
@@ -195,11 +144,6 @@ ENTRY 02 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 理性中枢
 **看懂世界的底层钥匙**　今晚把手机放客厅充电，把最难的决策和深度工作全排到上午完成。
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 02 / 10
-
-
-### 图片 3：神经可塑性重塑
-
-已保存副本：[media/03-HaTakdQb0AAnCTM.jpg](https://drive.google.com/file/d/1foMK-5L8GetQ8Mmb8AmDKm9CtksIsn6l/view)
 
 ENTRY 03 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 终身重塑
 
@@ -258,11 +202,6 @@ ENTRY 03 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 终身重塑
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 03 / 10
 
-
-### 图片 4：记忆篡改机制
-
-已保存副本：[media/04-HaTakdQbwAASaSK.jpg](https://drive.google.com/file/d/19cEWDuON40tNxTPOd8ZnGg6bfQHyaL7z/view)
-
 ENTRY 04 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 认知错觉
 
 图版徽章：PLATE NO.04 ／ 记忆 ／ MEMORY BIAS
@@ -319,11 +258,6 @@ ENTRY 04 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 认知错觉
 **看懂世界的底层钥匙**　重大决策和复盘务必当场落笔留档，绝不事后靠脑补还原判断依据。
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 04 / 10
-
-
-### 图片 5：睡眠清毒系统
-
-已保存副本：[media/05-HaTalZbboAAI6If.jpg](https://drive.google.com/file/d/199frzZgTg0zUz2iMtWN8h6iJ81HPKpfz/view)
 
 ENTRY 05 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 夜间排毒
 
@@ -382,11 +316,6 @@ ENTRY 05 OF 10 · M06 · 百科 ｜ NEUROSCIENCE · 夜间排毒
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 05 / 10
 
-
-### 图片 6：复式记账法
-
-已保存副本：[media/06-HaTalZ0a4AAEEQO.jpg](https://drive.google.com/file/d/19wE87PqubameWERGQ8QCN4kq2BaMPASr/view)
-
 ENTRY 06 OF 10 · M06 · 百科 ｜ INVENTION 06 · 商业基因
 
 图版徽章：PLATE NO.06 ／ 复式账 ／ DOUBLE ENTRY
@@ -443,11 +372,6 @@ ENTRY 06 OF 10 · M06 · 百科 ｜ INVENTION 06 · 商业基因
 **看懂世界的底层钥匙**　本月给自己画张个人资产负债表与现金流表，别只看银行卡流水。
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 06 / 10
-
-
-### 图片 7：标准化集装箱
-
-已保存副本：[media/07-HaTalaVaAAAZryA.jpg](https://drive.google.com/file/d/1Ggi_NBZuNLi1GBbkepDvhYGG30GaKm7x/view)
 
 ENTRY 07 OF 10 · M06 · 百科 ｜ INVENTION 07 · 全球化引擎
 
@@ -506,11 +430,6 @@ ENTRY 07 OF 10 · M06 · 百科 ｜ INVENTION 07 · 全球化引擎
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 07 / 10
 
-
-### 图片 8：晶体管与芯片
-
-已保存副本：[media/08-HaTala9boAAfxQG.jpg](https://drive.google.com/file/d/1jZFdwVOd8rfBnttmvdInMSTkawuGloO6/view)
-
 ENTRY 08 OF 10 · M06 · 百科 ｜ INVENTION 08 · 硅基文明
 
 图版徽章：PLATE NO.08 ／ 晶体管 ／ TRANSISTOR
@@ -567,11 +486,6 @@ ENTRY 08 OF 10 · M06 · 百科 ｜ INVENTION 08 · 硅基文明
 **看懂世界的底层钥匙**　面对复杂难题学会逐层抽象拆解，把千头万绪简化为最基础的是非判断。
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 08 / 10
-
-
-### 图片 9：互联网 TCP/IP
-
-已保存副本：[media/09-HaTamSbbIAE1p0j.jpg](https://drive.google.com/file/d/1OjWNJnk23uP6VkNDnNMk-IsOjKbYILng/view)
 
 ENTRY 09 OF 10 · M06 · 百科 ｜ INVENTION 09 · 数字血管
 
@@ -630,11 +544,6 @@ ENTRY 09 OF 10 · M06 · 百科 ｜ INVENTION 09 · 数字血管
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 09 / 10
 
-
-### 图片 10：Transformer
-
-已保存副本：[media/10-HaTamVebQAAuT28.jpg](https://drive.google.com/file/d/10assDeA9625SVOZO47ILCI3p1WI4-gUq/view)
-
 ENTRY 10 OF 10 · M06 · 百科 ｜ INVENTION 10 · 硅基大脑
 
 图版徽章：PLATE NO.10 ／ 大模型 ／ ATTENTION
@@ -691,8 +600,6 @@ ENTRY 10 OF 10 · M06 · 百科 ｜ INVENTION 10 · 硅基大脑
 **看懂世界的底层钥匙**　把大模型当全天候副驾驶，每天把最耗时的信息整理或初稿任务交给它。
 
 硬核博物志 · 10 个颠覆直觉的大脑与超级发明 · 50 条硬核原理 ｜ By@Stanley ｜ 10 / 10
-
-**媒体汇总：**
 
 - 图片：10 张，全部已保存到本条目 `media/`，并逐张转录。
 
