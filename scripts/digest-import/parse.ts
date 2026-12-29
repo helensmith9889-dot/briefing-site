@@ -21,6 +21,8 @@ import {
   takeSentences,
 } from './text.ts';
 import type { FilteredItem, FullPair, PublicItem } from './types.ts';
+import { pairsToBlocks } from '../../src/lib/pairs-blocks.ts';
+import { isValidHttpUrl, looksLikeChinese } from '../../src/lib/article.ts';
 
 export type FrontItem = {
   num: string;
@@ -277,7 +279,7 @@ function isDigestMetadataLine(line: string): boolean {
   return false;
 }
 
-function extractChunks(body: string): BilingualChunk[] {
+export function extractChunks(body: string): BilingualChunk[] {
   const lines = body.split('\n');
   const chunks: BilingualChunk[] = [];
   let statusId: string | undefined;
@@ -294,12 +296,11 @@ function extractChunks(body: string): BilingualChunk[] {
     zh = [];
     mode = 'idle';
     if (!original && !zhText) return;
-    if (!original || !zhText) {
-      if (original && zhText) {
-        /* both */
-      } else {
-        return;
-      }
+    if (!original) {
+      throw new Error('original text is missing');
+    }
+    if (!zhText && !looksLikeChinese(original)) {
+      throw new Error('non-Chinese article is missing translation');
     }
     if (quoted) return;
     if (original.length < 8 && zhText.length < 8) return;
@@ -569,8 +570,23 @@ export function buildDayItems(opts: {
           })),
       );
       if (!excerpt) {
-        warnings.push(`${opts.date} ${slug}: DIGEST 没有可用的清洗原文，跳过条目`);
-        continue;
+        throw new Error(`${opts.date} ${slug}: original text is missing`);
+      }
+      if (!cand.canonicalUrl || !isValidHttpUrl(cand.canonicalUrl)) {
+        throw new Error(`${opts.date} ${slug}: canonicalUrl is missing or invalid`);
+      }
+      const sourcePairs = pairs.length ? pairs : [{ original: excerpt, zh: excerptZh || excerpt }];
+      const converted = pairsToBlocks(sourcePairs);
+      if (converted.lang !== 'zh') {
+        const missingZh = converted.blocks.some(
+          (b) =>
+            (b.type === 'paragraph' || b.type === 'heading' || b.type === 'quote') &&
+            b.original.trim() &&
+            !(b.translation && b.translation.trim()),
+        );
+        if (missingZh) {
+          throw new Error(`${opts.date} ${slug}: non-Chinese article is missing translation`);
+        }
       }
       items.push({
         date: opts.date,
@@ -584,7 +600,9 @@ export function buildDayItems(opts: {
         excerptZh: (excerptZh || excerpt).slice(0, 900),
         summary: summaryFromFront(front.body, front.title),
         images,
-        pairs: pairs.length ? pairs : [{ original: excerpt, zh: excerptZh || excerpt }],
+        pairs: sourcePairs,
+        lang: converted.lang,
+        blocks: converted.blocks,
       });
     }
   }

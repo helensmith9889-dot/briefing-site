@@ -8,30 +8,8 @@ authorName: "@maarcoofdezz"
 sourceUrl: "https://x.com/maarcoofdezz"
 originalFilename: "按顺序学习Harness工程的5个视频.md"
 classification: "Agent"
+lang: "fr"
 ---
-
-# 按顺序学习 Harness 工程：5 个视频
-
-原始标题：HARNESS ENGINEERING EN 5 VÍDEOS, DE MENOS A MÁS
-
-## 元信息
-
-- 作者：Marco（@maarcoofdezz）
-- 作者简介：co-founder @aiscwork | marco@aiscwork.com
-- 发布时间：2026-12-26 14:26:50（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T11:26:50.000Z
-- 原链接：https://x.com/maarcoofdezz/status/2136785805393723806?2A=T8n2BQ6N9dM5orSDdOs&s=09
-- 规范 URL：https://x.com/maarcoofdezz/status/2136785805393723806
-- 帖子 ID：2136785805393723806
-- 会话 ID：2136785805393723806
-- 语言：西班牙语（es）；配图文字为英文
-- 抓取时间：2026-12-27 04:21（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具，按帖子 ID 读取；完整正文取自 note_tweet.text（text 字段只保留开头，在第 3 条处截断）
-- 正文状态：完整
-- 引用帖：无
-- 媒体：1 张图片，已保存到本条目 media/；无视频、无音频附件。正文中的 5 个链接指向 YouTube，视频未下载
-- 作者同会话自回复：作者在该会话中有 6 条回复，均为回复其他用户的评论，不是正文续篇；按时间附在文末，不并入正文
-
-## 正文
 
 HARNESS ENGINEERING EN 5 VÍDEOS, DE MENOS A MÁS
 
@@ -77,19 +55,8 @@ guárdalo 🔖
 
 说明：短帖 text 字段里的短链与 note_tweet 中的短链不同，但指向相同目标：https://t.co/p54iItxPne → https://youtu.be/v5Uqw_HnVL4；https://t.co/QIpmKqyoDR → https://youtu.be/AnUH-wLTizU。text 末尾的 https://t.co/i80kXY0xhA 是配图链接 https://x.com/maarcoofdezz/status/2136785805393723806/photo/1。
 
-## 配图
-
-### 图片 01
-
-- 状态：已保存
-- 类型：photo，2160×2700，JPEG，540,742 字节
-- 源链接：https://pbs.twimg.com/media/Haaqtf2XAAA1a8x.jpg
 - 图片页：https://x.com/maarcoofdezz/status/2136785805393723806/photo/1
-- alt 文本：X 未返回 alt 文本
-- 已保存副本：https://drive.google.com/file/d/1-z-8bqjJpC9fQzGW140Bg6_7S82uW5MH/view
 - 本地文件：/workspace/md91-maarcoofdezz/media/01-harness-engineering-in-order.jpg
-
-#### 图内文字转录
 
 Harness engineering, in order
 
@@ -101,8 +68,6 @@ Harness 工程，按顺序
 
 @maarcoofdezz
 
-@maarcoofdezz
-
 **1 · START HERE · 5:26**
 
 **1 · 从这里开始 · 5:26**
@@ -110,8 +75,6 @@ Harness 工程，按顺序
 What Is Harness Engineering?
 
 什么是 Harness 工程？
-
-ByteByteGo
 
 ByteByteGo
 
@@ -211,13 +174,9 @@ guarded execution
 
 CRM
 
-CRM
-
 APIs
 
 API
-
-MCP
 
 MCP
 
@@ -281,10 +240,6 @@ AI 工程师
 
 Code Summit
 
-Code Summit
-
-Google DeepMind
-
 Google DeepMind
 
 Same model, same task: 47 model calls or …
@@ -333,8 +288,6 @@ Don't Train the Model, Evolve the Harness
 
 Hugging Face
 
-Hugging Face
-
 缩略图内文字：
 
 Harness Optimization
@@ -371,13 +324,7 @@ AI 工程师
 
 Code Summit
 
-Code Summit
-
 IBM
-
-IBM
-
-𝕏 @tejaskumar_
 
 𝕏 @tejaskumar_
 
@@ -439,8 +386,6 @@ Stanford
 
 斯坦福
 
-## 作者在同会话中的回复
-
 以下 6 条是作者回复其他用户评论的内容，不是原帖正文的续篇。时间均为 Africa/Addis_Ababa（UTC+3）。
 
 1. 2026-12-26 14:56:58 · 回复 @Thiagorguez · https://x.com/maarcoofdezz/status/2136793388003533222
@@ -478,11 +423,3 @@ Stanford
 @deanwperkins thx dean
 
 @deanwperkins 谢谢 dean
-
-## 媒体汇总
-
-| 编号 | 类型 | 源链接 | 保存状态 | Drive 副本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 图片（JPEG，2160×2700） | https://pbs.twimg.com/media/Haaqtf2XAAA1a8x.jpg | 已保存 | https://drive.google.com/file/d/1-z-8bqjJpC9fQzGW140Bg6_7S82uW5MH/view | 图内文字已转录于上文；无 alt 文本 |
-
-视频：帖子本身没有视频附件。正文 5 个 YouTube 链接的视频未下载，仅保留链接。音频：无。

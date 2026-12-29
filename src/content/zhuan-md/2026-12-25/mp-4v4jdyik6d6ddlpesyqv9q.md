@@ -8,30 +8,12 @@ authorName: "@mp"
 sourceUrl: "https://mp.weixin.qq.com"
 originalFilename: "越在AI时代，YouCore的方法越有价值.md"
 classification: "待整理"
+lang: "zh"
 ---
 
-# 越在AI时代，YouCore的方法越有价值
-
-- **原始标题：** 越在AI时代，YouCore的方法越有价值
-- **作者/公众号：** YouCore（作者署名 YouCore；公众号昵称 YouCore；摘要：找YouCore，有招儿~）
-- **发布时间：** 2026-12-24 06:41:00（Africa/Addis_Ababa 时间，UTC+3；页面 `createTime` 为 2026-12-24 11:41，按微信服务器北京时间 UTC+8 换算；时间戳 `ct`/`ori_create_time` = 1798083660）
-- **抓取时间：** 2026-12-24 19:13:28（Africa/Addis_Ababa 时间，UTC+3）
-- **规范 URL（查重键）：** https://mp.weixin.qq.com/s/4V4JDyIk6d6ddlpEsyQV9Q
-- **原链接：** https://mp.weixin.qq.com/s/4V4JDyIk6d6ddlpEsyQV9Q?from=timeline&scene=2&subscene=1&sessionid=1798128699&clicktime=1798128737&enterid=1798128737
-- **正文状态：** 完整。公开页面 HTML 由 curl 取得（WebFetch 可取到正文），`#js_content` 正文完整，含 4 个小节、1 个表格、9 处图片（8 张不同图片，末尾推广图重复出现一次）。全文中文，按原文照录，不重复翻译。已去掉页面导航、公众号名片卡片、推荐与页脚。
-- **分类：** 个人 / 待整理。内容是 YouCore 关于「AI 是能力放大器」的核心能力训练方法介绍，并推广【私教+】产品；虽涉及 Codex、WorkBuddy、Skill，但不是 Agent 工程内容，也不是生图视频内容。
-- **媒体：** 封面 1 张 + 正文图片 8 张（其中推广图在正文出现 2 次，只保存 1 份），全部已保存到 `media/`；无视频、无音频（图 06 截图中出现的「晋升述职 2.m4a」是聊天截图里的文件卡片，不是文章音频）。
 - **图片转录说明：** 图 04–07 为学员微信聊天截图拼图，文字较多，已切段逐段查看并转录；截图中被边缘截断的消息按可见部分照录并注明；截图内嵌的思维导图、表格图片文字过小，未转录。聊天截图中的错别字按图照录。
 
-## 封面
-
-![封面图（页面 og:image / msg_cdn_url，不在正文内）](https://drive.google.com/file/d/1xtbXeFyY_vmlElKKJgrnHuLIqe6sPYUJ/view)
-
-- 图片 `00-cover.jpg`：封面图（页面 og:image / msg_cdn_url，不在正文内），图片状态：**已保存** → [media/00-cover.jpg](https://drive.google.com/file/d/1xtbXeFyY_vmlElKKJgrnHuLIqe6sPYUJ/view)（来源：https://mmecoa.qpic.cn/sz_mmecoa_jpg/XN8ia1twReZFVejM3J17ZsAPmHEpVJPpkYLPibGCwPNGHGs02DeQ4nogbUzNiaOzdQ4diadymr4KuCFVfLbkP4CRbicXXy4IOVCI5zG9IuDmZALs/0?wx_fmt=jpeg）
-
-**图中文字转录：** 私教 +
-
-## 正文（中文原文）
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/00-cover.jpg)
 
 如果你第一次读到这个号，可以这么认识我们：YouCore不做知识付费，只做能力升级。
 
@@ -55,11 +37,7 @@ classification: "待整理"
 
 其实很简单，就是三个动作：界定问题 → 校验回答 → 沉淀 Skill。
 
-![AI时代放大能力的三个动作](https://drive.google.com/file/d/1boUWF4L8yGKTZehFsLn3Y-UDHb_q9D6A/view)
-
-- 图片 `01.png`：AI时代放大能力的三个动作，图片状态：**已保存** → [media/01.png](https://drive.google.com/file/d/1boUWF4L8yGKTZehFsLn3Y-UDHb_q9D6A/view)（来源：https://mmbiz.qpic.cn/mmbiz_png/oyz7rkNWZxe8nskobfExleHNc7DkvoASF88ECjrM69D3w6LuGicl6xUPpxiaIJu5JniczgQhgqgUNbNSianeA31lQhV9V4QGoCaBZiaWWsnGNUjw/640?from=appmsg）
-
-**图中文字转录：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/01.png)
 
 - 标题：AI时代放大能力的三个动作
 - 副标题：不是让 AI 替你干，而是用三个动作让 AI 放大你的能力
@@ -157,11 +135,7 @@ AI 给的行业数据看着头头是道，他逐条对下来，还是删掉了�
 
 能力树分为「可迁移」和「岗位」两个目录，其中「可迁移」包括核心素质、通用能力、一般技能和通用知识；「岗位」包括专业技能、领域知识、产品知识等，每换一个岗位就新增一个「岗位」目录。
 
-![能力树：一根可迁移主干，多个岗位枝丫](https://drive.google.com/file/d/1t2vkJ4eV9ykhvIC4Fwx4jRR9juL_O_D1/view)
-
-- 图片 `02.png`：能力树：一根可迁移主干，多个岗位枝丫，图片状态：**已保存** → [media/02.png](https://drive.google.com/file/d/1t2vkJ4eV9ykhvIC4Fwx4jRR9juL_O_D1/view)（来源：https://mmbiz.qpic.cn/sz_mmbiz_png/oyz7rkNWZxd7ia9TRrgLkNgSw9TMqzcU7jAQxJiclQibEjnqYNia877m9YKq67iaWEArdlibKtHt7KDSGSYicWclu7Z8XjqEufPOJ2k10icTK8Bm0Is/640?from=appmsg）
-
-**图中文字转录：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/02.png)
 
 - 标题：能力树：一根可迁移主干，多个岗位枝丫
 - 可迁移主干（一辈子只有一个目录）：100 素质／200 能力／300 通用技能／400 通用知识
@@ -191,11 +165,7 @@ AI 给的行业数据看着头头是道，他逐条对下来，还是删掉了�
 
 思维力、学习力、沟通力三样核心能力，和AI的用法同步练起来。不只是听课，而是在你的真实工作里练到会。
 
-![核心能力三层与训练闭环](https://drive.google.com/file/d/1dsu5BDwHxz71Y_VZFr7Bc7cU3PWHo-Kc/view)
-
-- 图片 `03.png`：核心能力三层与训练闭环，图片状态：**已保存** → [media/03.png](https://drive.google.com/file/d/1dsu5BDwHxz71Y_VZFr7Bc7cU3PWHo-Kc/view)（来源：https://mmbiz.qpic.cn/mmbiz_png/oyz7rkNWZxdLqdmIvNDDlOn0ibms9aADwVoic00iby5SDshZdolKzW37iauCt3NYYmicODBt7BwribcT89z3Bg3LaKSibIvywM5yI8Q94RS5gZCyHA/640?from=appmsg）
-
-**图中文字转录：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/03.png)
 
 - 标题：核心能力三层与训练闭环
 - 副标题：思维力 · 学习力 · 沟通力，在真实工作里练到会
@@ -216,11 +186,7 @@ AI 给的行业数据看着头头是道，他逐条对下来，还是删掉了�
 
 私教里会用5Why+AI、六问法+AI、高效决策+AI，先把你一项工作的全流程拆开，看清哪些环节AI能代劳、哪些要人机配合，再把方法套进你手头的真实任务。
 
-![私教+学员反馈：思维力与AI](https://drive.google.com/file/d/1RttTfeyGVuqXc8-UzlR6D_jO7jBLjeKq/view)
-
-- 图片 `04.png`：私教+学员反馈：思维力与AI，图片状态：**已保存** → [media/04.png](https://drive.google.com/file/d/1RttTfeyGVuqXc8-UzlR6D_jO7jBLjeKq/view)（来源：https://mmbiz.qpic.cn/sz_mmbiz_png/oyz7rkNWZxfTliaujdF9CwwBZEdpG92oiaxGjPE6CgVRV0iauR6I0Spfhwf77ubiaiaapD8zHeoKzEKr2hrwAO9db3Cd7CvCnx6lr726FiaHKuLtE/640?from=appmsg）
-
-**图中文字转录（4 张微信聊天截图拼图，按左上、右上、左下、右下顺序；红框为原文高亮；昵称、头像已打码，照录时略去）：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/04.png)
 
 *左上（私教团(5)）*
 - 学员：总体感受就是技术性内容跟着老师就会，但是步骤很容易乱还是得回到咱们的框架思路，这个应收是我比较熟悉的，做的过程还是打开一个案例做一步记录一步才能写出步骤，工作中步骤乱的话根本无法完成这步操作我在入学前问咱销售顾问：为啥AI这么好用了，我们还要学框架，我现在感受到了：是 AI 越好用，越需要框架思维。
@@ -259,11 +225,7 @@ AI 给的行业数据看着头头是道，他逐条对下来，还是删掉了�
 
 三者合起来，长成一套只属于你工作的 AI 上下文，让 AI 按你的方法干活，变成你的强化版分身。
 
-![私教+学员反馈：红利期后拼核心能力](https://drive.google.com/file/d/1q7-9911P6-l7-TDbF0q8VzsSRLAnqJYj/view)
-
-- 图片 `05.png`：私教+学员反馈：红利期后拼核心能力，图片状态：**已保存** → [media/05.png](https://drive.google.com/file/d/1q7-9911P6-l7-TDbF0q8VzsSRLAnqJYj/view)（来源：https://mmbiz.qpic.cn/sz_mmbiz_png/oyz7rkNWZxfr8qAXsheVMWGDS2IVWfdwI4NB7wGEefADIZgpnM1TKXZQXT7cDKicbWBNSrppACNfpU27YykSC2vibk59Gjjeya8yKwETNBYRY/640?from=appmsg）
-
-**图中文字转录（6 张微信聊天截图拼图，按左上、右上、左中、右中、左下、右下顺序；红框为原文高亮；昵称、头像已打码）：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/05.png)
 
 *左上（私教团(6)）*
 - 学员：这两只产品属于低端产品,这次压货比较多,重点对待,先消化它,几个区域业务员没有想到这些店出了问题,平时觉得还可以,有几个店是我们知道要出问题的?但大多数不知道
@@ -314,11 +276,7 @@ AI能替你写稿，却替不了你开口。
 
 你会在【私教+】里练得炉火纯青，在更好地说服人的同时，也同步提升了跟 AI 沟通的能力（因为你更能说清楚你的意图）。
 
-![私教+学员反馈：述职表达提升](https://drive.google.com/file/d/1on3vPi1fuYfcYuybkDnd9gjZVCIdrQma/view)
-
-- 图片 `06.png`：私教+学员反馈：述职表达提升，图片状态：**已保存** → [media/06.png](https://drive.google.com/file/d/1on3vPi1fuYfcYuybkDnd9gjZVCIdrQma/view)（来源：https://mmbiz.qpic.cn/sz_mmbiz_png/oyz7rkNWZxdjbRicQLYYetP2y3ooYJicNnv8OkS5gjdOKfFOqybRLsaedr20sT9cxcUWFTyuSfGDFPt9NPWyaTNm3vnksuATDcxCyOESdUfiaI/640?from=appmsg）
-
-**图中文字转录（4 张微信聊天截图拼图，按左上、右上、左下、右下顺序；红框为原文高亮；昵称、头像已打码）：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/06.png)
 
 *左上（私教团(5)）*
 - 学员：向各位老师报告一下前天的述职情况。总体效果非常好：
@@ -375,11 +333,7 @@ AI能替你写稿，却替不了你开口。
 
 更重要的是，换工作、换场景后，你知道怎么重新盘点、重新搭上下文、重新配工具。
 
-![私教+学员反馈：长期价值](https://drive.google.com/file/d/1dj9Q_Lc-9IhgTBNGLCNEX9gzoshK29wH/view)
-
-- 图片 `07.png`：私教+学员反馈：长期价值，图片状态：**已保存** → [media/07.png](https://drive.google.com/file/d/1dj9Q_Lc-9IhgTBNGLCNEX9gzoshK29wH/view)（来源：https://mmbiz.qpic.cn/mmbiz_png/oyz7rkNWZxdbJTaaPeV0C8iaK47esHJz7A9WthOuOzMqWLOoTOooh0J1XXVZuUfQrZhejRBosW7zUtVkpbO3j2YzDQP4p9mkjpMBBX6Rrrv4/640?from=appmsg）
-
-**图中文字转录（4 张微信聊天截图拼图，按左上、右上、左下、右下顺序；红框为原文高亮；昵称、头像已打码）：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/07.png)
 
 *左上（私教团(6)）*
 - 学员：就是早上复用了一下经验区，昨天梳理的4 个步骤，重新执行了一遍
@@ -418,11 +372,7 @@ AI能替你写稿，却替不了你开口。
 
 6个月，22980元。随到随学，今天报名，这周就能开始测评和定制。
 
-![YouCore 定制化产品和服务（第一次出现）](https://drive.google.com/file/d/10_33blIqYQrVZ0h4DRzPqecvhEoSPH05/view)
-
-- 图片 `08.png`：YouCore 定制化产品和服务（含二维码），图片状态：**已保存** → [media/08.png](https://drive.google.com/file/d/10_33blIqYQrVZ0h4DRzPqecvhEoSPH05/view)（来源：https://mmecoa.qpic.cn/sz_mmecoa_png/XN8ia1twReZFNt8icv6PI4FicO8RHjsAa4ps39icstyPEhwSLHeUTiaibc7IDCuIdLrCnvD7RArXTexrl2EwI0rA3icV6ymOPBsOvsvJHIYJPprqaw/640?wx_fmt=png&from=appmsg）
-
-**图中文字转录：**
+![](/images/zhuan-md/2026-12-25/mp-4v4jdyik6d6ddlpesyqv9q/media/08.png)
 
 - 右上角：YouCore
 - 标题：定制化产品和服务
@@ -446,7 +396,3 @@ AI抹平的，是知识的门槛；AI放大的，是你核心能力的差距。
 想象一下这样的画面：你被换到一个陌生行业，接到一个从没做过的任务，不再手忙脚乱，而是从容打开AI，笃定地输入指令。这份从容，才是 AI 时代真正的安全感。
 
 想练成这份从容，就选择YouCore的【私教+】，用6个月，把自己练成一个能跨行降维打击的人。
-
-![YouCore 定制化产品和服务（第二次出现，与上一张相同）](https://drive.google.com/file/d/10_33blIqYQrVZ0h4DRzPqecvhEoSPH05/view)
-
-- 图片 `08.png`：正文末尾再次出现的同一张推广图（与上文第一次出现的图片 URL 相同），图片状态：**已保存**（同一文件） → [media/08.png](https://drive.google.com/file/d/10_33blIqYQrVZ0h4DRzPqecvhEoSPH05/view)

@@ -1,10 +1,12 @@
 {
   "slug": "poteto-231887",
   "canonicalUrl": "https://x.com/poteto/status/2137630422595231887",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
+      "type": "paragraph",
       "original": "> i've been enjoying using these 3 skills in my new project\n>\n> - /design-principles: durable principles that you use to make decisions\n> - /project-goals: how do you measure success of the overall project and its subsystems?\n> - /empirical-research: research new asks and ideas against your principles and skills, empirically checked\n>\n> i think in 2027 you will probably only need these 3 elemental ones so your agents can work more autonomously. you will need to stay in the loop in the beginning as you flesh these principles and goals out, but when you have enough, and you eval them, you will find that models become very capable at making decisions on your behalf\n\n---",
-      "zh": "> 我在新项目里很喜欢用这三个 Skills（可复用技能模块）：\n>\n> - `/design-principles`：你用来做决策的长期稳定设计原则\n> - `/project-goals`：你如何衡量整个项目及其各个子系统是否成功？\n> - `/empirical-research`：对照你的原则与技能去调研新需求和新想法，并用实证加以检验\n>\n> 我觉得到了 2027 年，你可能只需要这三个最基础的技能，就能让你的 Agent 更自主地工作。一开始你需要留在环路里把这些原则和目标打磨丰满；但一旦积累够了，并且对它们做了评测（eval），你会发现模型变得非常擅长替你做决策。"
+      "translation": "> 我在新项目里很喜欢用这三个 Skills（可复用技能模块）：\n>\n> - `/design-principles`：你用来做决策的长期稳定设计原则\n> - `/project-goals`：你如何衡量整个项目及其各个子系统是否成功？\n> - `/empirical-research`：对照你的原则与技能去调研新需求和新想法，并用实证加以检验\n>\n> 我觉得到了 2027 年，你可能只需要这三个最基础的技能，就能让你的 Agent 更自主地工作。一开始你需要留在环路里把这些原则和目标打磨丰满；但一旦积累够了，并且对它们做了评测（eval），你会发现模型变得非常擅长替你做决策。"
     }
   ]
 }

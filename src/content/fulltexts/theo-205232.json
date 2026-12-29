@@ -1,14 +1,17 @@
 {
   "slug": "theo-205232",
   "canonicalUrl": "https://x.com/theo/status/2136900444899205232",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
+      "type": "paragraph",
       "original": "### @thdxr（2136838792271282384）\n> i hope we’ve gained some credibility over the last few months in terms of producing software with agents\n>\n> everyone on our team uses a vanilla opencode setup to produce everything you’re seeing\n>\n> should make you wonder about all the opinions and advice you’re constantly seeing",
-      "zh": "### @thdxr\n> 希望过去几个月我们在“用 Agent 生产软件”这件事上已经建立了一点公信力。\n>\n> 我们团队里的每一个人，都是用一套原厂默认（vanilla）的 opencode 配置，做出了你们现在看到的所有东西。\n>\n> 这应该能让你重新审视一下网上天天看到的那些高谈阔论和各种调教建议。"
+      "translation": "### @thdxr\n> 希望过去几个月我们在“用 Agent 生产软件”这件事上已经建立了一点公信力。\n>\n> 我们团队里的每一个人，都是用一套原厂默认（vanilla）的 opencode 配置，做出了你们现在看到的所有东西。\n>\n> 这应该能让你重新审视一下网上天天看到的那些高谈阔论和各种调教建议。"
     },
     {
+      "type": "paragraph",
       "original": "### @theo（2136900444899205232，引用 @thdxr）\n> I rock stock Claude Code, Codex and Antigravity. Just have like 6 skills for specific workflows I like (and T3 Code for controlling it all)\n>\n> All the people I’ve seen with crazy custom setups tend to never actually ship anything\n\n---",
-      "zh": "### @theo\n> 我日常用的也是原厂默认版的 Claude Code、Codex 和 Antigravity，只配了大概 6 个对应我常用工作流的 skills（再加上 T3 Code 来统一调度）。\n>\n> 我见过的所有折腾出各种魔改定制配置的人，往往压根没真正交付过什么产品。"
+      "translation": "### @theo\n> 我日常用的也是原厂默认版的 Claude Code、Codex 和 Antigravity，只配了大概 6 个对应我常用工作流的 skills（再加上 T3 Code 来统一调度）。\n>\n> 我见过的所有折腾出各种魔改定制配置的人，往往压根没真正交付过什么产品。"
     }
   ]
 }

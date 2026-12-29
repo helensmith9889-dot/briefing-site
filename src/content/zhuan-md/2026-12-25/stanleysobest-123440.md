@@ -7,41 +7,12 @@ authorHandle: "Stanleysobest"
 authorName: "@Stanleysobest"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "做对重大决策的科学-10张长图拆解.md"
+lang: "zh"
 ---
-
-# 做对重大决策的科学
-
-## 元信息
-
-- 作者：Stanley（@Stanleysobest）
-- 原始标题：做对重大决策的科学
-- 发布时间：2026-12-25 02:02:00（Africa/Addis_Ababa，UTC+3）；源时间 2026-12-24T23:02:00.000Z
-- 原始链接：https://x.com/Stanleysobest/status/2136235974812123440?AN=5Zxv1CtkcVuwcmgHw1k&s=09
-- 规范 URL：https://x.com/Stanleysobest/status/2136235974812123440
-- 规范键：x:status:2136235974812123440
-- 抓取时间：2026-12-25 13:27:38（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整
-- 语言：中文原帖，保留原文，不重复翻译
-- 结构：单条图文帖；无长文 note_tweet、无 Article、无引用帖、无作者续帖；无视频、无音频
-- 图片：10 张长图（1680×3560），均已保存到本条目 media/
-- 原图截断说明：图 03、04、05 底部「文献来源」一行被原图下边缘截断；图 06 底部 AI 提示词在「假设1年后」处被原图下边缘截断。归档只照录可见文字，未补写不可见部分。
-
-## 帖子正文
 
 做对重大决策的科学
 
 （帖子附带的媒体短链 https://t.co/ytTuZc81sy 指向本帖 10 张配图，见下文。）
-
-## 配图与文字转录
-
-### 图片 01
-
-- 文件：01-HaUb0LLa4AAsfRO.jpg
-- 状态：已保存
-- Drive 副本：[01-HaUb0LLa4AAsfRO.jpg](https://drive.google.com/file/d/1kSH53spbo_RaP7n3ixu5mK-tJ6m-zEaW/view)
-- 源链接：https://pbs.twimg.com/media/HaUb0LLa4AAsfRO.jpg
-
-# 图片 01 文字转录
 
 # 做对重大决策的科学系统 50年实证
 
@@ -104,13 +75,6 @@ originalFilename: "做对重大决策的科学-10张长图拆解.md"
 文献来源：Kahneman & Tversky (1979) Econometrica; Tetlock & Gardner (2015) Superforecasting; Klein (2007) HBR; Duke (2018) Thinking in Bets; Kahneman, Sibony & Sunstein (2021) Noise.
 
 By@Stanley
-
-### 图片 02
-
-- 文件：02-HaUb0LIacAAzqMR.jpg
-- 状态：已保存
-- Drive 副本：[02-HaUb0LIacAAzqMR.jpg](https://drive.google.com/file/d/14XBsL0eUK12TI-MZe417UvLBj6GF_ak_/view)
-- 源链接：https://pbs.twimg.com/media/HaUb0LIacAAzqMR.jpg
 
 做对重大决策的科学　　2 / 10
 
@@ -228,13 +192,6 @@ By@Stanley
 
 By@Stanley
 
-### 图片 03
-
-- 文件：03-HaUb0LJa8AEjm_A.jpg
-- 状态：已保存
-- Drive 副本：[03-HaUb0LJa8AEjm_A.jpg](https://drive.google.com/file/d/1N3RGnPmDBTwRMQQV74V43cJoVdapVKlz/view)
-- 源链接：https://pbs.twimg.com/media/HaUb0LJa8AEjm_A.jpg
-
 做对重大决策的科学　　3 / 10
 
 # 别以成败论英雄：拆开 决策与运气
@@ -313,13 +270,6 @@ By@Stanley
 By@Stanley
 
 > 转录说明：原图底部「文献来源」一行被图片下边缘截断，以上仅照录可见部分，未补写被截断的后续文字。
-
-### 图片 04
-
-- 文件：04-HaUb0LLagAAropU.jpg
-- 状态：已保存
-- Drive 副本：[04-HaUb0LLagAAropU.jpg](https://drive.google.com/file/d/1ozf5jQ9H9h5EBWDwHHQuG7E9UrxHOWCR/view)
-- 源链接：https://pbs.twimg.com/media/HaUb0LLagAAropU.jpg
 
 做对重大决策的科学　　4 / 10
 
@@ -400,13 +350,6 @@ By@Stanley
 
 > 转录说明：原图底部「文献来源」一行被图片下边缘截断，以上仅照录可见部分，未补写被截断的后续文字。
 
-### 图片 05
-
-- 文件：05-HaUb3LSbAAAM2fN.jpg
-- 状态：已保存
-- Drive 副本：[05-HaUb3LSbAAAM2fN.jpg](https://drive.google.com/file/d/1BRtVrauYX3FVcp-aw1Npkuw0CNUQHhRo/view)
-- 源链接：https://pbs.twimg.com/media/HaUb3LSbAAAM2fN.jpg
-
 做对重大决策的科学　　5 / 10
 
 # 超级预测者为何比专家 准三成
@@ -486,13 +429,6 @@ By@Stanley
 
 > 转录说明：原图底部「文献来源」一行被图片下边缘截断，以上仅照录可见部分，未补写被截断的后续文字。
 
-### 图片 06
-
-- 文件：06-HaUb3FMb0AAWOPV.jpg
-- 状态：已保存
-- Drive 副本：[06-HaUb3FMb0AAWOPV.jpg](https://drive.google.com/file/d/1EVqFdvkkIvxJB93TlDHigvgKtLh4i2uv/view)
-- 源链接：https://pbs.twimg.com/media/HaUb3FMb0AAWOPV.jpg
-
 做对重大决策的科学　　6 / 10
 
 # 事前验尸法：提前找到 项目死因
@@ -549,7 +485,6 @@ By@Stanley
 
 必须强调“先独立静默书写5分钟再发言”——一旦让大嗓门领导先开口，全员思路就会瞬间被锚定，丧失多样性。
 
-| 重大决策类型 | 事前验尸假设场景 | 高频挖出的隐蔽死因 | 前置防线动作 |
 | --- | --- | --- | --- |
 | 大额合伙创业 | “18个月后公司解散、合伙人反目” | 权责不清、现金流断档、预期分歧 | 签好退出回购与干股兑现协议 |
 | 重仓金融资产 | “2年后本金腰斩、被迫割肉” | 高杠杆叠加行业政策或流动性枯竭 | 设定硬仓位上限与零杠杆原则 |
@@ -568,13 +503,6 @@ By@Stanley
 “请扮演认知心理学家加里·克莱因，为我即将推进的决定主持一场冷酷的事前验尸：[简述你的计划]。假设1年后
 
 > 转录说明：原图底部的 AI 提示词在「假设1年后」处被图片下边缘截断，其后文字及页脚不可见，未补写。
-
-### 图片 07
-
-- 文件：07-HaUb3FMa8AAaslS.jpg
-- 状态：已保存
-- Drive 副本：[07-HaUb3FMa8AAaslS.jpg](https://drive.google.com/file/d/1EgwWIBMKhRUYQw0lPO0XiiuLkraZcI7-/view)
-- 源链接：https://pbs.twimg.com/media/HaUb3FMa8AAaslS.jpg
 
 做对重大决策的科学　　7 / 10
 
@@ -631,7 +559,6 @@ By@Stanley
 
 卡尼曼推荐“中介评估协议（MAP）”：把复杂决策拆成5个彼此独立的事实维度，每个维度单独收集证据打分，最后一步才汇总做直觉拍板。
 
-| 高频易噪场景 | 隐形噪声来源 | 决策卫生降噪法 | 直接改善 |
 | --- | --- | --- | --- |
 | 关键岗位面试 | 聊得投缘、前一个候选人太差 | 统一结构化题库+5维度独立打分 | 录用胜任率大增 |
 | 投资/买房估值 | 刚看了篇暴涨软文、当天心情亢奋 | 套用固定检查清单+睡一晚冷处理 | 杜绝冲动溢价 |
@@ -648,13 +575,6 @@ By@Stanley
 **AI 决策卫生检查员：把直觉拆成无噪声量表**　直接复制给 AI 使用
 
 “我正在面临一个容易受情绪和第一印象干扰的决策：[描述你要评估的人选、项目或标的]。请你依据卡尼曼的《噪声》中介评估协议（MAP），帮我设计一张包含5个彼此独立维度的1—5分结构化评分表，为每个维度的1分、3分、5分写出清晰可观测的事实锚点，并提醒我哪3种情绪噪声最可能干扰我。”
-
-### 图片 08
-
-- 文件：08-HaUb3FKbIAAQQq7.jpg
-- 状态：已保存
-- Drive 副本：[08-HaUb3FKbIAAQQq7.jpg](https://drive.google.com/file/d/1CJjhzHrdSjX3SHCu-qlpDbvzl-2XmDGN/view)
-- 源链接：https://pbs.twimg.com/media/HaUb3FKbIAAQQq7.jpg
 
 做对重大决策的科学　　8 / 10
 
@@ -730,13 +650,6 @@ By@Stanley
 
 “我正在纠结要不要做这个决定：[描述选项与顾虑]。请你担任决策架构师：1）从资金、时间、声誉、机会成本4个维度判断它是单向门还是双向门；2）如果是双向门，给我一个48小时最小行动方案与退出条件；3）如果是单向门，帮我设计2个成本不到原方案10%的‘双向门前置小实验’，先验证核心假设再重仓。”
 
-### 图片 09
-
-- 文件：09-HaUb4nPaMAApLQ_.jpg
-- 状态：已保存
-- Drive 副本：[09-HaUb4nPaMAApLQ_.jpg](https://drive.google.com/file/d/1ydxnNc9-mF6ZAp4B7msbKO3OM0u-M6yV/view)
-- 源链接：https://pbs.twimg.com/media/HaUb4nPaMAApLQ_.jpg
-
 做对重大决策的科学　　9 / 10
 
 # 写决策日志，防止变成 事后诸葛亮
@@ -794,7 +707,6 @@ By@Stanley
 
 | 决策日志必填栏 | 填写核心问题 | 防哪种认知偏差 | 回看时核对什么 |
 | --- | --- | --- | --- |
-| 情绪与状态栏 | 此刻我累吗？焦虑还是亢奋？ | 防情境噪声劫持判断 | 高情绪决策是否失误率更高 |
 | 备选与基率栏 | 除它之外还有哪2个替代选项？ | 防狭隘框架（非此即彼） | 是否错过了更优的第三条路 |
 | 关键假设与概率 | 我押注的3个前提各有多少把握？ | 防后见之明与过度自信 | 核对预期70%的事发生几成 |
 | 回看日历提醒 | 3/6/12个月后谁来触发复盘？ | 防写了就忘、闭环断裂 | 提炼1条可复用的个人原则 |
@@ -809,13 +721,6 @@ By@Stanley
 **AI 决策日志管家：3分钟生成标准事前归档卡**　直接复制给 AI 使用
 
 “我刚刚准备拍板一个重大决定：[简述决定、备选方案与此刻心情]。请帮我把这段话整理成一页极简《标准决策日志》：包含1）核心决策与不可逆级别；2）我隐含的3个最关键假设及建议置信度；3）3条明确证伪信号（出现即止损）；4）6个月后回看时我必须回答的3个尖锐复盘问题。”
-
-### 图片 10
-
-- 文件：10-HaUb4nPakAE6l2t.jpg
-- 状态：已保存
-- Drive 副本：[10-HaUb4nPakAE6l2t.jpg](https://drive.google.com/file/d/1625MMDXNEoFTBAtqtUzE0dlPQX1t3OAM/view)
-- 源链接：https://pbs.twimg.com/media/HaUb4nPakAE6l2t.jpg
 
 做对重大决策的科学　　10 / 10
 
@@ -874,18 +779,3 @@ By@Stanley
 文献来源：Kahneman & Tversky (1979); Kahneman & Lovallo (1993); Klein (2007); Kahneman & Klein (2009); Tetlock & Gardner (2015); Duke (2018); Kahneman, Sibony & Sunstein (2021).
 
 By@Stanley
-
-## 素材清单
-
-| 序号 | 文件 | 状态 | Drive 链接 | 源链接 |
-| --- | --- | --- | --- | --- |
-| 01 | 01-HaUb0LLa4AAsfRO.jpg | 已保存 | https://drive.google.com/file/d/1kSH53spbo_RaP7n3ixu5mK-tJ6m-zEaW/view | https://pbs.twimg.com/media/HaUb0LLa4AAsfRO.jpg |
-| 02 | 02-HaUb0LIacAAzqMR.jpg | 已保存 | https://drive.google.com/file/d/14XBsL0eUK12TI-MZe417UvLBj6GF_ak_/view | https://pbs.twimg.com/media/HaUb0LIacAAzqMR.jpg |
-| 03 | 03-HaUb0LJa8AEjm_A.jpg | 已保存 | https://drive.google.com/file/d/1N3RGnPmDBTwRMQQV74V43cJoVdapVKlz/view | https://pbs.twimg.com/media/HaUb0LJa8AEjm_A.jpg |
-| 04 | 04-HaUb0LLagAAropU.jpg | 已保存 | https://drive.google.com/file/d/1ozf5jQ9H9h5EBWDwHHQuG7E9UrxHOWCR/view | https://pbs.twimg.com/media/HaUb0LLagAAropU.jpg |
-| 05 | 05-HaUb3LSbAAAM2fN.jpg | 已保存 | https://drive.google.com/file/d/1BRtVrauYX3FVcp-aw1Npkuw0CNUQHhRo/view | https://pbs.twimg.com/media/HaUb3LSbAAAM2fN.jpg |
-| 06 | 06-HaUb3FMb0AAWOPV.jpg | 已保存 | https://drive.google.com/file/d/1EVqFdvkkIvxJB93TlDHigvgKtLh4i2uv/view | https://pbs.twimg.com/media/HaUb3FMb0AAWOPV.jpg |
-| 07 | 07-HaUb3FMa8AAaslS.jpg | 已保存 | https://drive.google.com/file/d/1EgwWIBMKhRUYQw0lPO0XiiuLkraZcI7-/view | https://pbs.twimg.com/media/HaUb3FMa8AAaslS.jpg |
-| 08 | 08-HaUb3FKbIAAQQq7.jpg | 已保存 | https://drive.google.com/file/d/1CJjhzHrdSjX3SHCu-qlpDbvzl-2XmDGN/view | https://pbs.twimg.com/media/HaUb3FKbIAAQQq7.jpg |
-| 09 | 09-HaUb4nPaMAApLQ_.jpg | 已保存 | https://drive.google.com/file/d/1ydxnNc9-mF6ZAp4B7msbKO3OM0u-M6yV/view | https://pbs.twimg.com/media/HaUb4nPaMAApLQ_.jpg |
-| 10 | 10-HaUb4nPakAE6l2t.jpg | 已保存 | https://drive.google.com/file/d/1625MMDXNEoFTBAtqtUzE0dlPQX1t3OAM/view | https://pbs.twimg.com/media/HaUb4nPakAE6l2t.jpg |

@@ -1,0 +1,1051 @@
+{
+  "cleaned": 12,
+  "unchanged": 137,
+  "synthesized": 0,
+  "exceptions": [],
+  "files": [
+    {
+      "file": "src/content/fulltexts/addyosmani-015606.json",
+      "slug": "addyosmani-015606",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 11
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-101656.json",
+      "slug": "addyosmani-101656",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 11
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-168394.json",
+      "slug": "addyosmani-168394",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-262903.json",
+      "slug": "addyosmani-262903",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-353512.json",
+      "slug": "addyosmani-353512",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 11
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-519226.json",
+      "slug": "addyosmani-519226",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-642068.json",
+      "slug": "addyosmani-642068",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-760171.json",
+      "slug": "addyosmani-760171",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 16
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-786299.json",
+      "slug": "addyosmani-786299",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-952420.json",
+      "slug": "addyosmani-952420",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 91
+    },
+    {
+      "file": "src/content/fulltexts/addyosmani-978917.json",
+      "slug": "addyosmani-978917",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 138
+    },
+    {
+      "file": "src/content/fulltexts/ahatamiz1-393355.json",
+      "slug": "ahatamiz1-393355",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-028030.json",
+      "slug": "antigravity-028030",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-069908.json",
+      "slug": "antigravity-069908",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-077667.json",
+      "slug": "antigravity-077667",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-115552.json",
+      "slug": "antigravity-115552",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-216483.json",
+      "slug": "antigravity-216483",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-266342.json",
+      "slug": "antigravity-266342",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-460088.json",
+      "slug": "antigravity-460088",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/antigravity-660143.json",
+      "slug": "antigravity-660143",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/arpit-bhayani-020863.json",
+      "slug": "arpit-bhayani-020863",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/arpit-bhayani-319946.json",
+      "slug": "arpit-bhayani-319946",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/artificialanlys-825731.json",
+      "slug": "artificialanlys-825731",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/ashxhart-318138.json",
+      "slug": "ashxhart-318138",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/bcherny-123032.json",
+      "slug": "bcherny-123032",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/bcherny-529738.json",
+      "slug": "bcherny-529738",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/ben-j-todd-765145.json",
+      "slug": "ben-j-todd-765145",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-081861.json",
+      "slug": "claudedevs-081861",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-237504.json",
+      "slug": "claudedevs-237504",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-431840.json",
+      "slug": "claudedevs-431840",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-537078.json",
+      "slug": "claudedevs-537078",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-596371.json",
+      "slug": "claudedevs-596371",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-750523.json",
+      "slug": "claudedevs-750523",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-846332.json",
+      "slug": "claudedevs-846332",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/claudedevs-986909.json",
+      "slug": "claudedevs-986909",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-006381.json",
+      "slug": "dexhorthy-006381",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 5
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-015130.json",
+      "slug": "dexhorthy-015130",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-051918.json",
+      "slug": "dexhorthy-051918",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-118515.json",
+      "slug": "dexhorthy-118515",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-195366.json",
+      "slug": "dexhorthy-195366",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-214741.json",
+      "slug": "dexhorthy-214741",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-261796.json",
+      "slug": "dexhorthy-261796",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-307749.json",
+      "slug": "dexhorthy-307749",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 11
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-391070.json",
+      "slug": "dexhorthy-391070",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-472826.json",
+      "slug": "dexhorthy-472826",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-698426.json",
+      "slug": "dexhorthy-698426",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/dexhorthy-940586.json",
+      "slug": "dexhorthy-940586",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/embodianalysis-861723.json",
+      "slug": "embodianalysis-861723",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 5
+    },
+    {
+      "file": "src/content/fulltexts/gergelyorosz-141940.json",
+      "slug": "gergelyorosz-141940",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/gergelyorosz-583176.json",
+      "slug": "gergelyorosz-583176",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/gergelyorosz-811597.json",
+      "slug": "gergelyorosz-811597",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/gergelyorosz-907666.json",
+      "slug": "gergelyorosz-907666",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/googlecloudtech-180843.json",
+      "slug": "googlecloudtech-180843",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 8
+    },
+    {
+      "file": "src/content/fulltexts/googlecloudtech-619735.json",
+      "slug": "googlecloudtech-619735",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/googlecloudtech-678676.json",
+      "slug": "googlecloudtech-678676",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-316080.json",
+      "slug": "hamelhusain-316080",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 15
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-379436.json",
+      "slug": "hamelhusain-379436",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-474147.json",
+      "slug": "hamelhusain-474147",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-613399.json",
+      "slug": "hamelhusain-613399",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-680214.json",
+      "slug": "hamelhusain-680214",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-751454.json",
+      "slug": "hamelhusain-751454",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-831904.json",
+      "slug": "hamelhusain-831904",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/hamelhusain-852268.json",
+      "slug": "hamelhusain-852268",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/kuritol-549097.json",
+      "slug": "kuritol-549097",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-ai-code-review-misses-75-of-hidden-vulnerabilities.json",
+      "slug": "leaddev-ai-code-review-misses-75-of-hidden-vulnerabilities",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 34
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-ai-makes-bad-code-look-good.json",
+      "slug": "leaddev-ai-makes-bad-code-look-good",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-ai-makes-engineers-look-more-senior-than-they-are.json",
+      "slug": "leaddev-ai-makes-engineers-look-more-senior-than-they-are",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 43
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-ai-onboarding-skips-the-mental-model.json",
+      "slug": "leaddev-ai-onboarding-skips-the-mental-model",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 42
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-banks-are-shipping-ai-code-faster-than-they-can-test-it.json",
+      "slug": "leaddev-banks-are-shipping-ai-code-faster-than-they-can-test-it",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 25
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-junior-engineers-are-shipping-without-learning.json",
+      "slug": "leaddev-junior-engineers-are-shipping-without-learning",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 47
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-what-if-ai-goes-dark-tomorrow.json",
+      "slug": "leaddev-what-if-ai-goes-dark-tomorrow",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 56
+    },
+    {
+      "file": "src/content/fulltexts/leaddev-what-mcp-servers-taught-me-about-ai-platform-engineering.json",
+      "slug": "leaddev-what-mcp-servers-taught-me-about-ai-platform-engineering",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 49
+    },
+    {
+      "file": "src/content/fulltexts/macanderson-context-graph-protocol-1-0-is-frozen.json",
+      "slug": "macanderson-context-graph-protocol-1-0-is-frozen",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/manojlds-599924.json",
+      "slug": "manojlds-599924",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/martinfowler-owning-the-story-html.json",
+      "slug": "martinfowler-owning-the-story-html",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 60
+    },
+    {
+      "file": "src/content/fulltexts/mattpocockuk-335538.json",
+      "slug": "mattpocockuk-335538",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/mattpocockuk-543167.json",
+      "slug": "mattpocockuk-543167",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 20
+    },
+    {
+      "file": "src/content/fulltexts/meta-engineers-513999.json",
+      "slug": "meta-engineers-513999",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/meta-engineers-930892.json",
+      "slug": "meta-engineers-930892",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/metr-org-2026-12-22-anthropic-control-assessment.json",
+      "slug": "metr-org-2026-12-22-anthropic-control-assessment",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/mitsuhiko-059792.json",
+      "slug": "mitsuhiko-059792",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 9
+    },
+    {
+      "file": "src/content/fulltexts/mitsuhiko-615982.json",
+      "slug": "mitsuhiko-615982",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 42
+    },
+    {
+      "file": "src/content/fulltexts/netflixtechblog-from-nine-hours-to-one-rethinking-how-netflix-runs-machine-l.json",
+      "slug": "netflixtechblog-from-nine-hours-to-one-rethinking-how-netflix-runs-machine-l",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/netflixtechblog-generative-recommendation-at-netflix-with-semantic-ids-8626c.json",
+      "slug": "netflixtechblog-generative-recommendation-at-netflix-with-semantic-ids-8626c",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 36
+    },
+    {
+      "file": "src/content/fulltexts/netflixtechblog-how-netflix-sees-inside-genai-requests-09a835d6335a.json",
+      "slug": "netflixtechblog-how-netflix-sees-inside-genai-requests-09a835d6335a",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/netflixtechblog-inference-in-netflixs-model-serving-from-classical-ml-to-llm.json",
+      "slug": "netflixtechblog-inference-in-netflixs-model-serving-from-classical-ml-to-llm",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/netflixtechblog-isolating-observing-and-controlling-ai-agents-c8f6e4c505e7.json",
+      "slug": "netflixtechblog-isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/ngkabra-703568.json",
+      "slug": "ngkabra-703568",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/nicbstme-805633.json",
+      "slug": "nicbstme-805633",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 17
+    },
+    {
+      "file": "src/content/fulltexts/openaidevs-682339.json",
+      "slug": "openaidevs-682339",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 14
+    },
+    {
+      "file": "src/content/fulltexts/philschmid-gemini-4-neon-context-engineering.json",
+      "slug": "philschmid-gemini-4-neon-context-engineering",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 39
+    },
+    {
+      "file": "src/content/fulltexts/philschmid-mcp-2027.json",
+      "slug": "philschmid-mcp-2027",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 39
+    },
+    {
+      "file": "src/content/fulltexts/philschmid-what-are-agent-swarms.json",
+      "slug": "philschmid-what-are-agent-swarms",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 29
+    },
+    {
+      "file": "src/content/fulltexts/polynoamial-564807.json",
+      "slug": "polynoamial-564807",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 13
+    },
+    {
+      "file": "src/content/fulltexts/poteto-088770.json",
+      "slug": "poteto-088770",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/poteto-231887.json",
+      "slug": "poteto-231887",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/poteto-334977.json",
+      "slug": "poteto-334977",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 8
+    },
+    {
+      "file": "src/content/fulltexts/poteto-352047.json",
+      "slug": "poteto-352047",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 10
+    },
+    {
+      "file": "src/content/fulltexts/poteto-645003.json",
+      "slug": "poteto-645003",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/poteto-849748.json",
+      "slug": "poteto-849748",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 7
+    },
+    {
+      "file": "src/content/fulltexts/poteto-898836.json",
+      "slug": "poteto-898836",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/pranavrajpurkar-152624.json",
+      "slug": "pranavrajpurkar-152624",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/primeintellect-920833.json",
+      "slug": "primeintellect-920833",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sam-mccandlish-728668.json",
+      "slug": "sam-mccandlish-728668",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 9
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-008315.json",
+      "slug": "sermakarevich-008315",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-009403.json",
+      "slug": "sermakarevich-009403",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 14
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-018365.json",
+      "slug": "sermakarevich-018365",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-131818.json",
+      "slug": "sermakarevich-131818",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-155022.json",
+      "slug": "sermakarevich-155022",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-164102.json",
+      "slug": "sermakarevich-164102",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 4
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-191406.json",
+      "slug": "sermakarevich-191406",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 89
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-403284.json",
+      "slug": "sermakarevich-403284",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-447841.json",
+      "slug": "sermakarevich-447841",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 12
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-457247.json",
+      "slug": "sermakarevich-457247",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-607793.json",
+      "slug": "sermakarevich-607793",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 239
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-608515.json",
+      "slug": "sermakarevich-608515",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-643518.json",
+      "slug": "sermakarevich-643518",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-648896.json",
+      "slug": "sermakarevich-648896",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 61
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-696454.json",
+      "slug": "sermakarevich-696454",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-716582.json",
+      "slug": "sermakarevich-716582",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 6
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-722742.json",
+      "slug": "sermakarevich-722742",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 95
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-743150.json",
+      "slug": "sermakarevich-743150",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 219
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-793459.json",
+      "slug": "sermakarevich-793459",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-797951.json",
+      "slug": "sermakarevich-797951",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 32
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-888581.json",
+      "slug": "sermakarevich-888581",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 301
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-934403.json",
+      "slug": "sermakarevich-934403",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 9
+    },
+    {
+      "file": "src/content/fulltexts/sermakarevich-949299.json",
+      "slug": "sermakarevich-949299",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/simonw-114041.json",
+      "slug": "simonw-114041",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/simonw-155424.json",
+      "slug": "simonw-155424",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/simonw-635572.json",
+      "slug": "simonw-635572",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/simonw-779187.json",
+      "slug": "simonw-779187",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/theinformation-475717.json",
+      "slug": "theinformation-475717",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/theo-200493.json",
+      "slug": "theo-200493",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/theo-205232.json",
+      "slug": "theo-205232",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/theo-224359.json",
+      "slug": "theo-224359",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/theo-252340.json",
+      "slug": "theo-252340",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 8
+    },
+    {
+      "file": "src/content/fulltexts/theo-411641.json",
+      "slug": "theo-411641",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 5
+    },
+    {
+      "file": "src/content/fulltexts/theo-450755.json",
+      "slug": "theo-450755",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/theo-494211.json",
+      "slug": "theo-494211",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 16
+    },
+    {
+      "file": "src/content/fulltexts/theo-512427.json",
+      "slug": "theo-512427",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 9
+    },
+    {
+      "file": "src/content/fulltexts/theo-591781.json",
+      "slug": "theo-591781",
+      "changed": true,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/theo-592282.json",
+      "slug": "theo-592282",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/theo-607632.json",
+      "slug": "theo-607632",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/theo-832313.json",
+      "slug": "theo-832313",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 2
+    },
+    {
+      "file": "src/content/fulltexts/trq212-994826.json",
+      "slug": "trq212-994826",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 3
+    },
+    {
+      "file": "src/content/fulltexts/ubereng-408237.json",
+      "slug": "ubereng-408237",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 28
+    },
+    {
+      "file": "src/content/fulltexts/ubereng-608292.json",
+      "slug": "ubereng-608292",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/valyala-384028.json",
+      "slug": "valyala-384028",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 1
+    },
+    {
+      "file": "src/content/fulltexts/wufang40615703-874671.json",
+      "slug": "wufang40615703-874671",
+      "changed": false,
+      "beforePairs": 0,
+      "afterBlocks": 9
+    }
+  ]
+}

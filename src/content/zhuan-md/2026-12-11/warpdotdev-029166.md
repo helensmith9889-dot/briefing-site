@@ -8,21 +8,8 @@ authorName: "Warp"
 sourceUrl: "https://x.com/warpdotdev"
 originalFilename: "介绍Open-Factory-Spec-面向软件工厂的开放规范.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# 介绍 Open Factory Spec：面向软件工厂的开放规范
-
-- **原始标题：** Introducing the Open Factory Spec: An open specification for software factories
-- **作者：** Warp（@warpdotdev）
-- **发布时间：** 2026-12-10 21:10:59（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-10T18:10:59.000Z）
-- **抓取时间：** 2026-12-11 16:57:33（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/warpdotdev/status/2131089309084029166
-- **原链接：** https://x.com/warpdotdev/status/2131089309084029166
-- **官方 X Article：** https://x.com/i/article/2131080833859825664
-- **文章标题：** Introducing the Open Factory Spec: An open specification for software factories
-- **正文完整状态：** 完整。可见 `text`（英文，278 字符，无 `note_tweet`/`note_post` 截断）已完整收录。短链 `https://t.co/0pplOoEE44` 展开为官方 X Article https://x.com/i/article/2131080833859825664 。Article 的 `plain_text`（7074 字符）已全文收录，不编造缺失正文。英文原文按「一行原文、一行中文翻译」排列。Article 结构（标题、列表、加粗、链接）与配图位置取自公开的文章块结构，其 48 个非媒体块与 `plain_text` 的 48 个非空段逐段一致；文中链接按块内链接位置还原。
-
-**帖文可见正文（英文原文 + 中文翻译）：**
 
 Today, we're publishing the Open Factory Spec (OFS), an open spec for defining software factories as code.
 
@@ -32,18 +19,7 @@ The systems that build software deserve the same rigor as the software they prod
 
 构建软件的系统，理应获得与它们所产出的软件同样的严谨对待。我们把 Warp Factories 背后的规范分享出来，作为共同的基础。
 
-短链展开：`https://t.co/0pplOoEE44` → https://x.com/i/article/2131080833859825664
-
-**本帖官方 X Article 全文（英文原文 + 中文翻译）：**
-
-**文章封面：**
-
-![封面：灰底上散布黄绿色小方块，中央白色卡片写着「Open Factory Spec」「An open specification for software factories」](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/cover-HZMfJgOW8AAAuoR.jpg)
-  - 本地保存副本：[media/cover-HZMfJgOW8AAAuoR.jpg](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/cover-HZMfJgOW8AAAuoR.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1N-jQvQP1ma1EwDSYsZ6edqfUeBcc5KeB/view
-  - Drive文件ID：1N-jQvQP1ma1EwDSYsZ6edqfUeBcc5KeB
-  - 源地址：https://pbs.twimg.com/media/HZMfJgOW8AAAuoR.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1600×640 JPEG，77147 字节）
+![](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/cover-HZMfJgOW8AAAuoR.jpg)
 
 Introducing the Open Factory Spec: An open specification for software factories
 
@@ -134,12 +110,7 @@ A version-controlled factory provides the foundation for continuous improvement.
 
 ## 介绍 Open Factory Spec
 
-![配图 1：灰格背景上的「OPEN FACTORY SPEC」目录树示例，含 my-factory/、factory.yaml、stages/、automations/、workers/、runners/、webhooks/、skills/、scorers/、benchmarks/ 等，右下角 warp 标志](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/01-HZMlR8zXMAIkIqi.jpg)
-  - 本地保存副本：[media/01-HZMlR8zXMAIkIqi.jpg](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/01-HZMlR8zXMAIkIqi.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1ZPSH8Vvd6lnxTT25RPMWF0V_95SNU_gY/view
-  - Drive文件ID：1ZPSH8Vvd6lnxTT25RPMWF0V_95SNU_gY
-  - 源地址：https://pbs.twimg.com/media/HZMlR8zXMAIkIqi.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 1，插于「Introducing the Open Factory Spec」标题之后，官方 orig，1920×1205 JPEG，99606 字节）
+![](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/01-HZMlR8zXMAIkIqi.jpg)
 
 The Open Factory Spec (OFS) is a declarative specification for defining the architecture and behavior of a software factory.
 
@@ -192,12 +163,7 @@ Warp Factories is one implementation of this specification, and we hope others w
 
 Warp Factories 是该规范的一种实现，我们希望其他人也能构建自己的实现。
 
-![配图 2：示意图，顶部「Open factory specification」（factory/、factory.yaml、supporting files）向下分支到「Warp Factories — Our implementation」「Custom runtime — Possible implementation」「Other providers — Possible implementation」，右下角 warp 标志](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/02-HZNa2OBWUA8i-lT.png)
-  - 本地保存副本：[media/02-HZNa2OBWUA8i-lT.png](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/02-HZNa2OBWUA8i-lT.png)
-  - Drive素材链接：https://drive.google.com/file/d/1F_dpwSl_L_9C7yNiwuP7vQyBs01r_AL5/view
-  - Drive文件ID：1F_dpwSl_L_9C7yNiwuP7vQyBs01r_AL5
-  - 源地址：https://pbs.twimg.com/media/HZNa2OBWUA8i-lT.png
-  - 保存状态：已保存（本帖官方 X Article 配图 2，插于「Warp Factories is one implementation…」之后，官方 orig，3456×2168 PNG，111250 字节）
+![](/images/zhuan-md/2026-12-11/warpdotdev-029166/media/02-HZNa2OBWUA8i-lT.png)
 
 Engineering organizations should be able to invest in building and improving their software factories without locking themselves into any one infrastructure provider. The engineering knowledge, workflows, and quality standards encoded in a factory should be able to evolve independently of the infrastructure that runs it.
 
@@ -244,8 +210,6 @@ We're excited to see what others build.
 - https://www.warp.dev/open-source/open-factory-spec
 - https://opensource.org/license/mit
 - https://www.warp.dev/factories/configuration
-
-**媒体汇总：**
 
 - 已保存静态图 3 张：Article 封面 1 + 配图 2。
 - 未下载视频：无。

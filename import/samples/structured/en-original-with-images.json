@@ -1,0 +1,26 @@
+{
+  "canonicalUrl": "https://x.com/addyosmani/status/2130198795678015606",
+  "lang": "en",
+  "date": "2026-12-08",
+  "theme": "Good writing is useful, clear, and yours",
+  "sourceId": "addyosmani",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Good writing is something only you can write: your perspective, your experiences, your passion for something.",
+      "translation": "好的写作，是只有你能写出来的东西：你的视角、你的经历、你对某件事的投入。"
+    },
+    {
+      "type": "quote",
+      "original": "Never say anything in writing that you wouldn't comfortably say in conversation.",
+      "translation": "永远不要在文字里说你在谈话中不会自在说出的话。"
+    },
+    {
+      "type": "image",
+      "src": "/images/briefs/2026-12-08/addyosmani-015606-1.jpg",
+      "alt": "",
+      "original": "",
+      "translation": null
+    }
+  ]
+}

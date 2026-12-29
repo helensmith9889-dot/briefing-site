@@ -8,58 +8,22 @@ authorName: "GeniusThinking"
 sourceUrl: "https://x.com/GeniusGTX"
 originalFilename: "理查德费曼如何学会任何东西-可偷学的8个步骤.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 理查德·费曼如何学会任何东西：可偷学的 8 个步骤
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「How Richard Feynman learned anything (8 steps you can steal):」；图片第 1 页标题「How Richard Feynman Learned Anything」，第 2–5 页页眉为「HOW FEYNMAN LEARNED ANYTHING」
-- **作者：** GeniusThinking（@GeniusGTX）
-- **发布时间：** 2026-12-17 21:15:46（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-17T18:15:46.000Z）
-- **抓取时间：** 2026-12-22 03:14:11（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/GeniusGTX/status/2133627227581383078
-- **原链接：** https://x.com/GeniusGTX/status/2133627227581383078
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 5 张图片卡片（英文，1/5–5/5，含 STEP 01–08），5 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的卡片文字，并按「一行原文、一行中文翻译」排列。
-- **线程：** 按 `conversation_id:2133627227581383078` 检索会话，共 21 条（含主帖），第 2 页无结果。作者本人在该会话中没有追加帖或回复，因此没有需要合并的作者线程内容。其余均为其他用户的评论及 Grok、Thread Reader 等账号的回复，不并入正文。
-- **归档说明：** 卡片文字为逐张查看图片后转录。第 1 页右栏开头的句子是左栏末句的延续（「…students who could / recite every definition…」），按图中分栏照录为两段。图中的表格按行转录，列之间用「 | 」分隔。勾选框照录为「☐」。页眉、页脚照录。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 How Richard Feynman learned anything (8 steps you can steal):
 
 理查德·费曼如何学会任何东西（8 个你可以偷学的步骤）：
 
-短链：`https://t.co/F0oxtULP1j` → 本帖的 5 张图片（https://x.com/GeniusGTX/status/2133627227581383078/photo/1 至 /photo/5）
+![](/images/zhuan-md/2026-12-22/geniusgtx-383078/media/01-HZwqfJiWcAAN-nM.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-22/geniusgtx-383078/media/02-HZwqgZNXAAED1kK.jpg)
 
-![图片 01/05：第 1 页封面「How Richard Feynman Learned Anything」与 STEP 01 Know the thing, not the name](https://drive.google.com/file/d/10pYoKKQW5EiVLlQG7DQo8J5ugpNhV1eG/view)
+![](/images/zhuan-md/2026-12-22/geniusgtx-383078/media/03-HZwqjSDXwAEDecW.jpg)
 
-- 图片 1：`01-HZwqfJiWcAAN-nM.jpg`，图片状态：**已保存** → [media/01-HZwqfJiWcAAN-nM.jpg](https://drive.google.com/file/d/10pYoKKQW5EiVLlQG7DQo8J5ugpNhV1eG/view)（来源：https://pbs.twimg.com/media/HZwqfJiWcAAN-nM.jpg）
-
-![图片 02/05：STEP 02 Keep a list of what you don't know 与 STEP 03 Explain it to a freshman](https://drive.google.com/file/d/16x51k7qWOHvpGaa0IUz00WzfNFzO5CAj/view)
-
-- 图片 2：`02-HZwqgZNXAAED1kK.jpg`，图片状态：**已保存** → [media/02-HZwqgZNXAAED1kK.jpg](https://drive.google.com/file/d/16x51k7qWOHvpGaa0IUz00WzfNFzO5CAj/view)（来源：https://pbs.twimg.com/media/HZwqgZNXAAED1kK.jpg）
-
-![图片 03/05：STEP 04 Rebuild it yourself 与 STEP 05 Carry a different box of tools](https://drive.google.com/file/d/1JE-KtLi6Y-nsljXupWdfLShn8DX-Xd0v/view)
-
-- 图片 3：`03-HZwqjSDXwAEDecW.jpg`，图片状态：**已保存** → [media/03-HZwqjSDXwAEDecW.jpg](https://drive.google.com/file/d/1JE-KtLi6Y-nsljXupWdfLShn8DX-Xd0v/view)（来源：https://pbs.twimg.com/media/HZwqjSDXwAEDecW.jpg）
-
-![图片 04/05：STEP 06 Play, don't grind 与 STEP 07 Don't fool yourself](https://drive.google.com/file/d/1gSPdVWmFDbfW_ahfp4_Cgh68-QrVS9i2/view)
-
-- 图片 4：`04-HZwqkFaXsAASdcF.jpg`，图片状态：**已保存** → [media/04-HZwqkFaXsAASdcF.jpg](https://drive.google.com/file/d/1gSPdVWmFDbfW_ahfp4_Cgh68-QrVS9i2/view)（来源：https://pbs.twimg.com/media/HZwqkFaXsAASdcF.jpg）
-
-![图片 05/05：STEP 08 Learn far outside your field、THE WHOLE METHOD 与 CHEAT SHEET](https://drive.google.com/file/d/1OFAm-FwscBMSe6OouOqyCbTdW3Nk8coK/view)
-
-- 图片 5：`05-HZwqk0XXUAAtJHh.jpg`，图片状态：**已保存** → [media/05-HZwqk0XXUAAtJHh.jpg](https://drive.google.com/file/d/1OFAm-FwscBMSe6OouOqyCbTdW3Nk8coK/view)（来源：https://pbs.twimg.com/media/HZwqk0XXUAAtJHh.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1（1/5）
-
-已保存副本：[media/01-HZwqfJiWcAAN-nM.jpg](https://drive.google.com/file/d/10pYoKKQW5EiVLlQG7DQo8J5ugpNhV1eG/view)
+![](/images/zhuan-md/2026-12-22/geniusgtx-383078/media/04-HZwqkFaXsAASdcF.jpg)
 
 *GENIUS THINKING · @GENIUSGTX · 1/5*  
-*GENIUS THINKING · @GENIUSGTX · 1/5*
 
 ### How Richard Feynman Learned Anything  
 ### 理查德·费曼如何学会任何东西
@@ -107,10 +71,6 @@ Knowing the name | Knowing the thing
 
 *GENIUS THINKING · SWIPE →*  
 *GENIUS THINKING · 滑动 →*
-
-### 图片 2（2/5）
-
-已保存副本：[media/02-HZwqgZNXAAED1kK.jpg](https://drive.google.com/file/d/16x51k7qWOHvpGaa0IUz00WzfNFzO5CAj/view)
 
 *HOW FEYNMAN LEARNED ANYTHING · @GENIUSGTX · 2/5*  
 *费曼如何学会任何东西 · @GENIUSGTX · 2/5*
@@ -206,10 +166,6 @@ That test became the method now named after him:
 *GENIUS THINKING · SWIPE →*  
 *GENIUS THINKING · 滑动 →*
 
-### 图片 3（3/5）
-
-已保存副本：[media/03-HZwqjSDXwAEDecW.jpg](https://drive.google.com/file/d/1JE-KtLi6Y-nsljXupWdfLShn8DX-Xd0v/view)
-
 *HOW FEYNMAN LEARNED ANYTHING · @GENIUSGTX · 3/5*  
 *费曼如何学会任何东西 · @GENIUSGTX · 3/5*
 
@@ -274,10 +230,6 @@ Later, at MIT and Princeton, other people would get stuck on an integral and bri
 *GENIUS THINKING · SWIPE →*  
 *GENIUS THINKING · 滑动 →*
 
-### 图片 4（4/5）
-
-已保存副本：[media/04-HZwqkFaXsAASdcF.jpg](https://drive.google.com/file/d/1gSPdVWmFDbfW_ahfp4_Cgh68-QrVS9i2/view)
-
 *HOW FEYNMAN LEARNED ANYTHING · @GENIUSGTX · 4/5*  
 *费曼如何学会任何东西 · @GENIUSGTX · 4/5*
 
@@ -341,10 +293,6 @@ He lived it. Investigating the Challenger disaster in 1986, he dropped a piece o
 
 *GENIUS THINKING · SWIPE →*  
 *GENIUS THINKING · 滑动 →*
-
-### 图片 5（5/5）
-
-已保存副本：[media/05-HZwqk0XXUAAtJHh.jpg](https://drive.google.com/file/d/1OFAm-FwscBMSe6OouOqyCbTdW3Nk8coK/view)
 
 *HOW FEYNMAN LEARNED ANYTHING · @GENIUSGTX · 5/5*  
 *费曼如何学会任何东西 · @GENIUSGTX · 5/5*
@@ -437,13 +385,6 @@ Feynman's real advantage wasn't speed. It was refusing to pretend he understood 
 *GENIUS THINKING · FOLLOW @GENIUSGTX*  
 *GENIUS THINKING · 关注 @GENIUSGTX*
 
-**媒体汇总：**
-
 - 图片：5 张，全部已保存。
-  - 图片 1 `01-HZwqfJiWcAAN-nM.jpg`：**已保存** → https://drive.google.com/file/d/10pYoKKQW5EiVLlQG7DQo8J5ugpNhV1eG/view
-  - 图片 2 `02-HZwqgZNXAAED1kK.jpg`：**已保存** → https://drive.google.com/file/d/16x51k7qWOHvpGaa0IUz00WzfNFzO5CAj/view
-  - 图片 3 `03-HZwqjSDXwAEDecW.jpg`：**已保存** → https://drive.google.com/file/d/1JE-KtLi6Y-nsljXupWdfLShn8DX-Xd0v/view
-  - 图片 4 `04-HZwqkFaXsAASdcF.jpg`：**已保存** → https://drive.google.com/file/d/1gSPdVWmFDbfW_ahfp4_Cgh68-QrVS9i2/view
-  - 图片 5 `05-HZwqk0XXUAAtJHh.jpg`：**已保存** → https://drive.google.com/file/d/1OFAm-FwscBMSe6OouOqyCbTdW3Nk8coK/view
 - 视频：无。
 - 音频：无。

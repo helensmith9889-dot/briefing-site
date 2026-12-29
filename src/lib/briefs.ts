@@ -2,7 +2,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BriefEntry = CollectionEntry<'briefs'>;
 export type BriefItem = BriefEntry['data']['items'][number];
-export type FullPair = CollectionEntry<'fulltexts'>['data']['pairs'][number];
+export type FullPair = { original: string; zh: string };
+export type FulltextEntry = CollectionEntry<'fulltexts'>;
 
 export async function getBriefsSorted(): Promise<BriefEntry[]> {
   const all = await getCollection('briefs');

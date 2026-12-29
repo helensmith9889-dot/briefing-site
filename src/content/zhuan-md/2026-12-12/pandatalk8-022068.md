@@ -7,37 +7,14 @@ authorHandle: "PandaTalk8"
 authorName: "Mr Panda"
 sourceUrl: "https://x.com/PandaTalk8"
 originalFilename: "神经可塑性-重复如何在无声中决定你会成为谁-alexei原文中文译本.md"
+lang: "zh"
 ---
-
-# 神经可塑性：重复如何在无声中决定你会成为谁（alexei 原文中文译本）
-
-- **原始标题：** 神经可塑性：重复如何在无声中决定你会成为谁
-- **作者：** Mr Panda（@PandaTalk8）
-- **发布时间：** 2026-12-12 09:44:08（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-12T06:44:08.000Z）
-- **抓取时间：** 2026-12-12 14:00:23（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/PandaTalk8/status/2131641232439022068
-- **原链接：** https://x.com/PandaTalk8/status/2131641232439022068
-- **官方 X Article：** https://x.com/i/article/2131640348812460032
-- **文章标题：** 神经可塑性：重复如何在无声中决定你会成为谁
-- **原文出处（Article 开头注明）：** 原文「Neuroplasticity: How Repetition Quietly Decides Who You Become」，作者 alexei（@alexeixbt），原文链接 https://x.com/alexeixbt/status/2086051211271196886
-- **正文完整状态：** 完整。帖文 `text` 为中文导语加 Article 链接，全文见下方。Article 的 `plain_text`（7073 字符）已全文收录，不编造缺失正文。本文为中文原文（@alexeixbt 英文原文的中文译本），按规则不重复翻译；仅 Article 开头「原文：」一行中的英文原标题另附一行中文翻译。Article 结构（引用、标题、列表、加粗、斜体、链接、动图位置）取自公开的文章块结构；`plain_text` 中第 19 行的空行对应该处动图位置。文内动图（animated_gif）按视频规则未下载，保留源链接，其预览图已保存。
 
 **帖文正文：**
 
 现在的你，与更沉静、更自律、更富有的你之间，差的不是天赋或运气，而是可改写的神经布线。这篇「神经可塑性」长文（原帖 @alexeixbt）讲透大脑重塑机制与意志力训练法。全文中文译本（保留原动态图），建议收藏。 https://t.co/or1QjTYiXm
 
-短链展开：`https://t.co/or1QjTYiXm` → https://x.com/i/article/2131640348812460032
-
-**本帖官方 X Article 全文（中文原文）：**
-
-**文章封面：**
-
-![封面：黑色背景上的大脑剖面插画，左侧为灰白色线条勾勒的脑组织与神经分支，右侧转为金色发光的神经元网络](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/cover-HZUbnlJbgAAa3kz.jpg)
-  - 本地保存副本：[media/cover-HZUbnlJbgAAa3kz.jpg](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/cover-HZUbnlJbgAAa3kz.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1oVnklOphpx1KBc3-K3D64E7lH7v2UsZj/view
-  - Drive文件ID：1oVnklOphpx1KBc3-K3D64E7lH7v2UsZj
-  - 源地址：https://pbs.twimg.com/media/HZUbnlJbgAAa3kz.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，1344×538 JPEG，82257 字节）
+![](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/cover-HZUbnlJbgAAa3kz.jpg)
 
 ## 神经可塑性：重复如何在无声中决定你会成为谁
 
@@ -76,12 +53,7 @@ originalFilename: "神经可塑性-重复如何在无声中决定你会成为谁
 
 这三个过程合在一起意味着：你的大脑永远不是一件完工的成品。它是一座永不停工的建筑工地，而你就是工地总管——不管你今天有没有去现场巡工。
 
-![文内动图预览图：三幅脑部 MRI 扫描影像（矢状面、冠状面、横断面），背景为数据字符](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/01-gif-preview-HZUb2zJaAAAlzrn.jpg)
-  - 本地保存副本：[media/01-gif-preview-HZUb2zJaAAAlzrn.jpg](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/01-gif-preview-HZUb2zJaAAAlzrn.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1Ko-BjKJnouqPeKUdCNz-X8QU2XP-Gz0U/view
-  - Drive文件ID：1Ko-BjKJnouqPeKUdCNz-X8QU2XP-Gz0U
-  - 源地址：https://pbs.twimg.com/tweet_video_thumb/HZUb2zJaAAAlzrn.jpg
-  - 保存状态：已保存（文内动图（animated_gif）的预览图，官方 orig，518×292 JPEG，42176 字节）
+![](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/01-gif-preview-HZUb2zJaAAAlzrn.jpg)
 
 - 动图源地址（未下载）：https://video.twimg.com/tweet_video/HZUb2zJaAAAlzrn.mp4
 
@@ -188,8 +160,6 @@ originalFilename: "神经可塑性-重复如何在无声中决定你会成为谁
 - https://x.com/alexeixbt/status/2086051211271196886
 - https://x.com/alexeixbt
 - https://t.me/alexeixbt
-
-**媒体汇总：**
 
 - 已保存静态图 2 张：Article 封面 1 + 文内动图预览图 1。
 - 未下载动图：1 个（文内 animated_gif，按视频规则不下载，已保留源链接）。

@@ -8,59 +8,18 @@ authorName: "@AdrianPunk115"
 sourceUrl: "https://x.com/AdrianPunk115"
 originalFilename: "2027年每个开发者都应该掌握的23个AI工程概念.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 2027 年，每个开发者都应该掌握的 23 个 AI 工程概念
-
-## 元信息
-
-- 作者：Adrian Punk（@AdrianPunk115）
-- 原始标题：2027 年，每个开发者都应该掌握的 23 个 AI 工程概念（帖子正文即标题，无单独标题）
-- 发布时间：2026-12-28 11:30:00（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-28T08:30:00.000Z
-- 原链接：https://x.com/AdrianPunk115/status/2137466081409417478?RO=NN2-hQdWa_AY37cMRV8&s=09
-- 规范 URL：https://x.com/AdrianPunk115/status/2137466081409417478
-- 规范键：x:status:2137466081409417478
-- 抓取时间：2026-12-28 18:49:01（Africa/Addis_Ababa，UTC+3）
-- 语言：中文（原帖为中文，不重复翻译；图内英文片段按一行原文一行中文翻译）
-- 正文状态：帖子文字完整。主体内容为 20 张图卡（图卡页脚标注共 26 页，本帖附图为第 01–20 页：封面 + 概念 01–19）；图卡标注的第 21–26 页（按封面目录应为概念 20 LLM 作为裁判、21 提示注入、22 追踪、23 LLMOps 及 2 页速查表）未包含在本帖附件中，接口返回的附件共 20 张，故这部分缺失，未作补写。已附图的文字已按原图忠实转录。
-- 线程：同会话检索返回 2 条：本帖，以及 1 条其他账号（Zhoukg，@Zhoukaig）的回复；作者自回复 0 条。无引用帖，无外链文章。他人回复附于文末，不并入正文。
-- 媒体状态：图片 20 张，均已保存到本条目 media/。无视频，无音频。图卡来源署名 @BinaryCoder101。
-- 互动（抓取时）：回复 1，转发 8，引用 0，点赞 24，收藏 23，浏览 1442
-
-## 帖子正文
 
 2027 年，每个开发者都应该掌握的 23 个 AI 工程概念
 
 附图（原帖图片链接 https://t.co/cACzyVfvNu 指向下列图片）：
 
-- 图 01（已保存）：[01-photo.jpg](https://drive.google.com/file/d/1nTeGs_F0GkRGbVgaoH73ZdOir8er3YtN/view)　源：https://pbs.twimg.com/media/HajgXfaa4AI8K3c.jpg
-- 图 02（已保存）：[02-photo.jpg](https://drive.google.com/file/d/1vlZbMdUAc8mAIe5aMwSIQA7B1xwmN6lT/view)　源：https://pbs.twimg.com/media/HajgZKnboAEt5n5.jpg
-- 图 03（已保存）：[03-photo.jpg](https://drive.google.com/file/d/1hcWB6mwE3xNmDTPASDUBGgBuR4A10pSW/view)　源：https://pbs.twimg.com/media/HajgbSzbwAA3u24.jpg
-- 图 04（已保存）：[04-photo.jpg](https://drive.google.com/file/d/1cnjHn8Vj_pR-Igbz4SHeNRJ9I7XHYfve/view)　源：https://pbs.twimg.com/media/HajgcyLaMAAh9WH.jpg
-- 图 05（已保存）：[05-photo.jpg](https://drive.google.com/file/d/19R8jJGhb6-nm8DuBzRQcW3DQpWUBPXHR/view)　源：https://pbs.twimg.com/media/HajgeRqawAA-VGZ.jpg
-- 图 06（已保存）：[06-photo.jpg](https://drive.google.com/file/d/1oNOzcC1VLh_F02K7JaOfuN0DJxNWmVl7/view)　源：https://pbs.twimg.com/media/HajgfwCaQAAJe2z.jpg
-- 图 07（已保存）：[07-photo.jpg](https://drive.google.com/file/d/10tdcBUhMpRK5XYtYo6j66j63Xp6wLZAF/view)　源：https://pbs.twimg.com/media/HajghWbaIAE-qSe.jpg
-- 图 08（已保存）：[08-photo.jpg](https://drive.google.com/file/d/12VbYDKsKWBa8LhUd0x7VC0Og9awgy7ui/view)　源：https://pbs.twimg.com/media/Hajgis_bkAAdiyb.jpg
-- 图 09（已保存）：[09-photo.jpg](https://drive.google.com/file/d/1EoiLBqI1Odr9DE2Tw7NzoegWwc6uGrWa/view)　源：https://pbs.twimg.com/media/Hajgkv2a4AA6xT5.jpg
-- 图 10（已保存）：[10-photo.jpg](https://drive.google.com/file/d/1Wsv2UnkFi0WWQ9OhW_xuOzo5sVZnTM7u/view)　源：https://pbs.twimg.com/media/Hajgm--bYAA5sl2.jpg
-- 图 11（已保存）：[11-photo.jpg](https://drive.google.com/file/d/1PNWht56P-tMv5lpxtMrNXgrDxhema5yL/view)　源：https://pbs.twimg.com/media/HajgoZXbgAALDLd.jpg
-- 图 12（已保存）：[12-photo.jpg](https://drive.google.com/file/d/1Q5rPfD01VFe5KOKctw1DAFwIKiN2fgl4/view)　源：https://pbs.twimg.com/media/HajgqGRacAAYoj5.jpg
-- 图 13（已保存）：[13-photo.jpg](https://drive.google.com/file/d/19mcncyXqKAdy5zp1mCGYI2AVfYRHJxmY/view)　源：https://pbs.twimg.com/media/Hajgr50bAAAiYFA.jpg
-- 图 14（已保存）：[14-photo.jpg](https://drive.google.com/file/d/1HayOBW27ldaUt1Ex48rG7GCmyaqZWEdO/view)　源：https://pbs.twimg.com/media/HajgtZHboAA88rt.jpg
-- 图 15（已保存）：[15-photo.jpg](https://drive.google.com/file/d/1EA_IRIVCSH-cofPUjcRNiL-Oi5dQX5DL/view)　源：https://pbs.twimg.com/media/HajgvPUbcAI8sXg.jpg
-- 图 16（已保存）：[16-photo.jpg](https://drive.google.com/file/d/1kVwEfSxd1HhysuKQyznYz9UfXJMQCBDN/view)　源：https://pbs.twimg.com/media/HajgwmzbQAAR3AN.jpg
-- 图 17（已保存）：[17-photo.jpg](https://drive.google.com/file/d/1PfVMQ4vxgmmSdXQR2N59NLvTpXY_1QOS/view)　源：https://pbs.twimg.com/media/HajgzEYbMAAaLaV.jpg
-- 图 18（已保存）：[18-photo.jpg](https://drive.google.com/file/d/17voU0CTX9IvHLNhTp_pf1ULFUMDqgBwU/view)　源：https://pbs.twimg.com/media/Hajg00aaIAA10AL.jpg
-- 图 19（已保存）：[19-photo.jpg](https://drive.google.com/file/d/1rH21e40taNgYsQWVAq-ZA_X5OfYhzNu6/view)　源：https://pbs.twimg.com/media/Hajg21Ja8AA-1qL.jpg
-- 图 20（已保存）：[20-photo.jpg](https://drive.google.com/file/d/1I1yxSeHrZ-XpSnEyK5BncJiu_gwDdqv4/view)　源：https://pbs.twimg.com/media/Hajg4Y_bIAE0arn.jpg
-
-## 图片文字转录
-
 以下按图片顺序（即轮播页序）转录图内文字。图内文字以中文为主；图中出现的英文标题、术语、代码和来源，按「一行原文 + 一行中文翻译」排列。代码、JSON、函数名和模型名保留原文。图内换行处按原句合并。
 
 ### 图 01 · 轮播第 01 / 26 页 · 封面
 
-![图 01](https://drive.google.com/file/d/1nTeGs_F0GkRGbVgaoH73ZdOir8er3YtN/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/01-photo.jpg)
 
 **23　AI 工程的 23 个核心概念**
 
@@ -80,7 +39,7 @@ classification: "Agent"
 
 ### 图 02 · 轮播第 02 / 26 页 · 概念 01 / 23 · 词元 (Token)
 
-![图 02](https://drive.google.com/file/d/1vlZbMdUAc8mAIe5aMwSIQA7B1xwmN6lT/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/02-photo.jpg)
 
 概念 01 / 23　　模型基础知识
 
@@ -107,13 +66,11 @@ classification: "Agent"
 | --- | --- |
 | 数词 100 个词元大约只相当于 75 个英语单词。 | 使用你计划使用的确切模型的分词器来进行计数。 |
 
-来源：OpenAI 帮助中心；分词规则来自 OpenAI 的 o200k_base 分词器
-
 页脚：@BinaryCoder101　　02 / 26
 
 ### 图 03 · 轮播第 03 / 26 页 · 概念 02 / 23 · Transformer 架构
 
-![图 03](https://drive.google.com/file/d/1hcWB6mwE3xNmDTPASDUBGgBuR4A10pSW/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/03-photo.jpg)
 
 概念 02 / 23　　模型基础
 
@@ -145,14 +102,11 @@ Transformer 是大多数语言模型的设计架构。其关键步骤是注意�
 | --- | --- |
 | 把它当成数据库。它预测的更可能是符合语境的文本，而不是事实。 | 把所需的事实放进上下文中，可使用搜索或工具来获取。 |
 
-来源：Vaswani et al. 2017; Jurafsky and Martin, chapter 8
-来源：Vaswani 等，2017；Jurafsky 与 Martin，第 8 章
-
 页脚：@BinaryCoder101　　03 / 26
 
 ### 图 04 · 轮播第 04 / 26 页 · 概念 03 / 23 · 上下文窗口
 
-![图 04](https://drive.google.com/file/d/1cnjHn8Vj_pR-Igbz4SHeNRJ9I7XHYfve/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/04-photo.jpg)
 
 概念 03 / 23　　模型基础知识
 
@@ -178,14 +132,11 @@ Transformer 是大多数语言模型的设计架构。其关键步骤是注意�
 | --- | --- |
 | 把所有文档都直接粘贴进来，只是因为它们看起来都相关。 | 只添加回答这个问题所需的内容，并在各部分的边界处设定明确的规则。 |
 
-来源：Liu et al. 2023（《Lost in the Middle》）
-来源：Liu 等，2023（《迷失在中间》）
-
 页脚：@BinaryCoder101　　04 / 26
 
 ### 图 05 · 轮播第 05 / 26 页 · 概念 04 / 23 · 模型幻觉
 
-![图 05](https://drive.google.com/file/d/19R8jJGhb6-nm8DuBzRQcW3DQpWUBPXHR/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/05-photo.jpg)
 
 概念 04 / 23　　模型基础
 
@@ -213,15 +164,12 @@ GPT-5 思考迷你版
 
 | 常见误区 | 正确做法 |
 | --- | --- |
-| 仅因为回答听起来自信，就相信它是正确的。 | 先核对日期、价格和规则，再确认信息来源。 |
-
-来源：OpenAI 2025（为什么语言模型会产生幻觉）；Claude 文档
 
 页脚：@BinaryCoder101　　05 / 26
 
 ### 图 06 · 轮播第 06 / 26 页 · 概念 05 / 23 · 结构化输出
 
-![图 06](https://drive.google.com/file/d/1oNOzcC1VLh_F02K7JaOfuN0DJxNWmVl7/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/06-photo.jpg)
 
 概念 05 / 23　　模型基础
 
@@ -264,13 +212,11 @@ if reply["eligible"]: create_label(reply["return_by"])
 | --- | --- |
 | 当另一个程序需要读取模型的回复，例如表单或数据库时。 | 严格模式仅支持 JSON Schema 标准的一个子集。 |
 
-来源：OpenAI 和 Claude 文档，结构化输出
-
 页脚：@BinaryCoder101　　06 / 26
 
 ### 图 07 · 轮播第 07 / 26 页 · 概念 06 / 23 · 向量嵌入
 
-![图 07](https://drive.google.com/file/d/10tdcBUhMpRK5XYtYo6j66j63Xp6wLZAF/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/07-photo.jpg)
 
 概念 06 / 23　　核心知识
 
@@ -301,14 +247,11 @@ if reply["eligible"]: create_label(reply["return_by"])
 | --- | --- |
 | 人们会用许多不同的表述方式描述同一件事。 | 准确的代码和专有名称可能会被遗漏。可以通过混合搜索来弥补这一点。 |
 
-来源：OpenAI docs, vector embeddings; Anthropic 2024
-来源：OpenAI 文档，向量嵌入；Anthropic 2024
-
 页脚：@BinaryCoder101　　07 / 26
 
 ### 图 08 · 轮播第 08 / 26 页 · 概念 07 / 23 · 向量数据库
 
-![图 08](https://drive.google.com/file/d/12VbYDKsKWBa8LhUd0x7VC0Og9awgy7ui/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/08-photo.jpg)
 
 概念 07 / 23　　关键事实
 
@@ -334,13 +277,11 @@ if reply["eligible"]: create_label(reply["return_by"])
 | --- | --- |
 | 当你需要通过含义来搜索大量文档时。 | 更快的索引检索可能会漏掉匹配项。需要衡量召回率（找到的匹配占比）。 |
 
-来源：pgvector 文档。图示为简化示意，数值仅供说明。
-
 页脚：@BinaryCoder101　　08 / 26
 
 ### 图 09 · 轮播第 09 / 26 页 · 概念 08 / 23 · 文本分块
 
-![图 09](https://drive.google.com/file/d/1EoiLBqI1Odr9DE2Tw7NzoegWwc6uGrWa/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/09-photo.jpg)
 
 概念 08 / 23　　发现事实
 
@@ -370,13 +311,11 @@ if reply["eligible"]: create_label(reply["return_by"])
 | --- | --- |
 | 按固定的字符数切分，不管切到哪里都一刀切。 | 按标题和段落切分，并保留少量重叠内容。 |
 
-来源：Anthropic 2024（上下文检索）
-
 页脚：@BinaryCoder101　　09 / 26
 
 ### 图 10 · 轮播第 10 / 26 页 · 概念 09 / 23 · 混合检索
 
-![图 10](https://drive.google.com/file/d/1Wsv2UnkFi0WWQ9OhW_xuOzo5sVZnTM7u/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/10-photo.jpg)
 
 概念 09 / 23　　发现事实
 
@@ -405,14 +344,11 @@ if reply["eligible"]: create_label(reply["return_by"])
 | --- | --- |
 | 问题同时包含日常词汇与代码、名称或 ID。 | 需要维护两个索引并保持其更新，而且重新排序会增加延迟。 |
 
-来源：Elastic docs (RRF); Anthropic 2024
-来源：Elastic 文档（RRF，互惠排名融合）；Anthropic 2024
-
 页脚：@BinaryCoder101　　10 / 26
 
 ### 图 11 · 轮播第 11 / 26 页 · 概念 10 / 23 · 检索增强生成 (RAG)
 
-![图 11](https://drive.google.com/file/d/1PNWht56P-tMv5lpxtMrNXgrDxhema5yL/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/11-photo.jpg)
 
 概念 10 / 23　　关键事实
 
@@ -448,16 +384,12 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 
 | 适合使用场景 | 权衡取舍 |
 | --- | --- |
-| 事实是私有的、会经常变化，或者需要引用来源时。 | 需要检索的内容更多。少量文档也可能会占满提示词的空间。 |
-
-来源：Lewis et al. 2020; Ovadia et al. 2023; Anthropic 2024
-来源：Lewis 等，2020；Ovadia 等，2023；Anthropic 2024
 
 页脚：@BinaryCoder101　　11 / 26
 
 ### 图 12 · 轮播第 12 / 26 页 · 概念 11 / 23 · 工具调用
 
-![图 12](https://drive.google.com/file/d/1Q5rPfD01VFe5KOKctw1DAFwIKiN2fgl4/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/12-photo.jpg)
 
 概念 11 / 23　　采取行动
 
@@ -501,13 +433,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 每次都运行工具，包括退款等后续操作。 | 在代码中检查输入并进行访问控制。涉及资金变动前，先向用户确认。 |
 
-来源：Claude 文档、工具使用原理；OWASP LLM01
-
 页脚：@BinaryCoder101　　12 / 26
 
 ### 图 13 · 轮播第 13 / 26 页 · 概念 12 / 23 · 模型上下文协议 (MCP)
 
-![图 13](https://drive.google.com/file/d/19mcncyXqKAdy5zp1mCGYI2AVfYRHJxmY/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/13-photo.jpg)
 
 概念 12 / 23　　付诸实践
 
@@ -532,15 +462,13 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 当多个应用需要相同的工具，或已有现成的服务器时。 | 对于您未编写的服务器，先验证数据再使用。 |
 
-来源：MCP 规范，版本 2026-07-28
-
 页脚：@BinaryCoder101　　13 / 26
 
 底部示例条：💬 我的 4127 号订单还能退货吗？　　✓ 可以，最晚 1 月 17 日。
 
 ### 图 14 · 轮播第 14 / 26 页 · 概念 13 / 23 · 智能体循环
 
-![图 14](https://drive.google.com/file/d/1HayOBW27ldaUt1Ex48rG7GCmyaqZWEdO/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/14-photo.jpg)
 
 概念 13 / 23　　付诸行动
 
@@ -562,13 +490,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 下一步取决于模型获取到的新信息。 | 更多的模型调用意味着更高的成本、更长的延迟，以及更大的失败概率。 |
 
-来源：Anthropic 2024（《构建高效智能体》）
-
 页脚：@BinaryCoder101　　14 / 26
 
 ### 图 15 · 轮播第 15 / 26 页 · 概念 14 / 23 · 智能体检索增强生成
 
-![图 15](https://drive.google.com/file/d/1EA_IRIVCSH-cofPUjcRNiL-Oi5dQX5DL/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/15-photo.jpg)
 
 概念 14 / 23　　付诸行动
 
@@ -592,16 +518,12 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 
 | 适用场景 | 权衡取舍 |
 | --- | --- |
-| 当一个问题需要从多个来源获取多条事实时。 | 每增加一轮都会带来更多的模型调用、成本和等待时间。 |
-
-来源：Singh et al. 2025（Agentic RAG 调研）
-来源：Singh 等，2025（智能体 RAG 调研）
 
 页脚：@BinaryCoder101　　15 / 26
 
 ### 图 16 · 轮播第 16 / 26 页 · 概念 15 / 23 · 多智能体系统
 
-![图 16](https://drive.google.com/file/d/1kVwEfSxd1HhysuKQyznYz9UfXJMQCBDN/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/16-photo.jpg)
 
 概念 15 / 23　　采取行动
 
@@ -637,13 +559,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 各部分相互独立，且结果的价值高于成本。 | 所使用的聊天令牌量大约是单次聊天的 15 倍，并且需要更多的协调。 |
 
-来源：Anthropic 2025（多智能体研究）。商店为示意。
-
 页脚：@BinaryCoder101　　16 / 26
 
 ### 图 17 · 轮播第 17 / 26 页 · 概念 16 / 23 · 微调
 
-![图 17](https://drive.google.com/file/d/1PfVMQ4vxgmmSdXQR2N59NLvTpXY_1QOS/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/17-photo.jpg)
 
 概念 16 / 23　　选择模型
 
@@ -672,14 +592,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 当提示词和示例仍无法得到所需的风格或格式时。 | 现在你拥有一个需要测试、部署和重新训练的模型版本。 |
 
-来源：Hu et al. 2021 (LoRA); OpenAI 微调指南
-来源：Hu 等，2021（LoRA）；OpenAI 微调指南
-
 页脚：@BinaryCoder101　　17 / 26
 
 ### 图 18 · 轮播第 18 / 26 页 · 概念 17 / 23 · 小语言模型
 
-![图 18](https://drive.google.com/file/d/17voU0CTX9IvHLNhTp_pf1ULFUMDqgBwU/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/18-photo.jpg)
 
 概念 17 / 23　　选择模型
 
@@ -710,14 +627,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 当任务范围较窄、出现频繁且易于测试时（如对消息进行分类），使用小模型。 | 在广泛或不常见的请求上表现较弱。保留一个大模型作为后备方案。 |
 
-来源：Belcak et al. 2025 (NVIDIA Research); OpenAI 文档
-来源：Belcak 等，2025（NVIDIA 研究）；OpenAI 文档
-
 页脚：@BinaryCoder101　　18 / 26
 
 ### 图 19 · 轮播第 19 / 26 页 · 概念 18 / 23 · 端侧推理
 
-![图 19](https://drive.google.com/file/d/1rH21e40taNgYsQWVAq-ZA_X5OfYhzNu6/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/19-photo.jpg)
 
 概念 18 / 23　　选择模型
 
@@ -743,13 +657,11 @@ RAG 指检索增强生成。你的应用会先检索自己的文档，再将最�
 | --- | --- |
 | 数据涉及隐私、网络较差，或对延迟很敏感时。 | 模型更小、耗电更多，且需要在更多设备上进行测试。 |
 
-来源：Arm 2026（量化指南）；Google 2026（Gemma 4）
-
 页脚：@BinaryCoder101　　19 / 26
 
 ### 图 20 · 轮播第 20 / 26 页 · 概念 19 / 23 · 模型评估
 
-![图 20](https://drive.google.com/file/d/1I1yxSeHrZ-XpSnEyK5BncJiu_gwDdqv4/view)
+![](/images/zhuan-md/2026-12-28/adrianpunk115-417478/media/20-photo.jpg)
 
 CONCEPT 19 / 23　　RUNNING IT SAFELY
 概念 19 / 23　　安全运行
@@ -786,38 +698,4 @@ CONCEPT 19 / 23　　RUNNING IT SAFELY
 | --- | --- |
 | 手动一次只尝试三个问题，并主观地判断效果更好。 | 按用例逐个比较。阅读失败案例，而不仅仅看分数。 |
 
-来源：Anthropic, Demystifying Evals for AI Agents
-来源：Anthropic，《揭开 AI 智能体评估的神秘面纱》
-
 页脚：@BinaryCoder101　　20 / 26
-
-## 附注：同会话其他账号回复
-
-- Zhoukg（@Zhoukaig），2026-12-28 14:04:36（Africa/Addis_Ababa，UTC+3），回复本帖：https://x.com/Zhoukaig/status/2137504987240624334
-
-  > @AdrianPunk115 这张图适合当索引，不适合一次背完。对学生党来说，我会先把 Token、上下文、结构化输出、工具调用和评估这几个吃透，做出一个能跑的小项目，再回头补 RAG 和多智能体，理解会快很多。
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 状态 | Drive 链接 | 源链接 | 本地字节 | SHA256 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 01-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1nTeGs_F0GkRGbVgaoH73ZdOir8er3YtN/view | https://pbs.twimg.com/media/HajgXfaa4AI8K3c.jpg | 227178 | 1706c32f001f439e81dfccfc7927c9cabd055c99ea070948977536c1003cbcfb |
-| 02 | 02-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1vlZbMdUAc8mAIe5aMwSIQA7B1xwmN6lT/view | https://pbs.twimg.com/media/HajgZKnboAEt5n5.jpg | 252000 | 41519176b0c24b3d2fc7fa167156dde98e83570bd0cd923a52cd55d0a5dcd467 |
-| 03 | 03-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1hcWB6mwE3xNmDTPASDUBGgBuR4A10pSW/view | https://pbs.twimg.com/media/HajgbSzbwAA3u24.jpg | 255307 | 7d1a91b766c987c64c0d41c5dc5d6ca8e765e3531ea6ebcebddf138812e340ef |
-| 04 | 04-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1cnjHn8Vj_pR-Igbz4SHeNRJ9I7XHYfve/view | https://pbs.twimg.com/media/HajgcyLaMAAh9WH.jpg | 255837 | d4bcb777ebca95149502aa9ed2044130d8b432a20fddd3397a1358b0aeee9996 |
-| 05 | 05-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/19R8jJGhb6-nm8DuBzRQcW3DQpWUBPXHR/view | https://pbs.twimg.com/media/HajgeRqawAA-VGZ.jpg | 249624 | aeebcf0d14357ab698591aca8f7ecc45ea0107d12b68fe69eb2b5f7935096163 |
-| 06 | 06-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1oNOzcC1VLh_F02K7JaOfuN0DJxNWmVl7/view | https://pbs.twimg.com/media/HajgfwCaQAAJe2z.jpg | 245910 | 268994b776b91682abf13ea04b4030fb073a1b2e75586fe92e7c7a3c6a6b61ad |
-| 07 | 07-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/10tdcBUhMpRK5XYtYo6j66j63Xp6wLZAF/view | https://pbs.twimg.com/media/HajghWbaIAE-qSe.jpg | 226647 | 3bc644814a0c81add019e279ba13fe5650c91f9d89aebfd54046ed6482dc1376 |
-| 08 | 08-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/12VbYDKsKWBa8LhUd0x7VC0Og9awgy7ui/view | https://pbs.twimg.com/media/Hajgis_bkAAdiyb.jpg | 247166 | d2d8e6980e51e9af7ac7181a5772aff90e694b4e14f761c58bdecda2356030f9 |
-| 09 | 09-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1EoiLBqI1Odr9DE2Tw7NzoegWwc6uGrWa/view | https://pbs.twimg.com/media/Hajgkv2a4AA6xT5.jpg | 257588 | eacde742f52d714509f6308b71ffde67c7279d7faf31963a845481610e0c0392 |
-| 10 | 10-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1Wsv2UnkFi0WWQ9OhW_xuOzo5sVZnTM7u/view | https://pbs.twimg.com/media/Hajgm--bYAA5sl2.jpg | 271058 | 4590537d66e875aa3e2e539d4fbbd523e0aef00e83a4b04a29b9748e71560e54 |
-| 11 | 11-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1PNWht56P-tMv5lpxtMrNXgrDxhema5yL/view | https://pbs.twimg.com/media/HajgoZXbgAALDLd.jpg | 271031 | 59d008de63af7930e284c6198756a8fbc7a8c65cb59b526900af68fe2b2aa563 |
-| 12 | 12-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1Q5rPfD01VFe5KOKctw1DAFwIKiN2fgl4/view | https://pbs.twimg.com/media/HajgqGRacAAYoj5.jpg | 234089 | ca348b8967af4b9d373a8107681ac1d7f8790647b07b386d6ab52a9c0bee0cbd |
-| 13 | 13-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/19mcncyXqKAdy5zp1mCGYI2AVfYRHJxmY/view | https://pbs.twimg.com/media/Hajgr50bAAAiYFA.jpg | 273679 | 90ec261408b132aa5851f64a4a12281bec623f40921bb7b661190123aae4fef8 |
-| 14 | 14-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1HayOBW27ldaUt1Ex48rG7GCmyaqZWEdO/view | https://pbs.twimg.com/media/HajgtZHboAA88rt.jpg | 236568 | a2dd018cfbf12df818b36b62aedfbe071172032aebfa0f195735a0c287407f31 |
-| 15 | 15-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1EA_IRIVCSH-cofPUjcRNiL-Oi5dQX5DL/view | https://pbs.twimg.com/media/HajgvPUbcAI8sXg.jpg | 254443 | 33c78525e833ef9de3a97040f34014cd0a51dd58324a7f6a9dc53c49d104db0a |
-| 16 | 16-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/1kVwEfSxd1HhysuKQyznYz9UfXJMQCBDN/view | https://pbs.twimg.com/media/HajgwmzbQAAR3AN.jpg | 257986 | e230d9ea2c0e513c949334530010a1bde0fccb20e94e77db85300e91d477a637 |
-| 17 | 17-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1PfVMQ4vxgmmSdXQR2N59NLvTpXY_1QOS/view | https://pbs.twimg.com/media/HajgzEYbMAAaLaV.jpg | 255899 | 9fdf7450584d1d1c0625b91001343c85e466484eaaef22443a07ff96bc9b1bc1 |
-| 18 | 18-photo.jpg | 图片 JPEG 1121×1403 | 已保存 | https://drive.google.com/file/d/17voU0CTX9IvHLNhTp_pf1ULFUMDqgBwU/view | https://pbs.twimg.com/media/Hajg00aaIAA10AL.jpg | 246877 | fc39cc2e81a688e414d7679a8b0204f2014c24afc91ab7d89847d78cc7074326 |
-| 19 | 19-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1rH21e40taNgYsQWVAq-ZA_X5OfYhzNu6/view | https://pbs.twimg.com/media/Hajg21Ja8AA-1qL.jpg | 241795 | b98e3230a7f3c091d5c815f1e6908978c93d1e187de3a926adfabcc4c588d6db |
-| 20 | 20-photo.jpg | 图片 JPEG 1122×1402 | 已保存 | https://drive.google.com/file/d/1I1yxSeHrZ-XpSnEyK5BncJiu_gwDdqv4/view | https://pbs.twimg.com/media/Hajg4Y_bIAE0arn.jpg | 241881 | 42a839f5fd3e0dcb4a3b17a25ce303476b3ee39663d83708666b01270da8e2ae |

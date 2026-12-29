@@ -7,36 +7,10 @@ authorHandle: "0xchromium"
 authorName: "Chrome"
 sourceUrl: "https://x.com/0xchromium"
 originalFilename: "Gemini4-Neon-如何搭建睡觉时也能把活干完的Agent团队-完整指南.md"
+lang: "en"
 ---
 
-# Gemini 4 Neon：如何搭建一个在你睡觉时也能把活干完的 Agent 团队（完整指南）
-
-- **原始标题：** Gemini 4 Neon: How to Build an Agent Team That Finishes the Job While You're Asleep (Full Guide)
-- **作者：** Chrome（@0xchromium）
-- **发布时间：** 2026-11-28 17:31:50（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-11-28T14:31:50.000Z）
-- **抓取时间：** 2026-12-12 13:57:53（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/0xchromium/status/2126685503021805995
-- **原链接：** https://x.com/0xchromium/status/2126685503021805995
-- **官方 X Article：** https://x.com/i/article/2126673487766880256
-- **文章标题：** Gemini 4 Neon: How to Build an Agent Team That Finishes the Job While You're Asleep (Full Guide)
-- **正文完整状态：** 完整。可见 `text` 仅为短链 `https://t.co/PRz57mboDR`，短链首个 Location 为官方 X Article https://x.com/i/article/2126673487766880256 。Article 的 `plain_text` 已全文收录，不编造缺失正文。Article 内 6 个代码块不在 `plain_text` 中，其全文取自 Article `entities.code` 与文章块结构，按原文代码块格式收录。英文原文按「一行原文、一行中文翻译」排列；代码块先照录原文代码块，再附中文译文代码块。Article 结构（标题、列表、加粗、分隔线、代码块、配图、嵌入帖）与位置取自公开的文章块结构。文中嵌入 4 条他人帖子（@GoogleDeepMind、@antigravity ×2、@_mohansolo），正文均已收录并附中文翻译；其中 2 条 @antigravity 帖各带 1 个视频，视频未下载，保留源链接，预览图已保存；@GoogleDeepMind 帖配图已保存。
-
-**帖文可见正文：**
-
-https://t.co/PRz57mboDR
-
-短链展开：`https://t.co/PRz57mboDR` → https://x.com/i/article/2126673487766880256
-
-**本帖官方 X Article 全文（英文原文 + 中文翻译）：**
-
-**文章封面：**
-
-![封面：「Gemini 4 Neon — An Agent Team That Finishes the Job While You're Asleep」（FULL GUIDE），右侧 TEAM BOARD 看板：COORDINATOR 计划已批准、简报已发出、已签收；LANE 1 /api · worker 1 与 LANE 2 /billing · worker 2 各有 COORDINATOR / WORKER / CHECKER 卡片（8 findings max、proof、PASS）；底部 4 roles, 1 job each / a checker that can't edit / proof on every claim / runs overnight](/images/zhuan-md/2026-12-12/0xchromium-805995/media/cover-HYN395mXUAAJMWz.jpg)
-  - 本地保存副本：[media/cover-HYN395mXUAAJMWz.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/cover-HYN395mXUAAJMWz.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1RtixQku5lFwdfQg0ojf5jre-aOBzDN6r/view
-  - Drive文件ID：1RtixQku5lFwdfQg0ojf5jre-aOBzDN6r
-  - 源地址：https://pbs.twimg.com/media/HYN395mXUAAJMWz.jpg
-  - 保存状态：已保存（本帖官方 X Article 封面 photo，官方 orig，3000×1200 JPEG，241124 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/cover-HYN395mXUAAJMWz.jpg)
 
 Gemini 4 Neon: How to Build an Agent Team That Finishes the Job While You're Asleep (Full Guide)
 
@@ -65,12 +39,7 @@ Nothing was added to the model, something was added around it: a planner who rea
 >
 > 该帖附带 1 张图片（短链 `https://t.co/qfOLW06FOm` → https://x.com/GoogleDeepMind/status/2123167884411077030/photo/1 ），已保存。
 
-> ![嵌入帖配图：Gemini 4 Neon、Claude Opus 5.5、GPT-6.2 Sol 的基准测试对比表；其中 SWE-sweep 的 Provider harness 一行 Gemini 4 Neon 为 39.0%，Mini-SWE harness 一行 Gemini 4 Neon 为 12.8%](/images/zhuan-md/2026-12-12/0xchromium-805995/media/07-embedded-deepmind-photo-HXb_xtqWIAAVtPL.png)
->  - 本地保存副本：[media/07-embedded-deepmind-photo-HXb_xtqWIAAVtPL.png](/images/zhuan-md/2026-12-12/0xchromium-805995/media/07-embedded-deepmind-photo-HXb_xtqWIAAVtPL.png)
->  - Drive素材链接：https://drive.google.com/file/d/1Y5TJmQe-CEa_epMQn1nTO-TymHs7dEpS/view
->  - Drive文件ID：1Y5TJmQe-CEa_epMQn1nTO-TymHs7dEpS
->  - 源地址：https://pbs.twimg.com/media/HXb_xtqWIAAVtPL.png
->  - 保存状态：已保存（嵌入帖 @GoogleDeepMind 配图，官方 orig，3840×3342 PNG，224913 字节）
+> ![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/07-embedded-deepmind-photo-HXb_xtqWIAAVtPL.png)
 
 That's the whole subject of this guide
 这就是本指南的全部主题
@@ -102,12 +71,7 @@ It's four seats with four different jobs, and the rule that makes it work is tha
 - **The checker**, running a different model entirely, reads everything, changes nothing, and decides what counts as finished
 - **检查者（The checker）**，运行一个完全不同的模型，阅读所有内容，不改动任何东西，并决定什么才算完成
 
-![配图 1：「Four Seats, One Job Each」，四张角色卡 Coordinator（neon · high）、Worker 1（cheaper model）、Worker 2（cheaper model）、Checker（different model），各自列出 OWNS / NEVER / HANDS TO / PROOF](/images/zhuan-md/2026-12-12/0xchromium-805995/media/01-HYN4G6tWAAA9jdQ.jpg)
-  - 本地保存副本：[media/01-HYN4G6tWAAA9jdQ.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/01-HYN4G6tWAAA9jdQ.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/12VQ6Xp6eqPY0L6ZH7Gx1A7k1u_GCs0GS/view
-  - Drive文件ID：12VQ6Xp6eqPY0L6ZH7Gx1A7k1u_GCs0GS
-  - 源地址：https://pbs.twimg.com/media/HYN4G6tWAAA9jdQ.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 1，位于第 1 部分四个席位介绍之后，官方 orig，2400×1350 JPEG，203476 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/01-HYN4G6tWAAA9jdQ.jpg)
 
 **Why four and not nine:**
 **为什么是四个，而不是九个：**
@@ -151,12 +115,7 @@ Reading files, running tests and editing inside the project folder should pass w
 Anything that leaves the machine, deletes, deploys or spends money should stop and wait
 任何会离开本机、删除、部署或花钱的操作，都应当停下来等待
 
-![配图 2：「Decide What Stops the Work」，左侧「Passes on its own」：reading files、running tests、editing inside the project folder、writing drafts（auto）；右侧「Stops and waits for you」：anything that leaves the machine、deleting、deploying、spending money（waits）](/images/zhuan-md/2026-12-12/0xchromium-805995/media/02-HYN4OPnXoAAQxq9.jpg)
-  - 本地保存副本：[media/02-HYN4OPnXoAAQxq9.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/02-HYN4OPnXoAAQxq9.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1WdAnfuLWKOZN5pSF6HFtDm3h7OYAmyZb/view
-  - Drive文件ID：1WdAnfuLWKOZN5pSF6HFtDm3h7OYAmyZb
-  - 源地址：https://pbs.twimg.com/media/HYN4OPnXoAAQxq9.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 2，位于第 2 部分权限划分之后，官方 orig，2400×1350 JPEG，194202 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/02-HYN4OPnXoAAQxq9.jpg)
 
 That split is the one you'll adjust all week, and Part 8 is about what happens when it stops at 3am
 这个划分是你整周都会调整的那一项，第 8 部分会讲当它在凌晨 3 点停下时会发生什么
@@ -233,12 +192,7 @@ The cost curve climbs much faster than the quality curve, which is why most of t
 > 短链 `https://t.co/dPP5VffVRG` 指向该帖视频 https://x.com/antigravity/status/2120279327589773639/video/1
 > 视频（未下载，保留源链接）：时长 7.7 秒；MP4 https://video.twimg.com/amplify_video/2120279299131412480/vid/avc1/1920x1080/OL96C7qXCb42QmGq.mp4 ；HLS https://video.twimg.com/amplify_video/2120279299131412480/pl/ByQYWDsk-BHWRYvb.m3u8
 
-> ![嵌入帖视频预览图：Antigravity「Swarm」界面，输入框中键入「/」后弹出斜杠命令列表（debug、deploy、groups teamwork-preview、rate_review 等）](/images/zhuan-md/2026-12-12/0xchromium-805995/media/09-embedded-video-preview-antigravity-swarm--9Yv_Vs0vUcFbfF9.jpg)
->  - 本地保存副本：[media/09-embedded-video-preview-antigravity-swarm--9Yv_Vs0vUcFbfF9.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/09-embedded-video-preview-antigravity-swarm--9Yv_Vs0vUcFbfF9.jpg)
->  - Drive素材链接：https://drive.google.com/file/d/1TDJfgi90Fu0-7S1ihl_jkMmEmHcZuPW-/view
->  - Drive文件ID：1TDJfgi90Fu0-7S1ihl_jkMmEmHcZuPW-
->  - 源地址：https://pbs.twimg.com/amplify_video_thumb/2120279299131412480/img/-9Yv_Vs0vUcFbfF9.jpg
->  - 保存状态：已保存（嵌入帖视频预览图，官方 orig，1200×675 JPEG，35383 字节）
+> ![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/09-embedded-video-preview-antigravity-swarm--9Yv_Vs0vUcFbfF9.jpg)
 
 ---
 
@@ -290,12 +244,7 @@ A worker that reports "done" gives you a claim
 A worker that reports "done, here's the command I ran, here's its output, here's the file I changed" gives the checker something to open
 工作者报告「done，这是我运行的命令，这是它的输出，这是我改动的文件」时，就给了检查者可以打开核实的东西
 
-![配图 3：「A Claim vs. Proof」，左侧「A CLAIM」只有「done ✓」，检查者能打开的是 nothing；右侧「PROOF」：done, 8 findings fixed，附命令与输出（npm test billing，42 passed, 0 failed）、FILES CHANGED、SKIPPED](/images/zhuan-md/2026-12-12/0xchromium-805995/media/03-HYN4dhuXUAIr0uG.jpg)
-  - 本地保存副本：[media/03-HYN4dhuXUAIr0uG.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/03-HYN4dhuXUAIr0uG.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/14JxHD17w5Ug_4AX9fYhD7SC0mCasw0De/view
-  - Drive文件ID：14JxHD17w5Ug_4AX9fYhD7SC0mCasw0De
-  - 源地址：https://pbs.twimg.com/media/HYN4dhuXUAIr0uG.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 3，位于第 4 部分关于 PROOF 的段落之间，官方 orig，2400×1350 JPEG，156759 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/03-HYN4dhuXUAIr0uG.jpg)
 
 Make the proof part of the role rather than something you ask for afterwards
 把证明作为角色的一部分，而不是事后才去索要
@@ -404,12 +353,7 @@ Of the four roles, this is the one that pays for itself fastest
 Opens every file a worker claims to have changed, runs the test the brief named, compares what the worker reported with what's actually there, and returns a verdict per item
 打开工作者声称改动过的每一个文件，运行简报中指定的测试，把工作者报告的内容与实际存在的内容进行对比，并对每一项返回一个裁定
 
-![配图 4：「Opens Everything, Changes Nothing」，检查者裁定表（ITEM / WHAT IT ACTUALLY SAW / VERDICT：PASS ×5、UNCHECKED ×1），右侧「Three nevers」：never edits a file、never runs a fix、never rewrites a report](/images/zhuan-md/2026-12-12/0xchromium-805995/media/04-HYN4jl0WUAA25Qm.jpg)
-  - 本地保存副本：[media/04-HYN4jl0WUAA25Qm.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/04-HYN4jl0WUAA25Qm.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1yKLJcrD62stTyehBYCtmJjlbHZ7SQSm-/view
-  - Drive文件ID：1yKLJcrD62stTyehBYCtmJjlbHZ7SQSm-
-  - 源地址：https://pbs.twimg.com/media/HYN4jl0WUAA25Qm.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 4，位于第 5 部分「What it does」之后，官方 orig，2400×1350 JPEG，186805 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/04-HYN4jl0WUAA25Qm.jpg)
 
 - **What it must never do:**
 - **它绝对不能做什么：**
@@ -621,12 +565,7 @@ Then turn on remote control, scan the code with your phone, and keep the ability
 > 短链 `https://t.co/4uHvjpUDd0` 指向该帖视频 https://x.com/antigravity/status/2118530564428833010/video/1
 > 视频（未下载，保留源链接）：时长 59.8 秒；MP4 https://video.twimg.com/amplify_video/2118530363060334592/vid/avc1/1920x1080/-6wNXUfl0Wc0wmeq.mp4 ；HLS https://video.twimg.com/amplify_video/2118530363060334592/pl/GVSSDSPWBruvuFCk.m3u8
 
-> ![嵌入帖视频预览图：Google Antigravity 产品工程负责人 Kevin Hou 坐在笔记本电脑前讲解](/images/zhuan-md/2026-12-12/0xchromium-805995/media/08-embedded-video-preview-antigravity-remote-Fg8XCXJQcsDOpgG7.jpg)
->  - 本地保存副本：[media/08-embedded-video-preview-antigravity-remote-Fg8XCXJQcsDOpgG7.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/08-embedded-video-preview-antigravity-remote-Fg8XCXJQcsDOpgG7.jpg)
->  - Drive素材链接：https://drive.google.com/file/d/1xOEIdwOm215NwbGZuP2PtYHrKfwzdY0v/view
->  - Drive文件ID：1xOEIdwOm215NwbGZuP2PtYHrKfwzdY0v
->  - 源地址：https://pbs.twimg.com/amplify_video_thumb/2118530363060334592/img/Fg8XCXJQcsDOpgG7.jpg
->  - 保存状态：已保存（嵌入帖视频预览图，官方 orig，1200×675 JPEG，70551 字节）
+> ![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/08-embedded-video-preview-antigravity-remote-Fg8XCXJQcsDOpgG7.jpg)
 
 **The honest trade:**
 **诚实的取舍：**
@@ -688,12 +627,7 @@ Propose nothing from my corrections about the task itself
 对于我关于任务本身的纠正，不要提出任何内容
 ```
 
-![配图 5：「Corrections Become Rules」，左侧本次会话的 4 条纠正（标 PROJECT / THIS TASK），右侧 PROJECT_RULES.md 及「PROPOSED · WAITS FOR YOUR YES」待批准条目](/images/zhuan-md/2026-12-12/0xchromium-805995/media/05-HYN4yeRW0AA5mcw.jpg)
-  - 本地保存副本：[media/05-HYN4yeRW0AA5mcw.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/05-HYN4yeRW0AA5mcw.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/15cuL3NiHeXRLFd6af1fI3XdW0GbOZpAA/view
-  - Drive文件ID：15cuL3NiHeXRLFd6af1fI3XdW0GbOZpAA
-  - 源地址：https://pbs.twimg.com/media/HYN4yeRW0AA5mcw.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 5，位于第 9 部分提出规则的代码块之后，官方 orig，2400×1350 JPEG，192555 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/05-HYN4yeRW0AA5mcw.jpg)
 
 **What belongs in there:**
 **什么应该放进去：**
@@ -832,12 +766,7 @@ Install, sign in, set your permission split, keep the machine awake, turn on rem
 Have the coordinator propose the four role files, then rewrite the NEVER and DONE MEANS lines yourself, because those two are about your project and nobody else can write them
 让协调者提出四个角色文件，然后你自己重写 NEVER 和 DONE MEANS 这两行，因为这两行关乎你的项目，别人都写不了
 
-![配图 6：「Ninety-Five Minutes Tonight」，五个步骤：20 MIN Setup、30 MIN The roles、30 MIN Read-only run、15 MIN The rules、TOMORROW Write access](/images/zhuan-md/2026-12-12/0xchromium-805995/media/06-HYN46UuWcAA9uUQ.jpg)
-  - 本地保存副本：[media/06-HYN46UuWcAA9uUQ.jpg](/images/zhuan-md/2026-12-12/0xchromium-805995/media/06-HYN46UuWcAA9uUQ.jpg)
-  - Drive素材链接：https://drive.google.com/file/d/1bOkV8lMPg3gpyCO_7EtGwXPIGhFw8xbZ/view
-  - Drive文件ID：1bOkV8lMPg3gpyCO_7EtGwXPIGhFw8xbZ
-  - 源地址：https://pbs.twimg.com/media/HYN46UuWcAA9uUQ.jpg
-  - 保存状态：已保存（本帖官方 X Article 配图 6，位于第 12 部分角色步骤之后，官方 orig，2400×1350 JPEG，205458 字节）
+![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/06-HYN46UuWcAA9uUQ.jpg)
 
 - **Thirty minutes, the read-only run:**
 - **三十分钟，只读运行：**
@@ -887,8 +816,6 @@ By the second run you'll stop reading the findings first, and start reading what
 - Google Antigravity（@antigravity） · https://x.com/antigravity/status/2120279327589773639 · 发布 2026-11-11 01:15:59（UTC+3）
 - Google Antigravity（@antigravity） · https://x.com/antigravity/status/2118530564428833010 · 发布 2026-11-06 05:27:01（UTC+3）
 - Varun Mohan（@_mohansolo） · https://x.com/_mohansolo/status/2125337132021780867 · 发布 2026-11-25 00:13:53（UTC+3）
-
-**媒体汇总：**
 
 - 已保存静态图 10 张：Article 封面 1 + 配图 6 + 嵌入帖 @GoogleDeepMind 配图 1 + 嵌入帖 @antigravity 视频预览图 2。
 - 未下载视频：2 个（嵌入帖 @antigravity 的两个视频，已保留源链接）。

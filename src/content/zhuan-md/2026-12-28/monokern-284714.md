@@ -8,43 +8,8 @@ authorName: "@monokern"
 sourceUrl: "https://x.com/monokern"
 originalFilename: "Theo如何让代码库更快.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# Theo 如何让代码库更快：T3 Code 代码库提速提示词手册
-
-> 中文文件名：Theo如何让代码库更快.md
-> 原始标题：How Theo Makes His Codebase Faster（图 1 主标题；本帖为普通 X 帖，接口未返回帖子标题）
-
-## 元信息
-
-- 作者：monokern（@monokern）
-- 作者简介：
-
-  AI, products & systems
-
-  AI、产品与系统
-
-  https://t.co/6CPSLNRYMG - LLM tools. 300k+ visitors
-
-  https://t.co/6CPSLNRYMG - 大语言模型工具。30 万+ 访客
-
-- 发布时间：2026-12-28 00:43:48（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T21:43:48.000Z
-- 原链接：https://x.com/monokern/status/2137303459154284714?WB=WnPvrEQUyAASKFxloDI&s=09
-- 规范 URL：https://x.com/monokern/status/2137303459154284714
-- 规范键：x:status:2137303459154284714
-- 帖子类型：普通 X 帖，附 7 张图片（一套 7 页的技术说明图，主题为 Theo 的代码库提速手册）。不是 X Article，无引用帖。
-- 抓取时间：2026-12-28 18:35（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id 按 ID 取正文、实体链接和媒体；search_posts_all 按 conversation_id 及 from:monokern 核对同会话作者自回复。配图从 pbs.twimg.com 公开地址下载，图内文字用 OCR 识别，并对照图面与 Theo 原帖提示词核对。
-- 正文状态：完整。帖子正文按接口 text 收录，未截断。本帖没有 note_tweet。7 张图是本帖主体内容，图内文字已转录；图中用省略号标出的提示词摘录，另附 Theo 原线程全文，便于对照被省略的部分。
-- 引用帖：无
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无续写。同会话中作者另有 2 条对他人的回复，不是线程续写，未并入正文，附在文末。
-- 媒体状态：图片 7 张，全部已保存到 media/。无视频、无音频。接口未返回 alt 文本。
-- 语言：英文。帖子正文、图内文字和来源线程均按「一行原文 + 一行中文翻译」排列。
-- 分类：个人 / Agent
-- 图内文字说明：转录以 OCR 为主。OCR 把 10x 识成 16x、把步骤号 01 识成 61 一类的误识，已按图面和 Theo 原提示词改正。流程图里无法稳定辨认的装饰性小字不补写，原图已保存，可打开核对。
-
-## 帖子正文
 
 Holy f*ck... T3 Code's CEO just dropped his setup
 
@@ -62,8 +27,6 @@ drop this master prompt into Claude Code or Codex right now
 
 现在就把这条总提示词丢进 Claude Code 或 Codex
 
-帖内图片链接：https://t.co/2xfZq6lhzu （展开为下列 7 个图片页）
-
 - https://x.com/monokern/status/2137303459154284714/photo/1
 - https://x.com/monokern/status/2137303459154284714/photo/2
 - https://x.com/monokern/status/2137303459154284714/photo/3
@@ -72,16 +35,9 @@ drop this master prompt into Claude Code or Codex right now
 - https://x.com/monokern/status/2137303459154284714/photo/6
 - https://x.com/monokern/status/2137303459154284714/photo/7
 
-## 配图
-
 ### 图 1 / 7：How Theo Makes His Codebase Faster
 
-![图 1](https://drive.google.com/file/d/1vTSdORgxRQAGIEXadLkC90evolOGCTFJ/view)
-
-- 状态：已保存 [01-photo.jpg](https://drive.google.com/file/d/1vTSdORgxRQAGIEXadLkC90evolOGCTFJ/view)（image/jpeg，960x1200，176,277 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4iJBXUAICJtT.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/1
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/01-photo.jpg)
 
 图内文字转录：
 
@@ -96,8 +52,6 @@ SPECIFICATION · SOURCE: @THEO · CEO OF T3 CODE · DEC 24, 2026 · CODEBASE SPE
 How Theo Makes His Codebase Faster
 
 Theo 如何让他的代码库更快
-
-Theo @theo
 
 Theo @theo
 
@@ -235,12 +189,7 @@ Theo 的说明：“我确实在自己的真实代码库里跑过几乎所有这
 
 ### 图 2 / 7：保留智能体历史、寻找算力瓶颈
 
-![图 2](https://drive.google.com/file/d/1jn2vRxzCbMjuNEoaPVXO7H48gqKXB7A0/view)
-
-- 状态：已保存 [02-photo.jpg](https://drive.google.com/file/d/1jn2vRxzCbMjuNEoaPVXO7H48gqKXB7A0/view)（image/jpeg，960x1200，164,196 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4i7DW4AAp3UE.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/2
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/02-photo.jpg)
 
 图内文字转录：
 
@@ -426,12 +375,7 @@ LOW RISK — rank every win
 
 ### 图 3 / 7：加快缓慢的工具调用、寻找隐藏的 10 倍收益
 
-![图 3](https://drive.google.com/file/d/1USCrHLWJR3TlrCiJwgogIvv-qcYB7bqp/view)
-
-- 状态：已保存 [03-photo.jpg](https://drive.google.com/file/d/1USCrHLWJR3TlrCiJwgogIvv-qcYB7bqp/view)（image/jpeg，960x1200，175,135 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4j9KWIAAuJ76.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/3
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/03-photo.jpg)
 
 图内文字转录：
 
@@ -625,12 +569,7 @@ Goal of the follow-up: "I want as many low risk, high win PRs as possible"
 
 ### 图 4 / 7：把历史变成评测、清理代码库里的 slop
 
-![图 4](https://drive.google.com/file/d/1fK85ZPrRFEbO1q2iJGhKxRQFCjIF2XaE/view)
-
-- 状态：已保存 [04-photo.jpg](https://drive.google.com/file/d/1fK85ZPrRFEbO1q2iJGhKxRQFCjIF2XaE/view)（image/jpeg，960x1200，196,226 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4lA5XYAA8joa.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/4
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/04-photo.jpg)
 
 图内文字转录：
 
@@ -844,12 +783,7 @@ DEFENDER CHECKS MORE THAN IMPORTS
 
 ### 图 5 / 7：省钱并减少等待、清理无用的 PR 和 issue
 
-![图 5](https://drive.google.com/file/d/1TI5dIf3flYaJKxGTxKa1xb14fVwcz_3G/view)
-
-- 状态：已保存 [05-photo.jpg](https://drive.google.com/file/d/1TI5dIf3flYaJKxGTxKa1xb14fVwcz_3G/view)（image/jpeg，960x1200，196,848 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4mVSW4AAd-su.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/5
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/05-photo.jpg)
 
 图内文字转录：
 
@@ -1047,12 +981,7 @@ FINISH — list open items to look at first
 
 ### 图 6 / 7：清除无用单元测试、让 CI 快很多
 
-![图 6](https://drive.google.com/file/d/1yIFLpE7wGdB9CBbN15HIFgjM5JRUQyx0/view)
-
-- 状态：已保存 [06-photo.jpg](https://drive.google.com/file/d/1yIFLpE7wGdB9CBbN15HIFgjM5JRUQyx0/view)（image/jpeg，960x1200，182,015 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4rqRWYAADfwY.jpg
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/6
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/06-photo.jpg)
 
 图内文字转录：
 
@@ -1234,12 +1163,7 @@ Auto merge — only low risk, after permission
 
 ### 图 7 / 7：总提示词
 
-![图 7](https://drive.google.com/file/d/1wYLXSs70hGJ8YoXMhhhS4MIfzTPX8mci/view)
-
-- 状态：已保存 [07-photo.png](https://drive.google.com/file/d/1wYLXSs70hGJ8YoXMhhhS4MIfzTPX8mci/view)（image/png，960x1200，583,694 字节）
-- 源链接：https://pbs.twimg.com/media/Hak4tsvXgAAiamt.png
-- 帖内位置：https://x.com/monokern/status/2137303459154284714/photo/7
-- alt 文本：接口未返回 alt 文本
+![](/images/zhuan-md/2026-12-28/monokern-284714/media/07-photo.png)
 
 图内文字转录：
 
@@ -1400,8 +1324,6 @@ READY TO RUN
 - 作者后续对他人的回复未并入。
 
 ### 线程起点
-
-发布时间：2026-12-24 23:14:13（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-24T20:14:13.000Z
 
 IF YOU HAVE A CLAUDE SUB, YOU HAVE A RESET THAT EXPIRES IN 12 HOURS! USE IT!!!
 
@@ -1663,8 +1585,6 @@ I have actually run almost all of these prompts (or something like them) in my r
 
 链接：https://x.com/theo/status/2136193769913581966
 
-## 作者在同会话中对他人的回复（未并入正文）
-
 - 2026-12-28 01:31:13（Africa/Addis_Ababa，UTC+3）· https://x.com/monokern/status/2137315391684608503
 
   @mKLAPPEREN_ agree with u
@@ -1676,18 +1596,3 @@ I have actually run almost all of these prompts (or something like them) in my r
   @MicahBerkley @theo go read his timeline before talking shit
 
   @MicahBerkley @theo 开口乱说之前先去看看他的时间线
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 来源 | 状态 | Drive 链接 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-photo.jpg | 帖子图片 1，手册第 1 页（image/jpeg，960x1200，176,277 字节） | https://pbs.twimg.com/media/Hak4iJBXUAICJtT.jpg | 已保存 | https://drive.google.com/file/d/1vTSdORgxRQAGIEXadLkC90evolOGCTFJ/view |
-| 02 | 02-photo.jpg | 帖子图片 2，手册第 2 页（image/jpeg，960x1200，164,196 字节） | https://pbs.twimg.com/media/Hak4i7DW4AAp3UE.jpg | 已保存 | https://drive.google.com/file/d/1jn2vRxzCbMjuNEoaPVXO7H48gqKXB7A0/view |
-| 03 | 03-photo.jpg | 帖子图片 3，手册第 3 页（image/jpeg，960x1200，175,135 字节） | https://pbs.twimg.com/media/Hak4j9KWIAAuJ76.jpg | 已保存 | https://drive.google.com/file/d/1USCrHLWJR3TlrCiJwgogIvv-qcYB7bqp/view |
-| 04 | 04-photo.jpg | 帖子图片 4，手册第 4 页（image/jpeg，960x1200，196,226 字节） | https://pbs.twimg.com/media/Hak4lA5XYAA8joa.jpg | 已保存 | https://drive.google.com/file/d/1fK85ZPrRFEbO1q2iJGhKxRQFCjIF2XaE/view |
-| 05 | 05-photo.jpg | 帖子图片 5，手册第 5 页（image/jpeg，960x1200，196,848 字节） | https://pbs.twimg.com/media/Hak4mVSW4AAd-su.jpg | 已保存 | https://drive.google.com/file/d/1TI5dIf3flYaJKxGTxKa1xb14fVwcz_3G/view |
-| 06 | 06-photo.jpg | 帖子图片 6，手册第 6 页（image/jpeg，960x1200，182,015 字节） | https://pbs.twimg.com/media/Hak4rqRWYAADfwY.jpg | 已保存 | https://drive.google.com/file/d/1yIFLpE7wGdB9CBbN15HIFgjM5JRUQyx0/view |
-| 07 | 07-photo.png | 帖子图片 7，手册第 7 页总提示词（image/png，960x1200，583,694 字节） | https://pbs.twimg.com/media/Hak4tsvXgAAiamt.png | 已保存 | https://drive.google.com/file/d/1wYLXSs70hGJ8YoXMhhhS4MIfzTPX8mci/view |
-
-- 视频：无
-- 音频：无

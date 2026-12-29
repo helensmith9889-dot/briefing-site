@@ -8,29 +8,14 @@ authorName: "Akshay Shinde"
 sourceUrl: "https://x.com/ConsciousRide"
 originalFilename: "Agent记忆架构.md"
 classification: "Agent"
+lang: "en"
 ---
-
-# Agent 记忆架构
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「Agent Memory Architecture.」；8 张图片的标题依次为 「AI Agent Memory: High-Level Architecture」、「Short-Term Memory: Working Memory + Context」、「Long-Term Memory: Semantic, Episodic + Procedural」、「Agent Memory Lifecycle: Write, Consolidate, Update, Retrieve」、「Production Agent Memory: Security + Reliability」、「Long-Term Memory: Physical Storage + Scoping」、「Memory in Action: Retrieval Example + Forgetting」、「Agent Memory: Evaluation + Observability」
-- **作者：** Akshay Shinde（@ConsciousRide）
-- **发布时间：** 2026-12-18 16:19:46（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-18T13:19:46.000Z）
-- **抓取时间：** 2026-12-22 03:23:50（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/ConsciousRide/status/2133915122292920661
-- **原链接：** https://x.com/ConsciousRide/status/2133915122292920661
-- **正文完整状态：** 完整。主帖文字为普通短帖，接口 `text` 完整。作者自回复 2133915296595648973 是长帖，完整正文取自其 `note_tweet.text`；无 `article`（非 X Article）。原帖为英文，按「一行原文、一行中文翻译」排列。帖文主体内容是 8 张英文架构图，8 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字。
-- **线程：** 按 `conversation_id:2133915122292920661` 检索会话，共 37 条（含主帖），第 3 页无结果。作者在会话中有 2 条帖子：自回复 2133915296595648973 是对本帖内容的说明，已并入正文「作者自回复」；另一条 2133969300029583690 是对评论的简短回应，附在文末「作者在会话中的回复」。其余为其他用户的评论，不并入正文。
-- **归档说明：** 图中文字为逐张查看图片后转录。每张图按标题、副标题、图例、各分区（A、B、C……）的顺序转录；图中箭头用「 → 」表示，并列项用「 · 」分隔。图中流程图的步骤编号按原图保留。图中英文标点与标识符（如 u_17、ep_0412）原样保留。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 Agent Memory Architecture.
 
 Agent 记忆架构。
 
 ### 作者自回复（2133915296595648973，2026-12-18 16:20:27 UTC+3）
-
-短链：`https://t.co/Z4RnO1ost9` → 本帖的 8 张图片（https://x.com/ConsciousRide/status/2133915122292920661/photo/1 至 /photo/8）
 
 How do AI agents maintain context, remember previous experiences, retrieve useful information and carry knowledge across sessions?  
 AI Agent 如何维持上下文、记住以往的经验、检索有用的信息，并在不同会话之间延续知识？
@@ -56,45 +41,19 @@ A system design breakdown covering:
 Exploring the architecture behind memory-enabled AI agents above.  
 上图探讨了具备记忆能力的 AI Agent 背后的架构。
 
-## 图片
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/01-HZ0wSdDaUAAbZ5k.jpg)
 
-![图片 1/8：AI Agent Memory: High-Level Architecture（AI Agent 记忆：高层架构）](https://drive.google.com/file/d/1LgxJsdLc_Fr1C9BAft25XnekAEUrdk3Y/view)
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/02-HZ0wTwrbMAA-FMT.jpg)
 
-- 图片 1：`01-HZ0wSdDaUAAbZ5k.jpg`，图片状态：**已保存** → [media/01-HZ0wSdDaUAAbZ5k.jpg](https://drive.google.com/file/d/1LgxJsdLc_Fr1C9BAft25XnekAEUrdk3Y/view)（来源：https://pbs.twimg.com/media/HZ0wSdDaUAAbZ5k.jpg）
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/03-HZ0wVS7bQAEvpx2.jpg)
 
-![图片 2/8：Short-Term Memory: Working Memory + Context（短期记忆：工作记忆 + 上下文）](https://drive.google.com/file/d/1Xs6CmY-qigiDgN02AwusSeeMsKwEVJgA/view)
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/04-HZ0wWnYbYAA9dU9.jpg)
 
-- 图片 2：`02-HZ0wTwrbMAA-FMT.jpg`，图片状态：**已保存** → [media/02-HZ0wTwrbMAA-FMT.jpg](https://drive.google.com/file/d/1Xs6CmY-qigiDgN02AwusSeeMsKwEVJgA/view)（来源：https://pbs.twimg.com/media/HZ0wTwrbMAA-FMT.jpg）
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/05-HZ0wX-EagAA2xfv.jpg)
 
-![图片 3/8：Long-Term Memory: Semantic, Episodic + Procedural（长期记忆：语义、情景 + 程序性记忆）](https://drive.google.com/file/d/1p7IcKmDcPuujPPFhgwGNP-yw8Nl11dUZ/view)
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/06-HZ0wZX4bsAAHyv8.jpg)
 
-- 图片 3：`03-HZ0wVS7bQAEvpx2.jpg`，图片状态：**已保存** → [media/03-HZ0wVS7bQAEvpx2.jpg](https://drive.google.com/file/d/1p7IcKmDcPuujPPFhgwGNP-yw8Nl11dUZ/view)（来源：https://pbs.twimg.com/media/HZ0wVS7bQAEvpx2.jpg）
-
-![图片 4/8：Agent Memory Lifecycle: Write, Consolidate, Update, Retrieve（Agent 记忆生命周期：写入、巩固、更新、检索）](https://drive.google.com/file/d/1J8PmkUV9waWW3etdhExj3zqRAkwjjatC/view)
-
-- 图片 4：`04-HZ0wWnYbYAA9dU9.jpg`，图片状态：**已保存** → [media/04-HZ0wWnYbYAA9dU9.jpg](https://drive.google.com/file/d/1J8PmkUV9waWW3etdhExj3zqRAkwjjatC/view)（来源：https://pbs.twimg.com/media/HZ0wWnYbYAA9dU9.jpg）
-
-![图片 5/8：Production Agent Memory: Security + Reliability（生产级 Agent 记忆：安全 + 可靠性）](https://drive.google.com/file/d/1TDBqBgfXrdcrfrhIXlLucRrk8CW_xrWi/view)
-
-- 图片 5：`05-HZ0wX-EagAA2xfv.jpg`，图片状态：**已保存** → [media/05-HZ0wX-EagAA2xfv.jpg](https://drive.google.com/file/d/1TDBqBgfXrdcrfrhIXlLucRrk8CW_xrWi/view)（来源：https://pbs.twimg.com/media/HZ0wX-EagAA2xfv.jpg）
-
-![图片 6/8：Long-Term Memory: Physical Storage + Scoping（长期记忆：物理存储 + 范围划分）](https://drive.google.com/file/d/1jhKFZfS3Zq0GwDugP9Rxkr5nh2djL9xv/view)
-
-- 图片 6：`06-HZ0wZX4bsAAHyv8.jpg`，图片状态：**已保存** → [media/06-HZ0wZX4bsAAHyv8.jpg](https://drive.google.com/file/d/1jhKFZfS3Zq0GwDugP9Rxkr5nh2djL9xv/view)（来源：https://pbs.twimg.com/media/HZ0wZX4bsAAHyv8.jpg）
-
-![图片 7/8：Memory in Action: Retrieval Example + Forgetting（记忆实战：检索示例 + 遗忘）](https://drive.google.com/file/d/1ChnCNlF6IyKw3rlplCK9nm-tU_tyJtqd/view)
-
-- 图片 7：`07-HZ0waobbcAArubS.jpg`，图片状态：**已保存** → [media/07-HZ0waobbcAArubS.jpg](https://drive.google.com/file/d/1ChnCNlF6IyKw3rlplCK9nm-tU_tyJtqd/view)（来源：https://pbs.twimg.com/media/HZ0waobbcAArubS.jpg）
-
-![图片 8/8：Agent Memory: Evaluation + Observability（Agent 记忆：评估 + 可观测性）](https://drive.google.com/file/d/106Cu893xbXBecBaFRheUE4oCFFsxsygy/view)
-
-- 图片 8：`08-HZ0wdF2bsAAEOca.jpg`，图片状态：**已保存** → [media/08-HZ0wdF2bsAAEOca.jpg](https://drive.google.com/file/d/106Cu893xbXBecBaFRheUE4oCFFsxsygy/view)（来源：https://pbs.twimg.com/media/HZ0wdF2bsAAEOca.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1/8：AI Agent Memory: High-Level Architecture（AI Agent 记忆：高层架构）
-
-已保存副本：[media/01-HZ0wSdDaUAAbZ5k.jpg](https://drive.google.com/file/d/1LgxJsdLc_Fr1C9BAft25XnekAEUrdk3Y/view)
+![](/images/zhuan-md/2026-12-22/consciousride-920661/media/07-HZ0waobbcAArubS.jpg)
 
 #### AI Agent Memory: High-Level Architecture  
 #### AI Agent 记忆：高层架构
@@ -216,10 +175,6 @@ cache / in-memory: hot working state
 stored memory: everything persisted, all scopes → search + rank → retrieved memory: scoped, ranked subset for this request → budget + assemble → model context: what the LLM sees on this call, token-limited  
 已存储记忆：所有已持久化的内容，涵盖所有范围 → 搜索 + 排序 → 检索到的记忆：针对本次请求、限定范围并排序后的子集 → 预算 + 组装 → 模型上下文：LLM 在本次调用中看到的内容，受 token 限制
 
-### 图片 2/8：Short-Term Memory: Working Memory + Context（短期记忆：工作记忆 + 上下文）
-
-已保存副本：[media/02-HZ0wTwrbMAA-FMT.jpg](https://drive.google.com/file/d/1Xs6CmY-qigiDgN02AwusSeeMsKwEVJgA/view)
-
 #### Short-Term Memory: Working Memory + Context  
 #### 短期记忆：工作记忆 + 上下文
 
@@ -318,10 +273,6 @@ durable: execution checkpoints (DB): resume a task after a crash；conversation 
 
 *task end ≠ data gone: history + checkpoints follow the retention policy*  
 *任务结束 ≠ 数据消失：历史 + 检查点遵循保留策略*
-
-### 图片 3/8：Long-Term Memory: Semantic, Episodic + Procedural（长期记忆：语义、情景 + 程序性记忆）
-
-已保存副本：[media/03-HZ0wVS7bQAEvpx2.jpg](https://drive.google.com/file/d/1p7IcKmDcPuujPPFhgwGNP-yw8Nl11dUZ/view)
 
 #### Long-Term Memory: Semantic, Episodic + Procedural  
 #### 长期记忆：语义、情景 + 程序性记忆
@@ -436,10 +387,6 @@ episodes = what happened: ep_0388 deploy failed: env var；ep_0401 staging deplo
 episodic: one event, its time + context；semantic: generalized, revisable knowledge；procedural: how to act (optional type)；derived memories link back to their episodes；consolidation ≠ copying rows between DBs  
 情景：一个事件及其时间 + 上下文；语义：概括性的、可修订的知识；程序性：如何行动（可选类型）；推导出的记忆会链接回其来源情景；巩固 ≠ 在数据库之间复制行
 
-### 图片 4/8：Agent Memory Lifecycle: Write, Consolidate, Update, Retrieve（Agent 记忆生命周期：写入、巩固、更新、检索）
-
-已保存副本：[media/04-HZ0wWnYbYAA9dU9.jpg](https://drive.google.com/file/d/1J8PmkUV9waWW3etdhExj3zqRAkwjjatC/view)
-
 #### Agent Memory Lifecycle: Write, Consolidate, Update, Retrieve  
 #### Agent 记忆生命周期：写入、巩固、更新、检索
 
@@ -494,10 +441,6 @@ vector similarity: meaning match on embeddings · fuzzy；keyword / full-text: e
 
 *not every query needs every strategy: "continue last week's task" → metadata + recency first, vector only if needed*  
 *并非每个查询都需要所有策略：「继续上周的任务」 → 先用元数据 + 新近度，只在需要时才用向量*
-
-### 图片 5/8：Production Agent Memory: Security + Reliability（生产级 Agent 记忆：安全 + 可靠性）
-
-已保存副本：[media/05-HZ0wX-EagAA2xfv.jpg](https://drive.google.com/file/d/1TDBqBgfXrdcrfrhIXlLucRrk8CW_xrWi/view)
 
 #### Production Agent Memory: Security + Reliability  
 #### 生产级 Agent 记忆：安全 + 可靠性
@@ -585,10 +528,6 @@ recovery: restore records from backup → replay queued writes → re-index → 
 
 *evaluation + observability → 8/8*  
 *评估 + 可观测性 → 8/8*
-
-### 图片 6/8：Long-Term Memory: Physical Storage + Scoping（长期记忆：物理存储 + 范围划分）
-
-已保存副本：[media/06-HZ0wZX4bsAAHyv8.jpg](https://drive.google.com/file/d/1jhKFZfS3Zq0GwDugP9Rxkr5nh2djL9xv/view)
 
 #### Long-Term Memory: Physical Storage + Scoping  
 #### 长期记忆：物理存储 + 范围划分
@@ -680,10 +619,6 @@ tenant T2: T2 memories: users, projects, agents of T2 → cross-tenant retrieval
 • multi-agent setups add handoff + write-conflict rules  
 • 多 Agent 设置还需增加交接 + 写冲突规则
 
-### 图片 7/8：Memory in Action: Retrieval Example + Forgetting（记忆实战：检索示例 + 遗忘）
-
-已保存副本：[media/07-HZ0waobbcAArubS.jpg](https://drive.google.com/file/d/1ChnCNlF6IyKw3rlplCK9nm-tU_tyJtqd/view)
-
 #### Memory in Action: Retrieval Example + Forgetting  
 #### 记忆实战：检索示例 + 遗忘
 
@@ -749,10 +684,6 @@ deletion — trigger: user request, policy or legal；what happens: removed from
 • example policy (illustrative): sessions 30 days, preferences until changed  
 • 策略示例（仅作示意）：会话保留 30 天，偏好保留到被更改为止
 
-### 图片 8/8：Agent Memory: Evaluation + Observability（Agent 记忆：评估 + 可观测性）
-
-已保存副本：[media/08-HZ0wdF2bsAAEOca.jpg](https://drive.google.com/file/d/106Cu893xbXBecBaFRheUE4oCFFsxsygy/view)
-
 #### Agent Memory: Evaluation + Observability  
 #### Agent 记忆：评估 + 可观测性
 
@@ -815,23 +746,11 @@ one retrieval trace (ids, scores, timings; no memory content): trace_id=tr_5521,
 • alert on: retrieval error rate, fallback rate, empty-result rate, write-queue lag  
 • 告警项：检索错误率、回退率、空结果率、写入队列延迟
 
-## 作者在会话中的回复
-
 - 2133969300029583690（2026-12-18 19:55:03 UTC+3），回复 ash_twtz 的评论「Bro has more knowledge than library」：
 
   @ash_twtz no way bro, student for life  
   @ash_twtz 不可能，兄弟，活到老学到老
 
-**媒体汇总：**
-
 - 图片：8 张，全部已保存。
-  - 图片 1 `01-HZ0wSdDaUAAbZ5k.jpg`：**已保存** → https://drive.google.com/file/d/1LgxJsdLc_Fr1C9BAft25XnekAEUrdk3Y/view
-  - 图片 2 `02-HZ0wTwrbMAA-FMT.jpg`：**已保存** → https://drive.google.com/file/d/1Xs6CmY-qigiDgN02AwusSeeMsKwEVJgA/view
-  - 图片 3 `03-HZ0wVS7bQAEvpx2.jpg`：**已保存** → https://drive.google.com/file/d/1p7IcKmDcPuujPPFhgwGNP-yw8Nl11dUZ/view
-  - 图片 4 `04-HZ0wWnYbYAA9dU9.jpg`：**已保存** → https://drive.google.com/file/d/1J8PmkUV9waWW3etdhExj3zqRAkwjjatC/view
-  - 图片 5 `05-HZ0wX-EagAA2xfv.jpg`：**已保存** → https://drive.google.com/file/d/1TDBqBgfXrdcrfrhIXlLucRrk8CW_xrWi/view
-  - 图片 6 `06-HZ0wZX4bsAAHyv8.jpg`：**已保存** → https://drive.google.com/file/d/1jhKFZfS3Zq0GwDugP9Rxkr5nh2djL9xv/view
-  - 图片 7 `07-HZ0waobbcAArubS.jpg`：**已保存** → https://drive.google.com/file/d/1ChnCNlF6IyKw3rlplCK9nm-tU_tyJtqd/view
-  - 图片 8 `08-HZ0wdF2bsAAEOca.jpg`：**已保存** → https://drive.google.com/file/d/106Cu893xbXBecBaFRheUE4oCFFsxsygy/view
 - 视频：无。
 - 音频：无。

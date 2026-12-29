@@ -8,19 +8,8 @@ authorName: "Stanley"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "你说不清楚的架构AI也写不出来-120个软件架构与AI编程专业术语.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 你说不清楚的架构，AI 也写不出来：120 个软件架构与 AI 编程专业术语
-
-- **原始标题：** 你说不清楚的架构，AI 也写不出来（取自帖文首行；帖文无单独标题）
-- **作者：** Stanley（@Stanleysobest）
-- **发布时间：** 2026-12-16 10:40:54（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-16T07:40:54.000Z）
-- **抓取时间：** 2026-12-16 19:11:35（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/Stanleysobest/status/2133105070866645287
-- **原链接：** https://x.com/Stanleysobest/status/2133105070866645287
-- **正文完整状态：** 完整。这是一篇长帖（note tweet）。内置 X 工具两次按 ID 取回的 `text` 都在「• 单一职责 —」处截断，也没有返回 `note_post` 长文；完整长文取自公开接口 fxtwitter 的 `tweet.text`（4184 字符），与其 `raw_text.text` 一致，从首行到结尾「跟别人真不是一个档次了」完整，含 12 个分节、共 120 个术语条目。原文为中文，保留原文，不重复翻译。线程：按 `conversation_id` 检索，只有本帖和一条他人回复，作者没有续写。无图片、无视频、无引用帖、无 X Article。
-
-## 帖文正文
 
 你说不清楚的架构，AI 也写不出来
 
@@ -197,8 +186,3 @@ classification: "Agent"
 - bzn（@bzn_Gemini），2026-12-16 13:44:18（UTC+3），https://x.com/bzn_Gemini/status/2133151224849698869 ：
 
   > @Stanleysobest 只要模型能力足够强，这些提示词就是摆设
-
-## 媒体汇总
-
-- 图片：无。
-- 视频：无。

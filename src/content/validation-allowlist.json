@@ -1,0 +1,4 @@
+{
+  "description": "Auditable exceptions for the content validation gate. Only old posts that truly lack original text (or cannot be auto-cleaned) may be listed. Each entry must name the check being skipped and why.",
+  "entries": []
+}

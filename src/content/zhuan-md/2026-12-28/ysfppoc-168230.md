@@ -8,28 +8,8 @@ authorName: "@YsfPPoc"
 sourceUrl: "https://x.com/YsfPPoc"
 originalFilename: "两个月内练出迅速抓住事物本质的能力.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 两个月内练出迅速抓住事物本质的能力
-
-> 原始标题：如何在两个月内练出迅速抓住事物本质的能力？
-
-## 元信息
-
-| 字段 | 值 |
-| --- | --- |
-| 作者 | 王清桐（@YsfPPoc） |
-| 发布时间 | 2026-12-28 08:50:00 (Africa/Addis_Ababa, UTC+3) |
-| 原链接 | https://x.com/YsfPPoc/status/2137425814912168230?2A=7UFGlhV59WY0K8ZVLwY&s=09 |
-| 规范 URL | https://x.com/YsfPPoc/status/2137425814912168230 |
-| 抓取时间 | 2026-12-28 15:31:45 (Africa/Addis_Ababa, UTC+3) |
-| 正文状态 | 完整（来自 note_tweet 全文，1968 字） |
-| 媒体状态 | 无图片 / 无视频 / 无音频 |
-| 公开互动（抓取时） | 赞 280 · 转 63 · 回复 2 · 引用 1 · 书签 206 · 曝光 10360 |
-| 语言 | zh |
-| conversation_id | 2137425814912168230 |
-
-## 正文
 
 如何在两个月内练出迅速抓住事物本质的能力？
 
@@ -69,26 +49,4 @@ classification: "待整理"
 
 只是最初的简单，源于他看不见其中的复杂。后来的简单，源于他已经看清了复杂之中，究竟什么才是要紧的。
 
-
 ---
-
-## 附录：同会话其他账号回复（不并入正文）
-
-### @pandaXy4wm（啵啵虾滑）· 2026-12-28 09:46:10 (Africa/Addis_Ababa, UTC+3)
-
-- 原链接：https://x.com/pandaXy4wm/status/2137439951692366096
-
-@YsfPPoc 压缩到一句话这步最难，我写短帖时也卡在这，砍掉故事只留判断才看得清。
-
-### @Dokitrader（Doki）· 2026-12-28 17:23:47 (Africa/Addis_Ababa, UTC+3)
-
-- 原链接：https://x.com/Dokitrader/status/2137555113489354782
-
-@YsfPPoc 压缩到一句话这步最难，故事太好记，反而容易把例子当观点。关掉原文再复述，记不住的那部分，往往就是没真懂。
-
-
-## 媒体汇总
-
-| 序号 | 类型 | 状态 | 说明 |
-| --- | --- | --- | --- |
-| — | — | 无 | 本帖无媒体附件 |

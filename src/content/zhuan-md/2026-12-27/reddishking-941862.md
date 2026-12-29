@@ -8,39 +8,14 @@ authorName: "@reddish_king"
 sourceUrl: "https://x.com/reddish_king"
 originalFilename: "design-doc维护的iSouQuote设计文档案例.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# design-doc 维护的 iSouQuote 设计文档索引 - 分析方法经典案例分享
-
-> 中文文件名：design-doc维护的iSouQuote设计文档案例.md
-> 原始标题：design-doc 维护的 iSouQuote 设计文档索引 - 分析方法经典案例分享（帖子所附链接卡片标题；帖子本身无标题）
-
-## 元信息
-
-- 作者：reddish | srs.pub（@reddish_king）
-- 作者简介：反氛围编程 | 软件需求探索 | 需求与结构化设计文档 | NPDP, PBA
-- 发布时间：2026-12-27 09:54:54（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T06:54:54.000Z
-- 原链接：https://x.com/reddish_king/status/2137079759133941862?s=09
-- 规范 URL：https://x.com/reddish_king/status/2137079759133941862
-- 规范键：x:status:2137079759133941862
-- 帖子类型：回复帖（回复 @Suercha007 的帖子 2136988222760894499）；非长帖（is_note_tweet=false），无 X Article
-- 抓取时间：2026-12-27 12:48（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id；短链 https://t.co/F3COMHqR3v 经公开跳转解析为 https://srs.pub/case/isou-ued.html
-- 正文状态：完整。帖子正文很短（“@Suercha007 案例：”加一个外部链接）；外部文章 https://srs.pub/case/isou-ued.html 已公开抓取，全文收录于下文“外部文章全文”，未以摘要替代
-- 引用帖：无引用帖
-- 回复对象：有，见下文“回复对象”
-- 媒体状态：帖子本身无附图、无视频、无音频；链接卡片预览图 1 张，已保存到 media/（见下文）
-- 语言：帖子与外部文章均为中文，中文原文不重复翻译；其中出现的英文标签/英文句子按“一行原文 + 一行中文翻译”排列
 
 ## 回复对象
 
-- 作者：苏茶（@Suercha007）
-- 发布时间：2026-12-27 03:51:10（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T00:51:10.000Z
 - 链接：https://x.com/Suercha007/status/2136988222760894499
 
 > 非常好奇，有人vibe coding用于大型项目开发吗，主要有什么痛点，什么方式能解决呢？
-
-## 帖子正文
 
 @Suercha007 案例： https://t.co/F3COMHqR3v
 
@@ -51,10 +26,9 @@ classification: "Agent"
 - 卡片标题：design-doc 维护的 iSouQuote 设计文档索引 - 分析方法经典案例分享
 - 卡片描述：分析方法经典案例分享,iSouQuote设计文档 iSouQuote设计文档 本文是 design-doc 维护设计文档的实际案例。iSouQuote 是一个借助人力、物资与时间安排来评估项目成本和周期的工具，借助 design-doc 的帮助，完全使用 AI 完成。
 - 卡片域名：srs.pub
-- 卡片预览图（已保存）：[01-card-srs-pub.jpg](https://drive.google.com/file/d/1u-Yu2zv4_ezgxt5JzmtuGIlUbtykphfC/view)
 - 预览图源链接：https://pbs.twimg.com/card_img/2137079544968572929/xLy9U8Q5?format=jpg&name=orig
 
-![链接卡片预览图](https://drive.google.com/file/d/1u-Yu2zv4_ezgxt5JzmtuGIlUbtykphfC/view)
+![](/images/zhuan-md/2026-12-27/reddishking-941862/media/01-card-srs-pub.jpg)
 
 卡片预览图内文字转录：
 
@@ -66,8 +40,6 @@ Structured Design & Requirements
 结构化设计与需求
 
 探索
-
-## 同会话中作者的其他回复（上下文，非本帖正文）
 
 本帖回复数为 0，没有针对本帖的作者自回复。同一会话（conversation_id 2136988222760894499）中，作者 @reddish_king 另有两条回复 @Suercha007 的帖子，按时间列出供参考，不并入本帖正文：
 
@@ -97,10 +69,8 @@ Details
 详情
 
 Written by: reddish
-作者：reddish
 
 Category: 案例参考
-分类：案例参考
 
 Created: 01 December 2026
 创建：2026 年 12 月 1 日
@@ -112,7 +82,6 @@ Hits: 318
 浏览次数：318
 
 - 来源: https://isou.net/
-- 规范URL: https://srs.pub/case/isou-ued.html
 
  本文是 design-doc 维护设计文档的实际案例。iSouQuote 是一个借助人力、物资与时间安排来评估项目成本和周期的工具，借助 design-doc 的帮助，完全使用 AI 完成。 
 
@@ -501,7 +470,6 @@ Hits: 318
 | QUO-PLN-022 | 项目客户与货币字段未实现 | QUO-L2-001 | 废弃 |
 | QUO-PLN-023 | 旧格式迁移未实现 | QUO-L2-001 | 废弃 |
 
-
 ## 脚注
 
 [^1]: iSouQuote项目报价工具体验. https://srs.pub/thinking/isouquote.html
@@ -517,13 +485,3 @@ Hits: 318
 [^6]: 商业分析中的五十种分析方法和技巧之1-验收标准. https://srs.pub/babok/jieshou-yu-pingjia-biaozhun.html
 
 [^7]: AI Agent 交互协议. https://srs.pub/theory/agent-protocol-landscape.html
-
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 来源 | 状态 | Drive 链接 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-card-srs-pub.jpg | 链接卡片预览图（image/jpeg，1200x630，32,378 字节） | https://pbs.twimg.com/card_img/2137079544968572929/xLy9U8Q5?format=jpg&name=orig | 已保存 | https://drive.google.com/file/d/1u-Yu2zv4_ezgxt5JzmtuGIlUbtykphfC/view |
-
-- 视频：无
-- 音频：无

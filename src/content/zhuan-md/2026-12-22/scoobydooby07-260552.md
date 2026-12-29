@@ -8,51 +8,18 @@ authorName: "Mohit"
 sourceUrl: "https://x.com/scooby_dooby07"
 originalFilename: "每个开发者都应了解的4个软件工程概念.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 每个开发者都应了解的 4 个软件工程概念
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「4 Software Engineering Concepts Every Developer Should Know」；4 张图片的标题依次为「Process vs Thread」「Caching vs Buffering」「Optimistic vs Pessimistic Locking」「Compiler vs Interpreter」
-- **作者：** Mohit（@scooby_dooby07）
-- **发布时间：** 2026-12-18 07:11:32（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-18T04:11:32.000Z）
-- **抓取时间：** 2026-12-22 03:20:28（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/scooby_dooby07/status/2133777155637260552
-- **原链接：** https://x.com/scooby_dooby07/status/2133777155637260552
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 4 张英文对比图，4 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字，并按「一行原文、一行中文翻译」排列。
-- **线程：** 按 `conversation_id:2133777155637260552` 检索会话，共 25 条（含主帖），第 3 页无结果。作者在会话中有 11 条回复，均为对评论的简短回应（如「My pleasure」「Glad you like it!」「Yea, fundamentals will always be important」），没有延续正文的内容，故不并入正文。其余为其他用户的评论，不并入正文。
-- **归档说明：** 图中文字为逐张查看图片后转录。每张图上半部分是左右两栏的示意图，按左栏、右栏顺序转录；流程图中的箭头用「 → 」表示，双向箭头用「 ↔ 」表示。图中红色/橙色标注的术语在转录中保留加粗。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 4 Software Engineering Concepts Every Developer Should Know
 
 每个开发者都应了解的 4 个软件工程概念
 
-短链：`https://t.co/9Iq6ecIjqB` → 本帖的 4 张图片（https://x.com/scooby_dooby07/status/2133777155637260552/photo/1 至 /photo/4）
+![](/images/zhuan-md/2026-12-22/scoobydooby07-260552/media/01-HZyy_V_awAAM7eY.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-22/scoobydooby07-260552/media/02-HZyy_wbasAA0wOf.jpg)
 
-![图片 1/4：Process vs Thread（进程与线程）](https://drive.google.com/file/d/17Qqiyh7Z7QAhyvOAAtMfvchwrC-XKsVu/view)
-
-- 图片 1：`01-HZyy_V_awAAM7eY.jpg`，图片状态：**已保存** → [media/01-HZyy_V_awAAM7eY.jpg](https://drive.google.com/file/d/17Qqiyh7Z7QAhyvOAAtMfvchwrC-XKsVu/view)（来源：https://pbs.twimg.com/media/HZyy_V_awAAM7eY.jpg）
-
-![图片 2/4：Caching vs Buffering（缓存与缓冲）](https://drive.google.com/file/d/1iZ470DN6a3ZSUcrmF1h0qYhW4bobqte9/view)
-
-- 图片 2：`02-HZyy_wbasAA0wOf.jpg`，图片状态：**已保存** → [media/02-HZyy_wbasAA0wOf.jpg](https://drive.google.com/file/d/1iZ470DN6a3ZSUcrmF1h0qYhW4bobqte9/view)（来源：https://pbs.twimg.com/media/HZyy_wbasAA0wOf.jpg）
-
-![图片 3/4：Optimistic vs Pessimistic Locking（乐观锁与悲观锁）](https://drive.google.com/file/d/1q2rM85nV0e9oobgeWruUtHdFlX0sx8Xy/view)
-
-- 图片 3：`03-HZyzAOzaYAAYtuL.jpg`，图片状态：**已保存** → [media/03-HZyzAOzaYAAYtuL.jpg](https://drive.google.com/file/d/1q2rM85nV0e9oobgeWruUtHdFlX0sx8Xy/view)（来源：https://pbs.twimg.com/media/HZyzAOzaYAAYtuL.jpg）
-
-![图片 4/4：Compiler vs Interpreter（编译器与解释器）](https://drive.google.com/file/d/1upXf61i0UY9lkxB3NnxoVMLPqK6sGCsE/view)
-
-- 图片 4：`04-HZyzAtMacAAAt2l.jpg`，图片状态：**已保存** → [media/04-HZyzAtMacAAAt2l.jpg](https://drive.google.com/file/d/1upXf61i0UY9lkxB3NnxoVMLPqK6sGCsE/view)（来源：https://pbs.twimg.com/media/HZyzAtMacAAAt2l.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1：Process vs Thread（进程与线程）
-
-已保存副本：[media/01-HZyy_V_awAAM7eY.jpg](https://drive.google.com/file/d/17Qqiyh7Z7QAhyvOAAtMfvchwrC-XKsVu/view)
+![](/images/zhuan-md/2026-12-22/scoobydooby07-260552/media/03-HZyzAOzaYAAYtuL.jpg)
 
 **PROCESS**
 
@@ -65,8 +32,6 @@ classification: "待整理"
 *✗ 更重，开销更高，隔离性更强*
 
 **THREAD**
-
-**线程**
 
 *A lightweight unit of execution within a process that shares the same resources.*  
 *进程内的轻量级执行单元，共享相同的资源。*
@@ -88,10 +53,6 @@ classification: "待整理"
 
 You've met it: a house (process) with multiple people (threads) working inside it.  
 你其实见过它：一栋房子（进程）里有多个人（线程）在工作。
-
-### 图片 2：Caching vs Buffering（缓存与缓冲）
-
-已保存副本：[media/02-HZyy_wbasAA0wOf.jpg](https://drive.google.com/file/d/1iZ470DN6a3ZSUcrmF1h0qYhW4bobqte9/view)
 
 **CACHING**
 
@@ -128,10 +89,6 @@ You've met it: a house (process) with multiple people (threads) working inside i
 You've met it: a cached product page loads instantly, while a video buffer prevents stuttering during playback.  
 你其实见过它：缓存过的商品页面能瞬间加载，而视频缓冲可以防止播放时卡顿。
 
-### 图片 3：Optimistic vs Pessimistic Locking（乐观锁与悲观锁）
-
-已保存副本：[media/03-HZyzAOzaYAAYtuL.jpg](https://drive.google.com/file/d/1q2rM85nV0e9oobgeWruUtHdFlX0sx8Xy/view)
-
 **OPTIMISTIC LOCKING**
 
 **乐观锁**
@@ -166,10 +123,6 @@ You've met it: a cached product page loads instantly, while a video buffer preve
 
 You've met it: a Google Doc (optimistic) where rare conflicts are resolved, vs a bank transfer (pessimistic) that locks your account during the transaction.  
 你其实见过它：Google 文档（乐观锁）会处理偶发的冲突；而银行转账（悲观锁）会在交易期间锁定你的账户。
-
-### 图片 4：Compiler vs Interpreter（编译器与解释器）
-
-已保存副本：[media/04-HZyzAtMacAAAt2l.jpg](https://drive.google.com/file/d/1upXf61i0UY9lkxB3NnxoVMLPqK6sGCsE/view)
 
 **COMPILER**
 
@@ -206,12 +159,6 @@ You've met it: a Google Doc (optimistic) where rare conflicts are resolved, vs a
 You've met them: C/C++ (compiled) vs Python/JavaScript (interpreted).  
 你其实见过它们：C/C++（编译型）与 Python/JavaScript（解释型）。
 
-**媒体汇总：**
-
 - 图片：4 张，全部已保存。
-  - 图片 1 `01-HZyy_V_awAAM7eY.jpg`：**已保存** → https://drive.google.com/file/d/17Qqiyh7Z7QAhyvOAAtMfvchwrC-XKsVu/view
-  - 图片 2 `02-HZyy_wbasAA0wOf.jpg`：**已保存** → https://drive.google.com/file/d/1iZ470DN6a3ZSUcrmF1h0qYhW4bobqte9/view
-  - 图片 3 `03-HZyzAOzaYAAYtuL.jpg`：**已保存** → https://drive.google.com/file/d/1q2rM85nV0e9oobgeWruUtHdFlX0sx8Xy/view
-  - 图片 4 `04-HZyzAtMacAAAt2l.jpg`：**已保存** → https://drive.google.com/file/d/1upXf61i0UY9lkxB3NnxoVMLPqK6sGCsE/view
 - 视频：无。
 - 音频：无。

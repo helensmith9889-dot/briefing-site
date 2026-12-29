@@ -8,67 +8,26 @@ authorName: "BookNote"
 sourceUrl: "https://x.com/BookNoteApp"
 originalFilename: "如何用二阶思维领先99%的人.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 如何用二阶思维领先 99% 的人
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「How to use Second-Order Thinking to get ahead of 99% of people:」；图片第 1 页标题「How to Use Second-Order Thinking to Get Ahead of 99% of People」，第 2–8 页页眉相同
-- **作者：** BookNote（@BookNoteApp）
-- **发布时间：** 2026-12-17 16:30:01（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-17T13:30:01.000Z）
-- **抓取时间：** 2026-12-18 03:55:20（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/BookNoteApp/status/2133555315786576171
-- **原链接：** https://x.com/BookNoteApp/status/2133555315786576171
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 8 张图片页面（英文，含 15 个小节），8 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的文字，并按「一行原文、一行中文翻译」排列。
-- **线程：** 按 `conversation_id:2133555315786576171` 检索会话，共 104 条（含主帖）；另用 `from:BookNoteApp` 限定检索，只返回主帖本身。作者本人在该会话中没有追加帖或回复，因此没有需要合并的作者线程内容。其余均为其他用户的评论及 Grok、Grok Bot 等账号的回复，不并入正文。
-- **归档说明：** 页面文字为逐张查看图片后转录；文字在页面之间、栏之间连续排版，跨页断开的句子按原文照录，未补写。图表中的文字标签照录，图形本身不另行描述。原图中的连字符断词（如 de- / cision）已合并为一个单词。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 How to use Second-Order Thinking to get ahead of 99% of people:
 
 如何用二阶思维领先 99% 的人：
 
-短链：`https://t.co/D2e0oKKJ9e` → 本帖的 8 张图片（https://x.com/BookNoteApp/status/2133555315786576171/photo/1 至 /photo/8）
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/01-HZf6RibWcAA_BCI.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/02-HZf6St4XYAAvskF.jpg)
 
-![图片 01/08：第 1 页封面「How to Use Second-Order Thinking to Get Ahead of 99% of People」与第 01 节 First-Order vs. Second-Order](https://drive.google.com/file/d/1GokDBQoYooBwzoN4xkPtLfQQzStJo574/view)
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/03-HZf6TIHXwAIA5gb.jpg)
 
-- 图片 1：`01-HZf6RibWcAA_BCI.jpg`，图片状态：**已保存** → [media/01-HZf6RibWcAA_BCI.jpg](https://drive.google.com/file/d/1GokDBQoYooBwzoN4xkPtLfQQzStJo574/view)（来源：https://pbs.twimg.com/media/HZf6RibWcAA_BCI.jpg）
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/04-HZf6Tj0WkAA5gGC.jpg)
 
-![图片 02/08：第 01 节续、第 02 节 Ask “And Then What?” 与第 03 节 You Can Never Do Just One Thing](https://drive.google.com/file/d/1OU8kS9q6UYiOcRksbojrGwzbm8cRQFOY/view)
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/05-HZf6T-TXoAEtGM1.jpg)
 
-- 图片 2：`02-HZf6St4XYAAvskF.jpg`，图片状态：**已保存** → [media/02-HZf6St4XYAAvskF.jpg](https://drive.google.com/file/d/1OU8kS9q6UYiOcRksbojrGwzbm8cRQFOY/view)（来源：https://pbs.twimg.com/media/HZf6St4XYAAvskF.jpg）
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/06-HZf6UZpWsAALDxk.jpg)
 
-![图片 03/08：第 03 节续、第 04 节 When the Fix Makes It Worse 与第 05 节 People React to What You Do](https://drive.google.com/file/d/1ePuewN-S1hl1LefxGflwf3f0K7voHgjX/view)
-
-- 图片 3：`03-HZf6TIHXwAIA5gb.jpg`，图片状态：**已保存** → [media/03-HZf6TIHXwAIA5gb.jpg](https://drive.google.com/file/d/1ePuewN-S1hl1LefxGflwf3f0K7voHgjX/view)（来源：https://pbs.twimg.com/media/HZf6TIHXwAIA5gb.jpg）
-
-![图片 04/08：第 05 节续、第 06 节 Bad Now, Good Later 与第 07 节 10 Minutes, 10 Months, 10 Years](https://drive.google.com/file/d/1dSzAdU2kCcNqRMw3B_5I3lmbl2AnWrI9/view)
-
-- 图片 4：`04-HZf6Tj0WkAA5gGC.jpg`，图片状态：**已保存** → [media/04-HZf6Tj0WkAA5gGC.jpg](https://drive.google.com/file/d/1dSzAdU2kCcNqRMw3B_5I3lmbl2AnWrI9/view)（来源：https://pbs.twimg.com/media/HZf6Tj0WkAA5gGC.jpg）
-
-![图片 05/08：第 07 节续、第 08 节 Think One Step Past the Crowd 与第 09 节 Playing the Long Game](https://drive.google.com/file/d/10ZqPaJNFIv7rSNnxYZ-Qstzib-CyjI0z/view)
-
-- 图片 5：`05-HZf6T-TXoAEtGM1.jpg`，图片状态：**已保存** → [media/05-HZf6T-TXoAEtGM1.jpg](https://drive.google.com/file/d/10ZqPaJNFIv7rSNnxYZ-Qstzib-CyjI0z/view)（来源：https://pbs.twimg.com/media/HZf6T-TXoAEtGM1.jpg）
-
-![图片 06/08：第 09 节续、第 10 节 Small Effects Add Up 与第 11 节 Map the Chain on Paper](https://drive.google.com/file/d/1JRf4DldBRYuDmQ-cnzRCrNfyPXMXvSq_/view)
-
-- 图片 6：`06-HZf6UZpWsAALDxk.jpg`，图片状态：**已保存** → [media/06-HZf6UZpWsAALDxk.jpg](https://drive.google.com/file/d/1JRf4DldBRYuDmQ-cnzRCrNfyPXMXvSq_/view)（来源：https://pbs.twimg.com/media/HZf6UZpWsAALDxk.jpg）
-
-![图片 07/08：第 11 节续、第 12 节 When Not to Use It、第 13 节 Worked Case: The Promotion 与第 14 节 Worked Case: The Big Sale 开头](https://drive.google.com/file/d/13QHflxFRnEKbYRH3eFAzn_wXwDp9eRBb/view)
-
-- 图片 7：`07-HZf6U0WWcAAZUrX.jpg`，图片状态：**已保存** → [media/07-HZf6U0WWcAAZUrX.jpg](https://drive.google.com/file/d/13QHflxFRnEKbYRH3eFAzn_wXwDp9eRBb/view)（来源：https://pbs.twimg.com/media/HZf6U0WWcAAZUrX.jpg）
-
-![图片 08/08：第 14 节续与第 15 节 Why Most People Stop at Step One](https://drive.google.com/file/d/1Dfp3h_sa24Th0qEV61yadroQQMpqhKXC/view)
-
-- 图片 8：`08-HZf6VPJWIAAHnRn.jpg`，图片状态：**已保存** → [media/08-HZf6VPJWIAAHnRn.jpg](https://drive.google.com/file/d/1Dfp3h_sa24Th0qEV61yadroQQMpqhKXC/view)（来源：https://pbs.twimg.com/media/HZf6VPJWIAAHnRn.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1（第 1 页，共 8 页）
-
-已保存副本：[media/01-HZf6RibWcAA_BCI.jpg](https://drive.google.com/file/d/1GokDBQoYooBwzoN4xkPtLfQQzStJo574/view)
+![](/images/zhuan-md/2026-12-18/booknoteapp-576171/media/07-HZf6U0WWcAAZUrX.jpg)
 
 ### How to Use Second-Order Thinking to Get Ahead of 99% of People  
 ### 如何用二阶思维领先 99% 的人
@@ -94,10 +53,6 @@ Picture someone who buys a new car on credit because their old one feels embarra
 
 car looks good, it drives well and their friends notice it. The second-order effect is a monthly payment that lasts five years. It decides which job they can afford to leave, how much they can save and whether they can take a risk when a good chance comes  
 车好看，开起来顺，朋友们也会注意到它。二阶效应是一笔持续五年的月供。它决定了他们能负担得起辞掉哪份工作，能存下多少钱，以及当好机会来临时是否敢冒险
-
-### 图片 2（第 2 页，共 8 页）
-
-已保存副本：[media/02-HZf6St4XYAAvskF.jpg](https://drive.google.com/file/d/1OU8kS9q6UYiOcRksbojrGwzbm8cRQFOY/view)
 
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 2*  
 *如何用二阶思维领先 99% 的人 · 2*
@@ -140,10 +95,6 @@ Hardin had another saying: you can never do merely one thing. Every action has t
 Picture a manager who wants faster customer service, so she starts rewarding her team for how quickly they close support tickets. Closing times drop within a week, which is the effect she wanted. But her staff soon learn that the quickest way to close a ticket is to give a short answer and mark it  
 想象一位经理想要更快的客户服务，于是开始按团队关闭客服工单的速度给予奖励。一周之内，结单时间就下降了，这正是她想要的效果。但她的员工很快发现，最快的结单方法是给出一个简短的回复，然后把它标记为
 
-### 图片 3（第 3 页，共 8 页）
-
-已保存副本：[media/03-HZf6TIHXwAIA5gb.jpg](https://drive.google.com/file/d/1ePuewN-S1hl1LefxGflwf3f0K7voHgjX/view)
-
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 3*  
 *如何用二阶思维领先 99% 的人 · 3*
 
@@ -184,10 +135,6 @@ A decision is not made in an empty room. Other people see what you did and chang
 
 Picture the owner of a small shop who cuts prices by 20 percent to win customers from the shop across the street. For a week it works. Then the other shop notices and cuts its prices too. Now both shops sell to the same customers as before, at lower prices, and both earn less. The first-order effect was more customers. The  
 想象一家小店的老板把价格降低 20%，想从街对面的店里抢顾客。一周之内这很有效。然后另一家店注意到了，也降了价。现在两家店卖给的还是和以前一样的顾客，价格却更低，两家都赚得更少。一阶效应是更多的顾客。
-
-### 图片 4（第 4 页，共 8 页）
-
-已保存副本：[media/04-HZf6Tj0WkAA5gGC.jpg](https://drive.google.com/file/d/1dSzAdU2kCcNqRMw3B_5I3lmbl2AnWrI9/view)
 
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 4*  
 *如何用二阶思维领先 99% 的人 · 4*
@@ -230,10 +177,6 @@ The writer Suzy Welch came up with a simple way to see past the first effect. Be
 Picture someone who has a big work deadline in the same week as a close friend’s wedding. In ten minutes, skipping the wedding feels sensible, because the deadline is real and close. In ten months, the project is finished and forgotten, but the friend still remembers who was missing. In ten years, nobody remembers the project, and the  
 想象有个人的一项重要工作截止日期，和一位密友的婚礼在同一周。十分钟后，不去婚礼感觉是明智的，因为截止日期真实而临近。十个月后，这个项目已经完成并被遗忘，但朋友仍然记得谁没有来。十年后，没有人记得这个项目，而
 
-### 图片 5（第 5 页，共 8 页）
-
-已保存副本：[media/05-HZf6T-TXoAEtGM1.jpg](https://drive.google.com/file/d/10ZqPaJNFIv7rSNnxYZ-Qstzib-CyjI0z/view)
-
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 5*  
 *如何用二阶思维领先 99% 的人 · 5*
 
@@ -275,10 +218,6 @@ If most people only look at the first effect, then anyone willing to accept a ba
 In 1997, Jeff Bezos wrote his first letter to the people who had invested in Amazon. He told them the company would make its decisions based on long-term growth, not short-term profit, and that this would sometimes look bad in the short term. Amazon then spent years lowering prices and building warehouses instead of making money, and many investors and newspapers  
 1997 年，杰夫·贝佐斯（Jeff Bezos）给投资亚马逊的人写了第一封信。他告诉他们，公司会根据长期增长而不是短期利润来做决定，而这有时在短期内会显得不好看。之后，亚马逊花了多年时间降价、建仓库，而不是赚钱，许多投资者和报纸
 
-### 图片 6（第 6 页，共 8 页）
-
-已保存副本：[media/06-HZf6UZpWsAALDxk.jpg](https://drive.google.com/file/d/1JRf4DldBRYuDmQ-cnzRCrNfyPXMXvSq_/view)
-
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 6*  
 *如何用二阶思维领先 99% 的人 · 6*
 
@@ -319,10 +258,6 @@ Second-order effects are hard to keep in your head, because each one branches in
 
 Put the decision in a box at the top of a page. Below it, draw arrows to each thing that happens straight away. From each of those, draw arrows to what they will lead to over the following months. Then add one more row. Mark each effect as good or bad. Many decisions that look good in the first row look very different once the second and third rows are filled in, and  
 在一页纸的顶部画一个框，写上这个决定。在它下面，画箭头指向每一件马上会发生的事。再从每一件事出发，画箭头指向它们在接下来几个月里会引发的事。然后再加一行。把每个效应标记为好或坏。许多在第一行看起来不错的决定，一旦第二行和第三行填好，看起来就大不相同，而且
-
-### 图片 7（第 7 页，共 8 页）
-
-已保存副本：[media/07-HZf6U0WWcAAZUrX.jpg](https://drive.google.com/file/d/13QHflxFRnEKbYRH3eFAzn_wXwDp9eRBb/view)
 
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 7*  
 *如何用二阶思维领先 99% 的人 · 7*
@@ -372,10 +307,6 @@ She does not simply say no. She asks for a senior design role with part of the p
 Tom runs a small café and has had a slow winter. He plans a week of 40 percent off  
 汤姆经营着一家小咖啡馆，刚经历了一个生意清淡的冬天。他计划搞一周全场 40% 折扣的
 
-### 图片 8（第 8 页，共 8 页）
-
-已保存副本：[media/08-HZf6VPJWIAAHnRn.jpg](https://drive.google.com/file/d/1Dfp3h_sa24Th0qEV61yadroQQMpqhKXC/view)
-
 *How to Use Second-Order Thinking to Get Ahead of 99% of People · 8*  
 *如何用二阶思维领先 99% 的人 · 8*
 
@@ -410,16 +341,6 @@ That gap is the opportunity. Most people make their choices for the next few wee
 > **RULE · Expect your best decisions to look wrong to other people at first. Judge them by where they lead, not by how they look in the first few weeks.**  
 > **原则 · 要预料到你最好的决定起初在别人看来是错的。按它们会通向哪里来评判，而不是按最初几周的样子。**
 
-**媒体汇总：**
-
 - 图片：8 张，全部已保存。
-  - 图片 1 `01-HZf6RibWcAA_BCI.jpg`：**已保存** → https://drive.google.com/file/d/1GokDBQoYooBwzoN4xkPtLfQQzStJo574/view
-  - 图片 2 `02-HZf6St4XYAAvskF.jpg`：**已保存** → https://drive.google.com/file/d/1OU8kS9q6UYiOcRksbojrGwzbm8cRQFOY/view
-  - 图片 3 `03-HZf6TIHXwAIA5gb.jpg`：**已保存** → https://drive.google.com/file/d/1ePuewN-S1hl1LefxGflwf3f0K7voHgjX/view
-  - 图片 4 `04-HZf6Tj0WkAA5gGC.jpg`：**已保存** → https://drive.google.com/file/d/1dSzAdU2kCcNqRMw3B_5I3lmbl2AnWrI9/view
-  - 图片 5 `05-HZf6T-TXoAEtGM1.jpg`：**已保存** → https://drive.google.com/file/d/10ZqPaJNFIv7rSNnxYZ-Qstzib-CyjI0z/view
-  - 图片 6 `06-HZf6UZpWsAALDxk.jpg`：**已保存** → https://drive.google.com/file/d/1JRf4DldBRYuDmQ-cnzRCrNfyPXMXvSq_/view
-  - 图片 7 `07-HZf6U0WWcAAZUrX.jpg`：**已保存** → https://drive.google.com/file/d/13QHflxFRnEKbYRH3eFAzn_wXwDp9eRBb/view
-  - 图片 8 `08-HZf6VPJWIAAHnRn.jpg`：**已保存** → https://drive.google.com/file/d/1Dfp3h_sa24Th0qEV61yadroQQMpqhKXC/view
 - 视频：无。
 - 音频：无。

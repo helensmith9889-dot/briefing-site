@@ -7,41 +7,12 @@ authorHandle: "Stanleysobest"
 authorName: "@Stanleysobest"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "夺回专注力的神经科学.md"
+lang: "zh"
 ---
-
-# 夺回专注力的神经科学
-
-## 元信息
-
-- 作者：Stanley（@Stanleysobest）
-- 原始标题：夺回专注力的神经科学
-- 发布时间：2026-12-25 03:02:00（Africa/Addis_Ababa，UTC+3）；源时间 2026-12-25T00:02:00.000Z
-- 原始链接：https://x.com/Stanleysobest/status/2136251074214600965?s=09
-- 规范 URL：https://x.com/Stanleysobest/status/2136251074214600965
-- 规范键：x:status:2136251074214600965
-- 抓取时间：2026-12-25 15:47:41（Africa/Addis_Ababa，UTC+3）
-- 正文状态：完整
-- 语言：中文原帖，保留原文，不重复翻译
-- 结构：单条图文帖；无 note_tweet、无 Article、无引用帖、无作者续帖；会话中的回复来自其他账号，未并入正文。无视频、无音频
-- 图片：10 张长图（1680×3560），均已保存到本条目 media/
-- 原图截断说明：图 04 底部 AI 提示词在「针对每一个场」处被原图下边缘截断；图 07 底部只露出提示词标题栏「AI 提示词 · 心流4%难度校准与入流启动器」；图 08 底部提示词在「目前最重要的1项核心目标」处被截断；图 09 底部只露出提示词标题栏「AI 提示词 · 个人环境摩擦力建筑师」。以上只照录可见文字，未补写。
-
-## 帖子正文
 
 夺回专注力的神经科学
 
 （帖子附带的媒体短链 https://t.co/yKMJ5dkisS 指向本帖 10 张配图，见下文。）
-
-## 配图与文字转录
-
-### 图片 01
-
-- 文件：01-HaUXBUabIAMgJE7.jpg
-- 状态：已保存
-- Drive 副本：[01-HaUXBUabIAMgJE7.jpg](https://drive.google.com/file/d/1TKsHV7PwhXmHXbzcAoxNbs48xr9hvnZm/view)
-- 源链接：https://pbs.twimg.com/media/HaUXBUabIAMgJE7.jpg
-
-# 图片 01 文字转录
 
 # 夺回专注力的神经科学 防劫持
 
@@ -104,13 +75,6 @@ originalFilename: "夺回专注力的神经科学.md"
 文献来源：Mark (2023) Attention Span; Mark et al. (2005, 2008) CHI; Ward et al. (2017) JACR; Leroy (2009) OBHDP; Lembke (2021) Dopamine Nation; Csikszentmihalyi (1990).
 
 By@Stanley
-
-### 图片 02
-
-- 文件：02-HaUXBUbbwAAQL6H.jpg
-- 状态：已保存
-- Drive 副本：[02-HaUXBUbbwAAQL6H.jpg](https://drive.google.com/file/d/1_BQJEC7iIt9qbNzLZM2B4cNp0gcFryUz/view)
-- 源链接：https://pbs.twimg.com/media/HaUXBUbbwAAQL6H.jpg
 
 夺回专注力的神经科学　　2 / 10
 
@@ -225,13 +189,6 @@ Raichle默认模式网络研究表明：刷短视频继续轰炸视觉皮层，�
 
 By@Stanley
 
-### 图片 03
-
-- 文件：03-HaUXBVAbIAAa3we.jpg
-- 状态：已保存
-- Drive 副本：[03-HaUXBVAbIAAa3we.jpg](https://drive.google.com/file/d/1qIA_KxKISdnfU1XRjoWaKIqkH7-srP0F/view)
-- 源链接：https://pbs.twimg.com/media/HaUXBVAbIAAa3we.jpg
-
 夺回专注力的神经科学　　3 / 10
 
 # 每次切屏代价是 23分钟失焦
@@ -309,13 +266,6 @@ Kushlev等(2016)证实，仅仅把邮箱与消息通知从实时推送改为每�
 
 By@Stanley
 
-### 图片 04
-
-- 文件：04-HaUXBUibwAEYHoK.jpg
-- 状态：已保存
-- Drive 副本：[04-HaUXBUibwAEYHoK.jpg](https://drive.google.com/file/d/1ycpjQa4FMigd37mPHm15woYxtbxZospI/view)
-- 源链接：https://pbs.twimg.com/media/HaUXBUibwAEYHoK.jpg
-
 夺回专注力的神经科学　　4 / 10
 
 # 手机放桌上就 偷走你的智商
@@ -391,13 +341,6 @@ Thornton等(2014)也在独立实验中复现了同一现象：在简单机械任
 
 > 转录说明：原图底部 AI 提示词在「针对每一个场」处被图片下边缘截断，其后文字及页脚不可见，未补写。
 
-### 图片 05
-
-- 文件：05-HaUXCFNbIAQnfqV.jpg
-- 状态：已保存
-- Drive 副本：[05-HaUXCFNbIAQnfqV.jpg](https://drive.google.com/file/d/16w81bXAlD9CMBKwLjFPadu5KXITPQ6o2/view)
-- 源链接：https://pbs.twimg.com/media/HaUXCFNbIAQnfqV.jpg
-
 夺回专注力的神经科学　　5 / 10
 
 # 多巴胺痛乐天平与 刷屏成瘾
@@ -470,13 +413,6 @@ Thornton等(2014)也在独立实验中复现了同一现象：在简单机械任
 **AI 提示词 · 14天多巴胺阈值重置计划表**　直接复制给 AI 使用
 
 请以神经科学顾问身份，为我制定一份《14天轻量化多巴胺重置计划》。我最难戒掉的廉价刺激是【短视频/微博/游戏/网购】，每天最容易失控的时段是【早起/午休/睡前】。请按“环境拦截+低刺激替代活动+第3/7/14天预期体感”输出可执行清单。
-
-### 图片 06
-
-- 文件：06-HaUXCXobIAE8lcC.jpg
-- 状态：已保存
-- Drive 副本：[06-HaUXCXobIAE8lcC.jpg](https://drive.google.com/file/d/1oRil3Xw1eShIedzzUVFlcYFyulIEPqrp/view)
-- 源链接：https://pbs.twimg.com/media/HaUXCXobIAE8lcC.jpg
 
 夺回专注力的神经科学　　6 / 10
 
@@ -552,13 +488,6 @@ Thornton等(2014)也在独立实验中复现了同一现象：在简单机械任
 
 我现在正做到【描述当前任务与进度】，但即将被打断去处理【另一件事】。请用30秒帮我生成一份极简《断点重启卡》：1）一句话概括当前已完成状态；2）锁定我的核心推理线索防遗忘；3）写明我回来后只需10秒就能立刻动笔的第一行动作。
 
-### 图片 07
-
-- 文件：07-HaUXCqUbkAAJPil.jpg
-- 状态：已保存
-- Drive 副本：[07-HaUXCqUbkAAJPil.jpg](https://drive.google.com/file/d/1i18O51jXMIFhT5Vj2aoZiYyvXdByiEJN/view)
-- 源链接：https://pbs.twimg.com/media/HaUXCqUbkAAJPil.jpg
-
 夺回专注力的神经科学　　7 / 10
 
 # 进入深度心流的 四个神经开关
@@ -632,13 +561,6 @@ fMRI脑成像研究（Ulrich et al., 2014）证实，当受试者处于恰当的
 
 > 转录说明：原图底部只露出 AI 提示词标题栏，提示词正文及页脚被图片下边缘截断，不可见，未补写。
 
-### 图片 08
-
-- 文件：08-HaUXCrDbIAM10dE.jpg
-- 状态：已保存
-- Drive 副本：[08-HaUXCrDbIAM10dE.jpg](https://drive.google.com/file/d/1nb1mlKtCIxSX8tOwkuOVQrrtt6DSyAIC/view)
-- 源链接：https://pbs.twimg.com/media/HaUXCrDbIAM10dE.jpg
-
 夺回专注力的神经科学　　8 / 10
 
 # 90分钟超昼夜 节律专注块
@@ -694,7 +616,6 @@ fMRI脑成像研究（Ulrich et al., 2014）证实，当受试者处于恰当的
 
 神经影像表明，无屏发呆和散步会激活大脑默认模式网络（DMN）的良性整合功能——很多卡壳半天的难题，正是在离桌喝水、不看手机的第8分钟突然冒出答案。
 
-| 全天节律时段 | 脑电与皮质醇特征 | 最匹配任务类型 | 严禁误配 |
 | --- | --- | --- | --- |
 | 醒后1.5—4.5h（上午） | 皮质醇与警觉度全天峰值 | 块1：写作、架构、决策等最难创造 | 回琐碎邮件/刷热搜 |
 | 午饭后13:00—14:30 | 生理性餐后嗜睡低谷期 | 15—20分钟闭眼NSDR小憩或轻走 | 硬啃高难逻辑题 |
@@ -713,13 +634,6 @@ fMRI脑成像研究（Ulrich et al., 2014）证实，当受试者处于恰当的
 我的起床时间是【如7:30】，精力最好时段在【上午/夜间】，固定会议一般在【时段】，目前最重要的1项核心目标
 
 > 转录说明：原图底部 AI 提示词在「目前最重要的1项核心目标」处被图片下边缘截断，其后文字及页脚不可见，未补写。
-
-### 图片 09
-
-- 文件：09-HaUXDOsbIAMvuex.jpg
-- 状态：已保存
-- Drive 副本：[09-HaUXDOsbIAMvuex.jpg](https://drive.google.com/file/d/13ZoqZQvP1iw5XE9B5zIR8FRagqlc7-Jz/view)
-- 源链接：https://pbs.twimg.com/media/HaUXDOsbIAMvuex.jpg
 
 夺回专注力的神经科学　　9 / 10
 
@@ -795,13 +709,6 @@ fMRI脑成像研究（Ulrich et al., 2014）证实，当受试者处于恰当的
 
 > 转录说明：原图底部只露出 AI 提示词标题栏，提示词正文及页脚被图片下边缘截断，不可见，未补写。
 
-### 图片 10
-
-- 文件：10-HaUXDQBboAAj8Ur.jpg
-- 状态：已保存
-- Drive 副本：[10-HaUXDQBboAAj8Ur.jpg](https://drive.google.com/file/d/1qCUTT_jOWBtJpJLeBYd2yXvNwo3ohKdO/view)
-- 源链接：https://pbs.twimg.com/media/HaUXDQBboAAj8Ur.jpg
-
 夺回专注力的神经科学　　10 / 10
 
 # 夺回专注力的 终极执行系统
@@ -859,18 +766,3 @@ fMRI脑成像研究（Ulrich et al., 2014）证实，当受试者处于恰当的
 文献来源：综合全系列核心文献：Mark (2005, 2008, 2023); Ward et al. (2017); Leroy (2009, 2018); Lembke (2021); Csikszentmihalyi (1990); Kleitman (1982); Ericsson et al. (1993); Hofmann et al. (2012); Wood & Rünger (2016).
 
 By@Stanley
-
-## 素材清单
-
-| 序号 | 文件 | 状态 | Drive 链接 | 源链接 |
-| --- | --- | --- | --- | --- |
-| 01 | 01-HaUXBUabIAMgJE7.jpg | 已保存 | https://drive.google.com/file/d/1TKsHV7PwhXmHXbzcAoxNbs48xr9hvnZm/view | https://pbs.twimg.com/media/HaUXBUabIAMgJE7.jpg |
-| 02 | 02-HaUXBUbbwAAQL6H.jpg | 已保存 | https://drive.google.com/file/d/1_BQJEC7iIt9qbNzLZM2B4cNp0gcFryUz/view | https://pbs.twimg.com/media/HaUXBUbbwAAQL6H.jpg |
-| 03 | 03-HaUXBVAbIAAa3we.jpg | 已保存 | https://drive.google.com/file/d/1qIA_KxKISdnfU1XRjoWaKIqkH7-srP0F/view | https://pbs.twimg.com/media/HaUXBVAbIAAa3we.jpg |
-| 04 | 04-HaUXBUibwAEYHoK.jpg | 已保存 | https://drive.google.com/file/d/1ycpjQa4FMigd37mPHm15woYxtbxZospI/view | https://pbs.twimg.com/media/HaUXBUibwAEYHoK.jpg |
-| 05 | 05-HaUXCFNbIAQnfqV.jpg | 已保存 | https://drive.google.com/file/d/16w81bXAlD9CMBKwLjFPadu5KXITPQ6o2/view | https://pbs.twimg.com/media/HaUXCFNbIAQnfqV.jpg |
-| 06 | 06-HaUXCXobIAE8lcC.jpg | 已保存 | https://drive.google.com/file/d/1oRil3Xw1eShIedzzUVFlcYFyulIEPqrp/view | https://pbs.twimg.com/media/HaUXCXobIAE8lcC.jpg |
-| 07 | 07-HaUXCqUbkAAJPil.jpg | 已保存 | https://drive.google.com/file/d/1i18O51jXMIFhT5Vj2aoZiYyvXdByiEJN/view | https://pbs.twimg.com/media/HaUXCqUbkAAJPil.jpg |
-| 08 | 08-HaUXCrDbIAM10dE.jpg | 已保存 | https://drive.google.com/file/d/1nb1mlKtCIxSX8tOwkuOVQrrtt6DSyAIC/view | https://pbs.twimg.com/media/HaUXCrDbIAM10dE.jpg |
-| 09 | 09-HaUXDOsbIAMvuex.jpg | 已保存 | https://drive.google.com/file/d/13ZoqZQvP1iw5XE9B5zIR8FRagqlc7-Jz/view | https://pbs.twimg.com/media/HaUXDOsbIAMvuex.jpg |
-| 10 | 10-HaUXDQBboAAj8Ur.jpg | 已保存 | https://drive.google.com/file/d/1qCUTT_jOWBtJpJLeBYd2yXvNwo3ohKdO/view | https://pbs.twimg.com/media/HaUXDQBboAAj8Ur.jpg |

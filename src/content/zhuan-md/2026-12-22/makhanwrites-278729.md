@@ -8,87 +8,36 @@ authorName: "makhan"
 sourceUrl: "https://x.com/makhanwrites"
 originalFilename: "如何运用博弈论处理信任、谈判与日常冲突.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 如何运用博弈论处理信任、谈判与日常冲突
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「How to use Game Theory for trust, negotiation and everyday conflict...」；图片第 1 页（封面）标题「How to Use Game Theory for Trust, Negotiation and Everyday Conflict」，各页页眉为「HOW TO USE GAME THEORY」
-- **作者：** makhan（@makhanwrites）
-- **发布时间：** 2026-12-17 14:56:00（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-17T11:56:00.000Z）
-- **抓取时间：** 2026-12-22 03:16:24（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/makhanwrites/status/2133531654656278729
-- **原链接：** https://x.com/makhanwrites/status/2133531654656278729
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 13 张图片页面（英文，01/13–13/13），13 张均已保存。下文「图片文字转录」是从已保存图片逐页转录的页面文字，并按「一行原文、一行中文翻译」排列。
-- **线程：** 按 `conversation_id:2133531654656278729` 检索会话，共 25 条（含主帖），第 2 页无结果。作者本人没有发布延续正文的追加帖；作者在会话中的 8 条回复（多为回应 PDF 索取，另有一条关于谈判的补充）按时间附在文末「作者在会话中的回复」。其余为其他用户的评论及 Grok、pdfposts、Grok Bot 等账号的回复，不并入正文。
-- **归档说明：** 页面文字为逐页查看图片后转录。第 2 页起每页左右两栏，按左栏、右栏顺序转录。图中的表格、目录与流程图按行转录，列之间用「 | 」分隔，流程箭头用「 → 」表示。图中加粗的关键词在转录中保留加粗。页眉、页脚照录。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 How to use Game Theory for trust, negotiation and everyday conflict...
 
 如何运用博弈论处理信任、谈判与日常冲突……
 
-短链：`https://t.co/BnWEdM6Lgd` → 本帖的 13 张图片（https://x.com/makhanwrites/status/2133531654656278729/photo/1 至 /photo/13）
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/01-HZtapMrbEAAyPwa.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/02-HZtapMnbgAAFTCX.jpg)
 
-![图片 01/13：封面「How to Use Game Theory for Trust, Negotiation and Everyday Conflict」与目录](https://drive.google.com/file/d/1XIs-LfjZFUvMbCsIjP4pfgEzmwuQYplu/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/03-HZtapMqbQAAxv9v.jpg)
 
-- 图片 1：`01-HZtapMrbEAAyPwa.jpg`，图片状态：**已保存** → [media/01-HZtapMrbEAAyPwa.jpg](https://drive.google.com/file/d/1XIs-LfjZFUvMbCsIjP4pfgEzmwuQYplu/view)（来源：https://pbs.twimg.com/media/HZtapMrbEAAyPwa.jpg）
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/04-HZtapMqagAA3tdj.jpg)
 
-![图片 02/13：01 What a game is 与 02 The prisoner's dilemma](https://drive.google.com/file/d/1sGe-KvS_MbdoZhl8lsi7gRYKAht762_1/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/05-HZtapMna8AAd1c_.jpg)
 
-- 图片 2：`02-HZtapMnbgAAFTCX.jpg`，图片状态：**已保存** → [media/02-HZtapMnbgAAFTCX.jpg](https://drive.google.com/file/d/1sGe-KvS_MbdoZhl8lsi7gRYKAht762_1/view)（来源：https://pbs.twimg.com/media/HZtapMnbgAAFTCX.jpg）
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/06-HZtapMvaYAA_D35.jpg)
 
-![图片 03/13：03 Play the long game 与 04 The simplest strategy won: tit for tat](https://drive.google.com/file/d/1Y8Xd-5gnJnooB2O47DBE53tNiDX0iaRu/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/07-HZtapMmaoAAQ4EZ.jpg)
 
-- 图片 3：`03-HZtapMqbQAAxv9v.jpg`，图片状态：**已保存** → [media/03-HZtapMqbQAAxv9v.jpg](https://drive.google.com/file/d/1Y8Xd-5gnJnooB2O47DBE53tNiDX0iaRu/view)（来源：https://pbs.twimg.com/media/HZtapMqbQAAxv9v.jpg）
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/08-HZtapMmbEAA-mI1.jpg)
 
-![图片 04/13：05 Forgive the first mistake 与 06 Trust is an investment, so start small](https://drive.google.com/file/d/1T2ZFvBAzuQtzLh7cOyerbso9rFpI0Shj/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/09-HZtapMoakAMYpq9.jpg)
 
-- 图片 4：`04-HZtapMqagAA3tdj.jpg`，图片状态：**已保存** → [media/04-HZtapMqagAA3tdj.jpg](https://drive.google.com/file/d/1T2ZFvBAzuQtzLh7cOyerbso9rFpI0Shj/view)（来源：https://pbs.twimg.com/media/HZtapMqagAA3tdj.jpg）
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/10-HZtapMlbUAAH1zD.jpg)
 
-![图片 05/13：In practice: Build trust like a ladder, one step at a time](https://drive.google.com/file/d/1IVk1Pe7m9cgf7arU0MCx3vEaeAHPjsVW/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/11-HZtapMoakAAOUDj.jpg)
 
-- 图片 5：`05-HZtapMna8AAd1c_.jpg`，图片状态：**已保存** → [media/05-HZtapMna8AAd1c_.jpg](https://drive.google.com/file/d/1IVk1Pe7m9cgf7arU0MCx3vEaeAHPjsVW/view)（来源：https://pbs.twimg.com/media/HZtapMna8AAd1c_.jpg）
-
-![图片 06/13：07 Know your walk-away before you talk 与 08 Make the first offer, with a reason](https://drive.google.com/file/d/1mdEcP15a4AD1Jp-qq60v_im9MkkGCwwP/view)
-
-- 图片 6：`06-HZtapMvaYAA_D35.jpg`，图片状态：**已保存** → [media/06-HZtapMvaYAA_D35.jpg](https://drive.google.com/file/d/1mdEcP15a4AD1Jp-qq60v_im9MkkGCwwP/view)（来源：https://pbs.twimg.com/media/HZtapMvaYAA_D35.jpg）
-
-![图片 07/13：09 People will pay to punish unfairness 与 10 Grow the pie before you split it](https://drive.google.com/file/d/1cEl1KDRS--cA52I19AmFkvuGTkx5hVL-/view)
-
-- 图片 7：`07-HZtapMmaoAAQ4EZ.jpg`，图片状态：**已保存** → [media/07-HZtapMmaoAAQ4EZ.jpg](https://drive.google.com/file/d/1cEl1KDRS--cA52I19AmFkvuGTkx5hVL-/view)（来源：https://pbs.twimg.com/media/HZtapMmaoAAQ4EZ.jpg）
-
-![图片 08/13：Worked example: Pricing a freelance job, step by step](https://drive.google.com/file/d/1UQINEN9ECsuZBjQsmcSF14IANfdMMJFT/view)
-
-- 图片 8：`08-HZtapMmbEAA-mI1.jpg`，图片状态：**已保存** → [media/08-HZtapMmbEAA-mI1.jpg](https://drive.google.com/file/d/1UQINEN9ECsuZBjQsmcSF14IANfdMMJFT/view)（来源：https://pbs.twimg.com/media/HZtapMmbEAA-mI1.jpg）
-
-![图片 09/13：11 Don't play chicken over small things 与 12 If you can't win the game, change it](https://drive.google.com/file/d/1fUKVjVqPahnmIE_Jne5BAxMaHvH9XJEB/view)
-
-- 图片 9：`09-HZtapMoakAMYpq9.jpg`，图片状态：**已保存** → [media/09-HZtapMoakAMYpq9.jpg](https://drive.google.com/file/d/1fUKVjVqPahnmIE_Jne5BAxMaHvH9XJEB/view)（来源：https://pbs.twimg.com/media/HZtapMoakAMYpq9.jpg）
-
-![图片 10/13：Worked example 1: The dishes war: one flat, two endings](https://drive.google.com/file/d/1EUkpy20IYPaP82tjzgROY1anf3TkM35K/view)
-
-- 图片 10：`10-HZtapMlbUAAH1zD.jpg`，图片状态：**已保存** → [media/10-HZtapMlbUAAH1zD.jpg](https://drive.google.com/file/d/1EUkpy20IYPaP82tjzgROY1anf3TkM35K/view)（来源：https://pbs.twimg.com/media/HZtapMlbUAAH1zD.jpg）
-
-![图片 11/13：Worked example 2: The deadline standoff: stepping out of chicken](https://drive.google.com/file/d/15uJcYrkJHBD5J9MWLFmFzsFy5UIYUPnR/view)
-
-- 图片 11：`11-HZtapMoakAAOUDj.jpg`，图片状态：**已保存** → [media/11-HZtapMoakAAOUDj.jpg](https://drive.google.com/file/d/15uJcYrkJHBD5J9MWLFmFzsFy5UIYUPnR/view)（来源：https://pbs.twimg.com/media/HZtapMoakAAOUDj.jpg）
-
-![图片 12/13：Limits: Where game theory goes wrong](https://drive.google.com/file/d/198BolJR2inQu-fAm_gikOxnRnaKBbapI/view)
-
-- 图片 12：`12-HZtapMrbUAEpwqA.jpg`，图片状态：**已保存** → [media/12-HZtapMrbUAEpwqA.jpg](https://drive.google.com/file/d/198BolJR2inQu-fAm_gikOxnRnaKBbapI/view)（来源：https://pbs.twimg.com/media/HZtapMrbUAEpwqA.jpg）
-
-![图片 13/13：Quick lookup: Which move, when? 与 The 5-question game check](https://drive.google.com/file/d/1O9xemdko-wNjYq1bQ9Fe1dXljt3Kh3G8/view)
-
-- 图片 13：`13-HZtapMobsAAHmGG.jpg`，图片状态：**已保存** → [media/13-HZtapMobsAAHmGG.jpg](https://drive.google.com/file/d/1O9xemdko-wNjYq1bQ9Fe1dXljt3Kh3G8/view)（来源：https://pbs.twimg.com/media/HZtapMobsAAHmGG.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1（01/13）
-
-已保存副本：[media/01-HZtapMrbEAAyPwa.jpg](https://drive.google.com/file/d/1XIs-LfjZFUvMbCsIjP4pfgEzmwuQYplu/view)
+![](/images/zhuan-md/2026-12-22/makhanwrites-278729/media/12-HZtapMrbUAEpwqA.jpg)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -206,10 +155,6 @@ Strong（强）：多项研究结论一致。Good（良好）：研究扎实，�
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 01 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 01 / 13*
 
-### 图片 2（02/13）
-
-已保存副本：[media/02-HZtapMnbgAAFTCX.jpg](https://drive.google.com/file/d/1sGe-KvS_MbdoZhl8lsi7gRYKAht762_1/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -292,10 +237,6 @@ In Axelrod's famous tournaments, each round paid 3 points each for working toget
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 02 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 02 / 13*
 
-### 图片 3（03/13）
-
-已保存副本：[media/03-HZtapMqbQAAxv9v.jpg](https://drive.google.com/file/d/1Y8Xd-5gnJnooB2O47DBE53tNiDX0iaRu/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -371,10 +312,6 @@ Tit for tat won both of Axelrod's tournaments; the second had 62 entries (Axelro
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 03 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 03 / 13*
-
-### 图片 4（04/13）
-
-已保存副本：[media/04-HZtapMqagAA3tdj.jpg](https://drive.google.com/file/d/1T2ZFvBAzuQtzLh7cOyerbso9rFpI0Shj/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -454,10 +391,6 @@ In the first trust game, 30 of 32 people sent money, $5.16 on average. Returns s
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 04 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 04 / 13*
-
-### 图片 5（05/13）
-
-已保存副本：[media/05-HZtapMna8AAd1c_.jpg](https://drive.google.com/file/d/1IVk1Pe7m9cgf7arU0MCx3vEaeAHPjsVW/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -550,10 +483,6 @@ In the first trust game, people who sent $5 got back $7.17 on average, so trust 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 05 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 05 / 13*
 
-### 图片 6（06/13）
-
-已保存副本：[media/06-HZtapMvaYAA_D35.jpg](https://drive.google.com/file/d/1mdEcP15a4AD1Jp-qq60v_im9MkkGCwwP/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -629,10 +558,6 @@ Across three experiments, whoever made the first offer, buyer or seller, got the
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 06 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 06 / 13*
-
-### 图片 7（07/13）
-
-已保存副本：[media/07-HZtapMmaoAAQ4EZ.jpg](https://drive.google.com/file/d/1cEl1KDRS--cA52I19AmFkvuGTkx5hVL-/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -713,10 +638,6 @@ Most negotiators start out expecting the other side's interests to be completely
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 07 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 07 / 13*
 
-### 图片 8（08/13）
-
-已保存副本：[media/08-HZtapMmbEAA-mI1.jpg](https://drive.google.com/file/d/1UQINEN9ECsuZBjQsmcSF14IANfdMMJFT/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -762,10 +683,6 @@ Maya, a made-up freelance designer, gets a lead: a client wants a logo and offer
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 08 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 08 / 13*
-
-### 图片 9（09/13）
-
-已保存副本：[media/09-HZtapMoakAMYpq9.jpg](https://drive.google.com/file/d/1fUKVjVqPahnmIE_Jne5BAxMaHvH9XJEB/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -849,10 +766,6 @@ In repeated-game experiments, people learned to cooperate when the payoff for co
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 09 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 09 / 13*
 
-### 图片 10（10/13）
-
-已保存副本：[media/10-HZtapMlbUAAH1zD.jpg](https://drive.google.com/file/d/1EUkpy20IYPaP82tjzgROY1anf3TkM35K/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -895,10 +808,6 @@ Rafi and Tom, made-up flatmates, hit the prisoner's dilemma over dirty dishes. I
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 10 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 10 / 13*
-
-### 图片 11（11/13）
-
-已保存副本：[media/11-HZtapMoakAAOUDj.jpg](https://drive.google.com/file/d/15uJcYrkJHBD5J9MWLFmFzsFy5UIYUPnR/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -951,10 +860,6 @@ Lina (design) and Omar (sales), made-up coworkers, are stuck. Omar keeps sending
 
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 11 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 11 / 13*
-
-### 图片 12（12/13）
-
-已保存副本：[media/12-HZtapMrbUAEpwqA.jpg](https://drive.google.com/file/d/198BolJR2inQu-fAm_gikOxnRnaKBbapI/view)
 
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
@@ -1043,10 +948,6 @@ Most studies in this guide used lab games, often with students and small sums of
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 12 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 12 / 13*
 
-### 图片 13（13/13）
-
-已保存副本：[media/13-HZtapMobsAAHmGG.jpg](https://drive.google.com/file/d/1O9xemdko-wNjYq1bQ9Fe1dXljt3Kh3G8/view)
-
 *HOW TO USE GAME THEORY · RESEARCH-CHECKED FIELD GUIDE*  
 *如何运用博弈论 · 经研究核验的实用指南*
 
@@ -1134,8 +1035,6 @@ Most studies in this guide used lab games, often with students and small sums of
 *x@makhanwrites · TRUST · NEGOTIATION · CONFLICT · 13 / 13*  
 *x@makhanwrites · 信任 · 谈判 · 冲突 · 13 / 13*
 
-## 作者在会话中的回复（按时间）
-
 以下为作者 @makhanwrites 在本帖会话中的回复，按时间排列。它们是对其他用户评论的回应，不是正文的延续。
 
 **2026-12-17 18:59:04（UTC+3）· 回复 @_Being_Fahad** · https://x.com/makhanwrites/status/2133592825434706382
@@ -1180,21 +1079,6 @@ Most studies in this guide used lab games, often with students and small sums of
 
 注：2026-12-17 20:33:43 的回复「prompt here」字面上表示提示词在该回复处，但接口返回的文本中没有附带提示词内容，此处不补写。
 
-**媒体汇总：**
-
 - 图片：13 张，全部已保存。
-  - 图片 1 `01-HZtapMrbEAAyPwa.jpg`：**已保存** → https://drive.google.com/file/d/1XIs-LfjZFUvMbCsIjP4pfgEzmwuQYplu/view
-  - 图片 2 `02-HZtapMnbgAAFTCX.jpg`：**已保存** → https://drive.google.com/file/d/1sGe-KvS_MbdoZhl8lsi7gRYKAht762_1/view
-  - 图片 3 `03-HZtapMqbQAAxv9v.jpg`：**已保存** → https://drive.google.com/file/d/1Y8Xd-5gnJnooB2O47DBE53tNiDX0iaRu/view
-  - 图片 4 `04-HZtapMqagAA3tdj.jpg`：**已保存** → https://drive.google.com/file/d/1T2ZFvBAzuQtzLh7cOyerbso9rFpI0Shj/view
-  - 图片 5 `05-HZtapMna8AAd1c_.jpg`：**已保存** → https://drive.google.com/file/d/1IVk1Pe7m9cgf7arU0MCx3vEaeAHPjsVW/view
-  - 图片 6 `06-HZtapMvaYAA_D35.jpg`：**已保存** → https://drive.google.com/file/d/1mdEcP15a4AD1Jp-qq60v_im9MkkGCwwP/view
-  - 图片 7 `07-HZtapMmaoAAQ4EZ.jpg`：**已保存** → https://drive.google.com/file/d/1cEl1KDRS--cA52I19AmFkvuGTkx5hVL-/view
-  - 图片 8 `08-HZtapMmbEAA-mI1.jpg`：**已保存** → https://drive.google.com/file/d/1UQINEN9ECsuZBjQsmcSF14IANfdMMJFT/view
-  - 图片 9 `09-HZtapMoakAMYpq9.jpg`：**已保存** → https://drive.google.com/file/d/1fUKVjVqPahnmIE_Jne5BAxMaHvH9XJEB/view
-  - 图片 10 `10-HZtapMlbUAAH1zD.jpg`：**已保存** → https://drive.google.com/file/d/1EUkpy20IYPaP82tjzgROY1anf3TkM35K/view
-  - 图片 11 `11-HZtapMoakAAOUDj.jpg`：**已保存** → https://drive.google.com/file/d/15uJcYrkJHBD5J9MWLFmFzsFy5UIYUPnR/view
-  - 图片 12 `12-HZtapMrbUAEpwqA.jpg`：**已保存** → https://drive.google.com/file/d/198BolJR2inQu-fAm_gikOxnRnaKBbapI/view
-  - 图片 13 `13-HZtapMobsAAHmGG.jpg`：**已保存** → https://drive.google.com/file/d/1O9xemdko-wNjYq1bQ9Fe1dXljt3Kh3G8/view
 - 视频：无。
 - 音频：无。

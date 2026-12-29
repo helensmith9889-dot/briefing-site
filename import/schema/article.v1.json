@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://news.magiczone.fun/schema/article.v1.json",
+  "title": "Briefing-site structured article",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["canonicalUrl", "lang", "blocks"],
+  "properties": {
+    "canonicalUrl": {
+      "type": "string",
+      "pattern": "^https?://",
+      "description": "Exactly one original-post URL. Must be http(s)."
+    },
+    "lang": {
+      "type": "string",
+      "minLength": 1,
+      "description": "BCP 47-like original language. Use \"zh\" when the original is already Chinese."
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/block" }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["paragraph", "heading", "quote", "list", "code", "image", "thread_break"]
+        },
+        "original": { "type": "string" },
+        "translation": { "type": ["string", "null"] },
+        "level": { "enum": [2, 3, 4] },
+        "ordered": { "type": "boolean" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["original", "translation"],
+            "properties": {
+              "original": { "type": "string", "minLength": 1 },
+              "translation": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "lang": { "type": "string" },
+        "src": { "type": "string" },
+        "alt": { "type": "string" }
+      }
+    }
+  }
+}

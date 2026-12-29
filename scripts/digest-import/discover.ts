@@ -46,6 +46,9 @@ function walkDir(dir: string): DigestRef[] {
       if (DATE_FILE.test(e.name) && !/REWRITE|INDEX|README/i.test(e.name)) {
         out.push(refFromPath(p));
       }
+      if (e.name.endsWith('.json') && e.name !== 'manifest.json' && !/package|tsconfig|lock/i.test(e.name)) {
+        out.push(refFromPath(p));
+      }
       continue;
     }
     if (e.isDirectory()) {

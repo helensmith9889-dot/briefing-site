@@ -1,46 +1,57 @@
 {
   "slug": "poteto-352047",
   "canonicalUrl": "https://x.com/poteto/status/2134680206749352047",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
-      "original": "### 1. `@poteto`（2026-12-20 18:59:56 Africa/Addis_Ababa）\n> whenever you find yourself correcting your agent, tell it to \"shift left\"",
-      "zh": "### 1. `@poteto`（2026-12-20 18:59:56 Africa/Addis_Ababa）\n> 每当你发现自己在纠正你的 Agent 时，让它“左移（shift left）”。"
+      "type": "paragraph",
+      "original": "> whenever you find yourself correcting your agent, tell it to \"shift left\"",
+      "translation": "> 每当你发现自己在纠正你的 Agent 时，让它“左移（shift left）”。"
     },
     {
-      "original": "### 2. `@addyosmani`（2026-12-27 09:21:54 Africa/Addis_Ababa）\nWhen you notice yourself catching an agent error, ask it to shift left.",
-      "zh": "### 2. `@addyosmani`（2026-12-27 09:21:54 Africa/Addis_Ababa）\n当你发现自己揪出了一个 Agent 犯的错，让它“左移”。"
+      "type": "paragraph",
+      "original": "When you notice yourself catching an agent error, ask it to shift left.",
+      "translation": "当你发现自己揪出了一个 Agent 犯的错，让它“左移”。"
     },
     {
+      "type": "paragraph",
       "original": "\"Shift left\" means taking a check and shifting it back as EARLY in the process as possible, to when the bug first could've been caught. Fix the error, then fix the process that let the error slip through.",
-      "zh": "“左移”的意思是把某项检查尽可能往开发流程的前端挪，挪到这个 Bug 最早本可以被拦住的环节。先修掉错误，再修掉放过这个错误的流程。"
+      "translation": "“左移”的意思是把某项检查尽可能往开发流程的前端挪，挪到这个 Bug 最早本可以被拦住的环节。先修掉错误，再修掉放过这个错误的流程。"
     },
     {
+      "type": "paragraph",
       "original": "Example: you've asked an agent to add an endpoint and it forgets the permission check. You catch it in review, and the agent adds the missing check. But it can make the same mistake next week on another endpoint.",
-      "zh": "举个例子：你让 Agent 新增一个接口（endpoint），结果它忘了加权限校验。你在代码审查时发现了，Agent 补上了校验。但下周它写另一个接口时，还是可能犯一模一样的错。"
+      "translation": "举个例子：你让 Agent 新增一个接口（endpoint），结果它忘了加权限校验。你在代码审查时发现了，Agent 补上了校验。但下周它写另一个接口时，还是可能犯一模一样的错。"
     },
     {
+      "type": "paragraph",
       "original": "So, ask it to shift left. Now you can have it write a test that fails for any endpoint that doesn't have a permission check. Run it in CI and next time, the agent will see this test fail and fix it before you ever review the code.",
-      "zh": "所以，让它左移。现在你可以让它写一条测试：凡是没有权限校验的接口，测试直接失败。把它放进 CI（持续集成）里跑，下次 Agent 在你看到代码审查之前，就会自己看到测试失败并修好。"
+      "translation": "所以，让它左移。现在你可以让它写一条测试：凡是没有权限校验的接口，测试直接失败。把它放进 CI（持续集成）里跑，下次 Agent 在你看到代码审查之前，就会自己看到测试失败并修好。"
     },
     {
+      "type": "paragraph",
       "original": "A type or a lint rule is even better than a test, if possible, because the agent will realize the mistake as soon as it runs the type checker or linter. A line in CLAUDE.md is a request. A failing build is a check.",
-      "zh": "如果条件允许，类型约束或 Lint 规则甚至比测试更好，因为 Agent 一跑类型检查器或代码检查工具就能立刻意识到错误。写在 `CLAUDE.md` 里的一行话只是“请求”；一次失败的构建才是“检查”。"
+      "translation": "如果条件允许，类型约束或 Lint 规则甚至比测试更好，因为 Agent 一跑类型检查器或代码检查工具就能立刻意识到错误。写在 `CLAUDE.md` 里的一行话只是“请求”；一次失败的构建才是“检查”。"
     },
     {
+      "type": "paragraph",
       "original": "For tricky concurrency you can shift even further left, and have the agent check the design in TLA+ before there's any code. Write to CLAUDE.md only for what a check can't do, like project context or subjective decisions, and delete lines from CLAUDE.md once they are covered by a check.",
-      "zh": "对于棘手的并发问题，你还可以进一步左移：在还没写任何代码之前，就让 Agent 先用 TLA+ 检查设计。只有在检查机制做不到的地方（比如项目背景或主观决策），才写进 `CLAUDE.md`；一旦某条规则已经被自动化检查覆盖，就把 `CLAUDE.md` 里对应的行删掉。"
+      "translation": "对于棘手的并发问题，你还可以进一步左移：在还没写任何代码之前，就让 Agent 先用 TLA+ 检查设计。只有在检查机制做不到的地方（比如项目背景或主观决策），才写进 `CLAUDE.md`；一旦某条规则已经被自动化检查覆盖，就把 `CLAUDE.md` 里对应的行删掉。"
     },
     {
+      "type": "paragraph",
       "original": "Prompt template:",
-      "zh": "提示词模板："
+      "translation": "提示词模板："
     },
     {
+      "type": "paragraph",
       "original": "\"Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.\"",
-      "zh": "“修好这个问题并左移。什么检查本可以在我之前拦住它？把这项检查加上，并向我证明：如果没有你的修复，这项检查会失败。”"
+      "translation": "“修好这个问题并左移。什么检查本可以在我之前拦住它？把这项检查加上，并向我证明：如果没有你的修复，这项检查会失败。”"
     },
     {
+      "type": "paragraph",
       "original": "Don't forget the final part of the prompt. A check is only a check when you've seen it fail.\n\n---",
-      "zh": "别忘了提示词的最后一句。只有亲眼见过它失败的检查，才算真正的检查。"
+      "translation": "别忘了提示词的最后一句。只有亲眼见过它失败的检查，才算真正的检查。"
     }
   ]
 }

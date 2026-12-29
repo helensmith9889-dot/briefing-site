@@ -8,36 +8,8 @@ authorName: "@chengpeiquan"
 sourceUrl: "https://x.com/chengpeiquan"
 originalFilename: "解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查.md"
 classification: "Agent"
+lang: "zh"
 ---
-
-# 解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查
-
-> 中文文件名：解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查.md
-> 原始标题：解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查
-
-## 元信息
-
-- 作者：程沛权（@chengpeiquan）
-- 作者简介：养了三只猫
-- 发布时间：2026-12-27 21:50:14（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T18:50:14.000Z
-- 原链接：https://x.com/chengpeiquan/status/2137259780741943754?2A=mmVcw7_z1gZxrLY2Uug&s=09
-- 规范 URL：https://x.com/chengpeiquan/status/2137259780741943754
-- 规范键：x:status:2137259780741943754
-- 帖子类型：普通 X 帖，附外链卡片。不是 X Article。接口未返回 note_post / article 字段。
-- 抓取时间：2026-12-28 03:22（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id 按 ID 取正文；search_posts_all 按 conversation_id 核对同会话回复。外链文章用页面原始 HTML 提取中文正文（页面 lang=zh）。
-- 正文状态：X 帖正文完整，按接口返回原文收录，末句本身带省略号「珍惜下我花了一个周末，人写的…」。帖子指向的外链文章 https://chengpeiquan.com/article/frontend-engineering-governance-with-ai 已另行全文收录，含标题、层级、代码块、表格和图注。文章页面显示发布时间 2026/12/27 18:10:00，页面未标明时区，未换算。
-- 引用帖：无引用帖
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无。会话内另有 5 条他人回复，未并入正文。
-- 外链：https://t.co/GdrWOPaKPg → https://chengpeiquan.com/article/frontend-engineering-governance-with-ai
-- 外链卡片标题：解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查
-- 外链卡片摘要：记录 AI 协作普及并切到 Oxc 之后在团队里遇到的工程治理问题，试过几轮现成方案都搞不定，最后结合目录分层、中文排版与多语言 JSON 规范做了 @bassist/lint 来解决。
-- 媒体状态：X 链接卡片预览图 1 张、文章页 og:image 封面 1 张、文章配图 4 张，共 6 张，全部已保存到 media/。两张封面画面相同，文件字节不同，分别保存。无视频、无音频。配图图内文字已转录；模糊遮挡处标为「[模糊遮挡]」。
-- 语言：中文。中文原文不重复翻译。截图中的粤语按图内原文转录。
-- 分类：个人 / Agent
-
-## 帖子正文
 
 分享下最近小半年在治理公司项目 Vibe Coding 过程中的一些踩坑、尝试和目前觉得比较合适的方案。
 
@@ -46,21 +18,15 @@ classification: "Agent"
 
 珍惜下我花了一个周末，人写的…
 
-https://t.co/GdrWOPaKPg
-
 展开后的链接：https://chengpeiquan.com/article/frontend-engineering-governance-with-ai
 
 ## 链接卡片预览图
 
-![X 链接卡片预览图](https://drive.google.com/file/d/1VHQOMvWHvo2YtAZZAqMh1MCBNJVYxY5C/view)
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/01-x-card.jpg)
 
-- 状态：已保存 [01-x-card.jpg](https://drive.google.com/file/d/1VHQOMvWHvo2YtAZZAqMh1MCBNJVYxY5C/view)（image/jpeg，1000x800，78,880 字节）
-- 源链接：https://pbs.twimg.com/news_img/2137259809422598144/FzyI70NY?format=jpg&name=orig
 - 图内文字：无。画面为左侧散落方块、中间竖向刻度、右侧流程图的示意图。
 
 ## 外链文章全文
-
-来源：https://chengpeiquan.com/article/frontend-engineering-governance-with-ai
 
 # 解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查
 
@@ -68,12 +34,8 @@ https://t.co/GdrWOPaKPg
 
 分类标签：技术、开源
 
-### 文章封面
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/02-page-cover.jpg)
 
-![文章封面](https://drive.google.com/file/d/1VTgNozVvTjNVIes6fiOzV7yunrYkVYkb/view)
-
-- 状态：已保存 [02-page-cover.jpg](https://drive.google.com/file/d/1VTgNozVvTjNVIes6fiOzV7yunrYkVYkb/view)（image/jpeg，1000x800，73,048 字节）
-- 源链接：https://cdn.chengpeiquan.com/img/2026/12/20261228022923111.jpg
 - og:image:alt：解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查
 - 图内文字：无。与 X 链接卡片预览图画面相同，文件字节不同。
 
@@ -87,12 +49,9 @@ https://t.co/GdrWOPaKPg
 
 但现在遇到的问题是公司的商业项目，这种有设计师介入的情况下，输出 Figma 设计稿给 Web、App 开发去让 AI 输出界面，虽然看着还行，但走查起来很多细节总是对不齐，最后还是得花不少时间反复去调。特别是有时候穿插了一点点小改版，设计师又没特别标注的话，作为开发拿到手根本不知道这里改过，成了“只有当事人自己清楚”的改版。
 
-![吐槽“只有当事人自己清楚”的改版](https://drive.google.com/file/d/1WcKRWQIaO0AshxcYxIAXirMycXcUFL6q/view)
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/03-article-reply.jpg)
 
 - 图注：吐槽“只有当事人自己清楚”的改版
-- alt 文本：吐槽“只有当事人自己清楚”的改版
-- 源链接：https://cdn.chengpeiquan.com/img/2026/12/20261224225837383.jpg
-- 状态：已保存 [03-article-reply.jpg](https://drive.google.com/file/d/1WcKRWQIaO0AshxcYxIAXirMycXcUFL6q/view)（image/jpeg，1478x320，57,221 字节）
 
 图内文字转录：
 
@@ -128,12 +87,9 @@ https://t.co/GdrWOPaKPg
 
 表现出来的开发体验就是：哪怕想改个小界面或者小逻辑，Token 消耗和时间消耗都会严重增加，并且给出来的效果经常和预期有巨大偏差。
 
-![一件再也不想经历第二次的往事](https://drive.google.com/file/d/1cSeslKpHwuLrOoXR0tVzYFYfC7rzu-tE/view)
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/04-maintenance-cost.jpg)
 
 - 图注：一件再也不想经历第二次的往事
-- alt 文本：一件再也不想经历第二次的往事
-- 源链接：https://cdn.chengpeiquan.com/img/2026/12/20261224234440946.jpg
-- 状态：已保存 [04-maintenance-cost.jpg](https://drive.google.com/file/d/1cSeslKpHwuLrOoXR0tVzYFYfC7rzu-tE/view)（image/jpeg，1216x3144，254,353 字节）
 - 说明：截图为粤语对话。图中部分文件名被模糊遮挡，按可见内容记为「[模糊遮挡]」，不补写。
 
 图内文字转录：
@@ -198,12 +154,9 @@ https://t.co/GdrWOPaKPg
 
 这一份是回溯接手后到 v1.0.0 上线这段时间的投入，本来正常来说接手后应该是开发二期需求，结果绝大部分精力都花在给一期修 BUG 和重构上，整整两个月连周末都没停过，才把坑填完。
 
-![让 Codex 帮我追溯那段时间的工作内容](https://drive.google.com/file/d/1v4FUtDZf5TdDN0zS6x4vdc5s-vadjFYz/view)
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/05-business-blocked.jpg)
 
 - 图注：让 Codex 帮我追溯那段时间的工作内容
-- alt 文本：让 Codex 帮我追溯那段时间的工作内容
-- 源链接：https://cdn.chengpeiquan.com/img/2026/12/20261227203758106.jpg
-- 状态：已保存 [05-business-blocked.jpg](https://drive.google.com/file/d/1v4FUtDZf5TdDN0zS6x4vdc5s-vadjFYz/view)（image/jpeg，1216x7256，369,367 字节）
 - 说明：截图为粤语对话。图中部分名称、日期被模糊遮挡，按可见内容记为「[模糊遮挡]」，不补写。
 
 图内文字转录：
@@ -379,12 +332,9 @@ pnpm exec oxlint src/App.tsx
 
 还有就是脚本、Agent Hook 和开发指引散落在不同地方，久而久之连该跑哪套检查都没对齐，在我几个项目里，都有这么个情况：
 
-![解铃还须系铃人…… 不然我还真不知道为啥](https://drive.google.com/file/d/1C_tIxViDn9aJW2JVmZvlwGKWGm_rwxFU/view)
+![](/images/zhuan-md/2026-12-28/chengpeiquan-943754/media/06-lint-entry.jpg)
 
 - 图注：解铃还须系铃人…… 不然我还真不知道为啥
-- alt 文本：解铃还须系铃人…… 不然我还真不知道为啥
-- 源链接：https://cdn.chengpeiquan.com/img/2026/12/20261227231109043.jpg
-- 状态：已保存 [06-lint-entry.jpg](https://drive.google.com/file/d/1C_tIxViDn9aJW2JVmZvlwGKWGm_rwxFU/view)（image/jpeg，1504x498，32,106 字节）
 
 图内文字转录：
 
@@ -562,17 +512,3 @@ npx basslint --fix
 ```
 
 命令行参数、自定义配置和 Tailwind CSS 规则说明都在 [GitHub 仓库文档](https://github.com/chengpeiquan/basslint/blob/main/packages/lint/README.zh-CN.md) 里。
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 来源 | 状态 | Drive 链接 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-x-card.jpg | X 链接卡片预览图（image/jpeg，1000x800，78,880 字节） | https://pbs.twimg.com/news_img/2137259809422598144/FzyI70NY?format=jpg&name=orig | 已保存 | https://drive.google.com/file/d/1VHQOMvWHvo2YtAZZAqMh1MCBNJVYxY5C/view |
-| 02 | 02-page-cover.jpg | 外链文章 og:image 封面（image/jpeg，1000x800，73,048 字节） | https://cdn.chengpeiquan.com/img/2026/12/20261228022923111.jpg | 已保存 | https://drive.google.com/file/d/1VTgNozVvTjNVIes6fiOzV7yunrYkVYkb/view |
-| 03 | 03-article-reply.jpg | 文章配图，图注「吐槽“只有当事人自己清楚”的改版」（image/jpeg，1478x320，57,221 字节） | https://cdn.chengpeiquan.com/img/2026/12/20261224225837383.jpg | 已保存 | https://drive.google.com/file/d/1WcKRWQIaO0AshxcYxIAXirMycXcUFL6q/view |
-| 04 | 04-maintenance-cost.jpg | 文章配图，图注「一件再也不想经历第二次的往事」（image/jpeg，1216x3144，254,353 字节） | https://cdn.chengpeiquan.com/img/2026/12/20261224234440946.jpg | 已保存 | https://drive.google.com/file/d/1cSeslKpHwuLrOoXR0tVzYFYfC7rzu-tE/view |
-| 05 | 05-business-blocked.jpg | 文章配图，图注「让 Codex 帮我追溯那段时间的工作内容」（image/jpeg，1216x7256，369,367 字节） | https://cdn.chengpeiquan.com/img/2026/12/20261227203758106.jpg | 已保存 | https://drive.google.com/file/d/1v4FUtDZf5TdDN0zS6x4vdc5s-vadjFYz/view |
-| 06 | 06-lint-entry.jpg | 文章配图，图注「解铃还须系铃人…… 不然我还真不知道为啥」（image/jpeg，1504x498，32,106 字节） | https://cdn.chengpeiquan.com/img/2026/12/20261227231109043.jpg | 已保存 | https://drive.google.com/file/d/1C_tIxViDn9aJW2JVmZvlwGKWGm_rwxFU/view |
-
-- 视频：无
-- 音频：无

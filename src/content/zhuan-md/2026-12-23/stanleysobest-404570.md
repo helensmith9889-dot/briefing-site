@@ -8,74 +8,28 @@ authorName: "Stanley"
 sourceUrl: "https://x.com/Stanleysobest"
 originalFilename: "大跨学科思维模型-50条破局武器-第二组.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 大跨学科思维模型 · 50条破局武器（第二组：10 张图谱）
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文为「大跨学科思维模型 · 50条破局武器」。10 张图片页眉均标「SET 02」（第二组），编号 NO. 01 OF 10 至 NO. 10 OF 10，页脚题名「典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器」；各图标题依次为「第一性原理」「二阶思维」「逆向思维」「复利效应」「反脆弱」「奥卡姆剃刀」「机会成本」「贝叶斯更新」「杠杆原理」「系统反馈环」
-- **作者：** Stanley（@Stanleysobest）
-- **发布时间：** 2026-12-23 04:59:37（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-23T01:59:37.000Z）
-- **抓取时间：** 2026-12-23 09:18:55（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范键：** x:status:2135555900098404570
-- **规范URL：** https://x.com/Stanleysobest/status/2135555900098404570
-- **原链接：** https://x.com/Stanleysobest/status/2135555900098404570?a=uS2vjpJVghWTyM8O5z0&s=09
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）、无引用帖。帖文主体内容是 10 张中文长图（每张 1680×3120 像素），10 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的图中文字。原帖和图片均为中文，按原文照录，不重复翻译。
-- **线程：** 按 `conversation_id:2135555900098404570` 检索会话，共 6 条（含主帖）。作者在会话中没有回复，只有主帖。其余 5 条为其他用户的评论，不并入正文。
-- **归档说明：** 图中文字为把每张长图切成带重叠的分段后逐段查看转录。每张图结构相同：页眉、标题与副标题、核心思想、四个关键词数据栏（含「日常实用度」方块）、深色栏「五大核心心法 · FIVE LESSONS」及心法编号范围、五条心法（标题、正文、小图标题、示意图）、页脚。示意图只转录图中文字标签，并用文字说明图形类型；勾选清单中的 ☒／☑ 按图照录。
-
-## 帖文正文（中文原文）
 
 大跨学科思维模型 · 50条破局武器 https://t.co/n3S6Rwsqq5
 
-短链：`https://t.co/n3S6Rwsqq5` → 本帖的 10 张图片（https://x.com/Stanleysobest/status/2135555900098404570/photo/1 至 /photo/10）
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/01-HaMEtTdawAAPWK1.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/02-HaMEtTbb0AAfBMd.jpg)
 
-![图片 1/10：第一性原理](https://drive.google.com/file/d/1xq9y8Nuzs-9KdHOCh4cYN_65UdhveJF3/view)
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/03-HaMEtTWbEAAA9-f.jpg)
 
-- 图片 1：`01-HaMEtTdawAAPWK1.jpg`，图片状态：**已保存** → [media/01-HaMEtTdawAAPWK1.jpg](https://drive.google.com/file/d/1xq9y8Nuzs-9KdHOCh4cYN_65UdhveJF3/view)（来源：https://pbs.twimg.com/media/HaMEtTdawAAPWK1.jpg）
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/04-HaMEtTdbEAARDDx.jpg)
 
-![图片 2/10：二阶思维](https://drive.google.com/file/d/1oBQzec0tLxAFF4Y5oaPq3bt0CYX7eFt_/view)
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/05-HaMEvKXa8AE5VQU.jpg)
 
-- 图片 2：`02-HaMEtTbb0AAfBMd.jpg`，图片状态：**已保存** → [media/02-HaMEtTbb0AAfBMd.jpg](https://drive.google.com/file/d/1oBQzec0tLxAFF4Y5oaPq3bt0CYX7eFt_/view)（来源：https://pbs.twimg.com/media/HaMEtTbb0AAfBMd.jpg）
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/06-HaMEvQ9bMAAqz5Z.jpg)
 
-![图片 3/10：逆向思维](https://drive.google.com/file/d/19iy1wXhV9vb32cRq-dGWHQvbl7JdwvF1/view)
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/07-HaMEvQ7bYAAJvws.jpg)
 
-- 图片 3：`03-HaMEtTWbEAAA9-f.jpg`，图片状态：**已保存** → [media/03-HaMEtTWbEAAA9-f.jpg](https://drive.google.com/file/d/19iy1wXhV9vb32cRq-dGWHQvbl7JdwvF1/view)（来源：https://pbs.twimg.com/media/HaMEtTWbEAAA9-f.jpg）
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/08-HaMEvU9boAAV4wN.jpg)
 
-![图片 4/10：复利效应](https://drive.google.com/file/d/1mHNYUxXLBGe00AVDlRLRT8woLmoQfeez/view)
-
-- 图片 4：`04-HaMEtTdbEAARDDx.jpg`，图片状态：**已保存** → [media/04-HaMEtTdbEAARDDx.jpg](https://drive.google.com/file/d/1mHNYUxXLBGe00AVDlRLRT8woLmoQfeez/view)（来源：https://pbs.twimg.com/media/HaMEtTdbEAARDDx.jpg）
-
-![图片 5/10：反脆弱](https://drive.google.com/file/d/1KEeP5GLNqzq8Xi9s6-LukHDL7avqDtsW/view)
-
-- 图片 5：`05-HaMEvKXa8AE5VQU.jpg`，图片状态：**已保存** → [media/05-HaMEvKXa8AE5VQU.jpg](https://drive.google.com/file/d/1KEeP5GLNqzq8Xi9s6-LukHDL7avqDtsW/view)（来源：https://pbs.twimg.com/media/HaMEvKXa8AE5VQU.jpg）
-
-![图片 6/10：奥卡姆剃刀](https://drive.google.com/file/d/1pV0ivAK7kRxGZV3gIprupUnz3MpfBvXe/view)
-
-- 图片 6：`06-HaMEvQ9bMAAqz5Z.jpg`，图片状态：**已保存** → [media/06-HaMEvQ9bMAAqz5Z.jpg](https://drive.google.com/file/d/1pV0ivAK7kRxGZV3gIprupUnz3MpfBvXe/view)（来源：https://pbs.twimg.com/media/HaMEvQ9bMAAqz5Z.jpg）
-
-![图片 7/10：机会成本](https://drive.google.com/file/d/1lqs5eRyFng2c6pG2k5qHxQVlxRuHGBRT/view)
-
-- 图片 7：`07-HaMEvQ7bYAAJvws.jpg`，图片状态：**已保存** → [media/07-HaMEvQ7bYAAJvws.jpg](https://drive.google.com/file/d/1lqs5eRyFng2c6pG2k5qHxQVlxRuHGBRT/view)（来源：https://pbs.twimg.com/media/HaMEvQ7bYAAJvws.jpg）
-
-![图片 8/10：贝叶斯更新](https://drive.google.com/file/d/1oQ7N3KJ1SUXjVusggA7tJsVWhwBGyXhb/view)
-
-- 图片 8：`08-HaMEvU9boAAV4wN.jpg`，图片状态：**已保存** → [media/08-HaMEvU9boAAV4wN.jpg](https://drive.google.com/file/d/1oQ7N3KJ1SUXjVusggA7tJsVWhwBGyXhb/view)（来源：https://pbs.twimg.com/media/HaMEvU9boAAV4wN.jpg）
-
-![图片 9/10：杠杆原理](https://drive.google.com/file/d/1keBnth6kZY_83t3NzemfKAVHeT2yuN4Q/view)
-
-- 图片 9：`09-HaMEwF9a0AAfHQ2.jpg`，图片状态：**已保存** → [media/09-HaMEwF9a0AAfHQ2.jpg](https://drive.google.com/file/d/1keBnth6kZY_83t3NzemfKAVHeT2yuN4Q/view)（来源：https://pbs.twimg.com/media/HaMEwF9a0AAfHQ2.jpg）
-
-![图片 10/10：系统反馈环](https://drive.google.com/file/d/1imnhY_v8xq0GuJIG8_hqvKyHfWn1IXCP/view)
-
-- 图片 10：`10-HaMEwUVaEAAOGbb.jpg`，图片状态：**已保存** → [media/10-HaMEwUVaEAAOGbb.jpg](https://drive.google.com/file/d/1imnhY_v8xq0GuJIG8_hqvKyHfWn1IXCP/view)（来源：https://pbs.twimg.com/media/HaMEwUVaEAAOGbb.jpg）
-
-## 图片文字转录（中文原文）
-
-### 图片 1：第一性原理
-
-已保存副本：[media/01-HaMEtTdawAAPWK1.jpg](https://drive.google.com/file/d/1xq9y8Nuzs-9KdHOCh4cYN_65UdhveJF3/view)
+![](/images/zhuan-md/2026-12-23/stanleysobest-404570/media/09-HaMEwF9a0AAfHQ2.jpg)
 
 NO. 01 OF 10 · SET 02 ｜ PHYSICS · 物理学思维
 
@@ -137,10 +91,6 @@ First Principles · 剥掉一切假前提，回到事物原点
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 01 / 10
 
-### 图片 2：二阶思维
-
-已保存副本：[media/02-HaMEtTbb0AAfBMd.jpg](https://drive.google.com/file/d/1oBQzec0tLxAFF4Y5oaPq3bt0CYX7eFt_/view)
-
 NO. 02 OF 10 · SET 02 ｜ STRATEGY · 棋手思维
 
 #### 二阶思维
@@ -200,10 +150,6 @@ Second-Order Thinking · 多看两步，看清后果的后果
 - 示意图：阶梯图（由低到高）：10 分钟情绪 → 10 个月结果 → 10 年复利
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 02 / 10
-
-### 图片 3：逆向思维
-
-已保存副本：[media/03-HaMEtTWbEAAA9-f.jpg](https://drive.google.com/file/d/19iy1wXhV9vb32cRq-dGWHQvbl7JdwvF1/view)
 
 NO. 03 OF 10 · SET 02 ｜ INVERSION · 芒格最爱
 
@@ -265,10 +211,6 @@ Inversion · 反过来想，总是反过来想
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 03 / 10
 
-### 图片 4：复利效应
-
-已保存副本：[media/04-HaMEtTdbEAARDDx.jpg](https://drive.google.com/file/d/1mHNYUxXLBGe00AVDlRLRT8woLmoQfeez/view)
-
 NO. 04 OF 10 · SET 02 ｜ COMPOUNDING · 世界第八奇迹
 
 #### 复利效应
@@ -328,10 +270,6 @@ Compounding · 前期平得怀疑人生，后期陡得惊掉下巴
 - 示意图：发散图：「复利池」→ 硬核技能／优质作品／人脉口碑／健康体魄
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 04 / 10
-
-### 图片 5：反脆弱
-
-已保存副本：[media/05-HaMEvKXa8AE5VQU.jpg](https://drive.google.com/file/d/1KEeP5GLNqzq8Xi9s6-LukHDL7avqDtsW/view)
 
 NO. 05 OF 10 · SET 02 ｜ ANTIFRAGILE · 塔勒布
 
@@ -393,10 +331,6 @@ Antifragile · 不仅不怕风浪，还能越折腾越强壮
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 05 / 10
 
-### 图片 6：奥卡姆剃刀
-
-已保存副本：[media/06-HaMEvQ9bMAAqz5Z.jpg](https://drive.google.com/file/d/1pV0ivAK7kRxGZV3gIprupUnz3MpfBvXe/view)
-
 NO. 06 OF 10 · SET 02 ｜ SIMPLICITY · 如无必要勿增实体
 
 #### 奥卡姆剃刀
@@ -456,10 +390,6 @@ Occam's Razor · 剃掉所有多余的复杂，直抵核心
 - 示意图：圆圈图：圈内「核心 3 件事」，圈外散点「果断剔除杂项」
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 06 / 10
-
-### 图片 7：机会成本
-
-已保存副本：[media/07-HaMEvQ7bYAAJvws.jpg](https://drive.google.com/file/d/1lqs5eRyFng2c6pG2k5qHxQVlxRuHGBRT/view)
 
 NO. 07 OF 10 · SET 02 ｜ ECONOMICS · 隐形账单
 
@@ -521,10 +451,6 @@ Opportunity Cost · 真正的代价，是你因此放弃的最优选项
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 07 / 10
 
-### 图片 8：贝叶斯更新
-
-已保存副本：[media/08-HaMEvU9boAAV4wN.jpg](https://drive.google.com/file/d/1oQ7N3KJ1SUXjVusggA7tJsVWhwBGyXhb/view)
-
 NO. 08 OF 10 · SET 02 ｜ PROBABILITY · 动态修正
 
 #### 贝叶斯更新
@@ -584,10 +510,6 @@ Bayesian Updating · 像科学家一样，随新证据动态改判
 - 示意图：阶梯图（由低到高）：猜测 50% → 极简实测 → 证据确凿 85%
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 08 / 10
-
-### 图片 9：杠杆原理
-
-已保存副本：[media/09-HaMEwF9a0AAfHQ2.jpg](https://drive.google.com/file/d/1keBnth6kZY_83t3NzemfKAVHeT2yuN4Q/view)
 
 NO. 09 OF 10 · SET 02 ｜ LEVERAGE · 撬动财富
 
@@ -649,10 +571,6 @@ Leverage · 别再纯用肉身硬扛，给你的判断装上放大器
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 09 / 10
 
-### 图片 10：系统反馈环
-
-已保存副本：[media/10-HaMEwUVaEAAOGbb.jpg](https://drive.google.com/file/d/1imnhY_v8xq0GuJIG8_hqvKyHfWn1IXCP/view)
-
 NO. 10 OF 10 · SET 02 ｜ SYSTEMS · 宏观洞察
 
 #### 系统反馈环
@@ -712,8 +630,6 @@ Feedback Loops · 别只盯单点问题，看懂驱动一切的循环
 - 示意图：清单：☒ 头疼医头短期止痛；☒ 忽视系统连锁反应；☑ 修复底层循环结构
 
 典藏图谱 · 10 大跨学科思维模型 · 50 条破局武器 ｜ 10 / 10
-
-**媒体汇总：**
 
 - 图片：10 张，全部已保存到本条目 `media/`，并逐张转录。
 

@@ -1,178 +1,225 @@
 {
   "slug": "mitsuhiko-615982",
   "canonicalUrl": "https://x.com/mitsuhiko/status/2137142424019615982",
-  "pairs": [
+  "lang": "en",
+  "blocks": [
     {
-      "original": "### 1. X 原帖（2026-12-27 14:03:54 Africa/Addis_Ababa）",
-      "zh": "### 1. X 原帖（2026-12-27 14:03:54 Africa/Addis_Ababa）"
-    },
-    {
+      "type": "paragraph",
       "original": "> Looking back I was wrong about model capabilities this year. I thought we have seen all but we didn't. We're on a ride that will make us question everything. To my friends who opted out of AI: I would like you to come along. We need you. https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
-      "zh": "> 回头看，我今年对模型能力的判断错了。我曾以为我们已经见到了全部，其实并没有。我们正坐在一趟会让我们质疑一切的列车上。致我那些选择退出 AI 的朋友们：我希望你们能一起同行。我们需要你们。"
+      "translation": "> 回头看，我今年对模型能力的判断错了。我曾以为我们已经见到了全部，其实并没有。我们正坐在一趟会让我们质疑一切的列车上。致我那些选择退出 AI 的朋友们：我希望你们能一起同行。我们需要你们。"
     },
     {
-      "original": "### 2. 博客正文全文",
-      "zh": "### 2. 博客正文完整中文翻译"
+      "type": "heading",
+      "original": "2. 博客正文全文",
+      "translation": "2. 博客正文完整中文翻译",
+      "level": 3
     },
     {
+      "type": "paragraph",
       "original": "### Endings and Beginnings\n*written on December 27, 2026*",
-      "zh": "### 终结与开端（Endings and Beginnings）\n*写于 2026 年 12 月 27 日*"
+      "translation": "### 终结与开端（Endings and Beginnings）\n*写于 2026 年 12 月 27 日*"
     },
     {
+      "type": "paragraph",
       "original": "Looking back at this year, I was very wrong. In January I was convinced that models had peaked and that we had already seen most of the change they would bring to software engineering.",
-      "zh": "回头看这一年，我错得很离谱。今年 1 月时，我确信模型已经见顶，它们能给软件工程带来的变化我们大多已经见过了。"
+      "translation": "回头看这一年，我错得很离谱。今年 1 月时，我确信模型已经见顶，它们能给软件工程带来的变化我们大多已经见过了。"
     },
     {
+      "type": "paragraph",
       "original": "It felt this way because the way we wrote software throughout most of 2026 was more or less the same and the code we produced looked similar too. But the shift in capabilities of the models has fundamentally changed my view of the world. If I look at what models do today versus what they did a year ago, it’s clear that profound changes are happening to our industry.",
-      "zh": "当时会有这种感觉，是因为 2026 年大部分时间里，我们写软件的方式差不多还是老样子，写出来的代码看起来也大同小异。但模型能力的跃迁从根本上改变了我对世界的看法。对比今天模型能做的事和一年前能做的事，很明显，我们的行业正在发生深刻巨变。"
+      "translation": "当时会有这种感觉，是因为 2026 年大部分时间里，我们写软件的方式差不多还是老样子，写出来的代码看起来也大同小异。但模型能力的跃迁从根本上改变了我对世界的看法。对比今天模型能做的事和一年前能做的事，很明显，我们的行业正在发生深刻巨变。"
     },
     {
-      "original": "#### New Bottlenecks",
-      "zh": "#### 新瓶颈"
+      "type": "heading",
+      "original": "New Bottlenecks",
+      "translation": "新瓶颈",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "At the beginning of the year I wrote about how humans are now the bottleneck. I’m ending the year realizing that’s no longer true, because we are increasingly leaving the loop. What holds us back now are our inefficient systems. I cannot tell you how many times I entered a room in the last two months and heard MacBooks with their fans spinning. And compared to some of my peers we’re living in the past here, because more and more software engineers are moving off their local machines towards doing development in ephemeral boxes in the cloud where you can’t hear the fan. But the problem is the same there: it takes us minutes to verify instead of milliseconds where we want to land.",
-      "zh": "年初我写过一篇文章，说“人类现在是瓶颈”。到年底我意识到这已经不再成立，因为我们正越来越多地离开循环（leaving the loop）。现在拖慢我们的，是我们低效的系统本身。过去两个月里，我都数不清多少次走进房间，听到一堆 MacBook 的风扇在狂转。而跟一些同行相比，我们甚至还活在过去——越来越多软件工程师正从本地电脑迁往云端的临时沙盒（ephemeral boxes），在那里你听不到风扇声。但问题是一样的：我们现在的验证耗时是“分钟级”，而我们想抵达的目标是“毫秒级”。"
+      "translation": "年初我写过一篇文章，说“人类现在是瓶颈”。到年底我意识到这已经不再成立，因为我们正越来越多地离开循环（leaving the loop）。现在拖慢我们的，是我们低效的系统本身。过去两个月里，我都数不清多少次走进房间，听到一堆 MacBook 的风扇在狂转。而跟一些同行相比，我们甚至还活在过去——越来越多软件工程师正从本地电脑迁往云端的临时沙盒（ephemeral boxes），在那里你听不到风扇声。但问题是一样的：我们现在的验证耗时是“分钟级”，而我们想抵达的目标是“毫秒级”。"
     },
     {
+      "type": "paragraph",
       "original": "There is now a push to not just make languages that are more efficient for agents, but also to create programming environments that are just fundamentally faster to iterate on.",
-      "zh": "如今行业不仅在推动打造对 Agent 更高效的编程语言，也在打造从底层就迭代得更快的编程环境。"
+      "translation": "如今行业不仅在推动打造对 Agent 更高效的编程语言，也在打造从底层就迭代得更快的编程环境。"
     },
     {
+      "type": "paragraph",
       "original": "And yes, those languages themselves are built at such speeds that it challenges human comprehension. Blood is 1.5 million lines of code and was written in two months. And yet it makes no sense to dismiss it as slop. It’s shockingly impressive for something produced this quickly, and it won’t be the last programming language shipped this way.",
-      "zh": "而且没错，这些语言本身被造出来的速度就已经快到挑战人类理解力。Blood 语言有 150 万行代码，是在两个月内写完的。但把它一棍子打成“AI 垃圾（slop）”毫无意义。作为如此高速产出的成果，它令人震惊地出色，而且它绝不会是最后一个以这种方式交付的编程语言。"
+      "translation": "而且没错，这些语言本身被造出来的速度就已经快到挑战人类理解力。Blood 语言有 150 万行代码，是在两个月内写完的。但把它一棍子打成“AI 垃圾（slop）”毫无意义。作为如此高速产出的成果，它令人震惊地出色，而且它绝不会是最后一个以这种方式交付的编程语言。"
     },
     {
-      "original": "#### Looking At Code",
-      "zh": "#### 还看代码吗"
+      "type": "heading",
+      "original": "Looking At Code",
+      "translation": "还看代码吗",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "More and more I’m skipping the last pieces that remind me of traditional software engineering. Why are we still looking at code? The path we’re on will ask very different questions, and very soon. The entire concept of a programming language that is to be consumed by a human programmer already looks archaic. We’re testing the waters of formal verification right in our runtimes and languages that do away with syntax and source code entirely.",
-      "zh": "我正越来越多地跳过那些提醒我“传统软件工程”的最后环节。我们为什么还在看代码？我们走上的这条路很快就会提出截然不同的问题。一门“给人类程序员阅读的编程语言”这一整个概念，如今已经显得古老。我们正在运行时（runtime）里试水形式化验证（formal verification），也在探索彻底抛弃语法和源代码的语言。"
+      "translation": "我正越来越多地跳过那些提醒我“传统软件工程”的最后环节。我们为什么还在看代码？我们走上的这条路很快就会提出截然不同的问题。一门“给人类程序员阅读的编程语言”这一整个概念，如今已经显得古老。我们正在运行时（runtime）里试水形式化验证（formal verification），也在探索彻底抛弃语法和源代码的语言。"
     },
     {
+      "type": "paragraph",
       "original": "We are looking for ways to do the least amount of work as we iterate with the highest amount of compile time verification. On that path, we’re going to throw all the things overboard that we once held dear and important. It’s not just that languages will release without documentation for humans, we will also ship them with tooling that is just made for agents. You can already see quite a bit of this with the new agentic languages that people are working on. Their compiler output is minimal and largely human unreadable but perfect for an agent to work with.",
-      "zh": "我们想找的是这样一种方式：迭代时付出最少的工作量，同时获得最高程度的编译期验证。沿着这条路走下去，我们会把过去珍视且视为重要的东西统统扔下船。不只是新语言发布时不再附带给人类看的文档，我们还会配上只为 Agent 打造的配套工具链。这一点在大家正在做的新型 Agentic 语言里已经很明显了：它们的编译器输出极简，对人类几乎不可读，但对 Agent 来说却再好用不过。"
+      "translation": "我们想找的是这样一种方式：迭代时付出最少的工作量，同时获得最高程度的编译期验证。沿着这条路走下去，我们会把过去珍视且视为重要的东西统统扔下船。不只是新语言发布时不再附带给人类看的文档，我们还会配上只为 Agent 打造的配套工具链。这一点在大家正在做的新型 Agentic 语言里已经很明显了：它们的编译器输出极简，对人类几乎不可读，但对 Agent 来说却再好用不过。"
     },
     {
+      "type": "paragraph",
       "original": "What follows from this is uncomfortable. None of this recent development was intentionally made to exclude anyone, but it will by necessity. These languages are no longer meant for us humans. The documentation, to the degree that it exists, is now frequently hill climbed to be efficient for agents rather than people, with exactly the results that you expect: terse and unreadable. And with that, they shut out anyone not willing or able to use agents.",
-      "zh": "由此带来的后果让人不舒服。这些最新进展并非有意排斥谁，但客观上必然如此。这些语言不再是为人准备的。即便有文档，也常常经过反复调优（hill climbed）以提升 Agent 的使用效率，而非方便人类阅读——结果不出所料：极其简短且对人不可读。这样一来，任何不愿或不能使用 Agent 的人就被挡在了门外。"
+      "translation": "由此带来的后果让人不舒服。这些最新进展并非有意排斥谁，但客观上必然如此。这些语言不再是为人准备的。即便有文档，也常常经过反复调优（hill climbed）以提升 Agent 的使用效率，而非方便人类阅读——结果不出所料：极其简短且对人不可读。这样一来，任何不愿或不能使用 Agent 的人就被挡在了门外。"
     },
     {
-      "original": "#### Bringing My Friends Along",
-      "zh": "#### 带上我的朋友们"
+      "type": "heading",
+      "original": "Bringing My Friends Along",
+      "translation": "带上我的朋友们",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "As engineering moves in this direction, some people will not come along. For most of the people I know, that is not a question of ability or even of money. It’s a choice, and often a principled one.",
-      "zh": "随着工程朝这个方向演进，有些人不会跟上来。在我认识的大多数人里，这既不是能力问题，甚至也不是钱的问题，而是一种选择，往往是出于原则的选择。"
+      "translation": "随着工程朝这个方向演进，有些人不会跟上来。在我认识的大多数人里，这既不是能力问题，甚至也不是钱的问题，而是一种选择，往往是出于原则的选择。"
     },
     {
+      "type": "paragraph",
       "original": "Some of them that haven’t made the move yet will leave the industry rather than adopt these tools, and I understand why. The argument about whether this technology works is settled as the evidence is overwhelming. The conversation even by skeptics has moved on to whether we should be using it for moral or ethical reasons or what it does to their communities or their sanity. Those concerns are all real, and there are many of them.",
-      "zh": "那些还没迈出这一步的人里，有些人宁愿离开这个行业也不愿用这些工具，我理解他们的理由。关于这项技术“到底行不行”的争论已经结束，证据压倒性地摆在眼前。即便是怀疑者，讨论也已经转向：出于道德或伦理考量我们该不该用它，以及它对社区和人的精神状态意味着什么。这些担忧都是真实的，而且为数不少。"
+      "translation": "那些还没迈出这一步的人里，有些人宁愿离开这个行业也不愿用这些工具，我理解他们的理由。关于这项技术“到底行不行”的争论已经结束，证据压倒性地摆在眼前。即便是怀疑者，讨论也已经转向：出于道德或伦理考量我们该不该用它，以及它对社区和人的精神状态意味着什么。这些担忧都是真实的，而且为数不少。"
     },
     {
+      "type": "paragraph",
       "original": "The moral and societal challenges bother me too and I think we need to take them seriously. Yet the world will not pause until we have them figured out.",
-      "zh": "道德与社会层面的挑战同样困扰着我，我也认为我们必须认真对待。但世界不会停下来等我们想清楚这些再往前走。"
+      "translation": "道德与社会层面的挑战同样困扰着我，我也认为我们必须认真对待。但世界不会停下来等我们想清楚这些再往前走。"
     },
     {
+      "type": "paragraph",
       "original": "Which is another reason why this moment is the hardest part of the transition. We’re crossing an event horizon. There are now projects that are entirely made with agents and are impenetrable to people who do not use those tools. In some cases the developers that created those projects don’t even know how to contribute to their own code bases without the help of agents, as script runners, makefiles and build setups are no longer maintained or might not even exist.",
-      "zh": "这也是为什么当下是过渡期最艰难的时刻。我们正在跨越一个事件视界（event horizon）。现在已经出现完全由 Agent 打造的项目，对不用这些工具的人而言简直密不透风。在某些情况下，连创建项目的开发者自己，离开 Agent 都不知道怎么给自己的代码库提贡献——因为脚本运行器、Makefile 和构建配置不再有人维护，甚至压根不存在。"
+      "translation": "这也是为什么当下是过渡期最艰难的时刻。我们正在跨越一个事件视界（event horizon）。现在已经出现完全由 Agent 打造的项目，对不用这些工具的人而言简直密不透风。在某些情况下，连创建项目的开发者自己，离开 Agent 都不知道怎么给自己的代码库提贡献——因为脚本运行器、Makefile 和构建配置不再有人维护，甚至压根不存在。"
     },
     {
+      "type": "paragraph",
       "original": "Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the plot, and some of what I’m writing will look silly to them. I’m writing it anyway, because this technology is about to have a painful impact on the communities I call my home. It does not matter if it’s Python, Rust or JavaScript, all of them will be affected.",
-      "zh": "许多我曾共事、向其学习、一起共度时光的人做出了相反的选择。在不少前同事眼里我已经迷失了方向，我写下的有些话在他们看来可能显得很可笑。但我还是要写，因为这项技术即将对我视作家园的社区带来痛苦冲击。无论是 Python、Rust 还是 JavaScript，无一幸免。"
+      "translation": "许多我曾共事、向其学习、一起共度时光的人做出了相反的选择。在不少前同事眼里我已经迷失了方向，我写下的有些话在他们看来可能显得很可笑。但我还是要写，因为这项技术即将对我视作家园的社区带来痛苦冲击。无论是 Python、Rust 还是 JavaScript，无一幸免。"
     },
     {
+      "type": "paragraph",
       "original": "Take Rust. People, including myself, have complained about the performance of rustc since the very beginning. I know for a fact that today most of that could be fixed in very little time with agents alone. I know it, because people do it. But the Rust project cannot and does not want to be run the way Blood is run. It is built on extensive code review, consensus building through the RFC process and the people working on the language feel a level of responsibility for the code they maintain that would be hard to do with agents at speed. Neither the project nor its community is ready to make that switch. It’s understandable, but it also puts the project into a tricky situation and it won’t be able to avoid dealing with what’s happening to it forever.",
-      "zh": "以 Rust 为例。包括我在内，人们从一开始就在抱怨 `rustc` 的编译性能。我确切知道，今天单靠 Agent 就能在极短时间内修掉其中大部分问题——我之所以知道，是因为已经有人这么干了。但 Rust 项目不能、也不想用 Blood 的方式来运作。它建立在深入的代码审查和通过 RFC 流程达成共识之上，维护者对自己维护的代码抱有一种责任感，这种责任感很难在 Agent 的高速推进下维系。无论是项目本身还是社区，都没准备好做这个切换。这完全可以理解，但也把项目推入了一个棘手的处境，它不可能永远回避正在发生的一切。"
+      "translation": "以 Rust 为例。包括我在内，人们从一开始就在抱怨 `rustc` 的编译性能。我确切知道，今天单靠 Agent 就能在极短时间内修掉其中大部分问题——我之所以知道，是因为已经有人这么干了。但 Rust 项目不能、也不想用 Blood 的方式来运作。它建立在深入的代码审查和通过 RFC 流程达成共识之上，维护者对自己维护的代码抱有一种责任感，这种责任感很难在 Agent 的高速推进下维系。无论是项目本身还是社区，都没准备好做这个切换。这完全可以理解，但也把项目推入了一个棘手的处境，它不可能永远回避正在发生的一切。"
     },
     {
-      "original": "#### No Going Back",
-      "zh": "#### 没有回头路"
+      "type": "heading",
+      "original": "No Going Back",
+      "translation": "没有回头路",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "Today you can take a pre-existing project and have an agent clone it. And you won’t just end up with a copy, but with a better version of it. It can be made faster, it can be made to be exactly what you want and it can be made in a way that sidesteps some of the legacy cruft that the original software project had to deal with.",
-      "zh": "今天你可以拿一个现有项目，让 Agent 克隆它。你得到的不会只是一个复制品，而是一个更好的版本：它可以更快、更贴合你的需求，还能绕开原项目不得不背负的种种历史包袱。"
+      "translation": "今天你可以拿一个现有项目，让 Agent 克隆它。你得到的不会只是一个复制品，而是一个更好的版本：它可以更快、更贴合你的需求，还能绕开原项目不得不背负的种种历史包袱。"
     },
     {
+      "type": "paragraph",
       "original": "What is going to unfold is both exciting and deeply disturbing because it will question our very existence not just as programmers, but also as humans. Just in the last three months, while doing other work for Earendil, I built a new implementation of both Python and JavaScript. I designed several programming languages. I replaced the firmware of my router with a custom one. I made a handful of 3D games with my kids and a platform independent implementation of AirPlay for Jackbox-style games, and a whole collection of games for it. I got Linux running on an old iPhone and wrote my own operating system. I made an agent deployed to a hacked up CarPlay adapter I bought from China. I am now seriously playing with agentic programming languages over Rust, I am routinely using “vibecoded” replacement software for other things I used to pay a lot of money for including Photoshop and Premiere.",
-      "zh": "接下来将要展开的一切既令人兴奋，又让人深感不安，因为它不仅会拷问我们作为程序员的存在意义，还会拷问我们作为人类的存在意义。单是过去三个月，我在为 Earendil 做其他工作的同时，自己造了 Python 和 JavaScript 的新实现；设计了好几门编程语言；把自家路由器的固件换成了定制版；和孩子们做了好几款 3D 游戏，还做了一个跨平台的 AirPlay 实现用来玩 Jackbox 风格的游戏并配了一整套游戏；在一台旧 iPhone 上跑起了 Linux 并写了自己的操作系统；把一个 Agent 部署进了从中国买来的改装 CarPlay 适配器里。我现在正认真尝试用 Agentic 编程语言替代 Rust，日常也已经在用“vibe coding”做出的替代软件，取代过去花大钱买的 Photoshop 和 Premiere 等工具。"
+      "translation": "接下来将要展开的一切既令人兴奋，又让人深感不安，因为它不仅会拷问我们作为程序员的存在意义，还会拷问我们作为人类的存在意义。单是过去三个月，我在为 Earendil 做其他工作的同时，自己造了 Python 和 JavaScript 的新实现；设计了好几门编程语言；把自家路由器的固件换成了定制版；和孩子们做了好几款 3D 游戏，还做了一个跨平台的 AirPlay 实现用来玩 Jackbox 风格的游戏并配了一整套游戏；在一台旧 iPhone 上跑起了 Linux 并写了自己的操作系统；把一个 Agent 部署进了从中国买来的改装 CarPlay 适配器里。我现在正认真尝试用 Agentic 编程语言替代 Rust，日常也已经在用“vibe coding”做出的替代软件，取代过去花大钱买的 Photoshop 和 Premiere 等工具。"
     },
     {
+      "type": "paragraph",
       "original": "And yet, if you ask me what I have accomplished this year that has really moved the needle, it’s the time I put into Pi and Roam. Not because I’m not proud of the other things I created, but because there is not much of an audience for them. We can now all create software that is better than anything else we have built before, in record time, but since everyone can do it, it hardly impresses. Most of what I made I did not even put on GitHub anymore.",
-      "zh": "然而，如果你问我今年做的事情里真正带来实质推进的是什么，是我投入在 Pi 和 Roam 上的时间。不是因为我不为其他作品感到骄傲，而是它们几乎没有受众。我们现在都能在破纪录的时间里造出比以往任何时候都更好的软件，但既然人人都能做到，它就很难再让人惊叹。我做的大多数东西，甚至都不再往 GitHub 上放了。"
+      "translation": "然而，如果你问我今年做的事情里真正带来实质推进的是什么，是我投入在 Pi 和 Roam 上的时间。不是因为我不为其他作品感到骄傲，而是它们几乎没有受众。我们现在都能在破纪录的时间里造出比以往任何时候都更好的软件，但既然人人都能做到，它就很难再让人惊叹。我做的大多数东西，甚至都不再往 GitHub 上放了。"
     },
     {
+      "type": "paragraph",
       "original": "I’m in countless chats where friends and colleagues send me their latest vibecoded things. Individually they are remarkable, but I rarely care about them. That’s where we are.",
-      "zh": "我在无数聊天群里看到朋友和同事发来他们最新的 vibe coding 作品。单看每一个都很了不起，但我很少真正上心。这就是我们所处的现状。"
+      "translation": "我在无数聊天群里看到朋友和同事发来他们最新的 vibe coding 作品。单看每一个都很了不起，但我很少真正上心。这就是我们所处的现状。"
     },
     {
+      "type": "paragraph",
       "original": "When it takes you a weekend to build an impressive 3D game, then there is very little impressive about it. Knowing that someone might have produced the same thing in two years of work by hand also loses its weight, because it looks just the same as some vibecoded project. When Tiny Glade came out I was blown away by it. I have since seen so many clones, many of which look way better, scroll past my feed. It’s impossible to judge these things by the human creative energy that went into them, because you cannot tell any more.",
-      "zh": "当花一个周末就能做出一款出色的 3D 游戏时，它本身就没什么可令人惊叹的了。即便有人是靠手工打磨两年做出来的，这份分量也被稀释了——因为它看起来跟某个 vibe coding 出来的项目别无二致。《Tiny Glade》刚出来时我惊叹不已，可后来我在信息流里刷到太多仿制品，其中不少看起来甚至更好。你已经没法用背后倾注的人类创造精力去评判这些作品了，因为你根本分辨不出来。"
+      "translation": "当花一个周末就能做出一款出色的 3D 游戏时，它本身就没什么可令人惊叹的了。即便有人是靠手工打磨两年做出来的，这份分量也被稀释了——因为它看起来跟某个 vibe coding 出来的项目别无二致。《Tiny Glade》刚出来时我惊叹不已，可后来我在信息流里刷到太多仿制品，其中不少看起来甚至更好。你已经没法用背后倾注的人类创造精力去评判这些作品了，因为你根本分辨不出来。"
     },
     {
+      "type": "paragraph",
       "original": "Once you accept that conundrum, the questions change. What happens to human collaboration, what happens to quality: those questions don’t go away, but the people who have gone all in are working out their own answers from their own experience. And because they are no longer debating whether, they are exploring genuinely new terrain. And they are having fun!",
-      "zh": "一旦你接受了这个悖论，问题就变了。人类协作会怎样？质量会怎样？这些问题不会消失，但那些已经全情投入的人正在靠亲身实践摸索自己的答案。因为他们不再争论“要不要用”，所以他们正在探索真正的新大陆——而且他们玩得很开心！"
+      "translation": "一旦你接受了这个悖论，问题就变了。人类协作会怎样？质量会怎样？这些问题不会消失，但那些已经全情投入的人正在靠亲身实践摸索自己的答案。因为他们不再争论“要不要用”，所以他们正在探索真正的新大陆——而且他们玩得很开心！"
     },
     {
-      "original": "#### The Music Has Stopped",
-      "zh": "#### 音乐已经停了"
+      "type": "heading",
+      "original": "The Music Has Stopped",
+      "translation": "音乐已经停了",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "In a way I like thinking about the scene in Margin Call in which Jeremy Irons says “So, now that we know the music has stopped, what can we do about it?” There is a lot of power in recognizing the reality of a situation and working with it. Mourning how we used to do things is natural, but it will not change where we are going.",
-      "zh": "某种程度上，我喜欢想起电影《商海通牒》（Margin Call）里杰瑞米·艾恩斯说的那句台词：“好了，既然我们知道音乐已经停了，我们能做些什么？”认清现实并顺势而为，蕴含着巨大的力量。悼念过去的做法很自然，但这改变不了我们要去的方向。"
+      "translation": "某种程度上，我喜欢想起电影《商海通牒》（Margin Call）里杰瑞米·艾恩斯说的那句台词：“好了，既然我们知道音乐已经停了，我们能做些什么？”认清现实并顺势而为，蕴含着巨大的力量。悼念过去的做法很自然，但这改变不了我们要去的方向。"
     },
     {
+      "type": "paragraph",
       "original": "We’re living in times of dramatic and quick change and it has major consequences everywhere. This affects us all and instead of trying to resist it, we need to find ways to be an agent of change and steer it in the right direction. There is a version of the future where Open Source will die a sorry death, destroyed by this newfound abundance of generated code. A future in which mortal wounds were inflicted on communities by avalanches of low quality code.",
-      "zh": "我们正处在一个剧烈且快速变化的时代，其影响波及方方面面。这关系到我们每一个人；与其试图抗拒，我们需要想办法成为推动变革的力量，把它引向正确的方向。存在这样一种未来：开源运动凄惨死去，被这股新涌现的生成代码洪流摧毁——低质量代码的雪崩给社区造成致命创伤。"
+      "translation": "我们正处在一个剧烈且快速变化的时代，其影响波及方方面面。这关系到我们每一个人；与其试图抗拒，我们需要想办法成为推动变革的力量，把它引向正确的方向。存在这样一种未来：开源运动凄惨死去，被这股新涌现的生成代码洪流摧毁——低质量代码的雪崩给社区造成致命创伤。"
     },
     {
+      "type": "paragraph",
       "original": "But there is also a path to even better creations. Far more ambitious projects than we ever attempted because we were just not able to. If we push the right way we end up using better operating systems. Open Source drivers for even the most obscure hardware. More secure and more user friendly software. It’s a future we can have! But it’s one that will again require human collaboration and people being open to the idea of doing things together and not alone. Software might no longer be just for the western world with most of it untranslated and made accessible to others. Software might finally also be enjoyable for people working in niche professions.",
-      "zh": "但也存在另一条通往更伟大创造的道路：那些我们过去想都不敢想、因为力不从心而从未尝试过的宏大项目。如果我们往对的方向推，最终会用上更好的操作系统、连最冷门硬件都有开源驱动、更安全也更好用的软件。这是我们能够拥有的未来！但它同样需要人类协作，需要人们愿意一起做事而不是各自孤立。软件或许不再只是西方世界的专属（过去大部分软件甚至没有翻译，也难以让其他人用上），小众行业的从业者或许也终于能用上顺手愉悦的软件。"
+      "translation": "但也存在另一条通往更伟大创造的道路：那些我们过去想都不敢想、因为力不从心而从未尝试过的宏大项目。如果我们往对的方向推，最终会用上更好的操作系统、连最冷门硬件都有开源驱动、更安全也更好用的软件。这是我们能够拥有的未来！但它同样需要人类协作，需要人们愿意一起做事而不是各自孤立。软件或许不再只是西方世界的专属（过去大部分软件甚至没有翻译，也难以让其他人用上），小众行业的从业者或许也终于能用上顺手愉悦的软件。"
     },
     {
+      "type": "paragraph",
       "original": "Now this does not move us past the moral problems, and it does not move us past the fundamental challenges of access. This technology is sadly heavily skewed towards rich westerners who can dish out 200 USD a month to get access to this token millionaire game. But those of us who have the means should be working hard towards building out a future that truly democratizes that through a combination of Open Weight models, pushing down the token prices quickly and by ensuring that laws and regulations are put in place to protect the commons and not to destroy them.",
-      "zh": "当然，这并没有绕开道德难题，也没有绕开最根本的获取门槛问题。这项技术可悲地高度倾向于富有的西方人——那些每月能掏出 200 美元参与这场“token 百万富翁游戏”的人。但我们之中有条件的人，应该努力去建构一个真正将其民主化的未来：通过开放权重（Open Weight）模型、迅速压低 token 价格，以及推动立法与监管保护公共资源而非摧毁它们。"
+      "translation": "当然，这并没有绕开道德难题，也没有绕开最根本的获取门槛问题。这项技术可悲地高度倾向于富有的西方人——那些每月能掏出 200 美元参与这场“token 百万富翁游戏”的人。但我们之中有条件的人，应该努力去建构一个真正将其民主化的未来：通过开放权重（Open Weight）模型、迅速压低 token 价格，以及推动立法与监管保护公共资源而非摧毁它们。"
     },
     {
+      "type": "paragraph",
       "original": "The fight of the Open Source and Free Software communities for freely available software under liberal licenses was an important one. And we won it. Now our view has to shift to a dramatically different environment where large language models are trained on information in the open, but the doors are being closed behind the companies that came first.",
-      "zh": "开源和自由软件社区当年为宽松许可证下的自由软件而战，那是一场重要的战斗，而且我们赢了。现在，我们的视角必须转向一个截然不同的环境：大语言模型在公开信息上训练，但先发公司却正在把身后的大门关上。"
+      "translation": "开源和自由软件社区当年为宽松许可证下的自由软件而战，那是一场重要的战斗，而且我们赢了。现在，我们的视角必须转向一个截然不同的环境：大语言模型在公开信息上训练，但先发公司却正在把身后的大门关上。"
     },
     {
+      "type": "paragraph",
       "original": "Many of our communities see this change as a threat to their existence, and they are not wrong about the risks. But much of what is happening is also aligned with the values we fought for in the first place.",
-      "zh": "许多社区把这场变化视为生存威胁，他们对风险的判断并没有错。但正在发生的许多事，其实也与我们当初为之奋斗的价值观一致。"
+      "translation": "许多社区把这场变化视为生存威胁，他们对风险的判断并没有错。但正在发生的许多事，其实也与我们当初为之奋斗的价值观一致。"
     },
     {
+      "type": "paragraph",
       "original": "And precisely because there are moral challenges and because we might see a complete reconfiguration of labor I wish many of the people who are currently opting out of that conversation were part of it.",
-      "zh": "也正因为存在这些道德挑战，也正因为我们可能会迎来劳动形态的彻底重构，我多么希望许多此刻选择退出这场对话的人，能够身在其中。"
+      "translation": "也正因为存在这些道德挑战，也正因为我们可能会迎来劳动形态的彻底重构，我多么希望许多此刻选择退出这场对话的人，能够身在其中。"
     },
     {
-      "original": "#### Machines of Power",
-      "zh": "#### 权力机器"
+      "type": "heading",
+      "original": "Machines of Power",
+      "translation": "权力机器",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "The people training these models believe they are going to be so powerful that you and I cannot be trusted with them. That they need to be guarded and protected and that, in the hands of the wrong people, they are weapons to be compared with nukes. I do not see what they see, but if that is the way they think of that technology, then I don’t believe for a second that the right approach is to have private corporations, domiciled in two countries, be the ones that make those decisions of right and wrong.",
-      "zh": "训练这些模型的人相信，模型将强大到你我都不可信赖的地步——它们必须被严加看守和保护，一旦落入坏人手里，就会是堪比核武器的武器。我没有看到他们看到的东西，但如果这就是他们看待这项技术的方式，那我一秒钟也不相信正确的做法是让注册在两个国家的私营公司来裁决是非对错。"
+      "translation": "训练这些模型的人相信，模型将强大到你我都不可信赖的地步——它们必须被严加看守和保护，一旦落入坏人手里，就会是堪比核武器的武器。我没有看到他们看到的东西，但如果这就是他们看待这项技术的方式，那我一秒钟也不相信正确的做法是让注册在两个国家的私营公司来裁决是非对错。"
     },
     {
+      "type": "paragraph",
       "original": "That push has to come from society and for society to be able to decide well, it requires open minded people who are technical who can help be the mediators in that conversation that is not taking place. So I’m asking my friends who reject my position to spend the holidays considering whether this technology deserves genuine engagement. One that takes the venture money, the politics and the moral quandaries seriously, without letting them be the end of the conversation, and that looks for a path forward.",
-      "zh": "这股制衡力量必须来自社会；而社会要想做出明智决定，就需要思想开放、懂技术的人在目前尚且缺席的对话里充当桥梁。所以我恳请那些不认同我立场的朋友们，趁着假期认真想一想：这项技术是否值得我们真诚地介入——一种正视风投资本、政治博弈与道德困境，但不让它们成为对话终点、而是寻找前行之路的介入。"
+      "translation": "这股制衡力量必须来自社会；而社会要想做出明智决定，就需要思想开放、懂技术的人在目前尚且缺席的对话里充当桥梁。所以我恳请那些不认同我立场的朋友们，趁着假期认真想一想：这项技术是否值得我们真诚地介入——一种正视风投资本、政治博弈与道德困境，但不让它们成为对话终点、而是寻找前行之路的介入。"
     },
     {
-      "original": "#### The Next Generation",
-      "zh": "#### 下一代"
+      "type": "heading",
+      "original": "The Next Generation",
+      "translation": "下一代",
+      "level": 4
     },
     {
+      "type": "paragraph",
       "original": "And if for no other reason than that our next generation is growing up with the normality of this technology. My kids are growing up with a search engine that programs for them. A chat bot that creates them learning material for school. Surrounded by incredibly capable machines that are given to them. That just show up in their lives. We have already badly messed this up with social media and just having them walk into this without the adults in the room having found a reasonable relationship would be very wrong.",
-      "zh": "哪怕没有别的理由，也为了正在把这项技术视为日常的下一代。我的孩子们成长在一个会替他们写程序的搜索引擎、一个会替他们生成学校学习材料的聊天机器人的世界里。他们身边环绕着直接送到面前的、能力惊人的机器，这些机器就这么自然地出现在他们的生活中。我们在社交媒体这件事上已经搞砸过一次了；如果成年人自己都没摸索出合理的相处方式，就让孩子们一头扎进去，那将是非常错误的。"
+      "translation": "哪怕没有别的理由，也为了正在把这项技术视为日常的下一代。我的孩子们成长在一个会替他们写程序的搜索引擎、一个会替他们生成学校学习材料的聊天机器人的世界里。他们身边环绕着直接送到面前的、能力惊人的机器，这些机器就这么自然地出现在他们的生活中。我们在社交媒体这件事上已经搞砸过一次了；如果成年人自己都没摸索出合理的相处方式，就让孩子们一头扎进去，那将是非常错误的。"
     },
     {
+      "type": "paragraph",
       "original": "Too many times have I heard some of my colleagues either jokingly or seriously express that they will become farmers or just live in a cottage. Closing a door to the life they once had, because they are not sure how to exist in this changing world. If they don’t know how to deal with it, with all the experiences that they accumulated, how should our children?",
-      "zh": "我太多次听同事半开玩笑或认真地说，他们要去当农民，或者搬去乡下小屋住——把过去的生活关在门外，因为不知道该如何在变化的世界里自处。连积累了这么多经验的他们都不知道怎么应对，我们的孩子又该怎么办？"
+      "translation": "我太多次听同事半开玩笑或认真地说，他们要去当农民，或者搬去乡下小屋住——把过去的生活关在门外，因为不知道该如何在变化的世界里自处。连积累了这么多经验的他们都不知道怎么应对，我们的孩子又该怎么办？"
     },
     {
+      "type": "paragraph",
       "original": "In a way I am an optimist. I just know that the next generation will find their way, because humans always do. But whether they find it in a world we helped shape is still up to us. I would much rather our Open Source communities be part of shaping that future than wither into irrelevance. And the folks with decades of experience in those communities, the ones that are longing for the old ways back, are exactly the voices that are missing the most for what comes next.\n\n---",
-      "zh": "某种程度上我是个乐观主义者。我知道下一代总会找到自己的出路，因为人类向来如此。但他们是在一个我们参与塑造过的世界里找到出路，还是不是，仍然取决于我们。我宁愿我们的开源社区参与塑造这个未来，也不愿它日渐萎缩、变得无关紧要。而社区里那些拥有几十年经验、怀念旧日时光的老将们，恰恰是接下来最不可或缺的声音。"
+      "translation": "某种程度上我是个乐观主义者。我知道下一代总会找到自己的出路，因为人类向来如此。但他们是在一个我们参与塑造过的世界里找到出路，还是不是，仍然取决于我们。我宁愿我们的开源社区参与塑造这个未来，也不愿它日渐萎缩、变得无关紧要。而社区里那些拥有几十年经验、怀念旧日时光的老将们，恰恰是接下来最不可或缺的声音。"
     }
   ]
 }

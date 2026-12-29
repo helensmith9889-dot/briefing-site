@@ -12,6 +12,10 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { yamlQuote, yamlScalar } from '../digest-import/yaml.ts';
+import { isValidHttpUrl, originalTextOf, isChineseLang } from '../../src/lib/article.ts';
+import { blocksToMarkdown, markdownToPairedBlocks } from '../../src/lib/markdown-blocks.ts';
+import { parseZhuanStructured, isStructuredArticleJson } from '../schema/structured-article.ts';
+import { cleanZhuanBody } from '../cleanup/zhuan-md.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, '../..');
@@ -41,6 +45,7 @@ export type ZhuanItem = {
   markdownPath: string;
   mediaDir?: string;
   body: string;
+  lang: string;
 };
 
 export type CliOptions = {
@@ -80,13 +85,18 @@ export function helpText(): string {
 
 用法：
   pnpm import:zhuan-md -- --date 2026-12-11 /path/to/zhuan-md-2026-12-11
+  pnpm import:zhuan-md -- --date 2026-12-11 import/drop-in/zhuan-md/2026-12-11
   pnpm import:zhuan-md -- --dry-run --date 2026-12-11 /path/to/zhuan-md-2026-12-11
 
-输入：含 manifest.json 的当天目录（解压后的 zhuan-md-YYYY-MM-DD/）。
+输入（二选一）：
+  - 结构化 JSON：import/drop-in/zhuan-md/YYYY-MM-DD/<slug>.json（推荐，见 import/README.md）
+  - 含 manifest.json 的当天目录（解压后的 zhuan-md-YYYY-MM-DD/，过渡期仍支持）
+
 --date 必填，只写入该归档日。manifest 里其他日期、没有 Markdown、sha256 对不上的条目一律跳过。
 原链接可以是 X 帖或网页（例如 grok.com），不走早报固定源白名单。
 过滤后 0 篇则不写盘、不造空日、不删已有该日转 MD。
 
+缺原文、缺合法 canonicalUrl、或非中文缺译文时硬失败，不会静默丢掉段落。
 本脚本不爬 X、不改早报导入、不改源名单。相对路径 media/ 会改写成站点绝对路径以便上线。
 `;
 }
@@ -100,6 +110,9 @@ export async function run(opts: CliOptions): Promise<RunResult> {
   if (!opts.date || !DATE_RE.test(opts.date)) {
     throw new Error('必须用 --date YYYY-MM-DD 指定归档日。只写入这一天。');
   }
+
+  const structured = tryStructuredDir(opts.inputs[0], opts.date);
+  if (structured) return importStructured(opts, structured);
 
   const archivePath = resolveArchiveDir(opts.inputs[0], opts.date);
   const manifestPath = path.join(archivePath, 'manifest.json');
@@ -157,6 +170,103 @@ export async function run(opts: CliOptions): Promise<RunResult> {
 
 function emptyResult(): RunResult {
   return { date: '', archivePath: '', items: [], skipped: [], written: 0, warnings: [] };
+}
+
+function tryStructuredDir(input: string, date: string): string[] | null {
+  const abs = path.resolve(input);
+  if (!existsSync(abs)) return null;
+  const st = statSync(abs);
+  const files: string[] = [];
+  if (st.isFile() && abs.endsWith('.json')) {
+    files.push(abs);
+  } else if (st.isDirectory()) {
+    const names = readdirSync(abs).filter((n) => n.endsWith('.json') && n !== 'manifest.json');
+    for (const n of names) files.push(path.join(abs, n));
+    const nested = path.join(abs, date);
+    if (existsSync(nested) && statSync(nested).isDirectory()) {
+      for (const n of readdirSync(nested).filter((x) => x.endsWith('.json'))) {
+        files.push(path.join(nested, n));
+      }
+    }
+  }
+  if (files.length === 0) return null;
+  try {
+    const first = JSON.parse(readFileSync(files[0], 'utf8')) as unknown;
+    if (!isStructuredArticleJson(first)) return null;
+  } catch {
+    return null;
+  }
+  return files;
+}
+
+function importStructured(opts: CliOptions, files: string[]): RunResult {
+  const items: ZhuanItem[] = [];
+  const usedSlugs = new Set<string>();
+  const skipped: RunResult['skipped'] = [];
+  for (const file of files) {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+    const parsed = parseZhuanStructured(raw, path.basename(file));
+    if (parsed.date !== opts.date) {
+      skipped.push({ reason: `归档日不是 ${opts.date}`, detail: file });
+      continue;
+    }
+    let slug = parsed.slug || slugFrom(parsed.authorHandle, parsed.canonicalUrl);
+    if (usedSlugs.has(slug)) {
+      let n = 2;
+      while (usedSlugs.has(`${slug}-${n}`)) n += 1;
+      slug = `${slug}-${n}`;
+    }
+    usedSlugs.add(slug);
+    const body = blocksToMarkdown(parsed.blocks, parsed.lang);
+    items.push({
+      date: parsed.date,
+      slug,
+      title: parsed.title,
+      canonicalUrl: parsed.canonicalUrl,
+      authorHandle: parsed.authorHandle,
+      authorName: parsed.authorName,
+      sourceUrl: parsed.sourceUrl,
+      originalFilename: parsed.originalFilename || path.basename(file),
+      classification: parsed.classification || '',
+      markdownPath: file,
+      body,
+      lang: parsed.lang,
+    });
+  }
+  const result: RunResult = {
+    date: opts.date!,
+    archivePath: path.dirname(files[0]),
+    items,
+    skipped,
+    written: 0,
+    warnings: [],
+  };
+  printResult(result);
+  if (items.length === 0) return result;
+  if (!opts.dryRun) {
+    writeDay(opts.repoRoot, opts.date!, items);
+    result.written = items.length;
+  }
+  return result;
+}
+
+function assertPublishable(label: string, canonicalUrl: string, lang: string, body: string): void {
+  if (!canonicalUrl || !isValidHttpUrl(canonicalUrl)) {
+    throw new Error(`${label}: canonicalUrl is missing or invalid`);
+  }
+  const { blocks } = markdownToPairedBlocks(body, lang);
+  if (originalTextOf(blocks).replace(/\s+/g, '').length < 8) {
+    throw new Error(`${label}: original text is missing`);
+  }
+  if (!isChineseLang(lang)) {
+    const missing = blocks.some(
+      (b) =>
+        (b.type === 'paragraph' || b.type === 'heading' || b.type === 'quote') &&
+        b.original.trim() &&
+        !(b.translation && b.translation.trim()),
+    );
+    if (missing) throw new Error(`${label}: non-Chinese article is missing translation`);
+  }
 }
 
 function resolveArchiveDir(input: string, date: string): string {
@@ -234,7 +344,10 @@ function buildItem(
 
   const mediaDir = path.join(dir, 'media');
   const publicPrefix = `/images/zhuan-md/${date}/${slug}`;
-  const body = rewriteMediaPaths(markdown, publicPrefix);
+  const rewritten = rewriteMediaPaths(markdown, publicPrefix);
+  const cleaned = cleanZhuanBody(rewritten, { title, date, slug, repoRoot: DEFAULT_ROOT });
+  const { lang } = markdownToPairedBlocks(cleaned.body);
+  assertPublishable(slug, url, lang, cleaned.body);
   if (existsSync(mediaDir) && !statSync(mediaDir).isDirectory()) {
     warnings.push(`${slug}: media 不是目录，跳过配图复制`);
   }
@@ -252,7 +365,8 @@ function buildItem(
       classification: (entry.classification || '').trim(),
       markdownPath: mdPath,
       mediaDir: existsSync(mediaDir) && statSync(mediaDir).isDirectory() ? mediaDir : undefined,
-      body,
+      body: cleaned.body,
+      lang,
     },
     warnings,
   };
@@ -349,6 +463,7 @@ export function renderZhuanFile(item: ZhuanItem): string {
     `originalFilename: ${yamlQuote(item.originalFilename)}`,
   ];
   if (item.classification) lines.push(`classification: ${yamlQuote(item.classification)}`);
+  if (item.lang) lines.push(`lang: ${yamlQuote(item.lang)}`);
   const body = item.body.replace(/^\uFEFF/, '').replace(/^\n+/, '');
   return `${lines.join('\n')}\n---\n\n${body.endsWith('\n') ? body : `${body}\n`}`;
 }

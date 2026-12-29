@@ -11,11 +11,6 @@ const imageSchema = z.object({
   canonicalUrl: z.string().url(),
 });
 
-const pairSchema = z.object({
-  original: z.string().min(1),
-  zh: z.string().min(1),
-});
-
 const itemSchema = z.object({
   date: dateString,
   sourceId: z.string(),
@@ -24,7 +19,6 @@ const itemSchema = z.object({
   canonicalUrl: z.string().url(),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   theme: z.string(),
-  // 2–3 sentence excerpts (not full posts/articles). Soft cap keeps schema honest.
   excerpt: z.string().max(900),
   excerptZh: z.string().max(900),
   summary: z.array(z.string()),
@@ -39,17 +33,62 @@ const briefs = defineCollection({
   }),
 });
 
-// Line-by-line cleaned original + Chinese pairs, joined to items by slug.
+const translation = z.string().nullable();
+
+const blockSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('paragraph'),
+    original: z.string().min(1),
+    translation,
+  }),
+  z.object({
+    type: z.literal('heading'),
+    original: z.string().min(1),
+    translation,
+    level: z.union([z.literal(2), z.literal(3), z.literal(4)]).optional().default(2),
+  }),
+  z.object({
+    type: z.literal('quote'),
+    original: z.string().min(1),
+    translation,
+  }),
+  z.object({
+    type: z.literal('list'),
+    original: z.string().min(1),
+    translation,
+    ordered: z.boolean().optional().default(false),
+    items: z.array(z.object({ original: z.string().min(1), translation })),
+  }),
+  z.object({
+    type: z.literal('code'),
+    original: z.string().min(1),
+    translation,
+    lang: z.string().optional().default(''),
+  }),
+  z.object({
+    type: z.literal('image'),
+    original: z.string().optional().default(''),
+    translation: z.null().optional().default(null),
+    src: z.string().min(1),
+    alt: z.string().optional().default(''),
+  }),
+  z.object({
+    type: z.literal('thread_break'),
+    original: z.string().optional().default(''),
+    translation: z.null().optional().default(null),
+  }),
+]);
+
 const fulltexts = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/fulltexts' }),
   schema: z.object({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     canonicalUrl: z.string().url(),
-    pairs: z.array(pairSchema).min(1),
+    lang: z.string().min(1),
+    blocks: z.array(blockSchema).min(1),
   }),
 });
 
-// User-archived 转 MD (full original markdown). Not filtered by the briefing source list.
 const zhuanMd = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/zhuan-md' }),
   schema: z.object({
@@ -62,6 +101,7 @@ const zhuanMd = defineCollection({
     sourceUrl: z.string().url(),
     originalFilename: z.string().optional().default(''),
     classification: z.string().optional().default(''),
+    lang: z.string().optional().default(''),
   }),
 });
 

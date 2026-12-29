@@ -8,55 +8,16 @@ authorName: "@DeepStarts"
 sourceUrl: "https://x.com/DeepStarts"
 originalFilename: "如何在2027年变得让人认不出来.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 如何在2027年变得让人认不出来
-
-> 中文文件名：如何在2027年变得让人认不出来.md
-> 原始标题：HOW TO BECOME UNRECOGNIZABLE IN 2027
-> 原始标题中文：如何在 2027 年变得让人认不出来
-
-## 元信息
-
-- 作者：Deep（@DeepStarts）
-- 作者简介：
-
-  AI creator | Indie dev | LLM | Dev Tools | GTM
-  AI 创作者 | 独立开发者 | 大语言模型 | 开发者工具 | GTM（市场进入策略）
-
-  https://t.co/TEEuoqVWw7 (2k+ users)
-  https://t.co/TEEuoqVWw7（2k+ 用户）
-
-  mail - mandeep.workss@gmail.com
-  邮箱 - mandeep.workss@gmail.com
-- 发布时间：2026-12-26 11:20:37（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-26T08:20:37.000Z
-- 原链接：https://x.com/DeepStarts/status/2136738943693435129?SJ=1o18bhmneFb0jDSXmsU&s=09
-- 规范 URL：https://x.com/DeepStarts/status/2136738943693435129
-- 规范键：x:status:2136738943693435129
-- 帖子类型：X Article。帖子正文只有短链 https://t.co/31iLYhZLq8 ，公开跳转解析为 https://x.com/i/article/2136463822470975488
-- 抓取时间：2026-12-27 17:38（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id，读取 article 字段（title、plain_text、cover_media、media_entities）。同一会话用 search_posts_all 按 conversation_id 核对回复。
-- 正文状态：完整。X Article 的 plain_text 全文收录，未截断。plain_text 中有 3 处图片占位符（01_section_lawyer.jpg、04_section_go_quiet.jpg、05_the_one_page.png），已在对应位置替换为已保存图片及图内文字转录。另有 2 张文章配图在 plain_text 中没有占位符，按图片内容与所在小节的对应关系插入：03（fewer trials. more facts.）放在“DECIDE ONCE”标题后的空行处；04（your mood doesn't get a vote.）放在“THE MIDDLE IS WHERE THE OLD YOU COMES BACK”一节末尾。
-- 引用帖：无引用帖
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无。会话搜索返回 25 条回复，均来自其他账号，未并入正文。
-- 媒体状态：封面图 1 张、文章配图 5 张，共 6 张，全部已保存到 media/。无视频、无音频。接口未返回 alt 文本。6 张图内文字均已转录。
-- 语言：英文。按“一行原文 + 一行中文翻译”分层排列。
-
-## 帖子正文
-
-https://t.co/31iLYhZLq8
 
 展开后的链接：https://x.com/i/article/2136463822470975488
 
 ## 封面图
 
-- 封面图（已保存）：[01-cover.jpg](https://drive.google.com/file/d/1zYMSdwNpO_ZT9X2ZQAx9WVSEuHo_lqUp/view)
-- 源链接：https://pbs.twimg.com/media/HaY-rCjboAAVGvD.jpg
 - 尺寸：1500x600，JPEG，312,144 字节
-- alt 文本：接口未返回 alt 文本
 
-![封面图](https://drive.google.com/file/d/1zYMSdwNpO_ZT9X2ZQAx9WVSEuHo_lqUp/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY-rCjboAAVGvD.jpg)
 
 封面图内文字转录：
 
@@ -91,12 +52,9 @@ At the end there's one page to fill in. Save this now, because you'll need that 
 
 [原文图片占位：INSERT IMAGE: 01_section_lawyer.jpg]
 
-- 配图 02（已保存）：[02-section-lawyer.png](https://drive.google.com/file/d/1EbM9txkdlidEtY0IUoh-eRGkLS-3wKmW/view)
-- 源链接：https://pbs.twimg.com/media/HaY_rYOb0AA77Vy.png
 - 尺寸：1600x900，PNG，926,923 字节
-- alt 文本：接口未返回 alt 文本
 
-![配图 02](https://drive.google.com/file/d/1EbM9txkdlidEtY0IUoh-eRGkLS-3wKmW/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY_rYOb0AA77Vy.png)
 
 图内文字转录：
 
@@ -166,13 +124,10 @@ Ten push ups will not change your body. Being someone who did them 40 days strai
 #### DECIDE ONCE
 #### 只决定一次
 
-- 配图 03（已保存）：[03-section-decide-once.png](https://drive.google.com/file/d/1kEHTmtV0TB3XPOBjkCe-l9dYux_BLwBu/view)
-- 源链接：https://pbs.twimg.com/media/HaY_yNhaMAA9WoG.png
 - 尺寸：1600x900，PNG，996,540 字节
-- alt 文本：接口未返回 alt 文本
 - 位置说明：plain_text 在本节标题后有一空行，但没有图片占位符；按图内文字与本节内容对应，放在此处。
 
-![配图 03](https://drive.google.com/file/d/1kEHTmtV0TB3XPOBjkCe-l9dYux_BLwBu/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY_yNhaMAA9WoG.png)
 
 图内文字转录：
 
@@ -218,13 +173,10 @@ On that day you don't need to feel anything. Do the smallest version and go to b
 And when you miss a day, and you will, go again the next morning. No restart date. No double punishment. Missing once is life. Missing twice is how the old you moves back in.
 当你漏掉一天——你一定会漏——第二天早上再继续。不要另定重启日。不要加倍惩罚。漏一次是生活。连续漏两次，就是旧的你搬回来的方式。
 
-- 配图 04（已保存）：[04-section-mood.png](https://drive.google.com/file/d/1ADEMMGbsomNif6JrJNNHw6YV_T-_1LHO/view)
-- 源链接：https://pbs.twimg.com/media/HaY_0opawAAEvrZ.png
 - 尺寸：1600x900，PNG，1,043,989 字节
-- alt 文本：接口未返回 alt 文本
 - 位置说明：plain_text 中没有这张图的占位符；按图内文字与本节末句“your mood no longer gets a vote”对应，放在本节末尾。
 
-![配图 04](https://drive.google.com/file/d/1ADEMMGbsomNif6JrJNNHw6YV_T-_1LHO/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY_0opawAAEvrZ.png)
 
 图内文字转录：
 
@@ -236,12 +188,9 @@ your mood doesn't get a vote.
 
 [原文图片占位：INSERT IMAGE: 04_section_go_quiet.jpg]
 
-- 配图 05（已保存）：[05-section-go-quiet.png](https://drive.google.com/file/d/1w959TmI6mxTlx0ziU1T7nqB9IjjaVXIW/view)
-- 源链接：https://pbs.twimg.com/media/HaY_3n4bsAA-dCg.png
 - 尺寸：1600x900，PNG，778,799 字节
-- alt 文本：接口未返回 alt 文本
 
-![配图 05](https://drive.google.com/file/d/1w959TmI6mxTlx0ziU1T7nqB9IjjaVXIW/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY_3n4bsAA-dCg.png)
 
 图内文字转录：
 
@@ -268,12 +217,9 @@ Some people will miss the old you. He was free every night and never made them f
 
 [原文图片占位：INSERT IMAGE: 05_the_one_page.png]
 
-- 配图 06（已保存）：[06-the-one-page.png](https://drive.google.com/file/d/1LedRRdn0n0ymtV77s44z97u9A1FkjFhh/view)
-- 源链接：https://pbs.twimg.com/media/HaY_efoaUAAx-NU.png
 - 尺寸：1500x2730，PNG，79,422 字节
-- alt 文本：接口未返回 alt 文本
 
-![配图 06](https://drive.google.com/file/d/1LedRRdn0n0ymtV77s44z97u9A1FkjFhh/view)
+![](/images/zhuan-md/2026-12-27/deepstarts-435129/media/HaY_efoaUAAx-NU.png)
 
 图内文字转录：
 
@@ -429,155 +375,3 @@ You'll struggle to answer, because nothing happened. There was a Tuesday, and yo
 
 Your first one is coming. He's already writing your reason to skip it.
 你的第一个这样的日子就要来了。他已经在写你跳过它的理由。
-
-## 同会话中的其他回复（非作者，未并入正文）
-
-会话搜索共返回 25 条回复，全部来自其他账号。以下按时间列出：
-
-1. 2026-12-26 11:22:40（UTC+3） abhinavigates https://x.com/abhinavigates/status/2136739461488955808
-
-   > @DeepStarts Bookmarked. Seems of a great use to me.
-   > @DeepStarts 已收藏。看起来对我很有用。
-
-2. 2026-12-26 11:22:42（UTC+3） NovaXCode https://x.com/NovaXCode/status/2136739467142574196
-
-   > @DeepStarts Must read
-   > @DeepStarts 必读
-
-3. 2026-12-26 11:26:09（UTC+3） shub0414 https://x.com/shub0414/status/2136740336898900412
-
-   > @DeepStarts Banger dropped👑
-   > @DeepStarts 炸裂佳作来了👑
-
-4. 2026-12-26 11:26:37（UTC+3） yashmp2004 https://x.com/yashmp2004/status/2136740451478876317
-
-   > @DeepStarts Must read article
-   > @DeepStarts 必读文章
-
-5. 2026-12-26 11:31:22（UTC+3） NitinthisSide_ https://x.com/NitinthisSide_/status/2136741647383958006
-
-   > @DeepStarts Checking this
-   > @DeepStarts 来看看这个
-
-6. 2026-12-26 11:32:09（UTC+3） Surendar__05 https://x.com/Surendar__05/status/2136741848009826355
-
-   > @DeepStarts Damn thanks for sharing
-   > @DeepStarts 哇，谢谢分享
-
-7. 2026-12-26 11:32:49（UTC+3） KrishnaBuildsAI https://x.com/KrishnaBuildsAI/status/2136742012351307811
-
-   > @DeepStarts Let me read it
-   > @DeepStarts 让我读一下
-
-8. 2026-12-26 11:37:24（UTC+3） Shahbaztwt https://x.com/Shahbaztwt/status/2136743167252725856
-
-   > @DeepStarts Worth reading
-   > @DeepStarts 值得一读
-
-9. 2026-12-26 11:41:09（UTC+3） heyyyyyieeee https://x.com/heyyyyyieeee/status/2136744111726375059
-
-   > @DeepStarts Worth reading
-   > @DeepStarts 值得一读
-
-10. 2026-12-26 11:43:23（UTC+3） Rohan_codes_ https://x.com/Rohan_codes_/status/2136744674295759065
-
-   > @DeepStarts Let it be...no worries 😀
-   > @DeepStarts 随它去吧……别担心 😀
-
-11. 2026-12-26 11:48:09（UTC+3） nini_webdev https://x.com/nini_webdev/status/2136745873476669791
-
-   > @DeepStarts Worth reading
-   > @DeepStarts 值得一读
-
-12. 2026-12-26 11:48:48（UTC+3） Samaytwt https://x.com/Samaytwt/status/2136746034093277617
-
-   > @DeepStarts Thanks for sharing
-   > @DeepStarts 谢谢分享
-
-13. 2026-12-26 11:51:05（UTC+3） neerajjj6785 https://x.com/neerajjj6785/status/2136746611976102156
-
-   > @DeepStarts Good read
-   > @DeepStarts 好文章
-
-14. 2026-12-26 11:51:37（UTC+3） droidbuilds https://x.com/droidbuilds/status/2136746746068013275
-
-   > @DeepStarts Great article bro
-   > @DeepStarts 好文章，兄弟
-
-15. 2026-12-26 12:01:22（UTC+3） _karanGhosh https://x.com/_karanGhosh/status/2136749198423003184
-
-   > @DeepStarts Must read this
-   > @DeepStarts 这个必读
-
-16. 2026-12-26 12:34:56（UTC+3） rakibalislamm https://x.com/rakibalislamm/status/2136757645243818122
-
-   > @DeepStarts Bangerrrr bro
-   > @DeepStarts 太炸了，兄弟
-
-   > Thanks for sharing
-   > 谢谢分享
-
-17. 2026-12-26 13:18:40（UTC+3） lrislzc https://x.com/lrislzc/status/2136768652406051280
-
-   > @DeepStarts Let me reading
-   > @DeepStarts 我来读读
-
-18. 2026-12-26 14:22:52（UTC+3） DennehyNiall https://x.com/DennehyNiall/status/2136784806977433726
-
-   > @DeepStarts Love this @DeepStarts
-   > @DeepStarts 喜欢这篇 @DeepStarts
-
-19. 2026-12-26 14:52:48（UTC+3） Omarw98 https://x.com/Omarw98/status/2136792342250115481
-
-   > @DeepStarts Nice article brother I realyy love reading it !!
-   > @DeepStarts 好文章，兄弟，我真的很喜欢读！！
-
-20. 2026-12-26 15:03:28（UTC+3） alwayspriyesh https://x.com/alwayspriyesh/status/2136795024235061333
-
-   > @DeepStarts Instructions unclear: I can't recognise my self 😂
-   > @DeepStarts 说明不清楚：我认不出我自己了 😂
-
-   > Great article btw 🔥
-   > 顺便说一句，好文章 🔥
-
-21. 2026-12-26 15:28:20（UTC+3） avinxshKD https://x.com/avinxshKD/status/2136801282744795583
-
-   > @DeepStarts Go quiet and come with the banger
-   > @DeepStarts 沉寂一阵，然后带来这篇炸裂之作
-
-   > Great read bruv
-   > 好文章，兄弟
-
-22. 2026-12-26 15:40:38（UTC+3） afiafi888 https://x.com/afiafi888/status/2136804380146094340
-
-   > @DeepStarts 引用しました。学びます。
-   > @DeepStarts 我引用了。会好好学习。
-
-23. 2026-12-26 17:05:33（UTC+3） 00xabhi https://x.com/00xabhi/status/2136825749994906032
-
-   > @DeepStarts Banger
-   > @DeepStarts 炸裂佳作
-
-24. 2026-12-27 09:40:09（UTC+3） SAN_AI_FACTS https://x.com/SAN_AI_FACTS/status/2137076047560778064
-
-   > @DeepStarts Worth it great ARTICLE
-   > @DeepStarts 值得，很棒的文章
-
-25. 2026-12-27 13:54:43（UTC+3） Satya_Alpha https://x.com/Satya_Alpha/status/2137140112005755375
-
-   > @DeepStarts Great article worh rearing
-   > @DeepStarts 好文章，值得一读（原文 worh rearing 为 worth reading 的拼写错误）
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 来源 | 状态 | Drive 链接 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-cover.jpg | X Article 封面图（image/jpeg，1500x600，312,144 字节） | https://pbs.twimg.com/media/HaY-rCjboAAVGvD.jpg | 已保存 | https://drive.google.com/file/d/1zYMSdwNpO_ZT9X2ZQAx9WVSEuHo_lqUp/view |
-| 02 | 02-section-lawyer.png | 文章配图，原文占位 01_section_lawyer.jpg（image/png，1600x900，926,923 字节） | https://pbs.twimg.com/media/HaY_rYOb0AA77Vy.png | 已保存 | https://drive.google.com/file/d/1EbM9txkdlidEtY0IUoh-eRGkLS-3wKmW/view |
-| 03 | 03-section-decide-once.png | 文章配图，plain_text 无占位符（image/png，1600x900，996,540 字节） | https://pbs.twimg.com/media/HaY_yNhaMAA9WoG.png | 已保存 | https://drive.google.com/file/d/1kEHTmtV0TB3XPOBjkCe-l9dYux_BLwBu/view |
-| 04 | 04-section-mood.png | 文章配图，plain_text 无占位符（image/png，1600x900，1,043,989 字节） | https://pbs.twimg.com/media/HaY_0opawAAEvrZ.png | 已保存 | https://drive.google.com/file/d/1ADEMMGbsomNif6JrJNNHw6YV_T-_1LHO/view |
-| 05 | 05-section-go-quiet.png | 文章配图，原文占位 04_section_go_quiet.jpg（image/png，1600x900，778,799 字节） | https://pbs.twimg.com/media/HaY_3n4bsAA-dCg.png | 已保存 | https://drive.google.com/file/d/1w959TmI6mxTlx0ziU1T7nqB9IjjaVXIW/view |
-| 06 | 06-the-one-page.png | 文章配图，原文占位 05_the_one_page.png（image/png，1500x2730，79,422 字节） | https://pbs.twimg.com/media/HaY_efoaUAAx-NU.png | 已保存 | https://drive.google.com/file/d/1LedRRdn0n0ymtV77s44z97u9A1FkjFhh/view |
-
-- 视频：无
-- 音频：无

@@ -8,49 +8,8 @@ authorName: "@Hamburgerai"
 sourceUrl: "https://x.com/Hamburgerai"
 originalFilename: "元认知拉爆学习决策与成长差距的唯一底层能力.md"
 classification: "待整理"
+lang: "zh"
 ---
-
-# 元认知：拉爆学习、决策与成长差距的唯一底层能力【译】
-
-> 中文文件名：元认知拉爆学习决策与成长差距的唯一底层能力.md
-> 原始标题：元认知：拉爆学习、决策与成长差距的唯一底层能力【译】
-
-## 元信息
-
-- 作者：蛋黄堡（@Hamburgerai）
-- 作者简介：
-
-  👨‍💻Vibe Coding/产品经理
-
-  Vibe Coding
-  氛围式编程
-
-  🔥learn in public/分享即学习
-
-  learn in public
-  公开学习
-
-  🎮Life is a game/做点有意思的
-
-  Life is a game
-  人生是一场游戏
-
-- 发布时间：2026-12-27 13:10:27（Africa/Addis_Ababa，UTC+3）；原始时间 2026-12-27T10:10:27.000Z
-- 原链接：https://x.com/Hamburgerai/status/2137128972932760006?LW=agA3RBKH1hoBV7Vc-Xw&s=09
-- 规范 URL：https://x.com/Hamburgerai/status/2137128972932760006
-- 规范键：x:status:2137128972932760006
-- 帖子类型：X Article。帖子附带短链 https://t.co/4yzdwc2tD5 ，公开跳转解析为 https://x.com/i/article/2136862436850573312
-- 原文出处：本文为译文。文章首行标注原文作者 alexei（@alexeixbt），“查看原文”链接为 https://x.com/alexeixbt/status/2088977666636489068
-- 抓取时间：2026-12-28 03:28（Africa/Addis_Ababa，UTC+3）
-- 抓取方式：内置公开 X 读取工具 get_posts_by_id，读取 article 字段（title、plain_text、cover_media、entities）。同一会话用 search_posts_all 按 conversation_id 核对回复。
-- 正文状态：完整。X Article 全文收录，未截断。内置接口返回的 plain_text 有 2 处汉字被替换成乱码占位符（“总觉得□□□己”3 个占位符、“瞬□□判断”2 个占位符）；已用同一文章的公开内容块（content.blocks）逐段比对，其余文字完全一致，这两处分别为“自己”和“间”，据此补全，补全后无残留占位符，未凭空补写。标题、分段、二级标题、引用块、有序列表和加粗按文章内容块还原。“查看原文”的链接目标取自文章 entities。
-- 引用帖：无引用帖
-- 回复对象：无（本帖不是回复）
-- 作者同会话自回复：无。会话搜索返回 3 条回复，均来自其他账号，未并入正文，列于文末。
-- 媒体状态：封面图 1 张，已保存到 media/。文章无其他配图（media_entities 为空）。无视频、无音频。接口未返回 alt 文本。封面图为插画，图内无文字。
-- 语言：中文。中文原文不重复翻译。正文中夹注的英文人名和术语保留在原句中，并在该段落后按“一行原文 + 一行中文翻译”补出对应译名（译名优先取自原句中紧邻的中文）。作者简介中的英文同样按此规则排列。
-
-## 帖子正文
 
 一个细思极恐的事情，今天脑子里闪过几千个念头，我居然连一个都没质疑过。
 这篇 x长文直接戳破了真相：没有自我监控的高智商，只是让你“更自信、更高效地犯错”。从“胜任错觉”到每天 3 个自检问题，全都是能立刻上手的硬干货。 https://t.co/4yzdwc2tD5
@@ -59,20 +18,13 @@ classification: "待整理"
 
 ## 封面图
 
-- 封面图（已保存）：[01-cover.jpg](https://drive.google.com/file/d/1oSzoI5L9DnkRhjpYQf40aFwSt0bdktuG/view)
-- 源链接：https://pbs.twimg.com/media/HaepFiubcAAqUwr.jpg
 - 尺寸：1200x480，JPEG，79,477 字节
-- alt 文本：接口未返回 alt 文本
 
-![封面图](https://drive.google.com/file/d/1oSzoI5L9DnkRhjpYQf40aFwSt0bdktuG/view)
+![](/images/zhuan-md/2026-12-28/hamburgerai-760006/media/01-cover.jpg)
 
 封面图内容：黑白插画。一个穿西装的人弯腰，把耳朵贴在一个放在草地上的巨大人脑模型上，脑后有放射状光束。图内无文字。
 
 ## X Article 全文
-
-原始标题：元认知：拉爆学习、决策与成长差距的唯一底层能力【译】
-
-原文作者：alexei（@alexeixbt）｜[查看原文](https://x.com/alexeixbt/status/2088977666636489068)
 
 你今天脑子里闪过了几千个念头。可你，连其中一个都没质疑过。
 
@@ -353,12 +305,3 @@ AI Skill
 3. 2026-12-27 21:46:17（UTC+3） Archer Sun（@slgxmf） https://x.com/slgxmf/status/2137258785605308831
 
    > @Hamburgerai 学习
-
-## 媒体汇总
-
-| 序号 | 文件 | 类型 | 来源 | 状态 | Drive 链接 |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 01-cover.jpg | X Article 封面图（image/jpeg，1200x480，79,477 字节） | https://pbs.twimg.com/media/HaepFiubcAAqUwr.jpg | 已保存 | https://drive.google.com/file/d/1oSzoI5L9DnkRhjpYQf40aFwSt0bdktuG/view |
-
-- 视频：无
-- 音频：无

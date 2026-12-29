@@ -8,75 +8,30 @@ authorName: "Hasan Toor"
 sourceUrl: "https://x.com/hasantoxr"
 originalFilename: "如何用AI把任何技能学快10倍.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 如何用 AI 把任何技能学快 10 倍
-
-- **原始标题：** 无（普通帖，无标题）。帖文原文「How to use AI to learn any skill 10x faster:」；图片第 1 页标题「How to Use AI to Learn Any Skill 10x Faster」，各页页眉均为「HOW TO USE AI TO LEARN ANY SKILL 10X FASTER」
-- **作者：** Hasan Toor（@hasantoxr）
-- **发布时间：** 2026-12-16 14:10:52（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-16T11:10:52.000Z）
-- **抓取时间：** 2026-12-17 08:40:27（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/hasantoxr/status/2133157908733125089
-- **原链接：** https://x.com/hasantoxr/status/2133157908733125089
-- **正文完整状态：** 完整。帖文文字为普通短帖，接口 `text` 完整；返回中无 `note_tweet`（非长帖）、无 `article`（非 X Article）。帖文主体内容是 10 张图片卡片（英文，PAGE 01–10 OF 10 / THE FIELD GUIDE），10 张均已保存。下文「图片文字转录」是从已保存图片逐张转录的卡片文字，并按「一行原文、一行中文翻译」排列。
-- **线程：** 按 `conversation_id:2133157908733125089` 检索会话，共 30 条（含主帖），其余 29 条均为其他用户的评论及 Grok 等账号的回复；作者本人在该会话中没有追加帖或回复，因此没有需要合并的作者线程内容。其他用户的评论不并入正文。
-- **归档说明：** 卡片文字为逐张查看图片后转录；图表中的文字标签照录，图中文字以外的图形不另行描述。第 2–10 页顶部重复出现的页眉「HOW TO USE AI TO LEARN ANY SKILL 10X FASTER」和底部页脚「@HASANTOXR · PAGE xx OF 10 / THE FIELD GUIDE」与第 1 页相同，按页照录在各页转录的开头和结尾。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 How to use AI to learn any skill 10x faster:
 
 如何用 AI 把任何技能学快 10 倍：
 
-短链：`https://t.co/RG2uYySscK` → 本帖的 10 张图片（https://x.com/hasantoxr/status/2133157908733125089/photo/1 至 /photo/10）
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/01-HZp_yDga4AAFAuQ.jpg)
 
-## 图片
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/02-HZp_ySnacAAsOM-.jpg)
 
-![图片 01/10：第 1 页封面「How to Use AI to Learn Any Skill 10x Faster」与第 01 节 The Tutor Problem](https://drive.google.com/file/d/1jKNLfBqQzUsC1NyQULLZ5YY7ZYY9uTEJ/view)
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/03-HZp_yhFbkAA9Vy6.jpg)
 
-- 图片 1：`01-HZp_yDga4AAFAuQ.jpg`，图片状态：**已保存** → [media/01-HZp_yDga4AAFAuQ.jpg](https://drive.google.com/file/d/1jKNLfBqQzUsC1NyQULLZ5YY7ZYY9uTEJ/view)（来源：https://pbs.twimg.com/media/HZp_yDga4AAFAuQ.jpg）
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/04-HZp_yuib0AAs-p9.jpg)
 
-![图片 02/10：第 02 节 What One-to-One Teaching Does 与第 03 节 The Harvard Experiment](https://drive.google.com/file/d/1AwE4_9oaxPryJAN_U34rF4mKHz74Er1-/view)
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/05-HZp_y9Ca0AAfNJR.jpg)
 
-- 图片 2：`02-HZp_ySnacAAsOM-.jpg`，图片状态：**已保存** → [media/02-HZp_ySnacAAsOM-.jpg](https://drive.google.com/file/d/1AwE4_9oaxPryJAN_U34rF4mKHz74Er1-/view)（来源：https://pbs.twimg.com/media/HZp_ySnacAAsOM-.jpg）
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/06-HZp_zJ5bEAA75og.jpg)
 
-![图片 03/10：第 04 节 The Trap: Answers Are Not Learning 与第 05 节 Turn It Into a Tutor](https://drive.google.com/file/d/1WR5lIcGNe04Haz7A2kC7qNRaQbR5aaLK/view)
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/07-HZp_zXsbcAAJn3j.jpg)
 
-- 图片 3：`03-HZp_yhFbkAA9Vy6.jpg`，图片状态：**已保存** → [media/03-HZp_yhFbkAA9Vy6.jpg](https://drive.google.com/file/d/1WR5lIcGNe04Haz7A2kC7qNRaQbR5aaLK/view)（来源：https://pbs.twimg.com/media/HZp_yhFbkAA9Vy6.jpg）
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/08-HZp_zlIbAAAyCE6.jpg)
 
-![图片 04/10：第 06 节 Step One Map the Skill First 与第 07 节 Step Two Struggle Before the Explanation](https://drive.google.com/file/d/1L2X6km9E-S_SOgCLgxE0zH9fznAE70Me/view)
-
-- 图片 4：`04-HZp_yuib0AAs-p9.jpg`，图片状态：**已保存** → [media/04-HZp_yuib0AAs-p9.jpg](https://drive.google.com/file/d/1L2X6km9E-S_SOgCLgxE0zH9fznAE70Me/view)（来源：https://pbs.twimg.com/media/HZp_yuib0AAs-p9.jpg）
-
-![图片 05/10：第 08 节 Step Three Make AI Quiz You](https://drive.google.com/file/d/1szl8ypONazGUgGxltF1N7-dIVHeESe-B/view)
-
-- 图片 5：`05-HZp_y9Ca0AAfNJR.jpg`，图片状态：**已保存** → [media/05-HZp_y9Ca0AAfNJR.jpg](https://drive.google.com/file/d/1szl8ypONazGUgGxltF1N7-dIVHeESe-B/view)（来源：https://pbs.twimg.com/media/HZp_y9Ca0AAfNJR.jpg）
-
-![图片 06/10：第 09 节 Step Four Space It Out 与第 10 节 Step Five Teach It Back](https://drive.google.com/file/d/1lXvdo0SlPJzY6B3fwQrjD3pGrx1nknN0/view)
-
-- 图片 6：`06-HZp_zJ5bEAA75og.jpg`，图片状态：**已保存** → [media/06-HZp_zJ5bEAA75og.jpg](https://drive.google.com/file/d/1lXvdo0SlPJzY6B3fwQrjD3pGrx1nknN0/view)（来源：https://pbs.twimg.com/media/HZp_zJ5bEAA75og.jpg）
-
-![图片 07/10：第 11 节 Step Six Practice With Instant Feedback](https://drive.google.com/file/d/1Gm3WzXSQfToLfM1wRtmecv0FhW2MTqbM/view)
-
-- 图片 7：`07-HZp_zXsbcAAJn3j.jpg`，图片状态：**已保存** → [media/07-HZp_zXsbcAAJn3j.jpg](https://drive.google.com/file/d/1Gm3WzXSQfToLfM1wRtmecv0FhW2MTqbM/view)（来源：https://pbs.twimg.com/media/HZp_zXsbcAAJn3j.jpg）
-
-![图片 08/10：第 12 节 Structure Beats Raw Access 与第 13 节 Verify What It Teaches You](https://drive.google.com/file/d/1mF5CAK7aD-SKgq16Uv-HEfsfDmoS8TgD/view)
-
-- 图片 8：`08-HZp_zlIbAAAyCE6.jpg`，图片状态：**已保存** → [media/08-HZp_zlIbAAAyCE6.jpg](https://drive.google.com/file/d/1mF5CAK7aD-SKgq16Uv-HEfsfDmoS8TgD/view)（来源：https://pbs.twimg.com/media/HZp_zlIbAAAyCE6.jpg）
-
-![图片 09/10：第 14 节 Five Ways to Fool Yourself](https://drive.google.com/file/d/1XvoYhuKK0JmIxS-2EFEhBDHmTONi6B4Z/view)
-
-- 图片 9：`09-HZp_z0SbEAAavDM.jpg`，图片状态：**已保存** → [media/09-HZp_z0SbEAAavDM.jpg](https://drive.google.com/file/d/1XvoYhuKK0JmIxS-2EFEhBDHmTONi6B4Z/view)（来源：https://pbs.twimg.com/media/HZp_z0SbEAAavDM.jpg）
-
-![图片 10/10：第 15 节 The Daily Learning Loop 与结论 Make AI Ask, Not Answer、参考文献](https://drive.google.com/file/d/1TqBdNOXTOvchf2UgKHtnZhP_LeHlvZcC/view)
-
-- 图片 10：`10-HZp_0BmbsAAX_0H.jpg`，图片状态：**已保存** → [media/10-HZp_0BmbsAAX_0H.jpg](https://drive.google.com/file/d/1TqBdNOXTOvchf2UgKHtnZhP_LeHlvZcC/view)（来源：https://pbs.twimg.com/media/HZp_0BmbsAAX_0H.jpg）
-
-## 图片文字转录（英文原文 + 中文翻译）
-
-### 图片 1（PAGE 01 OF 10）
-
-已保存副本：[media/01-HZp_yDga4AAFAuQ.jpg](https://drive.google.com/file/d/1jKNLfBqQzUsC1NyQULLZ5YY7ZYY9uTEJ/view)
+![](/images/zhuan-md/2026-12-17/hasantoxr-125089/media/09-HZp_z0SbEAAavDM.jpg)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -111,10 +66,6 @@ The average tutored student did better than roughly 98% of the classroom group. 
 
 @HASANTOXR · PAGE 01 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 01 页，共 10 页 / 实战指南
-
-### 图片 2（PAGE 02 OF 10）
-
-已保存副本：[media/02-HZp_ySnacAAsOM-.jpg](https://drive.google.com/file/d/1AwE4_9oaxPryJAN_U34rF4mKHz74Er1-/view)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -163,10 +114,6 @@ But the tutor wasn't plain ChatGPT. It was built to guide, not to answer.
 @HASANTOXR · PAGE 02 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 02 页，共 10 页 / 实战指南
 
-### 图片 3（PAGE 03 OF 10）
-
-已保存副本：[media/03-HZp_yhFbkAA9Vy6.jpg](https://drive.google.com/file/d/1WR5lIcGNe04Haz7A2kC7qNRaQbR5aaLK/view)
-
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
 
@@ -205,10 +152,6 @@ The difference was design. Give AI a role that forces you to think.
 
 @HASANTOXR · PAGE 03 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 03 页，共 10 页 / 实战指南
-
-### 图片 4（PAGE 04 OF 10）
-
-已保存副本：[media/04-HZp_yuib0AAs-p9.jpg](https://drive.google.com/file/d/1L2X6km9E-S_SOgCLgxE0zH9fznAE70Me/view)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -265,10 +208,6 @@ In practice: write your own answer, code or draft before you show the AI anythin
 @HASANTOXR · PAGE 04 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 04 页，共 10 页 / 实战指南
 
-### 图片 5（PAGE 05 OF 10）
-
-已保存副本：[media/05-HZp_y9Ca0AAfNJR.jpg](https://drive.google.com/file/d/1szl8ypONazGUgGxltF1N7-dIVHeESe-B/view)
-
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
 
@@ -306,10 +245,6 @@ AI 是完美的测验伙伴。它能按你的水平写出无限多的题目，�
 
 @HASANTOXR · PAGE 05 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 05 页，共 10 页 / 实战指南
-
-### 图片 6（PAGE 06 OF 10）
-
-已保存副本：[media/06-HZp_zJ5bEAA75og.jpg](https://drive.google.com/file/d/1lXvdo0SlPJzY6B3fwQrjD3pGrx1nknN0/view)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -350,10 +285,6 @@ If you can't explain it simply, you don't understand it yet. Flip the roles: mak
 
 @HASANTOXR · PAGE 06 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 06 页，共 10 页 / 实战指南
-
-### 图片 7（PAGE 07 OF 10）
-
-已保存副本：[media/07-HZp_zXsbcAAJn3j.jpg](https://drive.google.com/file/d/1Gm3WzXSQfToLfM1wRtmecv0FhW2MTqbM/view)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -405,10 +336,6 @@ AI 的反馈并不完美。但一百次快速、还不错的反馈，胜过每�
 @HASANTOXR · PAGE 07 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 07 页，共 10 页 / 实战指南
 
-### 图片 8（PAGE 08 OF 10）
-
-已保存副本：[media/08-HZp_zlIbAAAyCE6.jpg](https://drive.google.com/file/d/1mF5CAK7aD-SKgq16Uv-HEfsfDmoS8TgD/view)
-
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
 
@@ -450,10 +377,6 @@ You can do the same: paste in a trusted source, such as a textbook chapter or do
 @HASANTOXR · PAGE 08 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 08 页，共 10 页 / 实战指南
 
-### 图片 9（PAGE 09 OF 10）
-
-已保存副本：[media/09-HZp_z0SbEAAavDM.jpg](https://drive.google.com/file/d/1XvoYhuKK0JmIxS-2EFEhBDHmTONi6B4Z/view)
-
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
 
@@ -493,10 +416,6 @@ Build that test into every session: finish by closing the chat and solving one p
 
 @HASANTOXR · PAGE 09 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 09 页，共 10 页 / 实战指南
-
-### 图片 10（PAGE 10 OF 10）
-
-已保存副本：[media/10-HZp_0BmbsAAX_0H.jpg](https://drive.google.com/file/d/1TqBdNOXTOvchf2UgKHtnZhP_LeHlvZcC/view)
 
 HOW TO USE AI TO LEARN ANY SKILL 10X FASTER  
 如何用 AI 把任何技能学快 10 倍
@@ -576,18 +495,6 @@ AI 可以成为你有过的最好的导师，也可以成为最快的自欺方�
 @HASANTOXR · PAGE 10 OF 10 / THE FIELD GUIDE  
 @HASANTOXR · 第 10 页，共 10 页 / 实战指南
 
-**媒体汇总：**
-
 - 图片：10 张，全部已保存。
-  - 图片 1 `01-HZp_yDga4AAFAuQ.jpg`：**已保存** → https://drive.google.com/file/d/1jKNLfBqQzUsC1NyQULLZ5YY7ZYY9uTEJ/view
-  - 图片 2 `02-HZp_ySnacAAsOM-.jpg`：**已保存** → https://drive.google.com/file/d/1AwE4_9oaxPryJAN_U34rF4mKHz74Er1-/view
-  - 图片 3 `03-HZp_yhFbkAA9Vy6.jpg`：**已保存** → https://drive.google.com/file/d/1WR5lIcGNe04Haz7A2kC7qNRaQbR5aaLK/view
-  - 图片 4 `04-HZp_yuib0AAs-p9.jpg`：**已保存** → https://drive.google.com/file/d/1L2X6km9E-S_SOgCLgxE0zH9fznAE70Me/view
-  - 图片 5 `05-HZp_y9Ca0AAfNJR.jpg`：**已保存** → https://drive.google.com/file/d/1szl8ypONazGUgGxltF1N7-dIVHeESe-B/view
-  - 图片 6 `06-HZp_zJ5bEAA75og.jpg`：**已保存** → https://drive.google.com/file/d/1lXvdo0SlPJzY6B3fwQrjD3pGrx1nknN0/view
-  - 图片 7 `07-HZp_zXsbcAAJn3j.jpg`：**已保存** → https://drive.google.com/file/d/1Gm3WzXSQfToLfM1wRtmecv0FhW2MTqbM/view
-  - 图片 8 `08-HZp_zlIbAAAyCE6.jpg`：**已保存** → https://drive.google.com/file/d/1mF5CAK7aD-SKgq16Uv-HEfsfDmoS8TgD/view
-  - 图片 9 `09-HZp_z0SbEAAavDM.jpg`：**已保存** → https://drive.google.com/file/d/1XvoYhuKK0JmIxS-2EFEhBDHmTONi6B4Z/view
-  - 图片 10 `10-HZp_0BmbsAAX_0H.jpg`：**已保存** → https://drive.google.com/file/d/1TqBdNOXTOvchf2UgKHtnZhP_LeHlvZcC/view
 - 视频：无。
 - 音频：无。

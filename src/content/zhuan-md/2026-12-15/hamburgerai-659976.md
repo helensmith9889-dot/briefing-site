@@ -8,38 +8,21 @@ authorName: "蛋黄堡"
 sourceUrl: "https://x.com/Hamburgerai"
 originalFilename: "用AI学东西反倒变笨17%-7步把Agent练成顶级私教.md"
 classification: "Agent"
+lang: "zh"
 ---
 
-# 用 AI 学东西反倒变笨 17%？7 步把 Agent 练成顶级私教
-
-- **原始标题：** [译] 用 AI 学东西反倒变笨 17%？7 步把 Agent 练成顶级私教
-- **作者：** 蛋黄堡（@Hamburgerai）；文章为译者署名「[译]」，原文作者 Greg Isenberg（@gregisenberg）
-- **发布时间：** 2026-12-14 09:30:02（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-14T06:30:02.000Z）
-- **抓取时间：** 2026-12-15 03:41:58（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/Hamburgerai/status/2132362461873659976
-- **原链接：** https://x.com/Hamburgerai/status/2132362461873659976
 - **X Article：** https://x.com/i/article/2132317538851991552
 - **被译原文：** https://x.com/gregisenberg/status/2132214273338228872 （只记录链接，未另行归档）
 - **正文完整状态：** 完整。帖文正文为普通短帖，接口 `text` 完整，无长帖截断。帖文附带的官方 X Article 正文取自 `article.plain_text`（12178 字符）；按其块结构还原标题、列表、引用、链接和图片位置后，非空行与 `plain_text` 逐行一致（302/302 行）。中文原文，不重复翻译。线程：按 `conversation_id` 检索，本帖是会话首帖，其余 3 条是其他用户的评论，作者在本会话中没有续帖。帖文无附件图片、无视频；文章有封面 1 张、正文插图 4 张，共 5 张，均已保存到本条目 media/。
 - **归档说明：** 文章内多段提示词、示例文件和模板在原结构中是带换行的普通段落，本文用引用块保留其换行；文件夹结构用代码块保留对齐。原文第 188、212 段中的 `**` 是原文自带的字符，按原样保留。
 
-## 帖文正文（中文原文）
-
 这绝对是今年在 X 上看到最狠、最落地的「AI Agent 万能学习法」！
 
 不管你是想学增长、写代码、做设计、谈销售还是啃外语，文章里的 7 步实战法 + 1 条总提示词，都能把 Claude/ChatGPT/Gemini/Grok 变成你的专属魔鬼私教。
 
-短链展开：`https://t.co/YIwMIDNWqq` → https://x.com/i/article/2132317538851991552 （本帖附带的 X Article，全文见下）
-
-## 文章封面
-
-![文章封面：插画，戴眼镜的人捧着一本打开的深绿色书，书后探出一个小机器人，周围有灯泡、调色盘、笔记本电脑、麦克风、地球仪和上升柱状图。](https://pbs.twimg.com/media/HZeDhzYbYAA-K_R.jpg)
-
-- 图片状态：**已保存** → [media/cover-HZeDhzYbYAA-K_R.jpg](https://drive.google.com/file/d/1RUb-Y6WXDhim6yC1EpWkk3l5bhX4WJXZ/view)（来源：https://pbs.twimg.com/media/HZeDhzYbYAA-K_R.jpg）
+![](https://pbs.twimg.com/media/HZeDhzYbYAA-K_R.jpg)
 
 ## 文章正文：[译] 用 AI 学东西反倒变笨 17%？7 步把 Agent 练成顶级私教
-
-原文作者：Greg Isenberg（@gregisenberg）｜[查看原文](https://x.com/gregisenberg/status/2132214273338228872)｜
 
 有一种用 AI Agent 学习的方法，能让你在所属行业里，对几乎所有人形成降维打击。
 
@@ -97,9 +80,7 @@ classification: "Agent"
 
 停下来花几秒钟，认真给最后一个问题想个答案。
 
-![插图 1：卡片「01 / 做出你的判断 · DUOLINGO（多邻国）」，标题「什么条件才算『续上连胜』？」。方案 A「必须达标每日目标」：定下每天学 5 节课，当天只学了 4 节。你的连胜记录直接清零。方案 B「学完 1 节课即可」：定下每天学 5 节课，当天只学了 4 节。你的连胜记录继续保留。下方：「哪一组两周后留存的人更多？」「拍板之前，你还想多看哪个指标？」](https://pbs.twimg.com/media/HZeDlTdacAEq17y.jpg)
-
-- 图片状态：**已保存** → [media/01-HZeDlTdacAEq17y.jpg](https://drive.google.com/file/d/1wTiiaJRTyzzWQDmUV3gjI4LUOlXDR0aL/view)（来源：https://pbs.twimg.com/media/HZeDlTdacAEq17y.jpg）
+![](https://pbs.twimg.com/media/HZeDlTdacAEq17y.jpg)
 
 [多邻国真的跑了这个实验](https://blog.duolingo.com/improving-the-streak/)。
 
@@ -177,9 +158,7 @@ classification: "Agent"
 
 假设现在是 **6 月 30 日晚上**。我把自家 App 的一组数据甩给你（为了方便一起推演，这组数是编的）。
 
-![插图 2：卡片「02 / 第一份实战作业 · 模拟数据」，标题「创始人等着要你的答案。」，标签「报表生成日期：6 月 30 日」。表格列：注册日期、注册人数、7 日内回访人数、回访率；行：6 月 2 日｜100｜40｜40%；6 月 16 日｜200｜70｜35%；6 月 29 日｜500｜50｜10%。下方：“我们好不容易把注册量拉上来了，为什么回访率暴跌了？”](https://pbs.twimg.com/media/HZeDnW2aUAAbf8A.jpg)
-
-- 图片状态：**已保存** → [media/02-HZeDnW2aUAAbf8A.jpg](https://drive.google.com/file/d/1qWYZUS1hJnFp-TB6piA-jjZ_BfF30xxm/view)（来源：https://pbs.twimg.com/media/HZeDnW2aUAAbf8A.jpg）
+![](https://pbs.twimg.com/media/HZeDnW2aUAAbf8A.jpg)
 
 6 月 2 日注册的 100 人里，7 天内回访了 40 人（40%）。
 
@@ -379,9 +358,7 @@ learn/
 
 你觉得哪个版本转化率最高？你有多大把握？要向同事解释原因，你会怎么说？
 
-![插图 3：卡片「03 / 做出你的判断 · 英国器官捐献登记实验」，标题「哪个版本的邀请转化率更高？」。A「纯邀请文案」：直接弹出一条提示，邀请用户登记成为器官捐献者。B「加上一句话」：同样是邀请文案，加一句「每天都有数千人登记」。C「再加上照片」：文案和 B 完全相同，再配上一张面带微笑的人群合影。下方：看结果之前，先给这三个版本的表现排个序。](https://pbs.twimg.com/media/HZeDpaDbEAAf8OA.jpg)
-
-- 图片状态：**已保存** → [media/03-HZeDpaDbEAAf8OA.jpg](https://drive.google.com/file/d/1H2y3cMrGBwxnrX9EVOcCWJq8DA2qof4S/view)（来源：https://pbs.twimg.com/media/HZeDpaDbEAAf8OA.jpg）
+![](https://pbs.twimg.com/media/HZeDpaDbEAAf8OA.jpg)
 
 [这场覆盖超百万人的 8 版本大规模实验](https://pmc.ncbi.nlm.nih.gov/articles/PMC6150960/)揭晓了结果：
 
@@ -425,9 +402,7 @@ learn/
 
 > 你能不能在 10 分钟里沉浸式猛刷想练的技能，全程一次都不用停下来纠结“下一句该给 AI 发什么 Prompt”？
 
-![插图 4：模拟器界面「GREG ISENBERG / 实战模拟器 · 报表 01」，标题「做出你的判断。」，题干：“我们改了新用户引导流程，最后一组用的是新版。拿它和第一组对比，你会保留这次改动吗？”表格「7 日内回访数据」，标签「6 月 28 日」；列：注册日期、注册人数、回访人数、回访率；行：6 月 1 日｜300｜135｜45%；6 月 10 日｜300｜150｜50%；6 月 19 日｜600｜270｜45%。注：注册后第 1～7 天内回访每人计 1 次。本模拟报表包含截至所示日期当日结束时的全部数据。「你会怎么回复创始人？」输入框内容：「我会先核对报表日期，然后再同时对比实际回访人数和对应的回访率。」按钮「查看推理过程」「换一份新报表 ↗」。](https://pbs.twimg.com/media/HZeDri8aEAA16K_.jpg)
-
-- 图片状态：**已保存** → [media/04-HZeDri8aEAA16K_.jpg](https://drive.google.com/file/d/1ohVFzroR-TGcDNtJM7kHNsnG6okix5-y/view)（来源：https://pbs.twimg.com/media/HZeDri8aEAA16K_.jpg）
+![](https://pbs.twimg.com/media/HZeDri8aEAA16K_.jpg)
 
 这套路往任何领域套都好使。
 
@@ -644,12 +619,5 @@ Greg Isenberg
 
 我是蛋黄堡（@Hamburgerai），谢谢支持。 持续分享：高质量 AI 提示词与视觉美学拆解｜实用开源 AI Skill 与自动化工作流｜自媒体与 𝕏 提效工具一线实测。
 
-**媒体汇总：**
-
 - 图片：5 张，全部已保存。
-  - 封面 `cover-HZeDhzYbYAA-K_R.jpg`：**已保存** → https://drive.google.com/file/d/1RUb-Y6WXDhim6yC1EpWkk3l5bhX4WJXZ/view
-  - 插图 1 `01-HZeDlTdacAEq17y.jpg`：**已保存** → https://drive.google.com/file/d/1wTiiaJRTyzzWQDmUV3gjI4LUOlXDR0aL/view
-  - 插图 2 `02-HZeDnW2aUAAbf8A.jpg`：**已保存** → https://drive.google.com/file/d/1qWYZUS1hJnFp-TB6piA-jjZ_BfF30xxm/view
-  - 插图 3 `03-HZeDpaDbEAAf8OA.jpg`：**已保存** → https://drive.google.com/file/d/1H2y3cMrGBwxnrX9EVOcCWJq8DA2qof4S/view
-  - 插图 4 `04-HZeDri8aEAA16K_.jpg`：**已保存** → https://drive.google.com/file/d/1ohVFzroR-TGcDNtJM7kHNsnG6okix5-y/view
 - 视频：无。

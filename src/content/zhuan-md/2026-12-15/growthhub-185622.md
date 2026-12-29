@@ -8,20 +8,8 @@ authorName: "Growth Labs"
 sourceUrl: "https://x.com/growthhub_"
 originalFilename: "如何运用博弈论在人生中取胜.md"
 classification: "待整理"
+lang: "en"
 ---
-
-# 如何运用博弈论在人生中取胜
-
-- **原始标题：** 帖文没有单独标题。帖文原文：「How to use game of theory to win at life.」（原文如此）。所附 11 页图文指南第 1 页标题：「HOW TO USE GAME THEORY TO WIN AT LIFE」。
-- **作者：** Growth Labs（@growthhub_）
-- **发布时间：** 2026-12-13 04:40:00（非洲/亚的斯亚贝巴时间，UTC+3；取自 X 帖 `created_at` 2026-12-13T01:40:00.000Z）
-- **抓取时间：** 2026-12-15 18:20:35（非洲/亚的斯亚贝巴时间，UTC+3）
-- **规范URL：** https://x.com/growthhub_/status/2131927081634185622
-- **原链接：** https://x.com/growthhub_/status/2131927081634185622
-- **正文完整状态：** 完整。帖文为普通短帖，接口 `text` 完整。帖文附带 11 张图片，是一份 11 页的英文图文指南（页脚标注 PAGE 01–11 / THE FIELD GUIDE），指南文字逐页查看图片后转录，并按「一行原文、一行中文翻译」附中文翻译。图表和表格按图中内容转写为文字或 Markdown 表格。线程：按 `conversation_id` 检索并翻完所有页，作者本人另有 2 条回复，已按时间附在下文并翻译；作者所回复的评论一并列出以保留上下文。其他用户的评论和 Grok 的回复不属于作者正文，未收录。媒体：图片 11 张，均已保存。无视频。
-- **归档说明：** 图文指南署名 @MentalityOfMenX（页面页眉为 MENTALITYOFMENX / SPECIAL REPORT，日期 DECEMBER 2026），由 @growthhub_ 以图片形式发布。指南末页列出的参考链接只记录原文链接。
-
-## 帖文正文（英文原文 + 中文翻译）
 
 How to use game of theory to win at life.
 
@@ -37,9 +25,7 @@ How to use game of theory to win at life.
 
 ### 第 1 页
 
-![第 1 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydoWgAAE9GP.jpg)
-
-- 图片状态：**已保存** → [media/01-HZXlydoWgAAE9GP.jpg](https://drive.google.com/file/d/1_bLVowgYiAH0Llbs1162BSx_1EuSOuLH/view)（来源：https://pbs.twimg.com/media/HZXlydoWgAAE9GP.jpg）
+![](https://pbs.twimg.com/media/HZXlydoWgAAE9GP.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -113,9 +99,7 @@ Add a seventh: **What rules or obligations constrain the choices?** In the workp
 
 ### 第 2 页
 
-![第 2 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydvXAAEys9z.jpg)
-
-- 图片状态：**已保存** → [media/02-HZXlydvXAAEys9z.jpg](https://drive.google.com/file/d/1P7-bHWbm1w67W3zYMD4yHyQCbian6UiJ/view)（来源：https://pbs.twimg.com/media/HZXlydvXAAEys9z.jpg）
+![](https://pbs.twimg.com/media/HZXlydvXAAEys9z.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -221,9 +205,7 @@ To move from a safe but modest equilibrium to a higher-value one, make participa
 
 ### 第 3 页
 
-![第 3 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydeWUAAHzfe.jpg)
-
-- 图片状态：**已保存** → [media/03-HZXlydeWUAAHzfe.jpg](https://drive.google.com/file/d/1y9eabypULgQtWmj8Lf6YBFfH_TXqhqQN/view)（来源：https://pbs.twimg.com/media/HZXlydeWUAAHzfe.jpg）
+![](https://pbs.twimg.com/media/HZXlydeWUAAHzfe.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -297,9 +279,7 @@ When the one-shot dilemma has a unique defection equilibrium, the end date is fi
 
 ### 第 4 页
 
-![第 4 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlyeWXUAAGHkQ.jpg)
-
-- 图片状态：**已保存** → [media/04-HZXlyeWXUAAGHkQ.jpg](https://drive.google.com/file/d/1hTCvArV6ZwJiUIHK8kb2qGKR-zss3qzM/view)（来源：https://pbs.twimg.com/media/HZXlyeWXUAAGHkQ.jpg）
+![](https://pbs.twimg.com/media/HZXlyeWXUAAGHkQ.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -377,9 +357,7 @@ Commitments have costs. A rigid promise can eliminate a valuable option when cir
 
 ### 第 5 页
 
-![第 5 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydkWEAAsll4.jpg)
-
-- 图片状态：**已保存** → [media/05-HZXlydkWEAAsll4.jpg](https://drive.google.com/file/d/14Q1VofJmX_OyX211uUETmpthkLpR_zrB/view)（来源：https://pbs.twimg.com/media/HZXlydkWEAAsll4.jpg）
+![](https://pbs.twimg.com/media/HZXlydkWEAAsll4.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -453,9 +431,7 @@ If everyone repeatedly avoids maintenance, documentation, or mentoring, the prob
 
 ### 第 6 页
 
-![第 6 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydfXMAALlIE.jpg)
-
-- 图片状态：**已保存** → [media/06-HZXlydfXMAALlIE.jpg](https://drive.google.com/file/d/1aieNH1_Cl2IFb24wCsA3_qMVlL1luh-0/view)（来源：https://pbs.twimg.com/media/HZXlydfXMAALlIE.jpg）
+![](https://pbs.twimg.com/media/HZXlydfXMAALlIE.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -541,9 +517,7 @@ In real purchases, projects, partnerships or investments, establish a price ceil
 
 ### 第 7 页
 
-![第 7 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydeXoAAYNsV.jpg)
-
-- 图片状态：**已保存** → [media/07-HZXlydeXoAAYNsV.jpg](https://drive.google.com/file/d/1qAKApeMvLO-uD3ai_AEm0MQQzOpCNnQL/view)（来源：https://pbs.twimg.com/media/HZXlydeXoAAYNsV.jpg）
+![](https://pbs.twimg.com/media/HZXlydeXoAAYNsV.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -641,9 +615,7 @@ This is an application of repeated-game reasoning, not a claim about any platfor
 
 ### 第 8 页
 
-![第 8 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydoXYAEVT7S.jpg)
-
-- 图片状态：**已保存** → [media/08-HZXlydoXYAEVT7S.jpg](https://drive.google.com/file/d/1qx3Yms33qmFR-rFrmRWdRRibo-8MoY4L/view)（来源：https://pbs.twimg.com/media/HZXlydoXYAEVT7S.jpg）
+![](https://pbs.twimg.com/media/HZXlydoXYAEVT7S.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -809,9 +781,7 @@ One final test cuts through most of these errors: **What would change your mind?
 
 ### 第 9 页
 
-![第 9 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlyeOWoAAmRgN.jpg)
-
-- 图片状态：**已保存** → [media/09-HZXlyeOWoAAmRgN.jpg](https://drive.google.com/file/d/1llJL_9ESotOjzLGM_ZQ2zvBzCsFpnSGd/view)（来源：https://pbs.twimg.com/media/HZXlyeOWoAAmRgN.jpg）
+![](https://pbs.twimg.com/media/HZXlyeOWoAAmRgN.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -889,9 +859,7 @@ When probabilities cannot responsibly be estimated, use scenarios: the cooperati
 
 ### 第 10 页
 
-![第 10 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydkXkAAzRLG.jpg)
-
-- 图片状态：**已保存** → [media/10-HZXlydkXkAAzRLG.jpg](https://drive.google.com/file/d/1hEU5vzyadQa1wxeVfVl4Yn-G0aSO33oE/view)（来源：https://pbs.twimg.com/media/HZXlydkXkAAzRLG.jpg）
+![](https://pbs.twimg.com/media/HZXlydkXkAAzRLG.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -973,9 +941,7 @@ A **signaling game** involves hidden information; seek verifiable evidence. In a
 
 ### 第 11 页
 
-![第 11 页：HOW TO USE GAME THEORY TO WIN AT LIFE 图文指南。](https://pbs.twimg.com/media/HZXlydhXAAAnl_5.jpg)
-
-- 图片状态：**已保存** → [media/11-HZXlydhXAAAnl_5.jpg](https://drive.google.com/file/d/1HMITlKzYxyCilnjkwPytR6XusPrNMhQe/view)（来源：https://pbs.twimg.com/media/HZXlydhXAAAnl_5.jpg）
+![](https://pbs.twimg.com/media/HZXlydhXAAAnl_5.jpg)
 
 图中文字（英文原文 + 中文翻译）：
 
@@ -1069,8 +1035,6 @@ https://ocw.mit.edu/courses/15-025-game-theory-for-strategic-advantage-spring-20
 
 @MentalityOfMenX · 第 11 页 / 实用指南
 
-## 作者在线程中的回复
-
 ### 作者自回复（推广）
 
 - Growth Labs（@growthhub_），2026-12-13 17:48:51（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/growthhub_/status/2132125603352469586 ，回复本帖。
@@ -1091,8 +1055,6 @@ Join here: https://t.co/sGpdQdCf4x
 
 点击这里加入：https://t.co/sGpdQdCf4x
 
-短链展开：`https://t.co/sGpdQdCf4x` → https://burntheshipsnow.substack.com/ （站外订阅页，只记录链接）
-
 ### 作者回复评论
 
 被回复的评论：
@@ -1108,19 +1070,3 @@ Join here: https://t.co/sGpdQdCf4x
 @michenotes Facts. Reading the room and understanding what drives people solves half of life’s problems before they even start.
 
 @michenotes 说得对。察言观色、理解人们的驱动力，能在人生中一半的问题开始之前就把它们解决掉。
-
-## 媒体汇总
-
-- 图片：11 张，全部已保存。
-  - 第 1 页 `01-HZXlydoWgAAE9GP.jpg`：**已保存** → https://drive.google.com/file/d/1_bLVowgYiAH0Llbs1162BSx_1EuSOuLH/view
-  - 第 2 页 `02-HZXlydvXAAEys9z.jpg`：**已保存** → https://drive.google.com/file/d/1P7-bHWbm1w67W3zYMD4yHyQCbian6UiJ/view
-  - 第 3 页 `03-HZXlydeWUAAHzfe.jpg`：**已保存** → https://drive.google.com/file/d/1y9eabypULgQtWmj8Lf6YBFfH_TXqhqQN/view
-  - 第 4 页 `04-HZXlyeWXUAAGHkQ.jpg`：**已保存** → https://drive.google.com/file/d/1hTCvArV6ZwJiUIHK8kb2qGKR-zss3qzM/view
-  - 第 5 页 `05-HZXlydkWEAAsll4.jpg`：**已保存** → https://drive.google.com/file/d/14Q1VofJmX_OyX211uUETmpthkLpR_zrB/view
-  - 第 6 页 `06-HZXlydfXMAALlIE.jpg`：**已保存** → https://drive.google.com/file/d/1aieNH1_Cl2IFb24wCsA3_qMVlL1luh-0/view
-  - 第 7 页 `07-HZXlydeXoAAYNsV.jpg`：**已保存** → https://drive.google.com/file/d/1qAKApeMvLO-uD3ai_AEm0MQQzOpCNnQL/view
-  - 第 8 页 `08-HZXlydoXYAEVT7S.jpg`：**已保存** → https://drive.google.com/file/d/1qx3Yms33qmFR-rFrmRWdRRibo-8MoY4L/view
-  - 第 9 页 `09-HZXlyeOWoAAmRgN.jpg`：**已保存** → https://drive.google.com/file/d/1llJL_9ESotOjzLGM_ZQ2zvBzCsFpnSGd/view
-  - 第 10 页 `10-HZXlydkXkAAzRLG.jpg`：**已保存** → https://drive.google.com/file/d/1hEU5vzyadQa1wxeVfVl4Yn-G0aSO33oE/view
-  - 第 11 页 `11-HZXlydhXAAAnl_5.jpg`：**已保存** → https://drive.google.com/file/d/1HMITlKzYxyCilnjkwPytR6XusPrNMhQe/view
-- 视频：无。
