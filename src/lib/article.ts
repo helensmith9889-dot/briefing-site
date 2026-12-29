@@ -49,9 +49,18 @@ export type StructuredArticle = {
 };
 
 const HAN_RE = /\p{Script=Han}/u;
-const KANA_RE = /[\u3040-\u30ff]/;
+const HIRAGANA_RE = /\p{Script=Hiragana}/u;
+const KATAKANA_RE = /\p{Script=Katakana}/u;
 const ARABIC_RE = /[\u0600-\u06FF]/;
 const CYRILLIC_RE = /[\u0400-\u04FF]/;
+
+export function hanCount(text: string): number {
+  return [...text].filter((c) => HAN_RE.test(c)).length;
+}
+
+export function kanaCount(text: string): number {
+  return [...text].filter((c) => HIRAGANA_RE.test(c) || KATAKANA_RE.test(c)).length;
+}
 
 export function hanRatio(text: string): number {
   const chars = [...text.replace(/\s+/g, '')];
@@ -59,21 +68,99 @@ export function hanRatio(text: string): number {
   return chars.filter((c) => HAN_RE.test(c)).length / chars.length;
 }
 
+/** True when kana is a real writing system in the text, not a stray name/quote. */
+export function isPrimarilyJapanese(text: string): boolean {
+  const han = hanCount(text);
+  const kana = kanaCount(text);
+  if (kana === 0) return false;
+  const cjk = han + kana;
+  if (cjk === 0) return false;
+  return kana >= 6 && kana / cjk >= 0.08;
+}
+
 export function looksLikeChinese(text: string): boolean {
   if (!text.trim()) return false;
-  if (KANA_RE.test(text) || ARABIC_RE.test(text) || CYRILLIC_RE.test(text)) return false;
+  if (isPrimarilyJapanese(text) || ARABIC_RE.test(text) || CYRILLIC_RE.test(text)) return false;
   return hanRatio(text) >= 0.28;
 }
 
 export function detectLang(text: string): string {
   const t = text || '';
-  if (KANA_RE.test(t)) return 'ja';
+  if (isPrimarilyJapanese(t)) return 'ja';
   if (ARABIC_RE.test(t)) return 'ar';
   if (CYRILLIC_RE.test(t)) return 'ru';
   if (hanRatio(t) >= 0.25) return 'zh';
   if (/[àâäéèêëïîôùûçœ]/i.test(t) && /\b(le|la|les|des|une|est|dans|pour)\b/i.test(t)) return 'fr';
   if (/[áéíóúñ¿¡]/i.test(t) && /\b(el|la|los|las|que|una|para)\b/i.test(t)) return 'es';
   return 'en';
+}
+
+function identKey(text: string): string {
+  return text
+    .replace(/[：:]/g, ':')
+    .replace(/[／/]/g, '/')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
+/** URLs, numbers, and identifiers copied onto the next line as a "translation". */
+export function isIdentifierDuplicate(a: string, b: string): boolean {
+  const na = identKey(a);
+  const nb = identKey(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const strip = (s: string) => s.replace(/[^\w./@%+-]/g, '');
+  const sa = strip(na);
+  const sb = strip(nb);
+  return Boolean(sa && sa === sb && sa.length >= 2);
+}
+
+/** Weaker than looksLikeChinese: enough to pair a foreign line with its Chinese follow-up. */
+export function isLikelyTranslationOf(original: string, candidate: string): boolean {
+  if (!candidate.trim()) return false;
+  if (!looksLikeChinese(original) && isIdentifierDuplicate(original, candidate)) return true;
+  const hCand = hanCount(candidate);
+  const hOrig = hanCount(original);
+  const looksZh = looksLikeChinese(candidate) || (hCand > 0 && hCand > hOrig);
+  if (!looksZh) return false;
+  // A real line-by-line translation is near the source length, not a following section.
+  if (candidate.length > original.length * 4 + 80) return false;
+  return true;
+}
+
+const BARE_IDENT_RE =
+  /^(?:[@#][\w.]+|https?:\/\/\S+|[\d\s./:：~%-]+|[A-Za-z0-9_./+~`<>'\[\]-]{1,60}|[↕→←↑↓+\-*/=<>~|]+)$/i;
+
+export function isBareIdentifier(text: string): boolean {
+  const t = text.trim().replace(/^\*+|\*+$/g, '').trim();
+  if (!t) return true;
+  if (t.length <= 4 && hanCount(t) === 0) return true;
+  if (BARE_IDENT_RE.test(t)) return true;
+  if (/^图\s*\d+/.test(t) && t.length < 28) return true;
+  const words = t.split(/\s+/).filter(Boolean);
+  if (
+    hanCount(t) === 0 &&
+    words.length <= 6 &&
+    t.length < 56 &&
+    !/[.!?。](?:\s|$)/.test(t) &&
+    !/[!?。]/.test(t)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function isAlreadyBilingual(text: string): boolean {
+  return hanCount(text) >= 2 && /[A-Za-z]{3,}/.test(text) && hanRatio(text) >= 0.1;
+}
+
+export function needsTranslation(lang: string, original: string): boolean {
+  if (isChineseLang(lang)) return false;
+  if (!original.trim()) return false;
+  if (looksLikeChinese(original)) return false;
+  if (isAlreadyBilingual(original)) return false;
+  if (isBareIdentifier(original)) return false;
+  return true;
 }
 
 export function isChineseLang(lang: string | undefined): boolean {

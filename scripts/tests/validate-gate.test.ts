@@ -112,6 +112,10 @@ Hello there friends.
 
 你好朋友们。
 
+## 附注：同会话回复
+
+unrelated reply leftover
+
 **被译原文：** https://x.com/a/status/2
 **正文完整状态：** 完整。
 **归档说明：** 不要出现。
@@ -123,7 +127,41 @@ entities.urls leftover
     const result = validateRepo(root);
     assert.equal(result.ok, false);
     const messages = result.issues.map((i) => i.message).join('\n');
-    assert.match(messages, /被译原文|正文完整状态|归档说明|entities\.urls|配图 URL|并入来源/);
+    assert.match(messages, /被译原文|正文完整状态|归档说明|entities\.urls|配图 URL|并入来源|附注：同会话|same-thread-notes/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('validate fails newly discovered archive metadata leaks', () => {
+  const root = fixtureRepo();
+  try {
+    writeFileSync(
+      path.join(root, 'src/content/zhuan-md/2026-12-28/ok-123456.md'),
+      `---
+date: "2026-12-28"
+slug: ok-123456
+title: "Hello"
+canonicalUrl: "https://x.com/a/status/1"
+authorHandle: "a"
+authorName: "A"
+sourceUrl: "https://x.com/a"
+lang: "en"
+---
+
+Hello there friends.
+
+你好朋友们。
+
+- 归档位置：个人 / 待整理
+- 图片源链接：https://pbs.twimg.com/media/abc.jpg
+- 作者后续对他人的回复未并入。
+`,
+    );
+    const result = validateRepo(root);
+    assert.equal(result.ok, false);
+    const messages = result.issues.map((i) => i.message).join('\n');
+    assert.match(messages, /归档位置|图片源链接|作者后续对他人的回复未并入|archive-location|media-source-link|replies-not-merged/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
