@@ -19,39 +19,88 @@
       "translation": "这个「邮件列表混乱」的 AI 版本是："
     },
     {
-      "type": "paragraph",
-      "original": "1. i am talking to my agent",
-      "translation": "1. 我在跟我的 agent 聊天"
+      "type": "list",
+      "original": "i am talking to my agent",
+      "translation": "我在跟我的 agent 聊天",
+      "ordered": true,
+      "items": [
+        {
+          "original": "i am talking to my agent",
+          "translation": "我在跟我的 agent 聊天"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "2. i get a response that i need peer input on",
-      "translation": "2. 我拿到一个需要同事意见的回复"
+      "type": "list",
+      "original": "i get a response that i need peer input on",
+      "translation": "我拿到一个需要同事意见的回复",
+      "ordered": true,
+      "items": [
+        {
+          "original": "i get a response that i need peer input on",
+          "translation": "我拿到一个需要同事意见的回复"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "3. i paste it into slack",
-      "translation": "3. 我把它贴到 slack"
+      "type": "list",
+      "original": "i paste it into slack",
+      "translation": "我把它贴到 slack",
+      "ordered": true,
+      "items": [
+        {
+          "original": "i paste it into slack",
+          "translation": "我把它贴到 slack"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "4. my coworker picks it up and pastes it into their agent",
-      "translation": "4. 同事拿去贴进他们的 agent"
+      "type": "list",
+      "original": "my coworker picks it up and pastes it into their agent",
+      "translation": "同事拿去贴进他们的 agent",
+      "ordered": true,
+      "items": [
+        {
+          "original": "my coworker picks it up and pastes it into their agent",
+          "translation": "同事拿去贴进他们的 agent"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "5. they copy the answer back into slack",
-      "translation": "5. 他们把答案再复制回 slack"
+      "type": "list",
+      "original": "they copy the answer back into slack",
+      "translation": "他们把答案再复制回 slack",
+      "ordered": true,
+      "items": [
+        {
+          "original": "they copy the answer back into slack",
+          "translation": "他们把答案再复制回 slack"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "6. i paste that into my agent",
-      "translation": "6. 我再贴回我的 agent"
+      "type": "list",
+      "original": "i paste that into my agent",
+      "translation": "我再贴回我的 agent",
+      "ordered": true,
+      "items": [
+        {
+          "original": "i paste that into my agent",
+          "translation": "我再贴回我的 agent"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "7. hopefully we only have to do one round of that",
-      "translation": "7. 但愿我们只用这么一轮"
+      "type": "list",
+      "original": "hopefully we only have to do one round of that",
+      "translation": "但愿我们只用这么一轮",
+      "ordered": true,
+      "items": [
+        {
+          "original": "hopefully we only have to do one round of that",
+          "translation": "但愿我们只用这么一轮"
+        }
+      ]
     },
     {
       "type": "paragraph",

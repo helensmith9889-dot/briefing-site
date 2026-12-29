@@ -20,8 +20,40 @@
     },
     {
       "type": "paragraph",
-      "original": "To get to my 80% target, I had to:\n- Deeply analyze where space was being used\n- Instrument debug monitoring tools to check what's actually being used\n- Read code (yes really)\n- Come up with my own hypotheses\n- Create test environments where I could confirm my ideas\n- Validate the work against my own real usage",
-      "translation": "为了达到我设定的 80% 目标，我必须亲自做这些事：\n- 深入分析空间到底被什么占用了\n- 埋入调试监控工具，核对哪些数据真正在被使用\n- 读源码（真的要读）\n- 自己提出假设\n- 搭建测试环境来验证自己的想法\n- 用我自己的真实使用情况去检验改动"
+      "original": "To get to my 80% target, I had to:",
+      "translation": "为了达到我设定的 80% 目标，我必须亲自做这些事："
+    },
+    {
+      "type": "list",
+      "original": "Deeply analyze where space was being used\nInstrument debug monitoring tools to check what's actually being used\nRead code (yes really)\nCome up with my own hypotheses\nCreate test environments where I could confirm my ideas\nValidate the work against my own real usage",
+      "translation": "深入分析空间到底被什么占用了\n埋入调试监控工具，核对哪些数据真正在被使用\n读源码（真的要读）\n自己提出假设\n搭建测试环境来验证自己的想法\n用我自己的真实使用情况去检验改动",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Deeply analyze where space was being used",
+          "translation": "深入分析空间到底被什么占用了"
+        },
+        {
+          "original": "Instrument debug monitoring tools to check what's actually being used",
+          "translation": "埋入调试监控工具，核对哪些数据真正在被使用"
+        },
+        {
+          "original": "Read code (yes really)",
+          "translation": "读源码（真的要读）"
+        },
+        {
+          "original": "Come up with my own hypotheses",
+          "translation": "自己提出假设"
+        },
+        {
+          "original": "Create test environments where I could confirm my ideas",
+          "translation": "搭建测试环境来验证自己的想法"
+        },
+        {
+          "original": "Validate the work against my own real usage",
+          "translation": "用我自己的真实使用情况去检验改动"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,8 +77,13 @@
     },
     {
       "type": "paragraph",
-      "original": "Maintain touch with the systems you’re building plz fam\n\nThanks @theo for sharing",
+      "original": "Maintain touch with the systems you’re building plz fam",
       "translation": "各位请务必和自己正在搭建的系统保持真实接触。感谢 @theo 分享。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Thanks @theo for sharing",
+      "translation": null
     }
   ]
 }

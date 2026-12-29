@@ -19,8 +19,6 @@ Histories make agents wise.
 
 ![](/images/zhuan-md/2026-12-28/kenpusney-396367/media/01-cover.jpg)
 
-封面为插画，无图内文字。
-
 ## 文章全文
 
 # 防止 Vibe Coding 代码腐化 —— 把历史经验沉淀成持续演进的规则集
@@ -147,12 +145,10 @@ rule:
   has:
     field: source
     regex: '["''](\.\./)+features/|["'']@/features/'
-```
-
-代码块逐行对照：
 
 id: core-no-upward-import
 
+```
 id：core-no-upward-import（核心层禁止向上导入）
 
 language: typescript
@@ -206,9 +202,6 @@ valid:
 invalid:
   - "import { BillingService } from '../features/billing';"
   - "import { AuthUser } from '@/features/auth';"
-```
-
-代码块逐行对照：
 
 id: core-no-upward-import
 
@@ -226,6 +219,7 @@ invalid:
 
   - "import { AuthUser } from '@/features/auth';"
 
+```
 就这么点东西，没有复杂的插件脚手架，也不用啃编译器 API。扫一眼就知道这条规则在防什么、为什么放过了 legacy-bridge.ts。
 
 ## 逐步演进的规则集
@@ -312,12 +306,10 @@ rule:
       stopBy:
         not:
           kind: comment
-```
-
-代码块逐行对照：
 
 id: ast-grep-rule-message-requires-ref
 
+```
 id：ast-grep-rule-message-requires-ref（ast-grep 规则的 message 必须带引用）
 
 language: yaml
@@ -519,7 +511,6 @@ rule:
 
 如果想在自己的项目里快速把这套机制搭起来，直接把下面这段提示词交给具备仓库读写和终端执行能力的 Coding Agent 即可：
 
-```
 请帮我为当前项目引入 `ast-grep`，建立一套随代码演进逐步精化的架构与代码风格约束机制，防止长期开发与 AI 辅助编码带来的架构腐化。请按以下 4 步完成：
 
 1. 设置和配置 ast-grep
@@ -540,4 +531,3 @@ rule:
 4. 集成进 AGENT 规则中
    - 在项目的 Agent 规范文件（如 `AGENTS.md`）中补充简洁指引：说明规则与测试的位置、运行方式，以及“规则棘轮”原则——后续在 `refactor`、`fix` 或 Review 中发现可机械判定的边界问题或逃生门时，在同一 PR 中补充规则与配对测试；遇到合理例外时显式记录 `# Reason:` 或修订规则。
    - 最后汇总：新增了哪些规则及其出处、当前代码扫描结果（修复了什么或冻结了哪些基线）、工具链与 Agent 规范如何衔接，以及后续演进方式。
-```

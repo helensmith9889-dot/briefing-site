@@ -10,8 +10,6 @@ originalFilename: "神经可塑性-重复如何在无声中决定你会成为谁
 lang: "zh"
 ---
 
-**帖文正文：**
-
 现在的你，与更沉静、更自律、更富有的你之间，差的不是天赋或运气，而是可改写的神经布线。这篇「神经可塑性」长文（原帖 @alexeixbt）讲透大脑重塑机制与意志力训练法。全文中文译本（保留原动态图），建议收藏。 https://t.co/or1QjTYiXm
 
 ![](/images/zhuan-md/2026-12-12/pandatalk8-022068/media/cover-HZUbnlJbgAAa3kz.jpg)
@@ -20,7 +18,6 @@ lang: "zh"
 
 > 原文：*Neuroplasticity: How Repetition Quietly Decides Who You Become*
 > 中文翻译（仅本行英文原标题）：神经可塑性：重复如何在无声中决定你会成为谁
-> 作者：alexei（[@alexeixbt](https://x.com/alexeixbt)）
 > 原文链接：https://x.com/alexeixbt/status/2086051211271196886
 
 在某个地方，存在着另一个版本的你：更富有、更沉静、更自信、更擅长与人相处、更自律，也更少恐惧。而几乎没人把这件事真正讲透——现在的你与那个版本之间的差距，并不是天赋、运气或基因，而是**布线**。是你颅骨里真实、物理意义上的神经布线。而布线，是可以改变的。
@@ -154,8 +151,6 @@ lang: "zh"
 工具从来就不曾缺席，它一直都在全速运转。你真正拥有的唯一选择，只是决定这场重复究竟是有意为之，还是听之任之。
 
 希望这篇文章足以帮你迈出第一步。如果你想接收更多思考、视频、书单、策略与深度文章，欢迎**[点此加入](https://t.me/alexeixbt)**。
-
-**文中外链（Article `entities.urls`）：**
 
 - https://x.com/alexeixbt/status/2086051211271196886
 - https://x.com/alexeixbt

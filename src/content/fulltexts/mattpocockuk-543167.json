@@ -24,9 +24,16 @@
       "translation": "这个想法（不一定是 Vercel 的实现）让很多事情变得简单："
     },
     {
-      "type": "paragraph",
-      "original": "1. Collaborative grilling",
-      "translation": "1. 协作拷问"
+      "type": "list",
+      "original": "Collaborative grilling",
+      "translation": "协作拷问",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Collaborative grilling",
+          "translation": "协作拷问"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -39,9 +46,16 @@
       "translation": "也就是说，如果你正在跟一个 agent 较真，突然需要问某人一个问题，直接让你的 agent ping 他们就行（或者 ping 他们的 agent！）"
     },
     {
-      "type": "paragraph",
-      "original": "2. Locally running agents",
-      "translation": "2. 本地运行的 agent"
+      "type": "list",
+      "original": "Locally running agents",
+      "translation": "本地运行的 agent",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Locally running agents",
+          "translation": "本地运行的 agent"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -59,9 +73,16 @@
       "translation": "这能让远程和本地无缝沟通，也帮那些想迈向远程 agent 的公司一把。"
     },
     {
-      "type": "paragraph",
-      "original": "3. Schedules",
-      "translation": "3. 定时任务"
+      "type": "list",
+      "original": "Schedules",
+      "translation": "定时任务",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Schedules",
+          "translation": "定时任务"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -69,9 +90,16 @@
       "translation": "想排个 cron？直接给 agent 发一条重复消息就行。我超爱它把心智模型简化成这样。"
     },
     {
-      "type": "paragraph",
-      "original": "4. Multi-vendor setups",
-      "translation": "4. 多厂商方案"
+      "type": "list",
+      "original": "Multi-vendor setups",
+      "translation": "多厂商方案",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Multi-vendor setups",
+          "translation": "多厂商方案"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -79,9 +107,16 @@
       "translation": "做个不绑厂商的版本会很香——给所有被厂商锁死的服务器/harness 一个无缝协作环境。"
     },
     {
-      "type": "paragraph",
-      "original": "5. Deterministic workflows as commands",
-      "translation": "5. 把确定性工作流做成命令"
+      "type": "list",
+      "original": "Deterministic workflows as commands",
+      "translation": "把确定性工作流做成命令",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Deterministic workflows as commands",
+          "translation": "把确定性工作流做成命令"
+        }
+      ]
     },
     {
       "type": "paragraph",

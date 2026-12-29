@@ -9,9 +9,32 @@
       "translation": "我认为用 Agent 构建复杂新项目的最好方式是："
     },
     {
-      "type": "paragraph",
-      "original": "- write a detailed spec, ask the model to interview you\n- make interactive html mockups that cover the core flows, design, etc (iterate until it feels good)\n- give the agent that context and break down the work, build it piece by piece\n- iterate as needed\n- if you end up diverging too much, throw it out and start again with the new information you've learned",
-      "translation": "- 写一份详细规格，让模型来访谈你\n- 做覆盖核心流程、设计等的可交互 HTML 原型（反复迭代，直到感觉合适）\n- 把这些上下文交给 Agent，拆分工作，一块一块地构建\n- 按需要迭代\n- 如果最后偏离太多，就把它丢掉，带着你新学到的信息重新开始"
+      "type": "list",
+      "original": "write a detailed spec, ask the model to interview you\nmake interactive html mockups that cover the core flows, design, etc (iterate until it feels good)\ngive the agent that context and break down the work, build it piece by piece\niterate as needed\nif you end up diverging too much, throw it out and start again with the new information you've learned",
+      "translation": "写一份详细规格，让模型来访谈你\n做覆盖核心流程、设计等的可交互 HTML 原型（反复迭代，直到感觉合适）\n把这些上下文交给 Agent，拆分工作，一块一块地构建\n按需要迭代\n如果最后偏离太多，就把它丢掉，带着你新学到的信息重新开始",
+      "ordered": false,
+      "items": [
+        {
+          "original": "write a detailed spec, ask the model to interview you",
+          "translation": "写一份详细规格，让模型来访谈你"
+        },
+        {
+          "original": "make interactive html mockups that cover the core flows, design, etc (iterate until it feels good)",
+          "translation": "做覆盖核心流程、设计等的可交互 HTML 原型（反复迭代，直到感觉合适）"
+        },
+        {
+          "original": "give the agent that context and break down the work, build it piece by piece",
+          "translation": "把这些上下文交给 Agent，拆分工作，一块一块地构建"
+        },
+        {
+          "original": "iterate as needed",
+          "translation": "按需要迭代"
+        },
+        {
+          "original": "if you end up diverging too much, throw it out and start again with the new information you've learned",
+          "translation": "如果最后偏离太多，就把它丢掉，带着你新学到的信息重新开始"
+        }
+      ]
     },
     {
       "type": "paragraph",

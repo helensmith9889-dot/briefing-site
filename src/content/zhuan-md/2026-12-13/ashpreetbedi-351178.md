@@ -456,8 +456,6 @@ And we'd love for you to do the same.
 
 [搭建你自己的主动式 Agent 平台](https://docs.agno.com/agent-platform/setup)，把这件事作为你的第一个 Goal。
 
-**文中外链（Article `entities.urls`）：**
-
 - https://github.com/agno-agi/agno/issues
 - https://docs.agno.com/
 - https://docs.agno.com/agent-platform/setup

@@ -9,14 +9,28 @@
       "translation": "来自 @GOrlanski 新 LibraryBench 的酷发现（就是做 SlopCodeBench 的那个实验室）"
     },
     {
-      "type": "paragraph",
-      "original": "- Agents often prefer to reinvent functionality than install libraries",
-      "translation": "- Agent 往往宁愿重造功能，也不愿安装库"
+      "type": "list",
+      "original": "Agents often prefer to reinvent functionality than install libraries",
+      "translation": "Agent 往往宁愿重造功能，也不愿安装库",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Agents often prefer to reinvent functionality than install libraries",
+          "translation": "Agent 往往宁愿重造功能，也不愿安装库"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- when they do, they roughly reproduce mainstream libraries with custom implementations, without adding much to the impl",
-      "translation": "- 当真这么干时，它们会用自定义实现大致复刻主流库，实现上没加什么新东西"
+      "type": "list",
+      "original": "when they do, they roughly reproduce mainstream libraries with custom implementations, without adding much to the impl",
+      "translation": "当真这么干时，它们会用自定义实现大致复刻主流库，实现上没加什么新东西",
+      "ordered": false,
+      "items": [
+        {
+          "original": "when they do, they roughly reproduce mainstream libraries with custom implementations, without adding much to the impl",
+          "translation": "当真这么干时，它们会用自定义实现大致复刻主流库，实现上没加什么新东西"
+        }
+      ]
     }
   ]
 }

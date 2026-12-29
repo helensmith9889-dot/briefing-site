@@ -4,9 +4,9 @@
   "lang": "en",
   "blocks": [
     {
-      "type": "paragraph",
-      "original": "> Looking back I was wrong about model capabilities this year. I thought we have seen all but we didn't. We're on a ride that will make us question everything. To my friends who opted out of AI: I would like you to come along. We need you. https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
-      "translation": "> 回头看，我今年对模型能力的判断错了。我曾以为我们已经见到了全部，其实并没有。我们正坐在一趟会让我们质疑一切的列车上。致我那些选择退出 AI 的朋友们：我希望你们能一起同行。我们需要你们。"
+      "type": "quote",
+      "original": "Looking back I was wrong about model capabilities this year. I thought we have seen all but we didn't. We're on a ride that will make us question everything. To my friends who opted out of AI: I would like you to come along. We need you. https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "translation": "回头看，我今年对模型能力的判断错了。我曾以为我们已经见到了全部，其实并没有。我们正坐在一趟会让我们质疑一切的列车上。致我那些选择退出 AI 的朋友们：我希望你们能一起同行。我们需要你们。"
     },
     {
       "type": "heading",
@@ -15,9 +15,15 @@
       "level": 3
     },
     {
+      "type": "heading",
+      "original": "Endings and Beginnings",
+      "translation": "终结与开端（Endings and Beginnings）",
+      "level": 3
+    },
+    {
       "type": "paragraph",
-      "original": "### Endings and Beginnings\n*written on December 27, 2026*",
-      "translation": "### 终结与开端（Endings and Beginnings）\n*写于 2026 年 12 月 27 日*"
+      "original": "*written on December 27, 2026*",
+      "translation": "*写于 2026 年 12 月 27 日*"
     },
     {
       "type": "paragraph",
@@ -218,8 +224,13 @@
     },
     {
       "type": "paragraph",
-      "original": "In a way I am an optimist. I just know that the next generation will find their way, because humans always do. But whether they find it in a world we helped shape is still up to us. I would much rather our Open Source communities be part of shaping that future than wither into irrelevance. And the folks with decades of experience in those communities, the ones that are longing for the old ways back, are exactly the voices that are missing the most for what comes next.\n\n---",
+      "original": "In a way I am an optimist. I just know that the next generation will find their way, because humans always do. But whether they find it in a world we helped shape is still up to us. I would much rather our Open Source communities be part of shaping that future than wither into irrelevance. And the folks with decades of experience in those communities, the ones that are longing for the old ways back, are exactly the voices that are missing the most for what comes next.",
       "translation": "某种程度上我是个乐观主义者。我知道下一代总会找到自己的出路，因为人类向来如此。但他们是在一个我们参与塑造过的世界里找到出路，还是不是，仍然取决于我们。我宁愿我们的开源社区参与塑造这个未来，也不愿它日渐萎缩、变得无关紧要。而社区里那些拥有几十年经验、怀念旧日时光的老将们，恰恰是接下来最不可或缺的声音。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
     }
   ]
 }

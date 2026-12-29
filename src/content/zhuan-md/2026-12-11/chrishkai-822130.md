@@ -13,7 +13,7 @@ lang: "zh"
 
 ![](/images/zhuan-md/2026-12-11/chrishkai-822130/media/article/cover-HZJu7w5bIAAfu54.jpg)
 
-> **嵌入帖** DAN KOE（@thedankoe）· https://x.com/thedankoe/status/2011827303962329458
+> DAN KOE（@thedankoe）· https://x.com/thedankoe/status/2011827303962329458
 > https://t.co/kfa0CkvdgU
 > 挂载官方 X Article：《How to articulate yourself intelligently》
 > 原文官方 X Article：https://x.com/i/article/2009007768444014592 （英文全文见文末）
@@ -315,7 +315,7 @@ lang: "zh"
 
 ### 往期精选译文
 
-> **嵌入帖** Chris（@ChrisHKAI）· https://x.com/ChrisHKAI/status/2128688241666847041
+> Chris（@ChrisHKAI）· https://x.com/ChrisHKAI/status/2128688241666847041
 > 以前总觉得“兴趣太多”是硬伤，读完 Dan Koe 这篇直接点醒我：
 >
 > AI 时代单一专精最容易被替代，多面手缺的只是一个把跨界兴趣串联成事业的容器。
@@ -324,7 +324,7 @@ lang: "zh"
 > 挂载官方 X Article：《如果你兴趣广泛，千万别白白浪费接下来的 2 到 3 年 － Dan Koe 中文翻译》
 > （往期精选译文，仅保留帖文、标题与链接）
 
-> **嵌入帖** Chris（@ChrisHKAI）· https://x.com/ChrisHKAI/status/2128320419925266822
+> Chris（@ChrisHKAI）· https://x.com/ChrisHKAI/status/2128320419925266822
 > 认真读了几遍，这篇一定改变人生必读的文章
 > Dan Koe 650万的文章，纯干货，这篇内容会非常硬核、非常全
 > 你最好先点个收藏，拿支笔做笔记，专门腾出时间慢慢啃 https://t.co/J6uPxQa6qc
@@ -561,8 +561,6 @@ I hope that was helpful enough to get you started.
 – Dan
 
 I send out letters like these 1-2x a week. If you'd rather get it in your inbox so you don't have to rely on the algorithm to show it to you, [join here](https://letters.thedankoe.com). You can also read my book free, other letters, etc.
-
-原文中的外链（Article `entities.urls`，仅链接）：
 
 - https://letters.thedankoe.com
 

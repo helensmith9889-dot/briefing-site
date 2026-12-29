@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { originalTextOf, shouldShowTranslation } from '../../src/lib/article.ts';
+import { refineStructuredBlocks } from '../../src/lib/markdown-blocks.ts';
 import { parseDigestStructured, type DigestStructuredInput } from '../schema/structured-article.ts';
 import { guestSourceFromUrl, sourceFromUrl } from './allowlist.ts';
 import { listedSource } from '../../src/lib/sources.ts';
@@ -78,7 +79,7 @@ export function publicItemFromStructured(
     images,
     pairs: [],
     lang: input.lang,
-    blocks: input.blocks,
+    blocks: refineStructuredBlocks(input.blocks, input.lang),
   };
 }
 

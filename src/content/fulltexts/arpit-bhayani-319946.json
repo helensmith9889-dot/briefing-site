@@ -34,19 +34,40 @@
       "translation": "那么，下面是比较理智的处理办法……"
     },
     {
-      "type": "paragraph",
-      "original": "- Tool search: A single proxy (tool registry) that lets the agent search for tools and load only the ones it needs.",
-      "translation": "- 工具搜索：一个代理（工具注册表），让 Agent 搜索工具，只加载它需要的那些。"
+      "type": "list",
+      "original": "Tool search: A single proxy (tool registry) that lets the agent search for tools and load only the ones it needs.",
+      "translation": "工具搜索：一个代理（工具注册表），让 Agent 搜索工具，只加载它需要的那些。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Tool search: A single proxy (tool registry) that lets the agent search for tools and load only the ones it needs.",
+          "translation": "工具搜索：一个代理（工具注册表），让 Agent 搜索工具，只加载它需要的那些。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Trimming: The agent names the fields it wants, and the gateway drops the rest of the response (overkill, but sometimes essential).",
-      "translation": "- 裁剪：Agent 说出它要的字段，网关丢掉响应的其余部分（有点过度，但有时必不可少）。"
+      "type": "list",
+      "original": "Trimming: The agent names the fields it wants, and the gateway drops the rest of the response (overkill, but sometimes essential).",
+      "translation": "裁剪：Agent 说出它要的字段，网关丢掉响应的其余部分（有点过度，但有时必不可少）。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Trimming: The agent names the fields it wants, and the gateway drops the rest of the response (overkill, but sometimes essential).",
+          "translation": "裁剪：Agent 说出它要的字段，网关丢掉响应的其余部分（有点过度，但有时必不可少）。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Code mode: Tools are not loaded into the conversation at all. The agent calls them from a short script, writes the output to a file, and reads only what it needs. This works like a charm with coding agents. This could well be a golden skill installed across the org.",
-      "translation": "- 代码模式：工具完全不加载进对话。Agent 用一段短脚本调用它们，把输出写进文件，只读它需要的部分。这对编码 Agent 非常好用。这很可能成为一个值得全公司安装的黄金 skill。"
+      "type": "list",
+      "original": "Code mode: Tools are not loaded into the conversation at all. The agent calls them from a short script, writes the output to a file, and reads only what it needs. This works like a charm with coding agents. This could well be a golden skill installed across the org.",
+      "translation": "代码模式：工具完全不加载进对话。Agent 用一段短脚本调用它们，把输出写进文件，只读它需要的部分。这对编码 Agent 非常好用。这很可能成为一个值得全公司安装的黄金 skill。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Code mode: Tools are not loaded into the conversation at all. The agent calls them from a short script, writes the output to a file, and reads only what it needs. This works like a charm with coding agents. This could well be a golden skill installed across the org.",
+          "translation": "代码模式：工具完全不加载进对话。Agent 用一段短脚本调用它们，把输出写进文件，只读它需要的部分。这对编码 Agent 非常好用。这很可能成为一个值得全公司安装的黄金 skill。"
+        }
+      ]
     },
     {
       "type": "paragraph",

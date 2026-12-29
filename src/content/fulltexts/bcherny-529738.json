@@ -30,9 +30,20 @@
       "level": 3
     },
     {
-      "type": "paragraph",
-      "original": "- @addyosmani 转发 2133454138059231672：RT @bcherny: As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer model…\n- @theo 引用 2133684565621571788：Should we add this?",
-      "translation": "- @addyosmani 转发：转发 @bcherny 的原帖（无附加文字）。\n- @theo 引用：我们要加上这个吗？"
+      "type": "list",
+      "original": "@addyosmani 转发 2133454138059231672：RT @bcherny: As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer model…\n@theo 引用 2133684565621571788：Should we add this?",
+      "translation": "@addyosmani 转发：转发 @bcherny 的原帖（无附加文字）。\n@theo 引用：我们要加上这个吗？",
+      "ordered": false,
+      "items": [
+        {
+          "original": "@addyosmani 转发 2133454138059231672：RT @bcherny: As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer model…",
+          "translation": "@addyosmani 转发：转发 @bcherny 的原帖（无附加文字）。"
+        },
+        {
+          "original": "@theo 引用 2133684565621571788：Should we add this?",
+          "translation": "@theo 引用：我们要加上这个吗？"
+        }
+      ]
     }
   ]
 }

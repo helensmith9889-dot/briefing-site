@@ -28,8 +28,7 @@ Same weights, same knowledge, three times the result
 Nothing was added to the model, something was added around it: a planner who reads before deciding, workers who each own one area, and a checker who gets to say no
 模型本身什么都没加，加的是它周围的东西：一个先阅读再决策的规划者、各自负责一个领域的工作者，以及一个有权说「不」的检查者
 
-> **嵌入帖** Google DeepMind（@GoogleDeepMind） · https://x.com/GoogleDeepMind/status/2123167884411077030
-> 发布时间：2026-11-19 00:34:04（非洲/亚的斯亚贝巴时间，UTC+3；取自该帖 `created_at` 2026-11-18T21:34:04.000Z）
+> Google DeepMind（@GoogleDeepMind） · https://x.com/GoogleDeepMind/status/2123167884411077030
 >
 > Gemini 4 Neon is rolling out now.
 > Gemini 4 Neon 现已开始推出。
@@ -180,8 +179,7 @@ Four levels exist, and the default isn't the same in every place you run it, so 
 The cost curve climbs much faster than the quality curve, which is why most of this guide runs on high
 成本曲线的攀升速度远快于质量曲线，这就是本指南大部分内容都在 high 上运行的原因
 
-> **嵌入帖** Google Antigravity（@antigravity） · https://x.com/antigravity/status/2120279327589773639
-> 发布时间：2026-11-11 01:15:59（非洲/亚的斯亚贝巴时间，UTC+3；取自该帖 `created_at` 2026-11-10T22:15:59.000Z）
+> Google Antigravity（@antigravity） · https://x.com/antigravity/status/2120279327589773639
 >
 > Announcing /swarm, a new slash command in Google Antigravity for orchestrating specialized agents in parallel across the desktop app and CLI.
 > 正式推出 /swarm，这是 Google Antigravity 中的一个新斜杠命令，用于在桌面应用和 CLI 中并行编排多个专职 Agent。
@@ -206,25 +204,21 @@ An agent without written limits re-decides its own scope on every run
 Each role is a short file, and the same six lines describe all four
 每个角色是一个简短的文件，同样的六行可以描述全部四个角色
 
-```
 NAME:      [one word, how everybody addresses it]
 OWNS:      [one area, one sentence]
 NEVER:     [the two or three things that belong to somebody else]
 HANDS TO:  [who picks the work up next]
 DONE MEANS: [the exact test that says this is finished]
 PROOF:     [what it leaves behind so the checker can confirm it]
-```
 
 中文翻译：
 
-```
 NAME（名称）：      [一个词，大家平时怎么称呼它]
 OWNS（负责）：      [一个领域，一句话]
 NEVER（绝不）：     [属于别人的那两三件事]
 HANDS TO（交给）：  [下一个接手工作的是谁]
 DONE MEANS（完成意味着）： [判断这件事已完成的确切测试]
 PROOF（证明）：     [它留下什么，让检查者能够确认]
-```
 
 - **The NEVER line is the one everybody skips:**
 - **NEVER 这一行是所有人都会跳过的那一行：**
@@ -252,7 +246,6 @@ Make the proof part of the role rather than something you ask for afterwards
 **The shared block, identical in all four:**
 **共享模块，四个角色中完全相同：**
 
-```
 Rules for every agent on this project:
 
 Work only inside your own area, as written in your role
@@ -271,11 +264,9 @@ then say in one line what you did and what you skipped
 
 Nothing leaves this machine without my approval
 Drafts are always fine
-```
 
 中文翻译：
 
-```
 本项目所有 Agent 的规则：
 
 只在你自己的领域内工作，按你角色中所写的来
@@ -293,12 +284,10 @@ Drafts are always fine
 
 未经我批准，任何东西都不能离开这台机器
 草稿总是可以的
-```
 
 Have the coordinator write the role files, then edit them yourself:
 让协调者来写角色文件，然后你自己去编辑它们：
 
-```
 Read this project and propose four role files using the
 six-line format I gave you
 
@@ -312,11 +301,9 @@ For the checker, write a role that can confirm or reject
 work without ever editing it
 
 Show me all four before creating anything
-```
 
 中文翻译：
 
-```
 阅读这个项目，用我给你的六行格式
 提出四个角色文件
 
@@ -330,7 +317,6 @@ Show me all four before creating anything
 工作、但从不编辑它的角色
 
 在创建任何东西之前，先把四个都给我看
-```
 
 The useful part of that prompt is the sentence about where the line was drawn
 这个提示词中有用的部分，是关于界线画在哪里的那句话
@@ -367,7 +353,6 @@ A checker with edit rights quietly becomes a second worker, and then nobody is c
 **The role, in full:**
 **完整的角色定义：**
 
-```
 You check work, nothing else
 
 For every item a worker reports:
@@ -383,11 +368,9 @@ one line on what's missing
 Never edit a file, never run a fix, never rewrite a report
 If an item can't be checked from what's here, mark it
 UNCHECKED and say what's missing
-```
 
 中文翻译：
 
-```
 你只检查工作，不做别的
 
 对于工作者报告的每一项：
@@ -403,7 +386,6 @@ UNCHECKED and say what's missing
 绝不编辑文件，绝不运行修复，绝不改写报告
 如果某项无法根据现有内容进行检查，就标记为
 UNCHECKED，并说明缺少什么
-```
 
 - **Two failures this catches in week one:**
 - **它在第一周就能抓到的两种失败：**
@@ -429,7 +411,6 @@ Resist giving the team write access on day one
 Ask for an audit instead of a change
 要求做一次审计，而不是一次改动
 
-```
 Run this as a team, read-only, nothing gets edited
 
 Coordinator: split this project into two areas and brief
@@ -446,11 +427,9 @@ anything you can't confirm
 
 Coordinator: give me one ranked list at the end, with the
 rejected items listed separately so I can see what got caught
-```
 
 中文翻译：
 
-```
 以团队方式运行，只读，不编辑任何东西
 
 协调者：把这个项目拆成两个领域，并分别向
@@ -467,7 +446,6 @@ Worker 2：[第二个领域，准确命名]
 
 协调者：最后给我一份排序后的清单，并把
 被拒绝的项目单独列出，让我能看到哪些被拦下了
-```
 
 Read that rejected list first, before the findings
 先读那份被拒绝的清单，再看发现
@@ -556,8 +534,7 @@ Decide in advance, before the run, which categories pass on their own and which 
 Then turn on remote control, scan the code with your phone, and keep the ability to answer a question from wherever you are
 然后打开远程控制，用手机扫码，保留随时随地回答问题的能力
 
-> **嵌入帖** Google Antigravity（@antigravity） · https://x.com/antigravity/status/2118530564428833010
-> 发布时间：2026-11-06 05:27:01（非洲/亚的斯亚贝巴时间，UTC+3；取自该帖 `created_at` 2026-11-06T02:27:01.000Z）
+> Google Antigravity（@antigravity） · https://x.com/antigravity/status/2118530564428833010
 >
 > We want Antigravity to be working for you all the time. We’ve been rolling out remote agents this week. Your tasks run in independent cloud virtual machines. Fire off a task, step away for coffee, unblock permissions from your phone, and come back to passed tests and a clean pull request. Available on all paid consumer plans.
 > 我们希望 Antigravity 始终为你工作。本周我们一直在推出远程 Agent。你的任务会在独立的云端虚拟机中运行。发出一个任务，去喝杯咖啡，用手机解除权限阻塞，回来时就能看到通过的测试和一个干净的拉取请求。所有付费消费者套餐均可用。
@@ -597,7 +574,6 @@ You explain the same convention on Monday, and again on Thursday, to the same ag
 At the end of a session, have the team propose what it learned as permanent project rules, and approve them one at a time
 在会话结束时，让团队把它学到的东西作为永久的项目规则提出来，并逐条批准
 
-```
 Before we finish, go back over this session
 
 List every correction I made, and for each one say whether
@@ -609,11 +585,9 @@ conversation
 
 Show me each line separately and wait for my yes
 Propose nothing from my corrections about the task itself
-```
 
 中文翻译：
 
-```
 在我们结束之前，回顾一下这次会话
 
 列出我做过的每一条纠正，并对每一条说明它
@@ -625,8 +599,6 @@ Propose nothing from my corrections about the task itself
 
 把每一行分别给我看，并等我同意
 对于我关于任务本身的纠正，不要提出任何内容
-```
-
 ![](/images/zhuan-md/2026-12-12/0xchromium-805995/media/05-HYN4yeRW0AA5mcw.jpg)
 
 **What belongs in there:**
@@ -728,8 +700,7 @@ What breaks that discount is anything changing at the top of your prompt, a time
 The harness is being optimized weekly, so what you measured last week isn't what you'll spend this week
 harness 每周都在被优化，所以你上周测出来的，并不是你这周要花的
 
-> **嵌入帖** Varun Mohan（@_mohansolo） · https://x.com/_mohansolo/status/2125337132021780867
-> 发布时间：2026-11-25 00:13:53（非洲/亚的斯亚贝巴时间，UTC+3；取自该帖 `created_at` 2026-11-24T21:13:53.000Z）
+> Varun Mohan（@_mohansolo） · https://x.com/_mohansolo/status/2125337132021780867
 >
 > We've optimized the AGY harness even more in the new release.
 > 在新版本中，我们进一步优化了 AGY harness。
@@ -809,8 +780,6 @@ Write the four role files tonight and give the team one read-only job
 
 By the second run you'll stop reading the findings first, and start reading what the checker threw out
 到第二次运行时，你会不再先读发现，而是开始先读检查者扔掉了什么
-
-**嵌入帖汇总：**
 
 - Google DeepMind（@GoogleDeepMind） · https://x.com/GoogleDeepMind/status/2123167884411077030 · 发布 2026-11-19 00:34:04（UTC+3）
 - Google Antigravity（@antigravity） · https://x.com/antigravity/status/2120279327589773639 · 发布 2026-11-11 01:15:59（UTC+3）

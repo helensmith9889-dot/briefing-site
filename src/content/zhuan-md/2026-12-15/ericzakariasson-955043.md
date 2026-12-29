@@ -17,8 +17,6 @@ You are helping reinvent this repository's software development lifecycle (SDLC)
 
 Treat this repository like a commercial kitchen where https://t.co/pV62DE5zoE
 
-**帖文正文全文（英文原文 + 中文翻译）：**
-
 try this prompt
 
 试试这个提示词
@@ -203,10 +201,7 @@ Present a concise, file-referenced report covering sections 1 to 5, ending with 
 
 提交一份简洁、引用文件的报告，涵盖第 1 到 5 节，最后给出一个按优先级排列的候选清单，列出应最先执行的前 3 到 5 个具体任务（按杠杆与工作量之比排序）；除非我上面设定的模式表示直接继续，否则询问从哪个切片开始。
 
-**引用帖：Grok Build（@build）**
-
 - 链接：https://x.com/build/status/2132587857533690062
-- 发布时间：2026-12-15 00:25:41（非洲/亚的斯亚贝巴时间，UTC+3）
 
 Agents already write the majority of code for top teams, yet most engineers still review changes one by one.
 
@@ -216,16 +211,11 @@ This guide explains how to redesign your SDLC to scale with superintelligence, i
 
 这份指南说明如何重新设计你的 SDLC，使其能随超级智能扩展，包括让人放心信任 Agent 所需的代码库模式、验证路径和机械检查。
 
-**引用帖链接的站外页面（仅记录标题、作者、链接和简介）：**
-
 - 标题：Reinventing the SDLC around superintelligence
 - 标题翻译：围绕超级智能重塑 SDLC
-- 作者：Lauren Tan（取自页面 `article:author`）
 - 链接：https://grok.com/news/reinvent-the-sdlc-around-superintelligence
 - 简介：A guide to adapting the software development lifecycle for agents: the codebase as memory, verification agents can run themselves, and where judgment belongs.
 - 简介翻译：一份让软件开发生命周期适应 Agent 的指南：代码库即记忆、Agent 能自行运行的验证，以及判断应当放在哪里。
-
-**引用帖链接卡片预览图：**
 
 ![](/images/zhuan-md/2026-12-15/ericzakariasson-955043/media/quoted-card-X-7BEGTD.jpg)
 

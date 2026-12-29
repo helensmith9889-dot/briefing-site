@@ -503,8 +503,6 @@ Humanoholic
    生命非纯然偶然，困顿与撕裂常是蜕变的必经关隘。  
    所历之劫，皆为成己。  
 
-## 引用帖
-
 - 链接：https://x.com/Humanoholic/status/2137192693453459839
 
 > 10 historical strategists, 10 brutal laws of power and human nature.

@@ -36,7 +36,7 @@
     {
       "type": "paragraph",
       "original": "WAG is built on OAuth. Any agent platform, MCP server, API or identity provider can adopt it.",
-      "translation": "WAG 建立在 OAuth 上。任何智能体平台、MCP 服务器、API 或身份提供方都可以采用它。\n\n了解更多：https://claude.com/blog/workload-authorization-grant"
+      "translation": "WAG 建立在 OAuth 上。任何智能体平台、MCP 服务器、API 或身份提供方都可以采用它。"
     }
   ]
 }

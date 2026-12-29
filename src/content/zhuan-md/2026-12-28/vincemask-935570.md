@@ -39,8 +39,6 @@ AI 写出来的代码难以维护，很多时候是因为它擅自做了太多�
 
   审查、评审
 
-## 引用帖
-
 - 链接：https://x.com/LDT0545/status/2137018844363268520
 
 > i'm begging you to add this one line to your claude code and codex prompts.

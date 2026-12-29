@@ -50,6 +50,62 @@ test('rewrites Drive image links when mapped', () => {
   assert.equal(text.trim(), '![](/images/zhuan-md/2026-12-28/demo/media/01-photo.jpg)');
 });
 
+test('strips entities.urls, 被译原文, 正文完整状态, 归档说明', () => {
+  const body = `- **X Article：** https://x.com/i/article/1
+- **被译原文：** https://x.com/a/status/1
+- **正文完整状态：** 完整。接口 text 完整。
+- **归档说明：** 图片中的文字为转录。
+
+Hello world.
+
+你好世界。
+
+**文中外链（Article \`entities.urls\`）：**
+
+- https://example.com/a
+`;
+  const { body: out } = cleanZhuanBody(body, {
+    title: 'Hello Title',
+    date: '2026-12-15',
+    slug: 'demo-123',
+    repoRoot: '/tmp/does-not-matter',
+  });
+  assert.match(out, /Hello world/);
+  assert.doesNotMatch(out, /entities\.urls/);
+  assert.doesNotMatch(out, /被译原文/);
+  assert.doesNotMatch(out, /正文完整状态/);
+  assert.doesNotMatch(out, /归档说明/);
+  assert.doesNotMatch(out, /文中外链/);
+});
+
+test('closes unclosed fences and drops 代码块逐行对照 chrome', () => {
+  const body = `Intro
+
+\`\`\`yaml
+id: demo
+language: typescript
+
+代码块逐行对照：
+
+id: demo
+
+## Next
+`;
+  const { body: out } = cleanZhuanBody(body, {
+    title: 'Hello Title',
+    date: '2026-12-28',
+    slug: 'demo-123',
+    repoRoot: '/tmp/does-not-matter',
+  });
+  assert.match(out, /```yaml/);
+  assert.match(out, /```/);
+  assert.doesNotMatch(out, /代码块逐行对照/);
+  const first = out.indexOf('```yaml');
+  const close = out.indexOf('```', first + 3);
+  const heading = out.indexOf('## Next');
+  assert.ok(close > 0 && heading > close);
+});
+
 test('buildDriveMap reads filename from table', () => {
   const body = `| 01 | 01-photo.jpg | pic | https://drive.google.com/file/d/abc123/view |\n`;
   const map = buildDriveMap(body, ['01-photo.jpg'], '/images/zhuan-md/2026-12-28/demo');

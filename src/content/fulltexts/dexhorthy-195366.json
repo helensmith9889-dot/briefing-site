@@ -14,39 +14,88 @@
       "translation": "很多干货，关于"
     },
     {
-      "type": "paragraph",
-      "original": "- using 3-tier agent hierarchies with an orchestrator over swarms",
-      "translation": "- 用三层 agent 层级，orchestrator 管着 swarms"
+      "type": "list",
+      "original": "using 3-tier agent hierarchies with an orchestrator over swarms",
+      "translation": "用三层 agent 层级，orchestrator 管着 swarms",
+      "ordered": false,
+      "items": [
+        {
+          "original": "using 3-tier agent hierarchies with an orchestrator over swarms",
+          "translation": "用三层 agent 层级，orchestrator 管着 swarms"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- how we think about chucking/rewriting skill files and agents.md for each new generation of models",
-      "translation": "- 每代新模型我们怎么考虑扔掉/重写 skill 文件和 agents.md"
+      "type": "list",
+      "original": "how we think about chucking/rewriting skill files and agents.md for each new generation of models",
+      "translation": "每代新模型我们怎么考虑扔掉/重写 skill 文件和 agents.md",
+      "ordered": false,
+      "items": [
+        {
+          "original": "how we think about chucking/rewriting skill files and agents.md for each new generation of models",
+          "translation": "每代新模型我们怎么考虑扔掉/重写 skill 文件和 agents.md"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- optimizing output templates for human understanding",
-      "translation": "- 为人类理解优化输出模板"
+      "type": "list",
+      "original": "optimizing output templates for human understanding",
+      "translation": "为人类理解优化输出模板",
+      "ordered": false,
+      "items": [
+        {
+          "original": "optimizing output templates for human understanding",
+          "translation": "为人类理解优化输出模板"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- the next-gen version of the `/rpi` skill for qrspi / research / planning / etc (npx skills add humanlayer/skills --skill rpi)",
-      "translation": "- `/rpi` skill 的下一代版本，用于 qrspi / 研究 / 规划 / 等等（npx skills add humanlayer/skills --skill rpi）"
+      "type": "list",
+      "original": "the next-gen version of the `/rpi` skill for qrspi / research / planning / etc (npx skills add humanlayer/skills --skill rpi)",
+      "translation": "`/rpi` skill 的下一代版本，用于 qrspi / 研究 / 规划 / 等等（npx skills add humanlayer/skills --skill rpi）",
+      "ordered": false,
+      "items": [
+        {
+          "original": "the next-gen version of the `/rpi` skill for qrspi / research / planning / etc (npx skills add humanlayer/skills --skill rpi)",
+          "translation": "`/rpi` skill 的下一代版本，用于 qrspi / 研究 / 规划 / 等等（npx skills add humanlayer/skills --skill rpi）"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- why I'm moving away from skill packs to monolithic instruction bundles",
-      "translation": "- 我为什么从 skill packs 转向单体指令包"
+      "type": "list",
+      "original": "why I'm moving away from skill packs to monolithic instruction bundles",
+      "translation": "我为什么从 skill packs 转向单体指令包",
+      "ordered": false,
+      "items": [
+        {
+          "original": "why I'm moving away from skill packs to monolithic instruction bundles",
+          "translation": "我为什么从 skill packs 转向单体指令包"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- some very fun new @factory multiplayer features and how I've been collaborating with agents *and* teammates on complex builds on a larger team",
-      "translation": "- 一些超好玩的新 @factory 多人功能，以及我怎么在更大团队里跟 agent *和* 队友一起搞复杂构建"
+      "type": "list",
+      "original": "some very fun new @factory multiplayer features and how I've been collaborating with agents *and* teammates on complex builds on a larger team",
+      "translation": "一些超好玩的新 @factory 多人功能，以及我怎么在更大团队里跟 agent *和* 队友一起搞复杂构建",
+      "ordered": false,
+      "items": [
+        {
+          "original": "some very fun new @factory multiplayer features and how I've been collaborating with agents *and* teammates on complex builds on a larger team",
+          "translation": "一些超好玩的新 @factory 多人功能，以及我怎么在更大团队里跟 agent *和* 队友一起搞复杂构建"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- vaibhav is back on his markdown engineering kick, obsidian all the way down",
-      "translation": "- vaibhav 又开始他的 markdown 工程狂热了，一路 obsidian 到底"
+      "type": "list",
+      "original": "vaibhav is back on his markdown engineering kick, obsidian all the way down",
+      "translation": "vaibhav 又开始他的 markdown 工程狂热了，一路 obsidian 到底",
+      "ordered": false,
+      "items": [
+        {
+          "original": "vaibhav is back on his markdown engineering kick, obsidian all the way down",
+          "translation": "vaibhav 又开始他的 markdown 工程狂热了，一路 obsidian 到底"
+        }
+      ]
     },
     {
       "type": "paragraph",

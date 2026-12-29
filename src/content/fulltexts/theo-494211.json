@@ -24,39 +24,88 @@
       "translation": "说清楚："
     },
     {
-      "type": "paragraph",
-      "original": "- We NEVER uploaded ANY files from a user's device",
-      "translation": "- 我们从未从用户设备上传过任何文件"
+      "type": "list",
+      "original": "We NEVER uploaded ANY files from a user's device",
+      "translation": "我们从未从用户设备上传过任何文件",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We NEVER uploaded ANY files from a user's device",
+          "translation": "我们从未从用户设备上传过任何文件"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We NEVER received ANY user data, such as prompts, requests/responses, files, file paths, etc",
-      "translation": "- 我们从未收到过任何用户数据，比如提示词、请求/响应、文件、文件路径等等"
+      "type": "list",
+      "original": "We NEVER received ANY user data, such as prompts, requests/responses, files, file paths, etc",
+      "translation": "我们从未收到过任何用户数据，比如提示词、请求/响应、文件、文件路径等等",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We NEVER received ANY user data, such as prompts, requests/responses, files, file paths, etc",
+          "translation": "我们从未收到过任何用户数据，比如提示词、请求/响应、文件、文件路径等等"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We ONLY used the auth files to create a unique hash to identify a user (and for Claude these hashes were broken!)",
-      "translation": "- 我们只用认证文件生成一个唯一哈希来识别用户（而且 Claude 这边这些哈希还是坏的！）"
+      "type": "list",
+      "original": "We ONLY used the auth files to create a unique hash to identify a user (and for Claude these hashes were broken!)",
+      "translation": "我们只用认证文件生成一个唯一哈希来识别用户（而且 Claude 这边这些哈希还是坏的！）",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We ONLY used the auth files to create a unique hash to identify a user (and for Claude these hashes were broken!)",
+          "translation": "我们只用认证文件生成一个唯一哈希来识别用户（而且 Claude 这边这些哈希还是坏的！）"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We ONLY collect basic metadata about which models and harnesses are used in T3 Code",
-      "translation": "- 我们只收集 T3 Code 里用了哪些模型和 harness 的基本元数据"
+      "type": "list",
+      "original": "We ONLY collect basic metadata about which models and harnesses are used in T3 Code",
+      "translation": "我们只收集 T3 Code 里用了哪些模型和 harness 的基本元数据",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We ONLY collect basic metadata about which models and harnesses are used in T3 Code",
+          "translation": "我们只收集 T3 Code 里用了哪些模型和 harness 的基本元数据"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We ALWAYS allowed you to hard-disable telemetry in T3 Code with env vars, which are the best way to preemptively disable across all environments",
-      "translation": "- 我们一直允许你用环境变量硬关掉 T3 Code 的遥测，这是在所有环境里预先禁用的最佳方式"
+      "type": "list",
+      "original": "We ALWAYS allowed you to hard-disable telemetry in T3 Code with env vars, which are the best way to preemptively disable across all environments",
+      "translation": "我们一直允许你用环境变量硬关掉 T3 Code 的遥测，这是在所有环境里预先禁用的最佳方式",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We ALWAYS allowed you to hard-disable telemetry in T3 Code with env vars, which are the best way to preemptively disable across all environments",
+          "translation": "我们一直允许你用环境变量硬关掉 T3 Code 的遥测，这是在所有环境里预先禁用的最佳方式"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We recently added managed policy provisioning, to allow even easier app-wide disabling of telementry",
-      "translation": "- 我们最近加了托管策略配置，让全应用禁用遥测更简单"
+      "type": "list",
+      "original": "We recently added managed policy provisioning, to allow even easier app-wide disabling of telementry",
+      "translation": "我们最近加了托管策略配置，让全应用禁用遥测更简单",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We recently added managed policy provisioning, to allow even easier app-wide disabling of telementry",
+          "translation": "我们最近加了托管策略配置，让全应用禁用遥测更简单"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- We have published the vast majority of this data on Slopalytics(.)com for awhile now",
-      "translation": "- 我们已经在 Slopalytics(.)com 上公开了其中绝大部分数据好一阵子了"
+      "type": "list",
+      "original": "We have published the vast majority of this data on Slopalytics(.)com for awhile now",
+      "translation": "我们已经在 Slopalytics(.)com 上公开了其中绝大部分数据好一阵子了",
+      "ordered": false,
+      "items": [
+        {
+          "original": "We have published the vast majority of this data on Slopalytics(.)com for awhile now",
+          "translation": "我们已经在 Slopalytics(.)com 上公开了其中绝大部分数据好一阵子了"
+        }
+      ]
     },
     {
       "type": "paragraph",

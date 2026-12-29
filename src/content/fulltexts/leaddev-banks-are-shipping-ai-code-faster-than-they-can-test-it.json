@@ -19,9 +19,24 @@
       "translation": "作者 Michael Hill · 2026 年 12 月 21 日"
     },
     {
-      "type": "paragraph",
-      "original": "- 55% of banking teams have had quality issues in the past year from AI code outrunning testing, and 46% have shipped AI code that later failed in production.\n- 55% say AI outputs aren't tracked well enough to satisfy an auditor, a gap only healthcare comes close to.\n- Match testing and review capacity to code volume, and keep the agent that writes code away from checking it.",
-      "translation": "- 55% 的银行团队在过去一年因 AI 代码跑在测试前面而出现质量问题，46% 交付过后来在生产环境出问题的 AI 代码。\n- 55% 表示 AI 产出的追踪程度不足以让审计人员满意，只有医疗行业的差距与之接近。\n- 让测试和审查能力匹配代码量，并让写代码的 Agent 不去做检查。"
+      "type": "list",
+      "original": "55% of banking teams have had quality issues in the past year from AI code outrunning testing, and 46% have shipped AI code that later failed in production.\n55% say AI outputs aren't tracked well enough to satisfy an auditor, a gap only healthcare comes close to.\nMatch testing and review capacity to code volume, and keep the agent that writes code away from checking it.",
+      "translation": "55% 的银行团队在过去一年因 AI 代码跑在测试前面而出现质量问题，46% 交付过后来在生产环境出问题的 AI 代码。\n55% 表示 AI 产出的追踪程度不足以让审计人员满意，只有医疗行业的差距与之接近。\n让测试和审查能力匹配代码量，并让写代码的 Agent 不去做检查。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "55% of banking teams have had quality issues in the past year from AI code outrunning testing, and 46% have shipped AI code that later failed in production.",
+          "translation": "55% 的银行团队在过去一年因 AI 代码跑在测试前面而出现质量问题，46% 交付过后来在生产环境出问题的 AI 代码。"
+        },
+        {
+          "original": "55% say AI outputs aren't tracked well enough to satisfy an auditor, a gap only healthcare comes close to.",
+          "translation": "55% 表示 AI 产出的追踪程度不足以让审计人员满意，只有医疗行业的差距与之接近。"
+        },
+        {
+          "original": "Match testing and review capacity to code volume, and keep the agent that writes code away from checking it.",
+          "translation": "让测试和审查能力匹配代码量，并让写代码的 Agent 不去做检查。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -123,9 +138,28 @@
       "level": 3
     },
     {
-      "type": "paragraph",
-      "original": "- Plan testing capacity around code volume. If AI has doubled your pull requests, your test strategy needs to have changed too.\n- Separate the writer from the checker. An agent testing its own output tells you less than an independent check.\n- Build traceability now. Record which changes AI produced and who approved them, before an auditor asks.\n- Decide where people must review. Not every change needs a human, but payments, authentication and data handling do.",
-      "translation": "- 围绕代码量规划测试能力。如果 AI 让你的 pull request 翻倍，你的测试策略也需要跟着改变。\n- 把写的和检查的分开。一个 Agent 测试自己的产出，告诉你的信息不如一次独立检查多。\n- 现在就建立可追溯性。记录哪些改动是 AI 产出的、由谁批准，赶在审计人员来问之前。\n- 决定哪些地方必须由人审查。不是每个改动都需要人，但支付、认证和数据处理需要。"
+      "type": "list",
+      "original": "Plan testing capacity around code volume. If AI has doubled your pull requests, your test strategy needs to have changed too.\nSeparate the writer from the checker. An agent testing its own output tells you less than an independent check.\nBuild traceability now. Record which changes AI produced and who approved them, before an auditor asks.\nDecide where people must review. Not every change needs a human, but payments, authentication and data handling do.",
+      "translation": "围绕代码量规划测试能力。如果 AI 让你的 pull request 翻倍，你的测试策略也需要跟着改变。\n把写的和检查的分开。一个 Agent 测试自己的产出，告诉你的信息不如一次独立检查多。\n现在就建立可追溯性。记录哪些改动是 AI 产出的、由谁批准，赶在审计人员来问之前。\n决定哪些地方必须由人审查。不是每个改动都需要人，但支付、认证和数据处理需要。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Plan testing capacity around code volume. If AI has doubled your pull requests, your test strategy needs to have changed too.",
+          "translation": "围绕代码量规划测试能力。如果 AI 让你的 pull request 翻倍，你的测试策略也需要跟着改变。"
+        },
+        {
+          "original": "Separate the writer from the checker. An agent testing its own output tells you less than an independent check.",
+          "translation": "把写的和检查的分开。一个 Agent 测试自己的产出，告诉你的信息不如一次独立检查多。"
+        },
+        {
+          "original": "Build traceability now. Record which changes AI produced and who approved them, before an auditor asks.",
+          "translation": "现在就建立可追溯性。记录哪些改动是 AI 产出的、由谁批准，赶在审计人员来问之前。"
+        },
+        {
+          "original": "Decide where people must review. Not every change needs a human, but payments, authentication and data handling do.",
+          "translation": "决定哪些地方必须由人审查。不是每个改动都需要人，但支付、认证和数据处理需要。"
+        }
+      ]
     },
     {
       "type": "paragraph",

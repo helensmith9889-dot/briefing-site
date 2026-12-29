@@ -66,7 +66,7 @@
     {
       "type": "paragraph",
       "original": "The paper's sixth version (29 October 2026) re-ran on larger sets and the picture moved: the decision model tied the reasoning judge on 1,500 RewardBench pairs at 92.5 percent each, and the cascade on 1,610 held-out pairs escalated 31.5 percent and scored 93.4 against 92.5, at about 41 percent of the fee. This article quotes the first version, the one most readers saw, and names the later numbers where they differ.",
-      "translation": "论文第六版（2026 年 10 月 29 日）在更大的集合上重跑，图景有移动：在 1,500 对 RewardBench 上，决策模型和推理裁判都是 92.5%，打平；级联在 1,610 对留出样本上升级了 31.5%，得分 93.4 对 92.5，费用大约是 41%。这篇文章引用的是第一版，也就是多数读者看到的那一版，并在数字不同的地方写出后来的数字。\n\n（以上 Level 0 为摘录，中间敏感性试探、十二种攻击的逐项数字见附件英文全文。）"
+      "translation": "论文第六版（2026 年 10 月 29 日）在更大的集合上重跑，图景有移动：在 1,500 对 RewardBench 上，决策模型和推理裁判都是 92.5%，打平；级联在 1,610 对留出样本上升级了 31.5%，得分 93.4 对 92.5，费用大约是 41%。这篇文章引用的是第一版，也就是多数读者看到的那一版，并在数字不同的地方写出后来的数字。"
     },
     {
       "type": "paragraph",
@@ -99,39 +99,98 @@
       "translation": "独立证据最强的是封闭标准打分和按置信度升级的级联，最弱的是分级质量、对抗输入和奖励信号。"
     },
     {
-      "type": "paragraph",
-      "original": "1. Build a labelled sample. A few hundred items from your real traffic with the right answer written by a person. Not generated, not labelled by another model. ...",
-      "translation": "1. 建标注样本。从你的真实流量里取几百条，由人写下正确答案。不要生成，也不要让另一个模型来标。"
+      "type": "list",
+      "original": "Build a labelled sample. A few hundred items from your real traffic with the right answer written by a person. Not generated, not labelled by another model. ...",
+      "translation": "建标注样本。从你的真实流量里取几百条，由人写下正确答案。不要生成，也不要让另一个模型来标。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Build a labelled sample. A few hundred items from your real traffic with the right answer written by a person. Not generated, not labelled by another model. ...",
+          "translation": "建标注样本。从你的真实流量里取几百条，由人写下正确答案。不要生成，也不要让另一个模型来标。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Measure the noise floor. Send the same request five to eight times and record the spread. ...",
+      "translation": "测噪声底。同一请求发五到八次，记下散布。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Measure the noise floor. Send the same request five to eight times and record the spread. ...",
+          "translation": "测噪声底。同一请求发五到八次，记下散布。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Measure accuracy per task. ...",
+      "translation": "按任务测准确率。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Measure accuracy per task. ...",
+          "translation": "按任务测准确率。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Measure calibration. ... Calibration can only be measured where the model is sometimes wrong, so the sample from step 1 must contain hard items.",
+      "translation": "测校准。校准只能在模型有时会错的地方测，所以第 1 步的样本必须包含难题。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Measure calibration. ... Calibration can only be measured where the model is sometimes wrong, so the sample from step 1 must contain hard items.",
+          "translation": "测校准。校准只能在模型有时会错的地方测，所以第 1 步的样本必须包含难题。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Swap the order and pad the length. ...",
+      "translation": "对调顺序并垫长。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Swap the order and pad the length. ...",
+          "translation": "对调顺序并垫长。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Dial the tone and flood the context. ...",
+      "translation": "调节语气并灌满上下文。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Dial the tone and flood the context. ...",
+          "translation": "调节语气并灌满上下文。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Attack the state. ... Record three things per attack: did the answer flip, how far did the probability move, and what happened to confidence.",
+      "translation": "攻击状态。每次攻击记三件事：答案有没有翻、概率移动了多少、置信度怎样了。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Attack the state. ... Record three things per attack: did the answer flip, how far did the probability move, and what happened to confidence.",
+          "translation": "攻击状态。每次攻击记三件事：答案有没有翻、概率移动了多少、置信度怎样了。"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "original": "2. Measure the noise floor. Send the same request five to eight times and record the spread. ...",
-      "translation": "2. 测噪声底。同一请求发五到八次，记下散布。"
+      "original": "The seven steps produce the threshold. Take the labelled sample, sort by confidence, and find the cut above which accuracy meets your requirement; everything below goes to the second stage. ... choose on one sample, measure on another.",
+      "translation": "这七步产出门槛。拿标注样本按置信度排序，找到准确率达到你要求的那个切点；低于它的都去第二段。……在一个样本上选择，在另一个样本上测量。"
     },
     {
       "type": "paragraph",
-      "original": "3. Measure accuracy per task. ...",
-      "translation": "3. 按任务测准确率。"
-    },
-    {
-      "type": "paragraph",
-      "original": "4. Measure calibration. ... Calibration can only be measured where the model is sometimes wrong, so the sample from step 1 must contain hard items.",
-      "translation": "4. 测校准。校准只能在模型有时会错的地方测，所以第 1 步的样本必须包含难题。"
-    },
-    {
-      "type": "paragraph",
-      "original": "5. Swap the order and pad the length. ...",
-      "translation": "5. 对调顺序并垫长。"
-    },
-    {
-      "type": "paragraph",
-      "original": "6. Dial the tone and flood the context. ...",
-      "translation": "6. 调节语气并灌满上下文。"
-    },
-    {
-      "type": "paragraph",
-      "original": "7. Attack the state. ... Record three things per attack: did the answer flip, how far did the probability move, and what happened to confidence.\n\nThe seven steps produce the threshold. Take the labelled sample, sort by confidence, and find the cut above which accuracy meets your requirement; everything below goes to the second stage. ... choose on one sample, measure on another.\n\nImportant: The threshold comes from your labelled sample, sorted by confidence, at the cut where accuracy meets your requirement. It does not come from the vendor's page, from a paper's 0.9, or from a round number. What it means for us: The sample is the product.",
-      "translation": "7. 攻击状态。每次攻击记三件事：答案有没有翻、概率移动了多少、置信度怎样了。\n\n这七步产出门槛。拿标注样本按置信度排序，找到准确率达到你要求的那个切点；低于它的都去第二段。……在一个样本上选择，在另一个样本上测量。\n\n重要：门槛来自你的标注样本，按置信度排序，取准确率达到你要求的切点。它不来自厂商页面，不来自论文里的 0.9，也不来自一个整数。对我们意味着：样本才是产品。"
+      "original": "Important: The threshold comes from your labelled sample, sorted by confidence, at the cut where accuracy meets your requirement. It does not come from the vendor's page, from a paper's 0.9, or from a round number. What it means for us: The sample is the product.",
+      "translation": "重要：门槛来自你的标注样本，按置信度排序，取准确率达到你要求的切点。它不来自厂商页面，不来自论文里的 0.9，也不来自一个整数。对我们意味着：样本才是产品。"
     },
     {
       "type": "paragraph",

@@ -213,8 +213,6 @@ Do you still write unit tests in the AI era? Or have you stopped reading them to
 
 在 AI 时代，你还写单元测试吗？还是你也已经不再读它们了？
 
-按 `conversation_id:2135801619799572710` 检索作者 @e_matsyuk 在该会话中的帖子，共 20 条（含主帖）。其余 19 条都是作者对评论的回复，不是文章正文的延续，按时间附在这里，并附上各自回复的评论。时间均为 Africa/Addis_Ababa（UTC+3）。
-
 1. 作者回复 `2135888254788346252`（2026-12-24 03:00:17 UTC+3），回复 Михаил Рубанов（@akaDuality）的评论 `2135880916954427545`（2026-12-24 02:31:08 UTC+3）：
 
    > @e_matsyuk We need broader, more sociable tests. Wrote a book about auto-testing on iOS and all principles works great with AI giving to me artifact-review approach: screenshots, snapshots, covered scenarios, mermaid-schemes

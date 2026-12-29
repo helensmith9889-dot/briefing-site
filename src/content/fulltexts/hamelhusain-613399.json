@@ -20,8 +20,13 @@
     },
     {
       "type": "paragraph",
-      "original": "回复：\n\n@hammer_mt Its case of not looking at data",
+      "original": "回复：",
       "translation": "回复：这是没看数据的情况。"
+    },
+    {
+      "type": "paragraph",
+      "original": "@hammer_mt Its case of not looking at data",
+      "translation": null
     }
   ]
 }

@@ -69,9 +69,6 @@ const payload: any = JSON.parse(raw);
 // invoices/export.ts, agent-written yesterday, copied from above
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const rows: any = data.items;
-```
-
-代码块语言标注：TypeScript
 
 ```
 // billing/legacy.ts，2021 年：一个合理的例外
@@ -81,7 +78,6 @@ const payload: any = JSON.parse(raw);
 // invoices/export.ts，昨天由 Agent 编写，照抄自上面
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const rows: any = data.items;
-```
 
 （以上为中文注释版，代码本身保留原文。）
 
@@ -93,9 +89,6 @@ let cfg = toml::from_str(&raw).unwrap();
 // sync/worker.rs, agent-written, copied from above
 #[allow(clippy::unwrap_used)]
 let job = queue.pop().unwrap();
-```
-
-代码块语言标注：Rust
 
 ```
 // legacy/parse.rs，2021 年
@@ -105,7 +98,6 @@ let cfg = toml::from_str(&raw).unwrap();
 // sync/worker.rs，由 Agent 编写，照抄自上面
 #[allow(clippy::unwrap_used)]
 let job = queue.pop().unwrap();
-```
 
 （以上为中文注释版，代码本身保留原文。）
 

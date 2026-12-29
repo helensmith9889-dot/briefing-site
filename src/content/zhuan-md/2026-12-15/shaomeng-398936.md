@@ -11,14 +11,6 @@ classification: "Agent"
 lang: "zh"
 ---
 
-- **X Article：** https://x.com/i/article/2132652886052200448
-- **正文完整状态：** 完整。帖文本身没有文字，只有指向本帖所附官方 X Article 的短链 `https://t.co/FHlyu5yV2B`。文章正文取自 `article.plain_text`（1862 字符），与文章块结构中的全部文本逐字一致（忽略空白），按块结构还原标题层级和图片位置。文章为中文，原文保留，不重复翻译。线程：按 `conversation_id` 检索，只有本帖，没有续写或回复。媒体：文章封面 1 张、正文图片 2 张，共 3 张，均已保存。无视频。
-- **归档说明：** 图片中的非中文文字为逐张查看图片后转录，附在对应图片下方，并按「一行原文、一行中文翻译」附中文翻译；图中中文文字只转录。文章链接的 Netflix 技术博客（Medium）属于帖内引用的站外博客，只记录标题、作者、链接和简介，不收录其全文。
-
-帖文没有文字内容，显示为短链：
-
-```
-
 ![](https://pbs.twimg.com/media/HZi2N0ma8AADCSX.jpg)
 
 图中文字：
@@ -47,8 +39,6 @@ AI 启蒙小伙伴 @shao__meng
 Netflix 技术博客这篇由 Alex Burnos、Ian Haken、Josh Leder、Justice Cassel、Scott Behrens 合写的文章，讲的是如何在开发者自选工具的前提下，给各种 AI Agent 加上隔离、观测和控制，同时不拖慢开发者。
 
 ![](https://pbs.twimg.com/media/HZi1T6AbQAA2RJv.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 Agent Sandbox  
 Agent 沙箱
@@ -90,8 +80,6 @@ https://netflixtechblog.medium.com/isolating-observing-and-controlling-ai-agents
 ### 为什么要管 Agent
 
 ![](https://pbs.twimg.com/media/HZi1PkGakAA6dS9.jpg)
-
-图中文字（英文原文 + 中文翻译）：
 
 Sandbox  
 沙箱
@@ -166,7 +154,3 @@ Agent 在沙箱里启动后：
 2. 开源 Agent 运行框架（如 OpenShell）：架构很相似，但项目启动时它们还不成熟，而主要工作是满足 Netflix 特有需求，比如在沙箱外代理 mTLS 证书，让凭证不进入沙箱。以后迁移仍有可能，只是投入产出暂不明确。
 
 接下来，团队会推进虚拟机等更严格的隔离，补齐兼容性缺口，并继续探索对用户无摩擦的平台级策略。
-
-## 线程
-
-按 `conversation_id:2132654800026398936` 检索，结果只有本帖；下一页结果为空。作者没有续写线程，也没有回复。

@@ -10,8 +10,32 @@
     },
     {
       "type": "paragraph",
-      "original": "I am using this workflow for Claude and there a port for Antigravity https://github.com/sermakarevich/sddw\n- use ai to interview you and write requirements spec\n- from requirements spec create design spec\n- from design spec - implementation tasks specs\n- after implementation write validation specs",
-      "translation": "我在 Claude 上使用这个工作流，另外有一个 Antigravity 的移植版本：https://github.com/sermakarevich/sddw\n- 让 AI 访谈你，并写需求规格\n- 从需求规格创建设计规格\n- 从设计规格创建实现任务规格\n- 实现之后写验证规格"
+      "original": "I am using this workflow for Claude and there a port for Antigravity https://github.com/sermakarevich/sddw",
+      "translation": "我在 Claude 上使用这个工作流，另外有一个 Antigravity 的移植版本：https://github.com/sermakarevich/sddw"
+    },
+    {
+      "type": "list",
+      "original": "use ai to interview you and write requirements spec\nfrom requirements spec create design spec\nfrom design spec - implementation tasks specs\nafter implementation write validation specs",
+      "translation": "让 AI 访谈你，并写需求规格\n从需求规格创建设计规格\n从设计规格创建实现任务规格\n实现之后写验证规格",
+      "ordered": false,
+      "items": [
+        {
+          "original": "use ai to interview you and write requirements spec",
+          "translation": "让 AI 访谈你，并写需求规格"
+        },
+        {
+          "original": "from requirements spec create design spec",
+          "translation": "从需求规格创建设计规格"
+        },
+        {
+          "original": "from design spec - implementation tasks specs",
+          "translation": "从设计规格创建实现任务规格"
+        },
+        {
+          "original": "after implementation write validation specs",
+          "translation": "实现之后写验证规格"
+        }
+      ]
     },
     {
       "type": "paragraph",

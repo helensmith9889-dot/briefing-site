@@ -49,29 +49,64 @@
       "translation": "目录"
     },
     {
-      "type": "paragraph",
-      "original": "- Own the narrative",
-      "translation": "- 掌握叙事"
+      "type": "list",
+      "original": "Own the narrative",
+      "translation": "掌握叙事",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Own the narrative",
+          "translation": "掌握叙事"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Write your speech",
-      "translation": "- 写下你的演讲稿"
+      "type": "list",
+      "original": "Write your speech",
+      "translation": "写下你的演讲稿",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Write your speech",
+          "translation": "写下你的演讲稿"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- The script scopes AI’s deliverable",
-      "translation": "- 脚本限定了 AI 的交付物"
+      "type": "list",
+      "original": "The script scopes AI’s deliverable",
+      "translation": "脚本限定了 AI 的交付物",
+      "ordered": false,
+      "items": [
+        {
+          "original": "The script scopes AI’s deliverable",
+          "translation": "脚本限定了 AI 的交付物"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Voiceovers provide a spine for AI videos",
-      "translation": "- 配音为 AI 视频提供主干"
+      "type": "list",
+      "original": "Voiceovers provide a spine for AI videos",
+      "translation": "配音为 AI 视频提供主干",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Voiceovers provide a spine for AI videos",
+          "translation": "配音为 AI 视频提供主干"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Can’t we just one-shot it with AI?",
-      "translation": "- 我们难道不能用 AI 一次性完成吗？"
+      "type": "list",
+      "original": "Can’t we just one-shot it with AI?",
+      "translation": "我们难道不能用 AI 一次性完成吗？",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Can’t we just one-shot it with AI?",
+          "translation": "我们难道不能用 AI 一次性完成吗？"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -99,24 +134,52 @@
       "translation": "在《Presentation Patterns》一书中，Ford、McCollough 和 Schutta 描述了 Fourthought 模式，它与我所说的打磨叙事的想法相似。作者描述了制作幻灯片时经历的四个创作阶段："
     },
     {
-      "type": "paragraph",
-      "original": "- Capturing unstructured ideas;",
-      "translation": "- 捕捉未经整理的想法；"
+      "type": "list",
+      "original": "Capturing unstructured ideas;",
+      "translation": "捕捉未经整理的想法；",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Capturing unstructured ideas;",
+          "translation": "捕捉未经整理的想法；"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Organising the ideas in a sequence;",
-      "translation": "- 把想法按顺序组织起来；"
+      "type": "list",
+      "original": "Organising the ideas in a sequence;",
+      "translation": "把想法按顺序组织起来；",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Organising the ideas in a sequence;",
+          "translation": "把想法按顺序组织起来；"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Dropping non-essential ideas, so the story stays sharp;",
-      "translation": "- 去掉非必要的想法，让故事保持犀利；"
+      "type": "list",
+      "original": "Dropping non-essential ideas, so the story stays sharp;",
+      "translation": "去掉非必要的想法，让故事保持犀利；",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Dropping non-essential ideas, so the story stays sharp;",
+          "translation": "去掉非必要的想法，让故事保持犀利；"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- and as a final step, turning the outline into a slide deck.",
-      "translation": "- 最后一步，把大纲变成幻灯片。"
+      "type": "list",
+      "original": "and as a final step, turning the outline into a slide deck.",
+      "translation": "最后一步，把大纲变成幻灯片。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "and as a final step, turning the outline into a slide deck.",
+          "translation": "最后一步，把大纲变成幻灯片。"
+        }
+      ]
     },
     {
       "type": "paragraph",

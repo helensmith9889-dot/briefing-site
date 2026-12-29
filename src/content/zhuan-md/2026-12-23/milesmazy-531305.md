@@ -288,7 +288,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 04 / 08
 - **Claude Opus 5.6 · 团队工作区**（交接流程 · 所有智能体共用一套字段）
   - **专员干完活**：写出 handoffs/<task-id>-<agent>.md；每次都是同样的字段
   - → 交接文件内容：
-    ```
     task_id: T-014
     from: writer      to: reviewer
     status: ready | blocked | needs_decision
@@ -296,7 +295,6 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 04 / 08
     evidence: sources or test output
     done_check: pass | fail + reason
     open_questions: list or none
-    ```
   - →（2）**scripts/check_handoff.py**（必填字段都在吗？缺一个字段就打回）｜**负责人**（交给下一个负责人，或者退回去）
 - →（3）**下一个智能体开工**：只认检查通过的交接文件
 
@@ -455,14 +453,12 @@ AI 智能体团队 ｜ 搭建你的第一支团队 · 06 / 08
 - **Claude Opus 5.6 · 团队工作区**（审批流程 · 准备、请示、等待）
   - **负责人**：把要做的操作准备好，但先不执行；写进 approvals/pending.md
   - → 待批请求：
-    ```
     action: send email
     target: client@example.com
     file: drafts/T-014.md
     review score: 91 / 100
     reversible: no
     reply: APPROVE T-014 | REJECT T-014 + reason
-    ```
   - →（2）**你批准了**（输入 APPROVE + 任务 id；只有这时才会执行）｜**你拒绝了，或放了 STOP.flag**（什么都不执行；原因会记录下来）
 - →（3）**操作只执行一次**：记录在 approvals/log.md
 

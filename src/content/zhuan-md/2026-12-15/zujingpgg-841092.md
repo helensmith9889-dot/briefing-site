@@ -17,8 +17,6 @@ Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
 
 他曾联合创立 HashiCorp、写出 Terraform 和 Ghostty，现在在做 Rex，一边同时开几十个 Agent 跑“软件工厂”，一边对 libghostty 底层代码坚持全部亲自 Review。
 
-**帖文正文全文（中文原文）：**
-
 Mitchell Hashimoto 谈《如何在 AI 时代成为顶尖工程师》
 
 这期 73 分钟的访谈干货很密，很少见把 AI 工程边界聊得这么实在的。
@@ -58,11 +56,7 @@ But when I review it,
 
 但当我审查它时，
 
-- 投喂猫（@guochen622）评论，2026-12-15 07:19:14（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/guochen622/status/2132691932908494938 ：
-
 > @zujingpgg 73分钟 得慢慢啃了
-
-- 作者回复 @guochen622，2026-12-15 09:37:54（非洲/亚的斯亚贝巴时间，UTC+3），https://x.com/zujingpgg/status/2132726827395494340 ：
 
 > @guochen622 必须慢慢啃。
 > 云原生时代的大神，在AI时代依然是这么牛逼。

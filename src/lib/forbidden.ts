@@ -8,6 +8,14 @@ export const FORBIDDEN_DETAIL_STRINGS = [
   '归档原文 · 未改写成摘要',
   '本站仅作双语工程归档',
   '本站按用户归档日展示转 MD',
+  'entities.urls',
+  '被译原文',
+  '正文完整状态',
+  '归档说明',
+  '配图 URL（未看画面）',
+  '并入来源',
+  '文中外链',
+  '原文中的外链',
 ] as const;
 
 export const FORBIDDEN_BODY_PATTERNS: { id: string; re: RegExp }[] = [
@@ -20,6 +28,13 @@ export const FORBIDDEN_BODY_PATTERNS: { id: string; re: RegExp }[] = [
   { id: 'drive-view-link', re: /https?:\/\/drive\.google\.com\/file\/d\/[^/\s)]+\/view/i },
   { id: 'drive-file-id-line', re: /^\s*[-*]\s+Drive文件ID：/m },
   { id: 'nested-frontmatter', re: /\n---\n(?:[a-zA-Z][^\n]*:\s[^\n]*\n)+---\n/ },
+  { id: 'entities-urls', re: /entities\.urls/ },
+  { id: 'translated-source', re: /被译原文/ },
+  { id: 'body-complete-status', re: /正文完整状态/ },
+  { id: 'archive-note', re: /归档说明/ },
+  { id: 'unviewed-image-urls', re: /配图 URL（未看画面）/ },
+  { id: 'merged-source', re: /并入来源/ },
+  { id: 'article-ext-links', re: /文中外链|原文中的外链/ },
 ];
 
 export const EDITORIAL_HEADING_RE =
@@ -27,6 +42,16 @@ export const EDITORIAL_HEADING_RE =
 
 export const EDITORIAL_LABEL_RE =
   /Africa\/Addis_Ababa|一手报告执行摘要|官方撤回更新帖|Page image:/i;
+
+const META_LABEL =
+  '(?:作者(?:简介|\\/公众号)?|原始标题|副标题|发布时间|抓取时间|抓取方式|原链接|规范\\s*URL|规范键|官方 X Article|X Article|文章标题|正文完整状态|正文状态|媒体汇总|媒体状态|归档说明|帖子类型|回复对象|作者同会话自回复|分类|互动|语言|引用帖|原文出处|帖文可见正文|可见正文|中文主标题|被译原文|帖文正文(?:全文)?|帖文全文|图片转录说明|同一作者旧档|链接目标|正文短链展开|正文中的短链展开|文中外链|原文中的外链|附图（视频预览图）|页面配图|文章封面)';
+
+export const META_LINE_RE = new RegExp(
+  `^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${META_LABEL}(?:\\*\\*)?(?:[：:]|（|\\/)`,
+);
+
+const ARCHIVE_SECTION_START =
+  /外链|entities\.urls|配图 URL（未看画面）|已保存静态图|未下载视频|plain_text 中未写出/;
 
 export function isEditorialHeadingLine(line: string): boolean {
   const t = line.trim();
@@ -42,14 +67,114 @@ export function isEditorialHeadingLine(line: string): boolean {
   if (/Africa\/Addis_Ababa/.test(t) && /^#{1,6}\s+/.test(t)) return true;
   if (/^\*\*(?:批评帖原文|停用实验帖原文|引用帖原文|官方声明)/.test(t)) return true;
   if (/^(?:#{1,6}\s+)?(?:Key takeaways|核心要点)[：:]?\s*$/i.test(t)) return true;
+  if (/^(?:#{1,6}\s+)?并入来源/.test(t)) return true;
+  if (/^(?:#{1,6}\s+)?配图 URL（未看画面）/.test(t)) return true;
+  return false;
+}
+
+export function isArchiveChromeLine(line: string): boolean {
+  const raw = line.trim().replace(/^(?:>\s?)+/, '').trim();
+  if (!raw) return false;
+  if (isEditorialHeadingLine(raw)) return true;
+  if (META_LINE_RE.test(raw)) return true;
+  if (/entities\.urls/.test(raw)) return true;
+  if (/被译原文|正文完整状态|归档说明/.test(raw)) return true;
+  if (/配图 URL（未看画面）/.test(raw)) return true;
+  if (/并入来源/.test(raw)) return true;
+  if (/文中外链|原文中的外链/.test(raw)) return true;
+  if (/^帖文没有文字内容/.test(raw)) return true;
+  if (/^已保存静态图/.test(raw)) return true;
+  if (/^未下载(?:视频)?[：:]/.test(raw) || /^未下载视频/.test(raw)) return true;
+  if (/^封面为插画/.test(raw)) return true;
+  if (/^图中文字[（(]/.test(raw)) return true;
+  if (/短链展开/.test(raw) && raw.length < 280) return true;
+  if (/按\s*`?conversation_id/.test(raw)) return true;
+  if (/^\*\*(?:嵌入帖|原帖|X Article|官方 X Article|链接|说明|未下载)[^*]*\*\*[：:]?\s*$/.test(raw)) {
+    return true;
+  }
+  if (/嵌入帖(?:引用|回复)的帖子/.test(raw)) return true;
+  if (/视频状态/.test(raw) && /未下载/.test(raw)) return true;
+  if (/亚的斯亚贝巴/.test(raw) && /(?:嵌入帖|UTC\s*\+?\s*3)/.test(raw)) return true;
+  if (/版本差异/.test(raw) && /原文照录/.test(raw)) return true;
+  if (/^代码块(?:语言标注|逐行对照|译文)/.test(raw)) return true;
+  if (/^[`\s]+$/.test(raw)) return true;
+  return false;
+}
+
+export function stripEditorialDecorators(text: string): string {
+  return (text || '')
+    .split('\n')
+    .map((line) => {
+      const quote = line.match(/^((?:\s*>\s?)+)/);
+      const rest = quote ? line.slice(quote[1].length) : line;
+      const stripped = rest.replace(
+        /^\*\*(?:嵌入帖(?:引用的帖子|回复的帖子)?|引用帖|原帖|X Article|官方 X Article|链接|说明|未下载|附图)[^*]*\*\*[：:]?\s*/,
+        '',
+      );
+      return quote ? `${quote[1]}${stripped}` : stripped;
+    })
+    .join('\n');
+}
+
+export function isArchiveUrlListLine(line: string): boolean {
+  const t = line.trim();
+  if (!t) return true;
+  if (/^[-*]\s+https?:\/\//i.test(t)) return true;
+  if (/^https?:\/\//i.test(t)) return true;
+  if (/^[-*]\s+.+:\s*https?:\/\//i.test(t)) return true;
   return false;
 }
 
 export function stripEditorialHeadings(text: string): string {
-  return text
-    .split('\n')
-    .filter((line) => !isEditorialHeadingLine(line))
+  return stripArchiveChrome(text);
+}
+
+export function stripArchiveChrome(text: string): string {
+  const lines = (text || '').split('\n');
+  const out: string[] = [];
+  let skippingUrlList = false;
+  let inFence = false;
+  for (const line of lines) {
+    if (/^```/.test(line.trim())) {
+      inFence = !inFence;
+      out.push(line);
+      skippingUrlList = false;
+      continue;
+    }
+    if (inFence) {
+      out.push(line);
+      continue;
+    }
+    if (isArchiveChromeLine(line)) {
+      skippingUrlList = ARCHIVE_SECTION_START.test(line);
+      continue;
+    }
+    if (skippingUrlList) {
+      if (isArchiveUrlListLine(line)) continue;
+      skippingUrlList = false;
+    }
+    out.push(line);
+  }
+  return out
     .join('\n')
+    .replace(/```\s*\n+(?=!\[)/g, '')
+    .replace(/```\s*\n+(?=#{1,6}\s)/g, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+export function stripQuoteMarkers(text: string): string {
+  return (text || '')
+    .split('\n')
+    .map((line) => line.replace(/^(?:\s*>\s?)+/, ''))
+    .join('\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .trim();
+}
+
+export function looksLikeQuoteBlock(text: string): boolean {
+  const lines = (text || '').split('\n').filter((l) => l.trim());
+  if (lines.length === 0) return false;
+  const quoted = lines.filter((l) => /^\s*>/.test(l)).length;
+  return quoted === lines.length || (quoted >= 2 && quoted / lines.length >= 0.7);
 }

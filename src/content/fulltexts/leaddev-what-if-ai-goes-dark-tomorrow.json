@@ -17,7 +17,7 @@
     {
       "type": "heading",
       "original": "By Sai Vineela Ganti",
-      "translation": "作者：Sai Vineela Ganti",
+      "translation": "",
       "level": 3
     },
     {
@@ -26,9 +26,24 @@
       "translation": "2026 年 12 月 10 日"
     },
     {
-      "type": "paragraph",
-      "original": "- AI outages expose what your team doesn’t know. Caps, outages, and vendor changes can cut off access with no warning, and the real loss isn’t syntax but the mental model of the codebase.\n- Use AI in a way that leaves you able to work without it: switch regularly between AI and writing code by hand, and understand code before you accept it.\n- Leaders should make “can explain it” part of done. Watch for PRs getting bigger while reviews get faster and run low-stakes debugging exercises without AI.",
-      "translation": "- AI 中断会暴露团队不知道的东西。额度上限、故障和供应商变化可能毫无预警地切断访问，真正失去的不是语法，而是对代码库的心智图景。\n- 以一种即使没有 AI 也能继续工作的方式使用 AI：定期在使用 AI 和手写代码之间切换，并在接受代码之前理解它。\n- 负责人应把「能讲清楚」作为完成的一部分。留意拉取请求变大而评审变快，并做不借助 AI 的低风险调试练习。"
+      "type": "list",
+      "original": "AI outages expose what your team doesn’t know. Caps, outages, and vendor changes can cut off access with no warning, and the real loss isn’t syntax but the mental model of the codebase.\nUse AI in a way that leaves you able to work without it: switch regularly between AI and writing code by hand, and understand code before you accept it.\nLeaders should make “can explain it” part of done. Watch for PRs getting bigger while reviews get faster and run low-stakes debugging exercises without AI.",
+      "translation": "AI 中断会暴露团队不知道的东西。额度上限、故障和供应商变化可能毫无预警地切断访问，真正失去的不是语法，而是对代码库的心智图景。\n以一种即使没有 AI 也能继续工作的方式使用 AI：定期在使用 AI 和手写代码之间切换，并在接受代码之前理解它。\n负责人应把「能讲清楚」作为完成的一部分。留意拉取请求变大而评审变快，并做不借助 AI 的低风险调试练习。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "AI outages expose what your team doesn’t know. Caps, outages, and vendor changes can cut off access with no warning, and the real loss isn’t syntax but the mental model of the codebase.",
+          "translation": "AI 中断会暴露团队不知道的东西。额度上限、故障和供应商变化可能毫无预警地切断访问，真正失去的不是语法，而是对代码库的心智图景。"
+        },
+        {
+          "original": "Use AI in a way that leaves you able to work without it: switch regularly between AI and writing code by hand, and understand code before you accept it.",
+          "translation": "以一种即使没有 AI 也能继续工作的方式使用 AI：定期在使用 AI 和手写代码之间切换，并在接受代码之前理解它。"
+        },
+        {
+          "original": "Leaders should make “can explain it” part of done. Watch for PRs getting bigger while reviews get faster and run low-stakes debugging exercises without AI.",
+          "translation": "负责人应把「能讲清楚」作为完成的一部分。留意拉取请求变大而评审变快，并做不借助 AI 的低风险调试练习。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -268,9 +283,28 @@
       "translation": "这些做法只有在人们愿意做时才有效。从小处开始，给好奇心留出空间，并按团队适合的频率调整。可以这样做："
     },
     {
-      "type": "paragraph",
-      "original": "- Add a short “in your own words” section to the PR template, where the author explains the change.\n- Save live walkthroughs for larger or riskier PRs, not every change, so they don’t become a tax on small work.\n- Hold sessions where someone explains a system they shipped with AI’s help, how it works, and what they learned along the way.\n- Try an occasional low-stakes debugging exercise without AI. Give engineers an issue to investigate using the codebase, logs, and documentation. Pilots have their simulators. This could be ours.",
-      "translation": "- 在 PR 模板里加一段简短的「用你自己的话」，由作者解释这项改动。\n- 把现场讲解留给更大或风险更高的 PR，而不是每一次改动，这样它们不会变成小工作的负担。\n- 举办这样的分享：某人讲解一个借助 AI 交付的系统、它怎样工作，以及沿途学到了什么。\n- 偶尔尝试一次不借助 AI 的低风险调试练习。给工程师一个问题，让他们用代码库、日志和文档去调查。飞行员有他们的模拟器。这可以是我们的。"
+      "type": "list",
+      "original": "Add a short “in your own words” section to the PR template, where the author explains the change.\nSave live walkthroughs for larger or riskier PRs, not every change, so they don’t become a tax on small work.\nHold sessions where someone explains a system they shipped with AI’s help, how it works, and what they learned along the way.\nTry an occasional low-stakes debugging exercise without AI. Give engineers an issue to investigate using the codebase, logs, and documentation. Pilots have their simulators. This could be ours.",
+      "translation": "在 PR 模板里加一段简短的「用你自己的话」，由作者解释这项改动。\n把现场讲解留给更大或风险更高的 PR，而不是每一次改动，这样它们不会变成小工作的负担。\n举办这样的分享：某人讲解一个借助 AI 交付的系统、它怎样工作，以及沿途学到了什么。\n偶尔尝试一次不借助 AI 的低风险调试练习。给工程师一个问题，让他们用代码库、日志和文档去调查。飞行员有他们的模拟器。这可以是我们的。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Add a short “in your own words” section to the PR template, where the author explains the change.",
+          "translation": "在 PR 模板里加一段简短的「用你自己的话」，由作者解释这项改动。"
+        },
+        {
+          "original": "Save live walkthroughs for larger or riskier PRs, not every change, so they don’t become a tax on small work.",
+          "translation": "把现场讲解留给更大或风险更高的 PR，而不是每一次改动，这样它们不会变成小工作的负担。"
+        },
+        {
+          "original": "Hold sessions where someone explains a system they shipped with AI’s help, how it works, and what they learned along the way.",
+          "translation": "举办这样的分享：某人讲解一个借助 AI 交付的系统、它怎样工作，以及沿途学到了什么。"
+        },
+        {
+          "original": "Try an occasional low-stakes debugging exercise without AI. Give engineers an issue to investigate using the codebase, logs, and documentation. Pilots have their simulators. This could be ours.",
+          "translation": "偶尔尝试一次不借助 AI 的低风险调试练习。给工程师一个问题，让他们用代码库、日志和文档去调查。飞行员有他们的模拟器。这可以是我们的。"
+        }
+      ]
     },
     {
       "type": "heading",

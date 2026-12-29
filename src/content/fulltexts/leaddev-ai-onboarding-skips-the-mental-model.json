@@ -25,9 +25,24 @@
       "translation": "2026 年 12 月 8 日"
     },
     {
-      "type": "paragraph",
-      "original": "- Delegating all your thinking to AI while onboarding skips the step where you build your own mental model of the codebase, and you’ll miss AI’s mistakes later.\n- Use AI to speed up the learning itself, with field guides, request traces, and follow-up questions, and escalate to a teammate when its answers fall short.\n- Hand over more work only as your understanding grows, moving from making every change yourself to delegating discrete tasks you can confidently review.",
-      "translation": "- 入职时把全部思考交给 AI，会跳过你自己建立对代码库心智模型的那一步，之后你会漏掉 AI 的错误。\n- 用 AI 加快学习本身：领域指南、请求追踪、追问；它的回答不够时，再升级给同事。\n- 只在理解增长时交出更多工作：从每一处改动都自己做，到交出你有把握审阅的分开的任务。"
+      "type": "list",
+      "original": "Delegating all your thinking to AI while onboarding skips the step where you build your own mental model of the codebase, and you’ll miss AI’s mistakes later.\nUse AI to speed up the learning itself, with field guides, request traces, and follow-up questions, and escalate to a teammate when its answers fall short.\nHand over more work only as your understanding grows, moving from making every change yourself to delegating discrete tasks you can confidently review.",
+      "translation": "入职时把全部思考交给 AI，会跳过你自己建立对代码库心智模型的那一步，之后你会漏掉 AI 的错误。\n用 AI 加快学习本身：领域指南、请求追踪、追问；它的回答不够时，再升级给同事。\n只在理解增长时交出更多工作：从每一处改动都自己做，到交出你有把握审阅的分开的任务。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Delegating all your thinking to AI while onboarding skips the step where you build your own mental model of the codebase, and you’ll miss AI’s mistakes later.",
+          "translation": "入职时把全部思考交给 AI，会跳过你自己建立对代码库心智模型的那一步，之后你会漏掉 AI 的错误。"
+        },
+        {
+          "original": "Use AI to speed up the learning itself, with field guides, request traces, and follow-up questions, and escalate to a teammate when its answers fall short.",
+          "translation": "用 AI 加快学习本身：领域指南、请求追踪、追问；它的回答不够时，再升级给同事。"
+        },
+        {
+          "original": "Hand over more work only as your understanding grows, moving from making every change yourself to delegating discrete tasks you can confidently review.",
+          "translation": "只在理解增长时交出更多工作：从每一处改动都自己做，到交出你有把握审阅的分开的任务。"
+        }
+      ]
     },
     {
       "type": "paragraph",

@@ -409,29 +409,64 @@
       "translation": "如果你发现自己不断告诉 Claude 如何启动应用、如何导航到特定页面，那就该写下来。创建 .claude/skills/verify/SKILL.md。它可以放在根目录，也可以放在那段代码所在的目录。"
     },
     {
-      "type": "paragraph",
-      "original": "1. Start the stack with npm run dev:stack.",
-      "translation": "1. 用 npm run dev:stack 启动技术栈。"
+      "type": "list",
+      "original": "Start the stack with npm run dev:stack.",
+      "translation": "用 npm run dev:stack 启动技术栈。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Start the stack with npm run dev:stack.",
+          "translation": "用 npm run dev:stack 启动技术栈。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "2. Wait for /healthz on port 3000 to return 200.",
-      "translation": "2. 等待 3000 端口上的 /healthz 返回 200。"
+      "type": "list",
+      "original": "Wait for /healthz on port 3000 to return 200.",
+      "translation": "等待 3000 端口上的 /healthz 返回 200。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Wait for /healthz on port 3000 to return 200.",
+          "translation": "等待 3000 端口上的 /healthz 返回 200。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "3. Sign in with the seeded test account.",
-      "translation": "3. 用预置的测试账号登录。"
+      "type": "list",
+      "original": "Sign in with the seeded test account.",
+      "translation": "用预置的测试账号登录。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Sign in with the seeded test account.",
+          "translation": "用预置的测试账号登录。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "4. Exercise the changed flow in the browser and take a screenshot.",
-      "translation": "4. 在浏览器里走一遍改动过的流程，并截一张图。"
+      "type": "list",
+      "original": "Exercise the changed flow in the browser and take a screenshot.",
+      "translation": "在浏览器里走一遍改动过的流程，并截一张图。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Exercise the changed flow in the browser and take a screenshot.",
+          "translation": "在浏览器里走一遍改动过的流程，并截一张图。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "5. Report the steps you ran and what you saw. Don't report success without them.",
-      "translation": "5. 报告你跑过的步骤以及看到了什么。没有这些，就不要报告成功。"
+      "type": "list",
+      "original": "Report the steps you ran and what you saw. Don't report success without them.",
+      "translation": "报告你跑过的步骤以及看到了什么。没有这些，就不要报告成功。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Report the steps you ran and what you saw. Don't report success without them.",
+          "translation": "报告你跑过的步骤以及看到了什么。没有这些，就不要报告成功。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -454,24 +489,52 @@
       "translation": "这一条很容易漏掉。本地值守从你的工作目录读取 .claude/skills/steward/SKILL.md，而在 Anthropic 云端运行的 PR Steward 则从默认分支读取它。下面是一个例子："
     },
     {
-      "type": "paragraph",
-      "original": "- Regenerate the lockfile with npm install; don't edit it by hand.",
-      "translation": "- 用 npm install 重新生成 lockfile；不要手改。"
+      "type": "list",
+      "original": "Regenerate the lockfile with npm install; don't edit it by hand.",
+      "translation": "用 npm install 重新生成 lockfile；不要手改。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Regenerate the lockfile with npm install; don't edit it by hand.",
+          "translation": "用 npm install 重新生成 lockfile；不要手改。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- `e2e-nightly` is flaky. Re-run it once before looking for a cause.",
-      "translation": "- `e2e-nightly` 会偶发失败。先再跑一次，再去找原因。"
+      "type": "list",
+      "original": "`e2e-nightly` is flaky. Re-run it once before looking for a cause.",
+      "translation": "`e2e-nightly` 会偶发失败。先再跑一次，再去找原因。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "`e2e-nightly` is flaky. Re-run it once before looking for a cause.",
+          "translation": "`e2e-nightly` 会偶发失败。先再跑一次，再去找原因。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Run npm test and npm run lint before pushing a fix.",
-      "translation": "- 推送修复之前先跑 npm test 和 npm run lint。"
+      "type": "list",
+      "original": "Run npm test and npm run lint before pushing a fix.",
+      "translation": "推送修复之前先跑 npm test 和 npm run lint。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Run npm test and npm run lint before pushing a fix.",
+          "translation": "推送修复之前先跑 npm test 和 npm run lint。"
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "original": "- Leave comments about API design to the author.",
-      "translation": "- 把关于 API 设计的评论留给作者。"
+      "type": "list",
+      "original": "Leave comments about API design to the author.",
+      "translation": "把关于 API 设计的评论留给作者。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Leave comments about API design to the author.",
+          "translation": "把关于 API 设计的评论留给作者。"
+        }
+      ]
     },
     {
       "type": "paragraph",

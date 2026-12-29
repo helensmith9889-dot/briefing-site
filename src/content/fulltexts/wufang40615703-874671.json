@@ -45,8 +45,13 @@
     },
     {
       "type": "paragraph",
-      "original": "Notably, this also occurs with other models and - which indicates a correlated issue in how we are training them.\n\n---",
+      "original": "Notably, this also occurs with other models and - which indicates a correlated issue in how we are training them.",
       "translation": "值得注意的是，这在其他模型上也会发生（见两条外链）——这表明我们在模型训练方式上存在某种共性问题。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
     }
   ]
 }

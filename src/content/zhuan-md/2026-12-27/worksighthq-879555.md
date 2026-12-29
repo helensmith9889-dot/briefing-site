@@ -475,14 +475,12 @@ GEPA 分析运行轨迹，改写提示词，并沿帕累托前沿筛选候选方
 
 目录示意：
 
-```
 task/
 ├─ instruction.md          任务说明
 ├─ task.toml               配置与限制
 ├─ environment/Dockerfile  沙箱环境
 ├─ solution/solve.sh       参考解
 └─ tests/test.sh           验证器
-```
 
 Terminal-Bench 将每项任务打包成一个目录。让指令和验证器一一对应。优先使用真实服务，隔离智能体和验证器，再用参考解调试。质检时涵盖参考操作、先进模型和尝试走捷径的智能体。把任务当成软件维护，为它们做版本管理，修复表现不稳定的测试。
 

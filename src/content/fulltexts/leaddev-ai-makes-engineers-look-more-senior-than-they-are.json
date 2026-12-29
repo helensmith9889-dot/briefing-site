@@ -4,9 +4,24 @@
   "lang": "en",
   "blocks": [
     {
-      "type": "paragraph",
-      "original": "- AI can make an engineer’s work look more senior than their judgment. Managers who take polished proposals as proof of seniority risk delegating or promoting too early.\n- To see real ability, ask about the decisions behind the work in one-on-ones, code reviews and incident follow-ups, then give engineers bounded ownership to show how they act when things go wrong.\n- A strong promotion case shows how an engineer exercised judgment, not just what they delivered, because you’re promoting the engineer, not their output.",
-      "translation": "- AI 会让一名工程师的产出看起来比他实际具备的判断力更资深。如果管理者把打磨精良的方案当成资历证明，就有可能过早放权或过早晋升。\n- 要看清真实能力，应当在一对一沟通、代码审查和故障复盘中追问产出背后的决策，然后给工程师带边界的所有权，观察事情出错时他们如何应对。\n- 有说服力的晋升材料要展示工程师如何行使判断力，而不只是交付了什么——因为你要晋升的是工程师本人，而不是他的产出物。"
+      "type": "list",
+      "original": "AI can make an engineer’s work look more senior than their judgment. Managers who take polished proposals as proof of seniority risk delegating or promoting too early.\nTo see real ability, ask about the decisions behind the work in one-on-ones, code reviews and incident follow-ups, then give engineers bounded ownership to show how they act when things go wrong.\nA strong promotion case shows how an engineer exercised judgment, not just what they delivered, because you’re promoting the engineer, not their output.",
+      "translation": "AI 会让一名工程师的产出看起来比他实际具备的判断力更资深。如果管理者把打磨精良的方案当成资历证明，就有可能过早放权或过早晋升。\n要看清真实能力，应当在一对一沟通、代码审查和故障复盘中追问产出背后的决策，然后给工程师带边界的所有权，观察事情出错时他们如何应对。\n有说服力的晋升材料要展示工程师如何行使判断力，而不只是交付了什么——因为你要晋升的是工程师本人，而不是他的产出物。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "AI can make an engineer’s work look more senior than their judgment. Managers who take polished proposals as proof of seniority risk delegating or promoting too early.",
+          "translation": "AI 会让一名工程师的产出看起来比他实际具备的判断力更资深。如果管理者把打磨精良的方案当成资历证明，就有可能过早放权或过早晋升。"
+        },
+        {
+          "original": "To see real ability, ask about the decisions behind the work in one-on-ones, code reviews and incident follow-ups, then give engineers bounded ownership to show how they act when things go wrong.",
+          "translation": "要看清真实能力，应当在一对一沟通、代码审查和故障复盘中追问产出背后的决策，然后给工程师带边界的所有权，观察事情出错时他们如何应对。"
+        },
+        {
+          "original": "A strong promotion case shows how an engineer exercised judgment, not just what they delivered, because you’re promoting the engineer, not their output.",
+          "translation": "有说服力的晋升材料要展示工程师如何行使判断力，而不只是交付了什么——因为你要晋升的是工程师本人，而不是他的产出物。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -107,8 +122,28 @@
     },
     {
       "type": "paragraph",
-      "original": "You can do this in the conversations you’re already having with your team:\n- In one-on-ones, discuss a recent decision, what influenced it, and whether the engineer would approach it differently today.\n- During code reviews, pay attention to the risks and edge cases an engineer identifies.\n- After incidents, understand how your engineers investigated the problem, which assumptions they challenged, and why they chose a particular course of action.",
-      "translation": "你可以在团队日常已有的沟通里做这件事：\n- 在一对一沟通（1-on-1）中，讨论近期的一个决策：是什么影响了它、如果今天重来会不会换种做法。\n- 在代码审查时，留意工程师能识别出哪些风险和边界情况（edge cases）。\n- 在故障之后，了解工程师是如何排查问题的、质疑了哪些前提假设，以及为什么选择了那条处置路径。"
+      "original": "You can do this in the conversations you’re already having with your team:",
+      "translation": "你可以在团队日常已有的沟通里做这件事："
+    },
+    {
+      "type": "list",
+      "original": "In one-on-ones, discuss a recent decision, what influenced it, and whether the engineer would approach it differently today.\nDuring code reviews, pay attention to the risks and edge cases an engineer identifies.\nAfter incidents, understand how your engineers investigated the problem, which assumptions they challenged, and why they chose a particular course of action.",
+      "translation": "在一对一沟通（1-on-1）中，讨论近期的一个决策：是什么影响了它、如果今天重来会不会换种做法。\n在代码审查时，留意工程师能识别出哪些风险和边界情况（edge cases）。\n在故障之后，了解工程师是如何排查问题的、质疑了哪些前提假设，以及为什么选择了那条处置路径。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "In one-on-ones, discuss a recent decision, what influenced it, and whether the engineer would approach it differently today.",
+          "translation": "在一对一沟通（1-on-1）中，讨论近期的一个决策：是什么影响了它、如果今天重来会不会换种做法。"
+        },
+        {
+          "original": "During code reviews, pay attention to the risks and edge cases an engineer identifies.",
+          "translation": "在代码审查时，留意工程师能识别出哪些风险和边界情况（edge cases）。"
+        },
+        {
+          "original": "After incidents, understand how your engineers investigated the problem, which assumptions they challenged, and why they chose a particular course of action.",
+          "translation": "在故障之后，了解工程师是如何排查问题的、质疑了哪些前提假设，以及为什么选择了那条处置路径。"
+        }
+      ]
     },
     {
       "type": "paragraph",

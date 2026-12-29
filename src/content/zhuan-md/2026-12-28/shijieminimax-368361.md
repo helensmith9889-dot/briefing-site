@@ -16,10 +16,8 @@ title: Prompt围栏每代作废，这9个经典原理一直管用
 original_title: Prompt 围栏每代作废，这 9 个经典原理一直管用
 author: ShiJie Xie (@Shijie_MiniMax)
 author_url: https://x.com/Shijie_MiniMax
-published: 2026-12-28T12:32:40+03:00（Africa/Addis_Ababa，UTC+3）
 source: https://x.com/Shijie_MiniMax/status/2137481852168368361
 canonical_url: https://x.com/Shijie_MiniMax/status/2137481852168368361
-fetched_at: 2026-12-28T18:29:12+03:00（Africa/Addis_Ababa，UTC+3）
 body_status: 完整
 media_status: 配图 1 张已保存；无视频/音频
 conversation_id: 2137481852168368361

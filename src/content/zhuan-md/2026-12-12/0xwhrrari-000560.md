@@ -73,7 +73,6 @@ It cannot create a reliable operating environment by itself
 The harness decides what the model can see, what it can touch, what survives between sessions, what counts as evidence, and when the run must stop
 harness 决定模型能看到什么、能触碰什么、哪些东西能跨会话保留下来、什么算作证据，以及运行何时必须停止
 
-```
 MODEL
 reasons and proposes actions
 
@@ -85,11 +84,9 @@ enforces permissions
 checks results
 records traces
 recovers from failure
-```
 
 中文翻译：
 
-```
 模型（MODEL）
 进行推理并提出行动
 
@@ -101,7 +98,6 @@ Harness
 检查结果
 记录追踪
 从失败中恢复
-```
 
 The prompt is one component inside this system
 提示词只是这个系统中的一个组成部分
@@ -180,7 +176,6 @@ Inspect the system around the model
 Before the agent acts, convert the request into a bounded object
 在 Agent 行动之前，把请求转换成一个有边界的对象
 
-```
 {
   "goal": "ship the feature",
   "inputs": ["issue", "repository", "design"],
@@ -188,11 +183,9 @@ Before the agent acts, convert the request into a bounded object
   "constraints": ["no schema changes", "preserve public API"],
   "done_when": ["tests pass", "visual check passes", "review passes"]
 }
-```
 
 中文翻译：
 
-```
 {
   "goal"（目标）: "交付该功能",
   "inputs"（输入）: ["issue", "代码仓库", "设计稿"],
@@ -200,7 +193,6 @@ Before the agent acts, convert the request into a bounded object
   "constraints"（约束）: ["不改动 schema", "保持公共 API"],
   "done_when"（完成条件）: ["测试通过", "视觉检查通过", "评审通过"]
 }
-```
 
 The contract protects the task from silent redefinition
 契约保护任务不被悄悄重新定义
@@ -223,25 +215,21 @@ They do not need every document in every context window
 Use a small root guide that tells the agent where to look
 使用一份简短的根指南，告诉 Agent 该去哪里查找
 
-```
 AGENTS.md
   -> architecture map
   -> testing map
   -> product rules
   -> security rules
   -> task-specific guides
-```
 
 中文翻译：
 
-```
 AGENTS.md
   -> 架构地图
   -> 测试地图
   -> 产品规则
   -> 安全规则
   -> 任务专用指南
-```
 
 A map preserves context
 地图能保留上下文
@@ -270,25 +258,21 @@ It is an interface between the model and the real world
 Every tool needs a clear purpose, predictable output, explicit failure state, and a permission boundary
 每个工具都需要明确的用途、可预测的输出、显式的失败状态和权限边界
 
-```
 READ FILES       allowed by default
 RUN TESTS        allowed inside sandbox
 WRITE FILES      allowed inside workspace
 ACCESS NETWORK   scoped by task
 DEPLOY           requires approval
 DELETE DATA      requires approval
-```
 
 中文翻译：
 
-```
 读取文件（READ FILES）       默认允许
 运行测试（RUN TESTS）        允许在沙箱内进行
 写入文件（WRITE FILES）      允许在工作区内进行
 访问网络（ACCESS NETWORK）   按任务限定范围
 部署（DEPLOY）           需要审批
 删除数据（DELETE DATA）      需要审批
-```
 
 Good tools reduce ambiguity before the model has a chance to reason badly
 好的工具能在模型有机会做出错误推理之前减少歧义
@@ -308,7 +292,6 @@ The conversation is not the system of record
 Store decisions, artifacts, failures, and open risks outside the context window
 把决策、产物、失败和未解决的风险存放在上下文窗口之外
 
-```
 {
   "task_id": "task_042",
   "current_step": "verify_ui",
@@ -317,11 +300,9 @@ Store decisions, artifacts, failures, and open risks outside the context window
   "failures": ["mobile overflow at 390px"],
   "pending": ["human approval"]
 }
-```
 
 中文翻译：
 
-```
 {
   "task_id"（任务 ID）: "task_042",
   "current_step"（当前步骤）: "verify_ui"（验证 UI）,
@@ -330,7 +311,6 @@ Store decisions, artifacts, failures, and open risks outside the context window
   "failures"（失败）: ["390px 宽度下移动端溢出"],
   "pending"（待处理）: ["人工审批"]
 }
-```
 
 The next session should inherit the state of the work, not a lossy retelling of the conversation
 下一次会话应当继承工作的状态，而不是对对话的有损复述
@@ -350,21 +330,17 @@ Agent 无法纠正它观察不到的东西
 Tests, linters, screenshots, logs, metrics, and schema validators turn vague quality into evidence
 测试、linter、截图、日志、指标和 schema 校验器，把模糊的质量变成证据
 
-```
 CODE       -> tests + type checks + lint
 UI         -> render + screenshot + visual inspection
 RESEARCH   -> source check + contradiction check
 DATA       -> schema + range + freshness checks
-```
 
 中文翻译：
 
-```
 代码（CODE）       -> 测试 + 类型检查 + lint
 界面（UI）         -> 渲染 + 截图 + 视觉检查
 研究（RESEARCH）   -> 来源核查 + 矛盾核查
 数据（DATA）       -> schema + 范围 + 新鲜度检查
-```
 
 The model creates an artifact
 模型创建产物
@@ -387,15 +363,11 @@ The model can recommend an action
 The harness must authorize it
 harness 必须授权它
 
-```
 MODEL SUGGESTS -> POLICY CHECKS -> TOOL EXECUTES
-```
 
 中文翻译：
 
-```
 模型建议 -> 策略检查 -> 工具执行
-```
 
 This separation matters most when the action is expensive, irreversible, or touches another person
 当操作代价高昂、不可逆，或涉及他人时，这种分离最为重要
@@ -412,7 +384,6 @@ Do not ask the same probabilistic system to invent the plan, approve the risk, a
 Every run should leave a readable trail
 每次运行都应该留下一条可读的轨迹
 
-```
 request
 selected context
 tool calls
@@ -422,11 +393,9 @@ retries
 cost
 final artifact
 rollback point
-```
 
 中文翻译：
 
-```
 请求
 选定的上下文
 工具调用
@@ -436,7 +405,6 @@ rollback point
 成本
 最终产物
 回滚点
-```
 
 Without traces, failure becomes a mystery
 没有追踪，失败就成了谜
@@ -468,23 +436,19 @@ First as guidance the agent can understand
 Then as a mechanical check the agent cannot bypass
 然后作为 Agent 无法绕过的机械检查
 
-```
 GUIDE
 "UI code may not query the database directly"
 
 CHECK
 lint fails when UI imports the repository layer
-```
 
 中文翻译：
 
-```
 指引（GUIDE）
 "UI 代码不得直接查询数据库"
 
 检查（CHECK）
 当 UI 导入 repository 层时，lint 报错
-```
 
 The guide explains the reason
 指引解释原因
@@ -516,7 +480,6 @@ But "keep trying until it works" is not a control system
 A useful loop has evidence, bounded retries, a budget, and an escalation path
 一个有用的循环具备证据、有上限的重试、预算和升级路径
 
-```
 for (let attempt = 1; attempt <= 3; attempt += 1) {
   const artifact = await build(state)
   const evidence = await verify(artifact)
@@ -528,11 +491,9 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {
 }
 
 return requestHumanReview(state)
-```
 
 中文翻译：
 
-```
 for (let attempt = 1; attempt <= 3; attempt += 1) {   // 最多尝试 3 次
   const artifact = await build(state)               // 构建产物
   const evidence = await verify(artifact)           // 验证产物，得到证据
@@ -544,7 +505,6 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {   // 最多尝试 3 次
 }
 
 return requestHumanReview(state)                    // 超过上限则请求人工评审
-```
 
 The model should decide how to repair the local gap
 模型应当决定如何修复局部差距
@@ -578,7 +538,6 @@ Most people repair the current output
 Harness engineers repair the class of failure
 Harness 工程师修复的是这一类失败
 
-```
 MISSING CONTEXT   -> add a map or retrieval rule
 WRONG TOOL        -> improve tool description or routing
 BAD OUTPUT        -> add a validator or stronger contract
@@ -586,11 +545,9 @@ REPEATED LOOP     -> add a retry cap and escalation
 UNSAFE ACTION     -> add a permission gate
 LOST DECISION     -> store it in durable state
 UNKNOWN FAILURE   -> add tracing and evidence capture
-```
 
 中文翻译：
 
-```
 上下文缺失（MISSING CONTEXT）   -> 添加地图或检索规则
 用错工具（WRONG TOOL）        -> 改进工具描述或路由
 输出不佳（BAD OUTPUT）        -> 添加校验器或更强的契约
@@ -598,7 +555,6 @@ UNKNOWN FAILURE   -> add tracing and evidence capture
 不安全操作（UNSAFE ACTION）     -> 添加权限关卡
 决策丢失（LOST DECISION）     -> 将其存入持久状态
 未知失败（UNKNOWN FAILURE）   -> 添加追踪和证据采集
-```
 
 The immediate patch fixes one run
 眼前的补丁只修好一次运行
@@ -621,7 +577,6 @@ That is the compounding advantage
 A reliable agent is easier to reason about when three components are separate
 当三个组件相互分离时，可靠的 Agent 更容易理解
 
-```
 BRAIN
 the model that reasons
 
@@ -630,11 +585,9 @@ the sandbox and tools that act
 
 HISTORY
 the append-only record of what happened
-```
 
 中文翻译：
 
-```
 大脑（BRAIN）
 负责推理的模型
 
@@ -643,7 +596,6 @@ the append-only record of what happened
 
 历史（HISTORY）
 记录所发生事件的只追加记录
-```
 
 If the sandbox dies, the history survives
 如果沙箱挂了，历史仍然保留
@@ -657,8 +609,7 @@ If a task resumes, a new session can reconstruct the state from artifacts and tr
 **Anthropic's Managed Agents architecture makes this separation explicit through the session, harness, and sandbox**
 **Anthropic 的 Managed Agents 架构通过 session、harness 和 sandbox，明确体现了这种分离**
 
-> **嵌入帖** Claude（@claudeai）· https://x.com/claudeai/status/2041927687460024721
-> 发布时间：2026-04-08 20:14:32（非洲/亚的斯亚贝巴时间，UTC+3；取自该帖 `created_at` 2026-04-08T17:14:32.000Z）
+> Claude（@claudeai）· https://x.com/claudeai/status/2041927687460024721
 >
 > Introducing Claude Managed Agents: everything you need to build and deploy agents at scale.
 > 隆重推出 Claude Managed Agents：构建和部署可扩展 Agent 所需的一切。
@@ -696,7 +647,6 @@ When the agent finishes, do not keep only the final output
 Keep a compact receipt that explains how the output was produced
 保留一份简洁的回执，说明这个输出是如何产生的
 
-```
 {
   "context_sources": ["issue", "repo_map", "design_spec"],
   "policy_version": "v12",
@@ -710,11 +660,8 @@ Keep a compact receipt that explains how the output was produced
   "rollback_point": "commit_7f3a"
 }
 
-```
-
 中文翻译：
 
-```
 {
   "context_sources"（上下文来源）: ["issue", "repo_map", "design_spec"],
   "policy_version"（策略版本）: "v12",
@@ -727,7 +674,6 @@ Keep a compact receipt that explains how the output was produced
   "accepted_artifact"（被接受的产物）: "pr_1842",
   "rollback_point"（回滚点）: "commit_7f3a"
 }
-```
 
 This makes model upgrades comparable
 这让模型升级可以比较
@@ -753,7 +699,6 @@ Harness 工程并不意味着在第一个任务之前就先搭一个平台
 Start with the smallest system that can observe, verify, and recover
 从能观察、验证和恢复的最小系统开始
 
-```
 LEVEL 0
 prompt + model
 
@@ -765,11 +710,9 @@ structured state + tests + bounded loop
 
 LEVEL 3
 permissions + traces + recovery + human gates
-```
 
 中文翻译：
 
-```
 第 0 级（LEVEL 0）
 提示词 + 模型
 
@@ -781,7 +724,6 @@ permissions + traces + recovery + human gates
 
 第 3 级（LEVEL 3）
 权限 + 追踪 + 恢复 + 人工关卡
-```
 
 Move up only when the task earns the complexity
 只有当任务值得这份复杂度时，再向上升级
@@ -804,7 +746,6 @@ harness 应当小于它所控制的故障面
 Before you trust an agent with real work, ask
 在把真实工作交给一个 Agent 之前，先问
 
-```
 [ ] Is success defined before execution begins
 [ ] Can the agent find the right project knowledge without loading everything
 [ ] Does every tool have a clear contract and failure state
@@ -818,11 +759,8 @@ Before you trust an agent with real work, ask
 [ ] Does failure update a guide, test, tool, or policy
 [ ] Can the final artifact be rolled back
 
-```
-
 中文翻译：
 
-```
 [ ] 是否在开始执行之前就定义了成功标准
 [ ] Agent 能否在不加载全部内容的情况下找到正确的项目知识
 [ ] 每个工具是否都有清晰的契约和失败状态
@@ -835,7 +773,6 @@ Before you trust an agent with real work, ask
 [ ] 你能否解释每一次工具调用和状态变更
 [ ] 失败是否会更新指南、测试、工具或策略
 [ ] 最终产物能否回滚
-```
 
 If several answers are no, a stronger model will not make the system reliable
 如果有好几个答案是「否」，更强的模型也不会让系统变得可靠
@@ -858,23 +795,19 @@ Context engineering decides what the model sees
 Harness engineering builds the world in which the model acts
 Harness 工程构建模型行动所处的世界
 
-```
 PROMPT      -> instruction
 CONTEXT     -> working view
 HARNESS     -> operating system
 LOOP        -> local improvement
 GRAPH       -> coordination
-```
 
 中文翻译：
 
-```
 提示词（PROMPT）      -> 指令
 上下文（CONTEXT）     -> 工作视图
 Harness     -> 操作系统
 循环（LOOP）        -> 局部改进
 图（GRAPH）       -> 协调
-```
 
 The model may change next month
 模型可能下个月就换了
@@ -911,8 +844,6 @@ That is harness engineering
 
 **-> Follow @0xwhrrari for more practical breakdowns of agent systems**
 **-> 关注 @0xwhrrari，获取更多关于 Agent 系统的实用拆解**
-
-**文中外链（Article `entities.urls`，Substack 链接已去除 utm 跟踪参数）：**
 
 - https://openai.com/index/harness-engineering/
 - https://www.anthropic.com/engineering/harness-design-long-running-apps

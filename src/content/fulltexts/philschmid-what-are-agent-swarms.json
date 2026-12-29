@@ -45,9 +45,28 @@
       "translation": "实现各不相同，但多数能跑起来的群体都共享 4 个部件："
     },
     {
-      "type": "paragraph",
-      "original": "- Coordinator or task queue: Splits a broad goal into slices that won't collide, then posts briefs stating what each worker owns and what done looks like.\n- Isolated workers: Each worker gets a fresh context window and its own sandbox or worktree. Noisy searches and intermediate files stay out of peer contexts, and parallel edits can't overwrite each other.\n- Shared message board: Workers post updates, ask questions, and ping peers with `@mentions` across an append-only feed or topic channels. Idle agents sleep on the board for 0 tokens and wake only when mentioned.\n- Independent verifier: Parallel workers make conflicting assumptions and miss their own mistakes. A separate verifier checks outputs against the goal, verifies sources or runs tests, and posts fix requests back to the shared board for the owning worker before anything is finalized.",
-      "translation": "- 协调者或任务队列：把宽目标拆成互不碰撞的切片，再贴出简报，写明每个工人负责什么、做成什么样算完。\n- 隔离工人：每个工人拿到全新的上下文窗口，以及自己的沙箱或工作树。嘈杂的搜索和中间文件进不了对等上下文，并行编辑也不会互相覆盖。\n- 共享留言板：工人在只追加的信息流或主题频道里发更新、提问，并用 `@mentions` 点名同伴。空闲智能体睡在看板上，消耗 0 token，只有被提及时才醒来。\n- 独立核查者：并行工人会做出互相冲突的假设，也会漏掉自己的错。单独的核查者对照目标检查产出、核验来源或跑测试，并在定稿前把修复请求贴回共享看板，交给负责的工人。"
+      "type": "list",
+      "original": "Coordinator or task queue: Splits a broad goal into slices that won't collide, then posts briefs stating what each worker owns and what done looks like.\nIsolated workers: Each worker gets a fresh context window and its own sandbox or worktree. Noisy searches and intermediate files stay out of peer contexts, and parallel edits can't overwrite each other.\nShared message board: Workers post updates, ask questions, and ping peers with `@mentions` across an append-only feed or topic channels. Idle agents sleep on the board for 0 tokens and wake only when mentioned.\nIndependent verifier: Parallel workers make conflicting assumptions and miss their own mistakes. A separate verifier checks outputs against the goal, verifies sources or runs tests, and posts fix requests back to the shared board for the owning worker before anything is finalized.",
+      "translation": "协调者或任务队列：把宽目标拆成互不碰撞的切片，再贴出简报，写明每个工人负责什么、做成什么样算完。\n隔离工人：每个工人拿到全新的上下文窗口，以及自己的沙箱或工作树。嘈杂的搜索和中间文件进不了对等上下文，并行编辑也不会互相覆盖。\n共享留言板：工人在只追加的信息流或主题频道里发更新、提问，并用 `@mentions` 点名同伴。空闲智能体睡在看板上，消耗 0 token，只有被提及时才醒来。\n独立核查者：并行工人会做出互相冲突的假设，也会漏掉自己的错。单独的核查者对照目标检查产出、核验来源或跑测试，并在定稿前把修复请求贴回共享看板，交给负责的工人。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Coordinator or task queue: Splits a broad goal into slices that won't collide, then posts briefs stating what each worker owns and what done looks like.",
+          "translation": "协调者或任务队列：把宽目标拆成互不碰撞的切片，再贴出简报，写明每个工人负责什么、做成什么样算完。"
+        },
+        {
+          "original": "Isolated workers: Each worker gets a fresh context window and its own sandbox or worktree. Noisy searches and intermediate files stay out of peer contexts, and parallel edits can't overwrite each other.",
+          "translation": "隔离工人：每个工人拿到全新的上下文窗口，以及自己的沙箱或工作树。嘈杂的搜索和中间文件进不了对等上下文，并行编辑也不会互相覆盖。"
+        },
+        {
+          "original": "Shared message board: Workers post updates, ask questions, and ping peers with `@mentions` across an append-only feed or topic channels. Idle agents sleep on the board for 0 tokens and wake only when mentioned.",
+          "translation": "共享留言板：工人在只追加的信息流或主题频道里发更新、提问，并用 `@mentions` 点名同伴。空闲智能体睡在看板上，消耗 0 token，只有被提及时才醒来。"
+        },
+        {
+          "original": "Independent verifier: Parallel workers make conflicting assumptions and miss their own mistakes. A separate verifier checks outputs against the goal, verifies sources or runs tests, and posts fix requests back to the shared board for the owning worker before anything is finalized.",
+          "translation": "独立核查者：并行工人会做出互相冲突的假设，也会漏掉自己的错。单独的核查者对照目标检查产出、核验来源或跑测试，并在定稿前把修复请求贴回共享看板，交给负责的工人。"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -93,9 +112,32 @@
       "translation": "任务大到塞不进 1 个上下文窗口，或逐步执行太慢时，群体才划算："
     },
     {
-      "type": "paragraph",
-      "original": "- Deep research and due diligence: Send agents across filings, docs, and customer forums in parallel, share leads in a channel, and have a verifier fact-check every source.\n- Multi-package refactors: Put 1 worker on each module in its own sandbox or worktree so edits land in parallel without merge conflicts.\n- Parallel investigations and bug hunts: Point agents at different logs, subsystems, or hypotheses at the same time. As soon as 1 agent finds the root cause, it posts the lead and the rest switch to verifying and fixing.\n- Independent quality review: Pair writers or builders with a separate verifier to catch broken assumptions, bad citations, or flaky tests before a human reviews the final result.\n- Model routing by role: Pin a strong reasoning model to coordination, planning, and verification, and let faster models handle routine extraction, drafts, or test boilerplate.",
-      "translation": "- 深度调研和尽职调查：并行把智能体派去翻申报文件、文档和客户论坛，在频道里分享线索，再让核查者核对每一条来源。\n- 跨包重构：每个模块放 1 个工人，各自待在自己的沙箱或工作树里，编辑并行落地，又不会合并冲突。\n- 并行排查和捉虫：同时把智能体指向不同日志、子系统或假设。一旦 1 个智能体找到根因，它贴出线索，其余转向核验和修复。\n- 独立质量审查：给写作者或构建者配一个单独的核查者，在人审最终结果前抓住破假设、坏引用或不稳定测试。\n- 按角色路由模型：把强推理模型钉在协调、规划和核验上，让更快的模型处理例行抽取、草稿或测试样板。"
+      "type": "list",
+      "original": "Deep research and due diligence: Send agents across filings, docs, and customer forums in parallel, share leads in a channel, and have a verifier fact-check every source.\nMulti-package refactors: Put 1 worker on each module in its own sandbox or worktree so edits land in parallel without merge conflicts.\nParallel investigations and bug hunts: Point agents at different logs, subsystems, or hypotheses at the same time. As soon as 1 agent finds the root cause, it posts the lead and the rest switch to verifying and fixing.\nIndependent quality review: Pair writers or builders with a separate verifier to catch broken assumptions, bad citations, or flaky tests before a human reviews the final result.\nModel routing by role: Pin a strong reasoning model to coordination, planning, and verification, and let faster models handle routine extraction, drafts, or test boilerplate.",
+      "translation": "深度调研和尽职调查：并行把智能体派去翻申报文件、文档和客户论坛，在频道里分享线索，再让核查者核对每一条来源。\n跨包重构：每个模块放 1 个工人，各自待在自己的沙箱或工作树里，编辑并行落地，又不会合并冲突。\n并行排查和捉虫：同时把智能体指向不同日志、子系统或假设。一旦 1 个智能体找到根因，它贴出线索，其余转向核验和修复。\n独立质量审查：给写作者或构建者配一个单独的核查者，在人审最终结果前抓住破假设、坏引用或不稳定测试。\n按角色路由模型：把强推理模型钉在协调、规划和核验上，让更快的模型处理例行抽取、草稿或测试样板。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Deep research and due diligence: Send agents across filings, docs, and customer forums in parallel, share leads in a channel, and have a verifier fact-check every source.",
+          "translation": "深度调研和尽职调查：并行把智能体派去翻申报文件、文档和客户论坛，在频道里分享线索，再让核查者核对每一条来源。"
+        },
+        {
+          "original": "Multi-package refactors: Put 1 worker on each module in its own sandbox or worktree so edits land in parallel without merge conflicts.",
+          "translation": "跨包重构：每个模块放 1 个工人，各自待在自己的沙箱或工作树里，编辑并行落地，又不会合并冲突。"
+        },
+        {
+          "original": "Parallel investigations and bug hunts: Point agents at different logs, subsystems, or hypotheses at the same time. As soon as 1 agent finds the root cause, it posts the lead and the rest switch to verifying and fixing.",
+          "translation": "并行排查和捉虫：同时把智能体指向不同日志、子系统或假设。一旦 1 个智能体找到根因，它贴出线索，其余转向核验和修复。"
+        },
+        {
+          "original": "Independent quality review: Pair writers or builders with a separate verifier to catch broken assumptions, bad citations, or flaky tests before a human reviews the final result.",
+          "translation": "独立质量审查：给写作者或构建者配一个单独的核查者，在人审最终结果前抓住破假设、坏引用或不稳定测试。"
+        },
+        {
+          "original": "Model routing by role: Pin a strong reasoning model to coordination, planning, and verification, and let faster models handle routine extraction, drafts, or test boilerplate.",
+          "translation": "按角色路由模型：把强推理模型钉在协调、规划和核验上，让更快的模型处理例行抽取、草稿或测试样板。"
+        }
+      ]
     },
     {
       "type": "paragraph",
