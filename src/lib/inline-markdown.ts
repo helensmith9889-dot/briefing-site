@@ -39,16 +39,57 @@ function formatDecorations(escaped: string): string {
   return s;
 }
 
+function findBacktickCloser(rest: string, n: number): number {
+  let i = 0;
+  while (i < rest.length) {
+    if (rest[i] !== '`') {
+      i += 1;
+      continue;
+    }
+    let m = 0;
+    while (rest[i + m] === '`') m += 1;
+    if (m === n) return i;
+    i += m;
+  }
+  return -1;
+}
+
+function extractInlineCode(escaped: string, codes: string[]): string {
+  let i = 0;
+  let out = '';
+  while (i < escaped.length) {
+    if (escaped[i] !== '`') {
+      out += escaped[i];
+      i += 1;
+      continue;
+    }
+    let n = 0;
+    while (escaped[i + n] === '`') n += 1;
+    const rest = escaped.slice(i + n);
+    const closer = findBacktickCloser(rest, n);
+    if (closer < 0) {
+      out += escaped.slice(i, i + n);
+      i += n;
+      continue;
+    }
+    let content = rest.slice(0, closer);
+    if (content.startsWith(' ') && content.endsWith(' ') && content.trim()) {
+      content = content.slice(1, -1);
+    }
+    const idx = codes.length;
+    codes.push(content);
+    out += `@@CODE${idx}@@`;
+    i = i + n + closer + n;
+  }
+  return out;
+}
+
 /** Render author inline Markdown. Links never receive data-canonical-url. */
 export function renderInlineMarkdown(raw: string): string {
   if (!raw) return '';
   const escaped = escapeHtml(raw);
   const codes: string[] = [];
-  const withPh = escaped.replace(/`([^`]+)`/g, (_m, code: string) => {
-    const i = codes.length;
-    codes.push(code);
-    return `@@CODE${i}@@`;
-  });
+  const withPh = extractInlineCode(escaped, codes);
   let html = formatDecorations(withPh);
   html = html.replace(/@@CODE(\d+)@@/g, (_m, n: string) => `<code>${codes[Number(n)] ?? ''}</code>`);
   return html.replace(/\n/g, '<br>');

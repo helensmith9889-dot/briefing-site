@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pairsToBlocks, cleanPairText } from '../../src/lib/pairs-blocks.ts';
-import { detectLang, isBareIdentifier, needsTranslation, shouldShowTranslation } from '../../src/lib/article.ts';
+import {
+  detectLang,
+  isAlreadyBilingual,
+  isBareIdentifier,
+  needsTranslation,
+  shouldShowTranslation,
+} from '../../src/lib/article.ts';
 import { extractChunks } from '../digest-import/parse.ts';
 import { markdownToPairedBlocks } from '../../src/lib/markdown-blocks.ts';
 
@@ -82,6 +88,16 @@ You can set up the folder tonight.
 test('figure-card headings are identifiers, not missing translations', () => {
   assert.equal(isBareIdentifier('图 01 / 07：How Theo Makes His Codebase Faster'), true);
   assert.equal(needsTranslation('en', '图 01 / 07：How Theo Makes His Codebase Faster'), false);
+});
+
+test('bilingual table cells and numbered author headings do not count as missing translations', () => {
+  assert.equal(
+    isAlreadyBilingual('| Web checks<br>Web 检查 | 4m13s | 1m29s | 2.8× |'),
+    true,
+  );
+  assert.equal(isBareIdentifier('1. Ben Holmes（@BHolmesDev）'), true);
+  assert.equal(needsTranslation('en', '1. Ben Holmes（@BHolmesDev）'), false);
+  assert.equal(needsTranslation('es', '| Web checks<br>Web 检查 | 4m13s | 1m29s | 2.8× |'), false);
 });
 
 test('genuine English article without translation still hard-fails', () => {

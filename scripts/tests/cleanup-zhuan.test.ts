@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
 import { cleanZhuanBody, rewriteDriveImages, buildDriveMap } from '../cleanup/zhuan-md.ts';
 
@@ -143,4 +145,29 @@ test('buildDriveMap reads filename from table', () => {
   const body = `| 01 | 01-photo.jpg | pic | https://drive.google.com/file/d/abc123/view |\n`;
   const map = buildDriveMap(body, ['01-photo.jpg'], '/images/zhuan-md/2026-12-28/demo');
   assert.equal(map.get('abc123'), '/images/zhuan-md/2026-12-28/demo/media/01-photo.jpg');
+});
+
+test('cleanZhuanBody rewrites Drive images from archive mediaDir', () => {
+  const tmp = '/tmp/zhuan-md-media-fixture';
+  rmSync(tmp, { recursive: true, force: true });
+  mkdirSync(path.join(tmp, 'media'), { recursive: true });
+  writeFileSync(path.join(tmp, 'media', '01-主帖.jpg'), 'x');
+  const body = `Hello world.
+
+![图 01](https://drive.google.com/file/d/abc123/view)
+
+- **文件：** 01-主帖.jpg
+- **Drive 副本：** [01-主帖.jpg](https://drive.google.com/file/d/abc123/view)
+`;
+  const { body: out, driveRewritten } = cleanZhuanBody(body, {
+    title: 'Hello Title',
+    date: '2026-12-30',
+    slug: 'demo-media',
+    repoRoot: '/tmp/does-not-matter',
+    mediaDir: path.join(tmp, 'media'),
+  });
+  assert.equal(driveRewritten > 0, true);
+  assert.match(out, /\/images\/zhuan-md\/2026-12-30\/demo-media\/media\/01-主帖\.jpg/);
+  assert.doesNotMatch(out, /drive\.google\.com/);
+  rmSync(tmp, { recursive: true, force: true });
 });

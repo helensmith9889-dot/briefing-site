@@ -43,6 +43,16 @@ test('bold and links can wrap inline code', () => {
   assert.match(html, /<a href="https:\/\/example.com\/a"[^>]*><code>cfg<\/code><\/a>/);
 });
 
+test('double-backtick code spans can contain backticks', () => {
+  const html = renderInlineMarkdown('symbols: `**a**`、`` `x` ``、`a b`、`(y)`');
+  assert.match(html, /<code>\*\*a\*\*<\/code>/);
+  assert.match(html, /<code>`x`<\/code>/);
+  assert.match(html, /<code>a b<\/code>/);
+  assert.match(html, /<code>\(y\)<\/code>/);
+  const visible = html.replace(/<code>[\s\S]*?<\/code>/g, ' ');
+  assert.equal(UNRENDERED_MD_CODE_RE.test(visible), false);
+});
+
 test('keeps relative markdown links as labels only', () => {
   const html = renderInlineMarkdown('See [Guide](docs/GUIDE.md).');
   assert.match(html, /See Guide\./);
