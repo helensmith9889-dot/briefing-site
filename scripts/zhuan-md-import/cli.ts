@@ -135,7 +135,7 @@ export async function run(opts: CliOptions): Promise<RunResult> {
       });
       continue;
     }
-    const built = buildItem(archivePath, entry, opts.date, usedSlugs);
+    const built = buildItem(archivePath, entry, opts.date, usedSlugs, opts.repoRoot);
     if ('skip' in built) {
       skipped.push(built.skip);
       continue;
@@ -294,6 +294,7 @@ function buildItem(
   entry: ManifestEntry,
   date: string,
   usedSlugs: Set<string>,
+  repoRoot: string,
 ): { item: ZhuanItem; warnings: string[] } | { skip: { reason: string; detail: string } } {
   const warnings: string[] = [];
   const url = (entry.url || '').trim();
@@ -345,7 +346,13 @@ function buildItem(
   const mediaDir = path.join(dir, 'media');
   const publicPrefix = `/images/zhuan-md/${date}/${slug}`;
   const rewritten = rewriteMediaPaths(markdown, publicPrefix);
-  const cleaned = cleanZhuanBody(rewritten, { title, date, slug, repoRoot: DEFAULT_ROOT });
+  const cleaned = cleanZhuanBody(rewritten, {
+    title,
+    date,
+    slug,
+    repoRoot,
+    mediaDir: existsSync(mediaDir) && statSync(mediaDir).isDirectory() ? mediaDir : undefined,
+  });
   const { lang } = markdownToPairedBlocks(cleaned.body);
   assertPublishable(slug, url, lang, cleaned.body);
   if (existsSync(mediaDir) && !statSync(mediaDir).isDirectory()) {

@@ -147,11 +147,23 @@ export function isBareIdentifier(text: string): boolean {
   ) {
     return true;
   }
+  // Archive reply headings: "1. Ben Holmes（@BHolmesDev）"
+  if (
+    hanCount(t) === 0 &&
+    /^\d+\.\s+\S/.test(t) &&
+    /(?:（@[\w.]+）|\(@[\w.]+\))/.test(t) &&
+    t.length < 80
+  ) {
+    return true;
+  }
   return false;
 }
 
 export function isAlreadyBilingual(text: string): boolean {
-  return hanCount(text) >= 2 && /[A-Za-z]{3,}/.test(text) && hanRatio(text) >= 0.1;
+  if (hanCount(text) < 2 || !/[A-Za-z]{3,}/.test(text)) return false;
+  if (hanRatio(text) >= 0.1) return true;
+  // Table cells with EN<br>ZH already carry the translation inline.
+  return /<br\s*\/?>/i.test(text) && /^\s*\|/.test(text);
 }
 
 export function needsTranslation(lang: string, original: string): boolean {

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectLang, originalTextOf } from '../../src/lib/article.ts';
@@ -373,11 +373,14 @@ function cleanKeptSection(section: string, heading: string, removals: Record<Rem
 
 export function cleanZhuanBody(
   body: string,
-  opts: { title: string; date: string; slug: string; repoRoot: string },
+  opts: { title: string; date: string; slug: string; repoRoot: string; mediaDir?: string },
 ): { body: string; removals: Record<RemovalCategory, number>; driveRewritten: number } {
   const removals = emptyRemovals();
   const publicPrefix = `/images/zhuan-md/${opts.date}/${opts.slug}`;
-  const localFiles = localMediaFiles(opts.repoRoot, opts.date, opts.slug);
+  const localFiles =
+    opts.mediaDir && existsSync(opts.mediaDir) && statSync(opts.mediaDir).isDirectory()
+      ? walkMedia(opts.mediaDir)
+      : localMediaFiles(opts.repoRoot, opts.date, opts.slug);
   const driveMap = buildDriveMap(body, localFiles, publicPrefix);
   const rewritten = rewriteDriveImages(body, driveMap, localFiles, publicPrefix);
   let text = stripEditorialDecorators(rewritten.text);
