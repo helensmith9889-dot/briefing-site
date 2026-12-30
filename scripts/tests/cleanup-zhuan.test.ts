@@ -42,6 +42,39 @@ Someone else said something.
   assert.doesNotMatch(out, /Someone else said/);
 });
 
+test('strips 附注：同会话他人回复 tails and 原文代码 labels', () => {
+  const body = `# Hello Title
+
+Hello world.
+
+你好世界。
+
+（名称、标识符或按键，保留原文）
+
+## 附注：同会话他人回复
+
+### 路人甲（@other）
+
+unrelated comment
+
+## 文章内链接汇总
+
+- https://example.com
+`;
+  const { body: out } = cleanZhuanBody(body, {
+    title: 'Hello Title',
+    date: '2026-12-29',
+    slug: 'demo-reply',
+    repoRoot: '/tmp/does-not-matter',
+  });
+  assert.match(out, /Hello world/);
+  assert.doesNotMatch(out, /附注：同会话/);
+  assert.doesNotMatch(out, /路人甲/);
+  assert.doesNotMatch(out, /unrelated comment/);
+  assert.doesNotMatch(out, /文章内链接汇总/);
+  assert.doesNotMatch(out, /名称、标识符或按键，保留原文/);
+});
+
 test('rewrites Drive image links when mapped', () => {
   const md = '![图 1](https://drive.google.com/file/d/abc123/view)\n';
   const map = new Map([['abc123', '/images/zhuan-md/2026-12-28/demo/media/01-photo.jpg']]);

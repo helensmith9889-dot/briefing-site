@@ -5,6 +5,7 @@ import { detectLang, originalTextOf } from '../../src/lib/article.ts';
 import {
   isArchiveChromeLine,
   META_LINE_RE,
+  REPLY_TAIL_RE,
   stripArchiveChrome,
   stripEditorialDecorators,
 } from '../../src/lib/forbidden.ts';
@@ -23,23 +24,28 @@ const DRIVE_ID_ONLY_RE = /Drive文件ID：\s*([A-Za-z0-9_-]+)/g;
 const MEDIA_FILE_RE = /(?:media\/|文件[：:]\s*`?|已保存副本[：:]\s*\[)([A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif))/i;
 
 const DROP_HEADING_RE =
-  /^(元信息|媒体汇总|媒体清单|素材清单|媒体表|配图清单|归档说明|抓取说明|互动数据)(?:\s|[（(]|$)/;
+  /^(元信息|媒体汇总|媒体清单|素材清单|媒体表|配图清单|归档说明|抓取说明|互动数据|文章内链接汇总|同会话附注|会话回复)(?:\s|[（(]|$)/;
 
 const DROP_OTHER_USER_RE =
-  /其他回复|其他账号回复|不并入正文|其余均为其他用户|其余回复均来自其他账号/;
+  /其他回复|其他账号回复|不并入正文|未并入正文|其余均为其他用户|其余回复均来自其他账号|同会话他人回复|附注：同会话|同会话附注|同会话其他账号|非本帖正文|非线程续写|会话中的其他回复|同会话中的回复/;
 
-const IMAGE_SECTION_RE = /^(配图|图片|封面|文章封面|图中文字转录|图片文字转录|配图文字转录|配图与文字转录|图内文字转录|视频预览图)(?:\s|[（(]|$)/;
+const IMAGE_SECTION_RE = /^(配图|图片|封面|文章封面|图中文字转录|图片文字转录|配图文字转录|配图与文字转录|图内文字转录|视频预览图|素材\s*\d+)(?:\s|[（(]|$)/;
 
 const KEEP_SECTION_HINT =
-  /正文|引用帖|作者.*回复|作者同线程|作者同会话|线程|X Article|文章正文|帖文/;
+  /正文|引用帖|作者后续|作者同线程|续帖|线程|X Article|文章正文|帖文|嵌入帖/;
 
 const DROP_HEADING_RE_EXTRA = /^(文中外链|原文中的外链|配图 URL)/;
 
 const CHROME_LINE_RE =
-  /^\s*(?:短链(?:展开)?[：:]|帖内(?:图片|引用)?链接[：:]|t\.co\/|https:\/\/t\.co\/)/i;
+  /^\s*(?:短链(?:展开)?[：:]|帖内(?:图片|引用)?链接[：:]|导语链接展开[：:]|(?:[-*]\s+)?链接[：:]\s*https?:\/\/|t\.co\/|https:\/\/t\.co\/)/i;
+
+const ARCHIVE_LABEL_LINE_RE =
+  /^(?:\*{0,2})(?:原文代码／提示词|逐行中文对照|图示说明|图内文字转录|（名称、标识符或按键，保留原文）)/;
+
+const REPLY_TAIL_START = REPLY_TAIL_RE;
 
 const IMAGE_META_LINE_RE =
-  /^\s*(?:>\s*)?(?:[-*]\s+)?(?:\*\*)?(?:本地保存副本|已保存副本|Drive素材链接|Drive文件ID|源地址|保存状态|图片状态|状态：已保存|源链接|帖内位置|alt 文本|文件：|类型：|来源：|页面配图|图面可见文字|图中可见文字|图中文字转录)/;
+  /^\s*(?:>\s*)?(?:[-*]\s+)?(?:\*\*)?(?:本地保存副本|已保存副本|Drive素材链接|Drive文件ID|源地址|保存状态|图片状态|状态：已保存|源链接|帖内位置|alt 文本|文件：|类型：|来源：|页面配图|图面可见文字|图中可见文字|图中文字转录|图片源链接|媒体源链接|原图下载链接|下载链接|X\s*图片说明|作者图片说明|图片说明|图片文字转录状态|归档位置|视频源链接|视频 HLS 链接|短链接|展开链接|X\s*替代文本|替代文本|尺寸)/;
 
 const ARCHIVAL_QUOTE_RE = /^\s*>\s*(?:中文文件名|原始标题|原始标题中文|归档说明)[：:]/;
 
@@ -209,11 +215,16 @@ function headingText(line: string): string {
   return line.replace(/^#{1,4}\s+/, '').trim();
 }
 
+function isAuthorContinuation(title: string): boolean {
+  return /后续线程|后续回复|续帖|作者同线程/.test(title) && !DROP_OTHER_USER_RE.test(title);
+}
+
 function isOtherUserSection(title: string): boolean {
-  if (!DROP_OTHER_USER_RE.test(title)) return false;
-  if (/非作者|其他用户|其他账号/.test(title)) return true;
-  if (/作者/.test(title)) return false;
-  return true;
+  if (isAuthorContinuation(title)) return false;
+  if (DROP_OTHER_USER_RE.test(title)) return true;
+  if (/非作者|其他用户|其他账号|他人回复/.test(title)) return true;
+  if (/同会话/.test(title) && /回复|附注/.test(title) && !isAuthorContinuation(title)) return true;
+  return false;
 }
 
 function isDropHeading(title: string): boolean {
@@ -222,6 +233,9 @@ function isDropHeading(title: string): boolean {
   if (DROP_HEADING_RE_EXTRA.test(t)) return true;
   if (/entities\.urls/.test(t)) return true;
   if (isOtherUserSection(t)) return true;
+  if (/^素材\s*\d+/.test(t)) return true;
+  if (/文章内链接汇总/.test(t)) return true;
+  if (/^(?:引用帖)?元信息$/.test(t)) return true;
   return false;
 }
 
@@ -290,9 +304,13 @@ function cleanPreamble(preamble: string, title: string, removals: Record<Removal
       removals['metadata-bold-list'] += 1;
       continue;
     }
-    if (CHROME_LINE_RE.test(line) || /^短链展开：/.test(line.trim())) {
+    if (CHROME_LINE_RE.test(line) || /^短链展开：/.test(line.trim()) || ARCHIVE_LABEL_LINE_RE.test(line.trim())) {
       removals['chrome-line'] += 1;
       continue;
+    }
+    if (REPLY_TAIL_START.test(line.trim())) {
+      removals['other-user-replies'] += 1;
+      break;
     }
     if (
       /^\*\*(?:帖文可见正文|本帖官方 X Article 全文|官方 X Article 全文|文章封面|图中文字转录|媒体汇总|归档说明|线程)[^*]*\*\*[：:]?\s*$/.test(
@@ -332,9 +350,13 @@ function cleanKeptSection(section: string, heading: string, removals: Record<Rem
       removals['image-meta'] += 1;
       continue;
     }
-    if (CHROME_LINE_RE.test(line)) {
+    if (CHROME_LINE_RE.test(line) || ARCHIVE_LABEL_LINE_RE.test(line.trim())) {
       removals['chrome-line'] += 1;
       continue;
+    }
+    if (REPLY_TAIL_START.test(line.trim())) {
+      removals['other-user-replies'] += 1;
+      break;
     }
     if (
       /^\*\*(?:帖文可见正文|本帖官方 X Article 全文|官方 X Article 全文|文章封面|图中文字转录|媒体汇总)[^*]*\*\*[：:]?\s*$/.test(
@@ -398,8 +420,8 @@ export function cleanZhuanBody(
       parts.push(cleaned);
     } else if (KEEP_SECTION_HINT.test(heading) || !DROP_HEADING_RE.test(heading)) {
       const keepHeading =
-        !/^(帖子正文|帖文正文|正文|文章正文|线程)(?:\s|[（(]|$)/.test(heading) &&
-        !/作者.*(?:回复|续帖|同线程|同会话)/.test(heading);
+        !/^(帖子正文|帖文正文|正文|文章正文|线程|帖子导语|导语)(?:\s|[（(]|$)/.test(heading) &&
+        !/作者后续|作者同线程|续帖/.test(heading);
       parts.push(keepHeading ? `## ${heading}\n\n${cleaned}` : cleaned);
     }
   }
@@ -454,11 +476,19 @@ function finalSanitize(text: string, removals: Record<RemovalCategory, number>):
       skipFollow = false;
     }
     if (
-      /^#{1,4}\s+(配图|图片|封面|文章封面|图中文字转录|图片文字转录|配图文字转录|配图与文字转录|图内文字转录|视频预览图)(?:\s|[（(:：]|$)/.test(
+      /^#{1,4}\s+(配图|图片|封面|文章封面|图中文字转录|图片文字转录|配图文字转录|配图与文字转录|图内文字转录|视频预览图|素材\s*\d+|文章内链接汇总)(?:\s|[（(:：]|$)/.test(
         t,
       )
     ) {
       removals['media-summary'] += 1;
+      continue;
+    }
+    if (REPLY_TAIL_START.test(t)) {
+      removals['other-user-replies'] += 1;
+      break;
+    }
+    if (ARCHIVE_LABEL_LINE_RE.test(t)) {
+      removals['chrome-line'] += 1;
       continue;
     }
     if (
@@ -478,10 +508,6 @@ function finalSanitize(text: string, removals: Record<RemovalCategory, number>):
       seenImages.add(img[1]);
       lines.push(`![](${img[1]})`);
       continue;
-    }
-    if (t) {
-      const prev = [...lines].reverse().find((l) => l.trim());
-      if (prev && prev.trim() === t) continue;
     }
     lines.push(line);
   }

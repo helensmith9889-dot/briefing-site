@@ -2,8 +2,13 @@ import {
   type ArticleBlock,
   type ListBlock,
   detectLang,
+  hanCount,
+  hanRatio,
   isChineseLang,
+  isLikelyTranslationOf,
+  isPrimarilyJapanese,
   looksLikeChinese,
+  originalTextOf,
   shouldShowTranslation,
 } from './article.ts';
 import {
@@ -13,16 +18,20 @@ import {
   stripQuoteMarkers,
 } from './forbidden.ts';
 
-const FENCE_OPEN = /^```([a-zA-Z0-9_+-]*)\s*$/;
+const FENCE_OPEN = /^(`{3,}|~{3,})([a-zA-Z0-9_+-]*)\s*$/;
 const IMAGE_RE = /^!\[([^\]]*)\]\(([^)]+)\)\s*$/;
 const HEADING_RE = /^(#{1,6})\s+(.+)$/;
 const UL_RE = /^[-*+]\s+(.+)$/;
 const OL_RE = /^\d+\.\s+(.+)$/;
 const QUOTE_RE = /^\s*>\s?(.*)$/;
-const FENCE_INTERRUPT_RE = /^代码块(?:语言标注|逐行对照|译文)/;
+const FENCE_INTERRUPT_RE = /^(?:代码块(?:语言标注|逐行对照|译文)|原文代码|逐行中文对照)/;
 
 function isFenceClose(line: string): boolean {
-  return /^```+\s*$/.test(line.trim());
+  return /^(`{3,}|~{3,})\s*$/.test(line.trim());
+}
+
+function fenceInfo(match: RegExpMatchArray): string {
+  return match[2] || '';
 }
 
 function shouldEndFence(line: string): boolean {
@@ -36,6 +45,17 @@ function shouldEndFence(line: string): boolean {
     return true;
   }
   return false;
+}
+
+function matchingFenceClose(lines: string[], start: number): number {
+  let i = start;
+  while (i < lines.length && isFenceClose(lines[i])) i += 1;
+  for (; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (isFenceClose(lines[i])) return i;
+    if (FENCE_OPEN.test(t) && !isFenceClose(lines[i])) return -1;
+  }
+  return -1;
 }
 
 /** Turn `> ```lang` archive quoting into real fences so code is not rendered as a quote. */
@@ -74,7 +94,7 @@ export function closeDanglingFences(markdown: string): string {
       const open = t.match(FENCE_OPEN);
       if (open) {
         inFence = true;
-        fenceLang = open[1] || '';
+        fenceLang = fenceInfo(open);
       }
       out.push(line);
       continue;
@@ -89,7 +109,15 @@ export function closeDanglingFences(markdown: string): string {
       continue;
     }
     const nestedOpen = t.match(FENCE_OPEN);
-    if (nestedOpen || shouldEndFence(line)) {
+    const closedAt = matchingFenceClose(lines, i);
+    if (nestedOpen && !isFenceClose(line)) {
+      out.push('```');
+      inFence = false;
+      fenceLang = '';
+      i -= 1;
+      continue;
+    }
+    if (closedAt < 0 && shouldEndFence(line)) {
       out.push('```');
       inFence = false;
       fenceLang = '';
@@ -121,9 +149,10 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
     const fence = line.trim().match(FENCE_OPEN);
     if (fence) {
       flushParagraph(para, blocks);
-      const lang = fence[1] || '';
+      const lang = fenceInfo(fence);
       const body: string[] = [];
       i += 1;
+      const closedAt = matchingFenceClose(lines, i);
       while (i < lines.length) {
         const t = lines[i].trim();
         if (isFenceClose(lines[i]) && body.length === 0) {
@@ -134,7 +163,8 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
           i += 1;
           break;
         }
-        if (t.match(FENCE_OPEN) || shouldEndFence(lines[i])) break;
+        if (t.match(FENCE_OPEN) && !isFenceClose(lines[i])) break;
+        if (closedAt < 0 && shouldEndFence(lines[i])) break;
         body.push(lines[i]);
         i += 1;
       }
@@ -228,16 +258,29 @@ export function parseMarkdownToBlocks(markdown: string): ArticleBlock[] {
   return blocks;
 }
 
-function isChineseLike(text: string): boolean {
-  return looksLikeChinese(text);
-}
+const KEEP_ORIGINAL_LABEL = /名称、标识符或按键，保留原文/;
+const TABLE_SEP_RE = /^\s*\|?[\s:|-]+\|[\s:|-]*$/;
 
 function pairLinePairs(lines: string[]): { original: string; translation: string | null }[] {
   const out: { original: string; translation: string | null }[] = [];
   for (let i = 0; i < lines.length; i++) {
     const a = lines[i];
     const b = lines[i + 1];
-    if (b != null && !isChineseLike(a) && isChineseLike(b)) {
+    const c = lines[i + 2];
+    if (b != null && KEEP_ORIGINAL_LABEL.test(b)) {
+      out.push({ original: a, translation: a });
+      i += 1;
+      continue;
+    }
+    if (TABLE_SEP_RE.test(a)) {
+      continue;
+    }
+    if (b != null && TABLE_SEP_RE.test(b) && c != null && !looksLikeChinese(a) && isLikelyTranslationOf(a, c)) {
+      out.push({ original: a, translation: c });
+      i += 2;
+      continue;
+    }
+    if (b != null && !looksLikeChinese(a) && isLikelyTranslationOf(a, b)) {
       out.push({ original: a, translation: b });
       i += 1;
     } else {
@@ -264,11 +307,11 @@ export function pairBilingualBlocks(blocks: ArticleBlock[], lang: string): Artic
 
   const exploded: ArticleBlock[] = [];
   for (const cur of blocks) {
-    if (cur.type === 'paragraph') {
+    if (cur.type === 'paragraph' || cur.type === 'quote') {
       const lines = cur.original.split('\n').filter((l) => l.trim());
       if (lines.length >= 2) {
         for (const pair of pairLinePairs(lines)) {
-          exploded.push({ type: 'paragraph', original: pair.original, translation: pair.translation });
+          exploded.push({ type: cur.type, original: pair.original, translation: pair.translation });
         }
         continue;
       }
@@ -306,8 +349,11 @@ export function pairBilingualBlocks(blocks: ArticleBlock[], lang: string): Artic
       next.type === cur.type &&
       cur.type !== 'list' &&
       cur.type !== 'code' &&
-      !isChineseLike(cur.original) &&
-      isChineseLike(next.original)
+      !looksLikeChinese(cur.original) &&
+      (looksLikeChinese(next.original) ||
+        (isLikelyTranslationOf(cur.original, next.original) &&
+          cur.original.length < 80 &&
+          next.original.length < 80))
     ) {
       out.push({
         ...cur,
@@ -321,8 +367,11 @@ export function pairBilingualBlocks(blocks: ArticleBlock[], lang: string): Artic
       next?.type === 'list' &&
       cur.ordered === next.ordered &&
       cur.items.length === next.items.length &&
-      !isChineseLike(cur.original) &&
-      isChineseLike(next.original)
+      !looksLikeChinese(cur.original) &&
+      (looksLikeChinese(next.original) ||
+        (isLikelyTranslationOf(cur.original, next.original) &&
+          cur.original.length < 80 &&
+          next.original.length < 80))
     ) {
       out.push({
         ...cur,
@@ -341,7 +390,18 @@ export function pairBilingualBlocks(blocks: ArticleBlock[], lang: string): Artic
 }
 
 export function inferLangFromBlocks(blocks: ArticleBlock[]): string {
-  return detectLang(blocks.map((b) => (b.type === 'image' || b.type === 'thread_break' ? '' : b.original)).join('\n'));
+  return detectLang(originalTextOf(blocks));
+}
+
+function inferLangAfterPairing(raw: ArticleBlock[], paired: ArticleBlock[]): string {
+  const rawText = originalTextOf(raw);
+  const orig = originalTextOf(paired);
+  if (isPrimarilyJapanese(orig) || isPrimarilyJapanese(rawText)) return 'ja';
+  if (hanRatio(orig) >= 0.28) return 'zh';
+  const rawHan = hanCount(rawText);
+  const origHan = hanCount(orig);
+  if (rawHan > 80 && origHan < rawHan * 0.35) return detectLang(orig);
+  return detectLang(rawText);
 }
 
 export function blocksToMarkdown(blocks: ArticleBlock[], lang: string): string {
@@ -405,8 +465,15 @@ export function markdownToPairedBlocks(markdown: string, langHint?: string): { l
     stripArchiveChrome(closeDanglingFences(unwrapQuotedFences(markdown || ''))),
   );
   const raw = parseMarkdownToBlocks(prepared);
-  const lang = langHint || inferLangFromBlocks(raw);
-  return { lang, blocks: pairBilingualBlocks(raw, lang) };
+  if (langHint && isChineseLang(langHint)) {
+    return { lang: langHint, blocks: pairBilingualBlocks(raw, langHint) };
+  }
+  const paired = pairBilingualBlocks(raw, langHint || 'en');
+  const lang = langHint || inferLangAfterPairing(raw, paired);
+  if (!langHint && isChineseLang(lang)) {
+    return { lang, blocks: pairBilingualBlocks(raw, lang) };
+  }
+  return { lang, blocks: paired };
 }
 
 function looksLikeMarkdownBlob(text: string): boolean {
