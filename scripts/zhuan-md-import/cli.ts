@@ -12,7 +12,7 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { yamlQuote, yamlScalar } from '../digest-import/yaml.ts';
-import { isValidHttpUrl, originalTextOf, isChineseLang } from '../../src/lib/article.ts';
+import { isValidHttpUrl, originalTextOf, isChineseLang, needsTranslation } from '../../src/lib/article.ts';
 import { blocksToMarkdown, markdownToPairedBlocks } from '../../src/lib/markdown-blocks.ts';
 import { parseZhuanStructured, isStructuredArticleJson } from '../schema/structured-article.ts';
 import { cleanZhuanBody } from '../cleanup/zhuan-md.ts';
@@ -262,7 +262,7 @@ function assertPublishable(label: string, canonicalUrl: string, lang: string, bo
     const missing = blocks.some(
       (b) =>
         (b.type === 'paragraph' || b.type === 'heading' || b.type === 'quote') &&
-        b.original.trim() &&
+        needsTranslation(lang, b.original) &&
         !(b.translation && b.translation.trim()),
     );
     if (missing) throw new Error(`${label}: non-Chinese article is missing translation`);

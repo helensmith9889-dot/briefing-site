@@ -149,6 +149,24 @@ test('audit flags leftover archive metadata and raw markdown', () => {
   assert.ok(issues.some((i) => i.includes('literal blockquote prefix')));
 });
 
+test('audit allows markdown headings inside an English code sample', () => {
+  const html = `<html><body>
+    <a class="reader-back" href="/">back</a>
+    <h1>Title</h1>
+    <article data-lang="en">
+      <a data-canonical-url="https://x.com/a/status/1">查看原文</a>
+      <pre class="article-code"><code># Project AGENTS.md
+## Stack &amp; Commands
+- Tests: pnpm test
+</code></pre>
+      <p class="pair-original">Hello there friends.</p>
+      <p class="pair-translation">你好朋友们。</p>
+    </article>
+  </body></html>`;
+  const issues = auditPageHtml(html);
+  assert.deepEqual(issues, []);
+});
+
 test('audit flags a code block that swallowed headings', () => {
   const html = `<html><body>
     <a class="reader-back" href="/">back</a>

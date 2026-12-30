@@ -60,17 +60,3 @@ AI 写出来的代码难以维护，很多时候是因为它擅自做了太多�
 > you'll catch weird abstractions and bloated UI before they ever touch a PR.
 >
 > 这样你就能在那些奇怪的抽象和臃肿的 UI 进入 PR 之前发现它们。
-
-## 附注：同会话其他账号的回复（未并入正文）
-
-### 回复 1
-
-- 链接：https://x.com/PengAgent/status/2137516289920798894
-
-@vincemask 这招好，最怕它顺手多封装一层，回头自己都看不懂为啥这么写
-
-### 回复 2
-
-- 链接：https://x.com/WickCue/status/2137535035423023325
-
-@vincemask 这个清单还有个好处：下次改需求时，不用通读代码猜它当时为什么这么选。再让它标一下哪些决策容易改、哪些一改就牵一发动全身，维护时先看哪儿就很清楚了。

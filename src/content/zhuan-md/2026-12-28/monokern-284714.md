@@ -1319,10 +1319,6 @@ READY TO RUN
 
 图中说明写明来源是 @theo。下面按时间收录 Theo 于 2026-12-24 发布的提示词线程全文，用来对照图中带省略号的摘录。这不是本帖的引用帖，本帖接口没有返回引用关系。
 
-- 线程起点：https://x.com/theo/status/2136193752117252340
-- 会话 ID：2136193752117252340
-- 作者后续对他人的回复未并入。
-
 ### 线程起点
 
 IF YOU HAVE A CLAUDE SUB, YOU HAVE A RESET THAT EXPIRES IN 12 HOURS! USE IT!!!

@@ -103,7 +103,11 @@ export function auditPageHtml(htmlRaw: string, url = ''): string[] {
       .replace(/&gt;/g, '>')
       .replace(/&lt;/g, '<')
       .replace(/&amp;/g, '&');
-    if (/^#{2,6}\s/m.test(inner) || /!\[[^\]]*\]\([^)]+\)/.test(inner) || /(?:^|\n)```/.test(inner)) {
+    if (
+      /!\[[^\]]*\]\([^)]+\)/.test(inner) ||
+      /(?:^|\n)```/.test(inner) ||
+      /^#{2,6}\s+(?:Step\s+\d|步骤|.*[\u4e00-\u9fff]|.*`@[\w.-]+`)/m.test(inner)
+    ) {
       issues.push('runaway code block');
       break;
     }
