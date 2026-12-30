@@ -1,0 +1,29 @@
+{
+  "slug": "theo-t3-code-agent-prompts-surpass-humans",
+  "canonicalUrl": "https://x.com/theo/status/2138081478995300518",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "As of December 23rd, the majority of prompts in T3 Code are sent by agents, not humans 🤯",
+      "translation": "截至 12 月 23 日，T3 Code 里大多数提示词已经是由 Agent 发出的，而不是人类 🤯"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Hav9svjbsAAyGSy.jpg",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "One more fun fact: T3 Code processed over 1.5 QUADRILLION tokens in December so far 🤯",
+      "translation": "再补充一个有趣的数据：T3 Code 在 12 月迄今已经处理了超过 1.5 千万亿（1.5 quadrillion）个 Token 🤯"
+    }
+  ]
+}

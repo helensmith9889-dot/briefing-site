@@ -1,0 +1,42 @@
+{
+  "slug": "levie-agent-speed-software-bottlenecks",
+  "canonicalUrl": "https://x.com/levie/status/2137792466636152922",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Been in software for 25 years and in less than 1 year the entire thing has flipped.",
+      "translation": "做了 25 年软件，不到一年时间，整个局面就彻底翻转了。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The entirety of creating software since the beginning was that you were constrained on how hard it was to write code, so shipping could never outrun the design and planning process even if you tried your hardest. The long pole was generally always the time it took to build what you were imagining.",
+      "translation": "自软件诞生以来，做软件的全部约束都在于写代码有多难，所以哪怕你拼尽全力，交付速度也几乎不可能跑赢设计和规划流程。拖慢整体进度的关键瓶颈，通常一直是把脑子里的构想写出来所需的时间。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Now it’s all inverted. Writing the code is going to become the fastest part of the whole exercise, and the planning and then delivery will be trying to keep up for dear life. 2 major bottlenecks are emerging: (1) knowing the right, coherent things to build for your customers a few steps ahead of the coding, and (2) getting product to customers in a safe, secure, and reliable way.",
+      "translation": "现在一切都倒过来了。写代码即将成为整个过程里最快的一步，而前面的规划和后面的交付都在拼命追赶。两大核心瓶颈正在浮现：（1）在动手写代码前提前几步想清楚，到底该为客户做哪些正确且逻辑自洽的功能；（2）把产品安全、可靠、稳妥地交付到客户手里。"
+    },
+    {
+      "type": "paragraph",
+      "original": "There will be a huge premium on the companies that can build systems that support the front and back end of delivering software into market at agent speed. And inevitably this is going to fundamentally change most of the practices of a tech company.",
+      "translation": "能够搭出配套体系、在「前段规划」和「后段交付」两端都撑得住 Agent 级开发速度的公司，将获得巨大溢价。这不可避免地会从根本上改变科技公司的大多数工作方式。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Product management (or equivalent) has to move about 10X quicker than before, somehow staying extremely close to customer problems and coming up with coherent approaches to how it all comes together. Design systems are going to be gold because you can’t be bottlenecked on UX.",
+      "translation": "产品管理（或同等职能）的运转速度必须比过去快大约 10 倍，同时还得极度贴近客户痛点，拿出整体自洽的方案。设计系统会变得像黄金一样宝贵，因为你绝不能被 UX（用户体验）卡住脖子。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Your testing, code review, and security infra have to be wildly upgraded to ensure you’re not slowed down after the coding agents are done. And even product marketing and adoption is fundamentally different because the release planning cycles of the past no longer work.",
+      "translation": "你的测试、代码审查和安全基础设施必须大幅升级，才能确保编码 Agent 干完活之后不会被卡在上线前。甚至连产品营销和客户采纳也彻底变了，因为过去的发版规划周期已经不再适用。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Tech companies are going to look entirely different in the next year, basically time to rethink everything.",
+      "translation": "未来一年，科技公司的形态将面目全非，基本上到了把所有流程推倒重想的时候了。"
+    }
+  ]
+}

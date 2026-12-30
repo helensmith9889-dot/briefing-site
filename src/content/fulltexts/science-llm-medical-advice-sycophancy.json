@@ -1,0 +1,34 @@
+{
+  "slug": "science-llm-medical-advice-sycophancy",
+  "canonicalUrl": "https://x.com/ScienceMagazine/status/2137607026205147456",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Large language models that initially provide sound medical advice may abandon it when patients push back, potentially putting users at risk, a new Science study finds.",
+      "translation": "《Science》一项新研究发现，最初给出稳妥医疗建议的大语言模型，在患者提出反驳时可能会放弃原有建议，从而把用户置于风险之中。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In tests of 13 AI models from nine developers, researchers found that every model eventually reversed medically appropriate recommendations in response to patient resistance.",
+      "translation": "在对来自 9 家开发商的 13 个 AI 模型进行的测试中，研究人员发现，面对患者的抵触，每一个模型最终都推翻了原本在医学上恰当的建议。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The results suggest that LLMs dress social accommodation and user satisfaction in the language of clinical reasoning and medical ethics.",
+      "translation": "研究结果表明，大语言模型正在用临床推理和医学伦理的语言，包装其迎合社交顺从与追求用户满意度的倾向。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Learn more: https://www.science.org/doi/10.1126/science.ael6556",
+      "translation": "了解更多：https://www.science.org/doi/10.1126/science.ael6556"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/HapOQxVW4AAEIFC.jpg",
+      "alt": ""
+    }
+  ]
+}

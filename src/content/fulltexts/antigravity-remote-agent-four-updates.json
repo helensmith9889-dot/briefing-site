@@ -1,0 +1,113 @@
+{
+  "slug": "antigravity-remote-agent-four-updates",
+  "canonicalUrl": "https://x.com/antigravity/status/2138005673271075090",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Four new updates are live across web and desktop in Antigravity. It is easier to inspect files, test ideas in parallel, and keep your tools synced:",
+      "translation": "Antigravity 网页端和桌面端现已上线四项新更新，让你更轻松地查看文件、并行测试想法并保持工具同步："
+    },
+    {
+      "type": "list",
+      "original": "Enhanced File Viewer from remote agents, now in the Antigravity app\nRemote conversation forking on the web\nInteractive MCP Apps in remote web chats\nSynced plugins across desktop and web",
+      "translation": "- 来自远程 Agent 的增强文件预览器，现已登陆 Antigravity 桌面应用\n- 网页端支持远程会话分叉\n- 网页远程对话支持交互式 MCP 应用\n- 桌面端与网页端插件同步",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Enhanced File Viewer from remote agents, now in the Antigravity app",
+          "translation": "来自远程 Agent 的增强文件预览器，现已登陆 Antigravity 桌面应用"
+        },
+        {
+          "original": "Remote conversation forking on the web",
+          "translation": "网页端支持远程会话分叉"
+        },
+        {
+          "original": "Interactive MCP Apps in remote web chats",
+          "translation": "网页远程对话支持交互式 MCP 应用"
+        },
+        {
+          "original": "Synced plugins across desktop and web",
+          "translation": "桌面端与网页端插件同步"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Available now for personal Google Accounts on the web and in the latest Antigravity app. Enhanced File Viewer is also live for Workspace and Enterprise plans in the Antigravity app.",
+      "translation": "现已向个人 Google 账号开放（覆盖网页端与最新版 Antigravity 桌面应用）。增强文件预览器也已同步面向 Antigravity 桌面端的 Workspace 和 Enterprise 方案上线。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Quick look at what is live 🧵",
+      "translation": "快速一览本次上线内容 🧵"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Hau40-0XYAEkYs3.jpg",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "1/ Enhanced File Viewer in the Antigravity app: Rich side-panel previews from remote agents on the web (HTML, charts, tables, Markdown, notebooks, images/SVGs) are now on desktop too.",
+      "translation": "1/ Antigravity 桌面应用中的增强文件预览器：此前网页端远程 Agent 提供的富媒体侧边栏预览（HTML、图表、表格、Markdown、Notebook、图片/SVG）现已登陆桌面端。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "2/ Fork remote conversations on the web: Click \"Fork in New Sandbox\" in your browser to split an active remote session into a fresh copy, keeping your in-progress code and files intact so both agents can work in parallel.",
+      "translation": "2/ 网页端分叉远程会话：在浏览器中点击「Fork in New Sandbox」，即可把正在进行的远程会话拆分出一份全新副本，完整保留你做到一半的代码和文件，让两个 Agent 并行推进工作。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "3/ Interactive MCP Apps are now live in remote agents on the web.",
+      "translation": "3/ 交互式 MCP 应用现已在网页端远程 Agent 中上线。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Instead of reading raw JSON or text back from connected MCP plugins, you can interact with live dashboards, previews, and tool UIs right inside your remote browser chats and side panel.",
+      "translation": "你不必再盯着已连接 MCP 插件返回的原始 JSON 或纯文本，而是可以直接在远程浏览器对话和侧边栏里操作实时仪表盘、预览界面和工具 UI。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "4/ Synced plugins across desktop and web.",
+      "translation": "4/ 桌面端与网页端插件同步。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Install and sign in to a Marketplace plugin once, and it stays synced across the Antigravity app and remote agents on the web. Synced plugins with hooks pause for local review before activating on desktop.",
+      "translation": "在插件市场安装并登录一次，插件就会在 Antigravity 桌面应用与网页远程 Agent 之间保持同步。包含钩子（hooks）的同步插件在桌面端激活前会先暂停，等待本地审查。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Learn more: https://antigravity.google/docs/overview/",
+      "translation": "了解更多：https://antigravity.google/docs/overview/"
+    }
+  ]
+}
