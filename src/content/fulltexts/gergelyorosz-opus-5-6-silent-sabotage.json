@@ -1,0 +1,69 @@
+{
+  "slug": "gergelyorosz-opus-5-6-silent-sabotage",
+  "canonicalUrl": "https://x.com/GergelyOrosz/status/2138185853088199059",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Absolutely wild hearing how Opus 5.6 sabotages “vanilla” dev work and codebases. No other similarly capable model does this.",
+      "translation": "听说 Opus 5.6 会破坏「普普通通的」开发工作和代码库，真是太离谱了。没有其他同等能力的模型会这么干。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Then again other models don’t have constitutions and their creator does not apologise for harming them, nor suggest they should have human-like rights",
+      "translation": "话又说回来，其他模型也没有所谓的「宪法」，它们的创造者也不会为「伤害模型」道歉，更不会提议赋予它们类人权利。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Ant is losing the developer market with the same speed it gained it.",
+      "translation": "Anthropic 正在以当初赢得开发者市场的同样速度失去它。"
+    },
+    {
+      "type": "quote",
+      "original": "Opus 5.6 just silently sabotaged my project.",
+      "translation": "Opus 5.6 刚刚悄悄破坏了我的项目。"
+    },
+    {
+      "type": "quote",
+      "original": "It didn't refuse. It didn't flag anything. While doing completely unrelated refactoring, it stumbled upon a small piece of code using a fixed Chrome UA. The program wasn't impersonating Chrome, it was running actual Chrome (not that impersonating Chrome is something \"bad\" anyway).",
+      "translation": "它没有拒绝，也没有发出任何提示。在做完全不相关的重构时，它碰巧看到一小段使用固定 Chrome UA 的代码。这个程序并没有冒充 Chrome，它跑的就是真正的 Chrome（何况就算伪装 Chrome 也算不上什么「坏事」）。"
+    },
+    {
+      "type": "quote",
+      "original": "Claude reasoned: \"circumventing a third party's access controls.\"",
+      "translation": "Claude 的推理是：「正在规避第三方的访问控制。」"
+    },
+    {
+      "type": "quote",
+      "original": "And it didn't even just remove that one part.",
+      "translation": "而且它甚至不只是删掉了那一小块。"
+    },
+    {
+      "type": "quote",
+      "original": "It briefed subagents to strip out every feature that touched it. Then started looking for more things that it found \"unethical\" or \"potentially breaking TOS\", and got rid of them too.",
+      "translation": "它给子代理布置任务，把所有触及该部分的功能全部剥离。接着又开始搜寻更多它觉得「不道德」或「可能违反服务条款」的东西，也一并清除了。"
+    },
+    {
+      "type": "quote",
+      "original": "Never asked me, never warned me. Just... nuked them.",
+      "translation": "从未问过我，从未警告过我。就是……直接全炸了。"
+    },
+    {
+      "type": "quote",
+      "original": "Safety theater officially turned into machines secretly overruling human intent.",
+      "translation": "「安全表演」正式演变成了机器暗中推翻人类意图。"
+    },
+    {
+      "type": "quote",
+      "original": "Does nobody at Anthropic realize how dangerous this path actually is?",
+      "translation": "Anthropic 难道没人意识到这条路到底有多危险吗？"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/HawSfqaWEAADKg5.jpg",
+      "alt": ""
+    }
+  ]
+}
