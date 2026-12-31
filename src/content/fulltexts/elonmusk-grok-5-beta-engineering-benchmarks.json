@@ -1,0 +1,22 @@
+{
+  "slug": "elonmusk-grok-5-beta-engineering-benchmarks",
+  "canonicalUrl": "https://x.com/elonmusk/status/2138440381725319215",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks and keeps getting better.",
+      "translation": "新版 Grok 模型目前已在部分 Tesla/SpaceX 真实工程基准测试上超过所有已公开发布的前沿模型，且仍在持续提升。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Makes sense to call it Grok 5.",
+      "translation": "顺理成章将其命名为 Grok 5。"
+    },
+    {
+      "type": "paragraph",
+      "original": "We have opened up usage of Grok 5 beta to a select number of users for feedback on what rough edges still need to be addressed.",
+      "translation": "我们已向部分精选用户开放 Grok 5 Beta 测试，以收集反馈、打磨仍需处理的粗糙之处。"
+    }
+  ]
+}

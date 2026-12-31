@@ -1,0 +1,24 @@
+{
+  "slug": "theo-agent-memory-history-negative",
+  "canonicalUrl": "https://x.com/theo/status/2138397215387447458",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Agent “memory” and history features are largely a negative in both Claude Code and Codex. I turned them both off months ago and I’ve never missed them.",
+      "translation": "无论是 Claude Code 还是 Codex，Agent 的「记忆」和历史记录功能大体上都是负优化。我几个月前就把这两个功能全关了，从来没觉得缺过它们。"
+    },
+    {
+      "type": "quote",
+      "original": "I turned history off (apparently this adds cruft to the context and makes the model dumber), and now it's late night and presumably lower usage, and Astra 6.3 is super smart again.",
+      "translation": "我把历史记录关掉了（看来这玩意会往上下文里塞杂物，把模型变笨），再加上现在是深夜、估计用量也比较低，Astra 6.3 一下子又变得超级聪明了。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/HawX9hOX0AIfVdt.png",
+      "alt": ""
+    }
+  ]
+}

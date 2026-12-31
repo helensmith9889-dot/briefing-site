@@ -1,0 +1,1099 @@
+{
+  "slug": "sermakarevich-random-forest-of-llms",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2138150575057564015",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Haw-99XaEAASo-y.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "This is for engineers who use LLMs to review code, find problems in a system, or write rules and plans, and who keep the first answer they get. After reading, you can run one task many times across models and wordings, merge the answers, see how many runs agree on each point, and decide how many runs a task needs. It also gives whoever chooses which models to pay for a measured view of what cheaper models plus repetition can replace, and what they cannot.",
+      "translation": "本文写给那些用大语言模型（LLM）做代码审查、排查系统问题或编写规范与方案，却总是直接采用第一次回答的工程师。读完本文后，你可以把同一个任务跨多个模型和多种措辞重复运行多次，合并结果，查看每条要点获得了多少次运行的一致认同，并判断一项任务究竟需要跑多少轮。对于决定模型预算采购的人，本文也提供了一个可量化的视角：哪些地方可以用便宜模型加重复运行来替代，哪些地方则无法替代。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The method has a name borrowed from classic machine learning: a random forest of LLMs. Each answer is one tree. No single tree is trusted. The forest votes.",
+      "translation": "这套方法的名字借自经典机器学习：大语言模型随机森林（random forest of LLMs）。每一次回答就是一棵树。不信任任何单棵树，由整片森林投票。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Everything below comes from eight runs of this workflow in December 2026, on real work: finding problems in a large TypeScript codebase, agreeing on coding standards for it, reviewing a set of refactoring principles, and writing readability rules for TypeScript. The workflow is open source, in the random_forest app of the agentic factory repository [1].",
+      "translation": "下文所有数据均来自 2026 年 12 月在真实工作上进行的 8 次工作流实跑：在大型 TypeScript 代码库中排查问题、为其制定编码规范、评审一套重构原则，以及编写 TypeScript 可读性规则。整套工作流已开源，位于 agentic factory 仓库的 random_forest 应用中 [1]。"
+    },
+    {
+      "type": "heading",
+      "original": "Quick grasp",
+      "translation": "快速概览",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "When I do not have access to the strongest models, two things make weaker models work:",
+      "translation": "在我用不到最强模型的时候，有两件事能让较弱的模型稳定干活："
+    },
+    {
+      "type": "list",
+      "original": "Decompose the problem into smaller pieces, so each call has one clear job.\nGive extensive instructions, so the model does not have to guess what good looks like.",
+      "translation": "把问题拆解成更小的子任务，让每次调用只有一个清晰目标。\n提供详尽明确的指令，让模型不必猜测什么才算「好」。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Decompose the problem into smaller pieces, so each call has one clear job.",
+          "translation": "把问题拆解成更小的子任务，让每次调用只有一个清晰目标。"
+        },
+        {
+          "original": "Give extensive instructions, so the model does not have to guess what good looks like.",
+          "translation": "提供详尽明确的指令，让模型不必猜测什么才算「好」。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Both need a complete list first: the full list of sub-problems, the full list of rules. A single LLM answer is a poor source for that list, because it changes every time you ask.",
+      "translation": "这两件事的前提都是先有一份完整的清单：完整的子问题清单、完整的规则清单。而单次 LLM 回答并不是这份清单的可靠来源，因为每次重问结果都会变。"
+    },
+    {
+      "type": "paragraph",
+      "original": "So I ask many times and vote. The loop has five steps:",
+      "translation": "因此我选择多次提问并投票。整个闭环分为五步："
+    },
+    {
+      "type": "list",
+      "original": "Ask the same task many times: several models, several light rewordings of the prompt, several repeats of each.\nAsk every answer to rate each of its points: critical, important or minor.\nMerge the answers into one list of distinct points and count how many answers returned each one.\nSend the rare points (returned by few answers) to checker models, which vote to keep or drop each one.\nRead the merged list with its agreement levels and pick what works for you.",
+      "translation": "对同一任务提问多次：跨多个模型、对提示词做多种轻度改写，每种组合再重复运行多次。\n让每次回答给自己的每条要点标注重要性：critical（关键）、important（重要）或 minor（次要）。\n将所有回答合并为一份去重后的独立要点清单，并统计每条要点被多少次回答提到。\n把罕见要点（仅被少数回答提到）发给核查模型（checker models），由它们投票决定保留还是剔除。\n带着一致度数据通读合并后的清单，挑选适合自己场景的条目。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Ask the same task many times: several models, several light rewordings of the prompt, several repeats of each.",
+          "translation": "对同一任务提问多次：跨多个模型、对提示词做多种轻度改写，每种组合再重复运行多次。"
+        },
+        {
+          "original": "Ask every answer to rate each of its points: critical, important or minor.",
+          "translation": "让每次回答给自己的每条要点标注重要性：critical（关键）、important（重要）或 minor（次要）。"
+        },
+        {
+          "original": "Merge the answers into one list of distinct points and count how many answers returned each one.",
+          "translation": "将所有回答合并为一份去重后的独立要点清单，并统计每条要点被多少次回答提到。"
+        },
+        {
+          "original": "Send the rare points (returned by few answers) to checker models, which vote to keep or drop each one.",
+          "translation": "把罕见要点（仅被少数回答提到）发给核查模型（checker models），由它们投票决定保留还是剔除。"
+        },
+        {
+          "original": "Read the merged list with its agreement levels and pick what works for you.",
+          "translation": "带着一致度数据通读合并后的清单，挑选适合自己场景的条目。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Four numbers from the eight runs explain why:",
+      "translation": "来自这 8 次实跑的四个数字解释了为什么必须这么做："
+    },
+    {
+      "type": "list",
+      "original": "39%. Claude Opus, asked the same question about a large codebase twice, dropped 39% of its first answer's points in the second.\n28–54%. One answer covered between 28% and 54% of the final list in the six open-ended runs.\n5–8 answers were needed to reach 80% of the final list, and 8–12 to reach 90%.\n68% of the rare points were kept by the checker vote. Rare did not mean wrong.",
+      "translation": "39%：对大型代码库向 Claude Opus 问两次完全相同的问题，第二次回答丢掉了第一次回答中 39% 的要点。\n28–54%：在 6 次开放式任务实跑中，单次回答仅覆盖最终有效清单的 28% 到 54%。\n达到最终清单 80% 覆盖率需要 5–8 次回答，达到 90% 需要 8–12 次。\n68% 的罕见要点在核查模型投票后被保留。罕见并不等于错误。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "39%. Claude Opus, asked the same question about a large codebase twice, dropped 39% of its first answer's points in the second.",
+          "translation": "39%：对大型代码库向 Claude Opus 问两次完全相同的问题，第二次回答丢掉了第一次回答中 39% 的要点。"
+        },
+        {
+          "original": "28–54%. One answer covered between 28% and 54% of the final list in the six open-ended runs.",
+          "translation": "28–54%：在 6 次开放式任务实跑中，单次回答仅覆盖最终有效清单的 28% 到 54%。"
+        },
+        {
+          "original": "5–8 answers were needed to reach 80% of the final list, and 8–12 to reach 90%.",
+          "translation": "达到最终清单 80% 覆盖率需要 5–8 次回答，达到 90% 需要 8–12 次。"
+        },
+        {
+          "original": "68% of the rare points were kept by the checker vote. Rare did not mean wrong.",
+          "translation": "68% 的罕见要点在核查模型投票后被保留。罕见并不等于错误。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Important: One LLM answer to an open question is a sample, not the answer. On a codebase question, a second run of the same model, same prompt, misses about 40% of the first run's points, and this held for Opus as much as for cheaper models.\nWhat it means for us: Never build a plan, a rule set or a review on one answer. Ask several times and count.\nWhy it matters: The points you never see in your one answer are not marked as missing. You only find them by asking again.",
+      "translation": "重点：面对开放式问题，LLM 的单次回答只是一次采样，而不是完整答案。在代码库问题上，用同一模型、同一提示词再跑一次，大约会漏掉第一次 40% 的要点，Opus 和便宜模型都一样。\n对我们的意义：绝不要只凭一次回答去制定方案、编写规范或做评审。多问几次并做计数。\n为什么重要：你单次回答里没看到的那些要点不会自带「已缺失」标记，只有再问几次才能发现它们。"
+    },
+    {
+      "type": "heading",
+      "original": "Level 1: why one answer fails, even with the strongest models",
+      "translation": "第一层：为什么即便是最强模型，单次回答也会失效",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: why can't you just ask a frontier model once and trust the list it gives you?",
+      "translation": "这一层回答的问题是：为什么不能只问一次前沿模型，就直接信任它给你的清单？"
+    },
+    {
+      "type": "paragraph",
+      "original": "Start with a simple test. Ask the same model the exact same open question twice, in fresh sessions, with no shared history. Compare the two lists and count the share of points from answer 1 that disappear in answer 2. Call that the rerun loss.",
+      "translation": "先从一个简单的测试开始：在两个全新会话、无共享历史的条件下，向同一个模型问两次完全相同的开放式问题。对比两份清单，统计回答 1 里有多少比例的要点在回答 2 里消失了。我们把这称为「重跑流失率（rerun loss）」。"
+    },
+    {
+      "type": "paragraph",
+      "original": "If a model had a stable internal view of the task, rerun loss would be near zero. To test that on real work, I measured rerun loss across the eight December 2026 runs mentioned above (12 to 18 independent answers per run, spanning frontier models like Claude Opus, Claude Sonnet, and Gemini Neon alongside smaller models like Muse Ember and DeepSeek Flash). Those eight runs fell into three distinct task shapes:",
+      "translation": "如果模型对任务拥有稳定的内部视角，重跑流失率应该接近于零。为了在真实工作上验证这一点，我在上述 2026 年 12 月的 8 次实跑中测量了重跑流失率（每次 12 到 18 个独立回答，涵盖 Claude Opus、Claude Sonnet、Gemini Neon 等前沿模型，以及 Muse Ember、DeepSeek Flash 等较小模型）。这 8 次任务分为三种截然不同的形态："
+    },
+    {
+      "type": "list",
+      "original": "Open question over large context (three runs auditing a large codebase or reviewing a set of documents): rerun loss was 37–53% across every model tested. Claude Opus dropped 39% of its points on a rerun, matching Claude Sonnet (37%) and Gemini Neon (39%), while smaller models lost 40–53%.\nOpen question from the model's own knowledge (four runs generating engineering guidelines or standards): stronger models were steadier at 12–19%, partly because they wrote longer lists that naturally overlap more, while cheaper models still lost 37–47%.\nClosed question (one run where the prompt fixed the exact list of problems and asked for one fix per item): rerun loss collapsed to 4%, because the prompt locked down the structure and left almost no room to explore.",
+      "translation": "大上下文开放式问题（3 次实跑，审计大型代码库或评审一组文档）：所有参测模型的重跑流失率都在 37–53%。Claude Opus 重跑流失 39%，与 Claude Sonnet（37%）和 Gemini Neon（39%）持平，较小模型则流失 40–53%。\n基于模型自有知识的开放式问题（4 次实跑，生成工程指南或规范）：强模型相对更稳，流失率为 12–19%（部分因为它们输出的清单更长、自然重叠度更高），而便宜模型仍会流失 37–47%。\n封闭式问题（1 次实跑，提示词固定了精确的问题清单并要求逐条给出一个修复方案）：重跑流失率骤降至 4%，因为提示词锁死了结构，几乎不留探索空间。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Open question over large context (three runs auditing a large codebase or reviewing a set of documents): rerun loss was 37–53% across every model tested. Claude Opus dropped 39% of its points on a rerun, matching Claude Sonnet (37%) and Gemini Neon (39%), while smaller models lost 40–53%.",
+          "translation": "大上下文开放式问题（3 次实跑，审计大型代码库或评审一组文档）：所有参测模型的重跑流失率都在 37–53%。Claude Opus 重跑流失 39%，与 Claude Sonnet（37%）和 Gemini Neon（39%）持平，较小模型则流失 40–53%。"
+        },
+        {
+          "original": "Open question from the model's own knowledge (four runs generating engineering guidelines or standards): stronger models were steadier at 12–19%, partly because they wrote longer lists that naturally overlap more, while cheaper models still lost 37–47%.",
+          "translation": "基于模型自有知识的开放式问题（4 次实跑，生成工程指南或规范）：强模型相对更稳，流失率为 12–19%（部分因为它们输出的清单更长、自然重叠度更高），而便宜模型仍会流失 37–47%。"
+        },
+        {
+          "original": "Closed question (one run where the prompt fixed the exact list of problems and asked for one fix per item): rerun loss collapsed to 4%, because the prompt locked down the structure and left almost no room to explore.",
+          "translation": "封闭式问题（1 次实跑，提示词固定了精确的问题清单并要求逐条给出一个修复方案）：重跑流失率骤降至 4%，因为提示词锁死了结构，几乎不留探索空间。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Haw31pFaYAAXDO4.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "Notice what that means: model strength did not remove variability on big-context work. When an agent reads a large repository or long document set, it cannot weigh every file and interaction equally in one pass. Small differences from sampling (the built-in randomness in how a model chooses its next words) send it down a different reading path early in the run, so it surfaces a different slice of valid points — and gives you zero warning about what it silently skipped.",
+      "translation": "请注意这意味着什么：模型变强并没有消除大上下文任务中的波动性。当 Agent 阅读大型仓库或长文档集时，单趟扫描无法对每个文件和每处交互一视同仁。采样（sampling，模型选择下一个词时内置的随机性）带来的微小差异，在运行初期就会把它带向不同的阅读路径，从而浮现出另一批同样有效的要点——并且对你被静默跳过的部分毫无预警。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Published research shows the same fragility even on short prompts: changing only surface formatting without changing meaning shifted a 13-billion-parameter model's (LLaMA-2-13B) accuracy by up to 76 percentage points on classification benchmarks, and scaling model size or instruction tuning did not make the effect disappear [2].",
+      "translation": "已发表的研究表明，即便在短提示词上也存在同样的脆弱性：在不改变语义的前提下仅修改表面格式，就让 130 亿参数模型（LLaMA-2-13B）在分类基准上的准确率波动高达 76 个百分点，而且扩大模型规模或做指令微调都没有消除这种效应 [2]。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Important: Stronger models do not have lower variability on open, big-context tasks. Opus dropped 39% of its points on a rerun, the same range as mid-tier and cheaper models.\nWhat it means for us: Upgrading to a top-tier model gives you sharper individual points, not a complete or stable list.\nWhy it matters: The tasks where missing a point hurts most — auditing a real system, designing a migration plan, writing engineering standards — are the exact tasks where a single call is least complete.",
+      "translation": "重点：在开放式、大上下文任务上，更强的模型并不具备更低的波动性。Opus 重跑流失了 39% 的要点，与中档及便宜模型处于同一区间。\n对我们的意义：升级到顶级模型能换来更犀利的单条要点，但换不来完整或稳定的清单。\n为什么重要：那些漏掉一条就代价惨重的任务——审计真实系统、设计迁移方案、编写工程规范——恰恰是单次调用最不完整的任务。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "On open big-context questions, expect roughly 40% of points to vanish between run 1 and run 2, regardless of model tier.\nTightly constrained prompts cut variability to ~4%, but only after you already know every item you want answered.\nStability on open tasks has to come from the workflow, not from hoping a single call got lucky.",
+      "translation": "在开放式大上下文问题上，无论模型档次如何，第 1 轮到第 2 轮之间大概都会消失 40% 的要点。\n强约束提示词能把波动压到约 4%，但前提是你已经提前知道所有需要回答的条目。\n开放式任务的稳定性必须来自工作流，而不是指望单次调用碰运气。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "On open big-context questions, expect roughly 40% of points to vanish between run 1 and run 2, regardless of model tier.",
+          "translation": "在开放式大上下文问题上，无论模型档次如何，第 1 轮到第 2 轮之间大概都会消失 40% 的要点。"
+        },
+        {
+          "original": "Tightly constrained prompts cut variability to ~4%, but only after you already know every item you want answered.",
+          "translation": "强约束提示词能把波动压到约 4%，但前提是你已经提前知道所有需要回答的条目。"
+        },
+        {
+          "original": "Stability on open tasks has to come from the workflow, not from hoping a single call got lucky.",
+          "translation": "开放式任务的稳定性必须来自工作流，而不是指望单次调用碰运气。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Level 2: how the random forest of LLMs works",
+      "translation": "第二层：大语言模型随机森林的工作机制",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: how do you turn many unstable answers into one complete, counted list?",
+      "translation": "这一层回答的问题是：如何把许多不稳定的回答，变成一份完整且带有计数的清单？"
+    },
+    {
+      "type": "paragraph",
+      "original": "The idea borrows directly from Breiman's classic random forest in machine learning [3]: instead of relying on one deep decision tree that overfits to its particular slice of data, you train many independent trees under slightly different conditions and aggregate their votes. No single tree is trusted. The forest wins because independent trees make different omissions and different mistakes.",
+      "translation": "这个思路直接借自 Breiman 在机器学习中提出的经典随机森林 [3]：与其依赖一棵容易过拟合到局部数据切片的深决策树，不如在略有差异的条件下训练多棵彼此独立的树，再汇总它们的投票。不信任任何单棵树；森林之所以胜出，是因为独立的树会犯不同的错、漏掉不同的点。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In a random forest of LLMs, each tree is one independent LLM run answering the same open, list-type task. The workflow introduces controlled randomness along three axes:",
+      "translation": "在大语言模型随机森林中，每棵树都是一次独立的 LLM 运行，用来回答同一个开放式清单任务。工作流沿三个维度引入可控随机性："
+    },
+    {
+      "type": "list",
+      "original": "Repeats (sampling diversity). The same model answers the same prompt in fresh, isolated sessions. Sampling alone produces different reading paths and different lists.\nLight rewrites (wording diversity). A small rephraser model generates light variants of the prompt — swapping a few words per sentence while keeping every sentence, constraint, path, and scope identical. Wording 1 is always the author's original text.\nMultiple models (family diversity). Different model families bring different training data, blind spots, and heuristics to the exact same material.",
+      "translation": "重复运行（采样多样性）：同一模型在全新、隔离的会话中回答同一提示词。仅靠采样本身就会产生不同的阅读路径与不同清单。\n轻度改写（措辞多样性）：用一个小型改写模型生成提示词的轻度变体——每句只替换几个词，但严格保持每一句、所有约束、路径和范围完全不变。措辞 1 始终保留作者原文。\n多模型混合（家族多样性）：不同模型家族在面对同一份材料时，会带来不同的训练数据、盲区和启发式习惯。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Repeats (sampling diversity). The same model answers the same prompt in fresh, isolated sessions. Sampling alone produces different reading paths and different lists.",
+          "translation": "重复运行（采样多样性）：同一模型在全新、隔离的会话中回答同一提示词。仅靠采样本身就会产生不同的阅读路径与不同清单。"
+        },
+        {
+          "original": "Light rewrites (wording diversity). A small rephraser model generates light variants of the prompt — swapping a few words per sentence while keeping every sentence, constraint, path, and scope identical. Wording 1 is always the author's original text.",
+          "translation": "轻度改写（措辞多样性）：用一个小型改写模型生成提示词的轻度变体——每句只替换几个词，但严格保持每一句、所有约束、路径和范围完全不变。措辞 1 始终保留作者原文。"
+        },
+        {
+          "original": "Multiple models (family diversity). Different model families bring different training data, blind spots, and heuristics to the exact same material.",
+          "translation": "多模型混合（家族多样性）：不同模型家族在面对同一份材料时，会带来不同的训练数据、盲区和启发式习惯。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Haw4I6RaQAAnPjl.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "A forest run is controlled by four main knobs. Defaults live in configuration and can be overridden per run: multiplying models × variations × executions sets the size of the forest — here, 2 × 3 × 2 = 12 parallel trees.",
+      "translation": "一次森林运行由四个主要旋钮控制，默认值写在配置中且支持按次覆盖：models（模型数）× variations（改写数）× executions（重复数）决定了森林规模——例如 2 × 3 × 2 = 12 棵并行树。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Every tree works in strict isolation: it reads the target material on its own, makes no changes, sees no other tree's output, and submits a structured list where every item carries four fields:",
+      "translation": "每棵树都严格隔离运行：独立阅读目标材料、不做任何修改、看不到其他树的输出，并提交一份结构化清单，每条包含四个字段："
+    },
+    {
+      "type": "list",
+      "original": "title: one short line naming the point;\ndetail: what it is and why it matters, with evidence or reasoning;\nwhere: a file and line, URL, or section when grounded in source material;\nimportance: critical, important, or minor, calibrated across the tree's own list.",
+      "translation": "title：一行简短标题，点明要点；\ndetail：是什么、为什么重要，附证据或推理；\nwhere：若有原文依据，标注文件与行号、URL 或章节；\nimportance：critical、important 或 minor，在当前这棵树自己的清单内做相对校准。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "title: one short line naming the point;",
+          "translation": "title：一行简短标题，点明要点；"
+        },
+        {
+          "original": "detail: what it is and why it matters, with evidence or reasoning;",
+          "translation": "detail：是什么、为什么重要，附证据或推理；"
+        },
+        {
+          "original": "where: a file and line, URL, or section when grounded in source material;",
+          "translation": "where：若有原文依据，标注文件与行号、URL 或章节；"
+        },
+        {
+          "original": "importance: critical, important, or minor, calibrated across the tree's own list.",
+          "translation": "importance：critical、important 或 minor，在当前这棵树自己的清单内做相对校准。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Once the trees finish, raw answers are saved immediately so a downstream error never wastes the run, and single-tree failures never abort the forest. Four steps then turn the raw pile of findings into a counted report:",
+      "translation": "各棵树跑完后，原始回答会立刻落盘保存，避免下游出错白费算力，单棵树失败也不会中断整片森林。随后由四个步骤把原始发现整理成带计数的报告："
+    },
+    {
+      "type": "list",
+      "original": "Semantic merge with code repair. One LLM call groups findings that make the same underlying point while keeping distinct points about the same file or topic apart. Deterministic code then checks the grouping: every finding ID must appear in exactly one group, with no invented IDs. If the grouping has errors, the merger gets re-asked with the exact defect list (up to two tries); if still imperfect, code repairs it deterministically so nothing is silently dropped.\nMulti-dimensional counting. Code counts how many distinct trees returned each merged point, broken down overall, per model, and per wording.\nMarking rare points. A point is flagged as rare if any of three conditions holds: at most rare_share (default 34%) of trees returned it, only one model returned it, or only one wording returned it. The last two rules are critical: a point returned by half the trees is still suspect if every mention came from a single model's quirk or a single prompt phrasing.\nParallel checker voting on the rare tail. Common points go straight to the final list. Rare points go to checker jobs — one per model, split into parallel batches of at most 10 items — that verify each rare point directly against the source material and vote keep or drop.",
+      "translation": "语义归并 + 代码修复：用一次 LLM 调用将表达同一核心观点的发现归入一组，同时把涉及同一文件或同一主题但实质不同的要点分开。紧接着由确定性代码校验分组：每个发现 ID 必须且仅能出现在一个组里，禁止凭空捏造 ID。若分组有错，把精确缺陷清单反馈给归并模型重试（最多两次）；若仍不完美，由代码确定性修复，确保没有任何条目被静默丢弃。\n多维计数：用代码统计每条归并要点分别被多少棵独立树提到，并拆解出总计、按模型统计和按措辞统计。\n标记罕见要点：只要满足以下三个条件之一，就标记为罕见（rare）——提到的树占比不超过 rare_share（默认 34%）、仅由单一模型提到、或仅在单一措辞下出现。后两条规则非常关键：哪怕一半的树都提到了某条，只要全来自某一个模型的怪癖或某一种提示词措辞，依然值得怀疑。\n罕见长尾并行核查投票：常见要点直接进入最终清单；罕见要点则交给核查任务（每个模型一路，按每批最多 10 条并行拆分），直接对照原始材料核实每条罕见要点，并投票保留（keep）或剔除（drop）。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Semantic merge with code repair. One LLM call groups findings that make the same underlying point while keeping distinct points about the same file or topic apart. Deterministic code then checks the grouping: every finding ID must appear in exactly one group, with no invented IDs. If the grouping has errors, the merger gets re-asked with the exact defect list (up to two tries); if still imperfect, code repairs it deterministically so nothing is silently dropped.",
+          "translation": "语义归并 + 代码修复：用一次 LLM 调用将表达同一核心观点的发现归入一组，同时把涉及同一文件或同一主题但实质不同的要点分开。紧接着由确定性代码校验分组：每个发现 ID 必须且仅能出现在一个组里，禁止凭空捏造 ID。若分组有错，把精确缺陷清单反馈给归并模型重试（最多两次）；若仍不完美，由代码确定性修复，确保没有任何条目被静默丢弃。"
+        },
+        {
+          "original": "Multi-dimensional counting. Code counts how many distinct trees returned each merged point, broken down overall, per model, and per wording.",
+          "translation": "多维计数：用代码统计每条归并要点分别被多少棵独立树提到，并拆解出总计、按模型统计和按措辞统计。"
+        },
+        {
+          "original": "Marking rare points. A point is flagged as rare if any of three conditions holds: at most rare_share (default 34%) of trees returned it, only one model returned it, or only one wording returned it. The last two rules are critical: a point returned by half the trees is still suspect if every mention came from a single model's quirk or a single prompt phrasing.",
+          "translation": "标记罕见要点：只要满足以下三个条件之一，就标记为罕见（rare）——提到的树占比不超过 rare_share（默认 34%）、仅由单一模型提到、或仅在单一措辞下出现。后两条规则非常关键：哪怕一半的树都提到了某条，只要全来自某一个模型的怪癖或某一种提示词措辞，依然值得怀疑。"
+        },
+        {
+          "original": "Parallel checker voting on the rare tail. Common points go straight to the final list. Rare points go to checker jobs — one per model, split into parallel batches of at most 10 items — that verify each rare point directly against the source material and vote keep or drop.",
+          "translation": "罕见长尾并行核查投票：常见要点直接进入最终清单；罕见要点则交给核查任务（每个模型一路，按每批最多 10 条并行拆分），直接对照原始材料核实每条罕见要点，并投票保留（keep）或剔除（drop）。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "The checker prompt encodes a deliberate bias against premature pruning: being rare is not evidence against an item; a rare item is often a subtle fact, risk, or perspective other trees missed. To keep a rare point, a checker marks it valuable and assigns its own importance rating. To drop it, the checker must pick one of four concrete failure modes:",
+      "translation": "核查模型的提示词特意写明了反对过早剪枝的倾向：罕见本身不是否定某条要点的证据，罕见条目往往恰恰是其他树漏掉的细微事实、隐患或视角。要保留一条罕见要点，核查模型需将其标为有价值并给出自己的重要性评级；要剔除它，则必须从四种具体失效模式中选定其一："
+    },
+    {
+      "type": "list",
+      "original": "wrong: factually false or contradicts the source;\nout_of_scope: valid, but not what the task asked for;\nduplicate: already covered by a common point or an earlier rare point;\nweak: vague, trivial, or unsupported filler.",
+      "translation": "wrong：事实错误或与原始材料矛盾；\nout_of_scope：本身成立，但超出任务要求范围；\nduplicate：已被常见要点或更早的罕见要点覆盖；\nweak：空泛、琐碎或缺乏支撑的水话。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "wrong: factually false or contradicts the source;",
+          "translation": "wrong：事实错误或与原始材料矛盾；"
+        },
+        {
+          "original": "out_of_scope: valid, but not what the task asked for;",
+          "translation": "out_of_scope：本身成立，但超出任务要求范围；"
+        },
+        {
+          "original": "duplicate: already covered by a common point or an earlier rare point;",
+          "translation": "duplicate：已被常见要点或更早的罕见要点覆盖；"
+        },
+        {
+          "original": "weak: vague, trivial, or unsupported filler.",
+          "translation": "weak：空泛、琐碎或缺乏支撑的水话。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Majority rules on the checkers' votes: more than half keep → kept; more than half drop → dropped; anything else (such as an even split) → disputed.",
+      "translation": "核查投票按多数决判定：超过半数投保留 → kept（保留）；超过半数投剔除 → dropped（剔除）；其余情况（如平票）→ disputed（存在争议）。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Why keep trees completely isolated instead of letting models debate or see each other's drafts? Because once models read each other's answers, their votes stop being independent — an early confident error spreads across the group, and the agreement count stops measuring real consensus.",
+      "translation": "为什么必须让各棵树完全隔离，而不是让模型互相辩论或查看彼此的草稿？因为一旦模型读到彼此的回答，它们的投票就不再独立——一个早期且自信的错误会在群体里迅速传染，一致度计数也就不再衡量真正的独立共识。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "A random forest of LLMs combines three sources of diversity: repeats, light rewrites, and multiple model families.\nTrees answer in strict isolation and return structured items; an LLM merges while deterministic code validates and counts.\nChecker voting verifies the rare tail against the source instead of blindly discarding minority findings.",
+      "translation": "大语言模型随机森林结合了三种多样性来源：重复运行、轻度改写与多模型家族。\n各棵树严格隔离作答并返回结构化条目；由 LLM 做语义归并，由确定性代码做校验与计数。\n核查投票对照原始材料验证罕见长尾，而不是盲目丢弃少数派发现。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "A random forest of LLMs combines three sources of diversity: repeats, light rewrites, and multiple model families.",
+          "translation": "大语言模型随机森林结合了三种多样性来源：重复运行、轻度改写与多模型家族。"
+        },
+        {
+          "original": "Trees answer in strict isolation and return structured items; an LLM merges while deterministic code validates and counts.",
+          "translation": "各棵树严格隔离作答并返回结构化条目；由 LLM 做语义归并，由确定性代码做校验与计数。"
+        },
+        {
+          "original": "Checker voting verifies the rare tail against the source instead of blindly discarding minority findings.",
+          "translation": "核查投票对照原始材料验证罕见长尾，而不是盲目丢弃少数派发现。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Level 3: coverage, agreement levels, and the value of rare answers",
+      "translation": "第三层：覆盖率、一致度，以及罕见回答的价值",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: what do multi-run voting and checker verification actually give you?",
+      "translation": "这一层回答的问题是：多轮投票和核查验证到底能给你带来什么？"
+    },
+    {
+      "type": "paragraph",
+      "original": "Running a forest instead of a single call gives you three things a single output never has: high coverage, explicit agreement levels, and a verified long tail.",
+      "translation": "用森林代替单次调用，能带来单次输出永远无法提供的三样东西：高覆盖率、显式一致度，以及经过验证的长尾发现。"
+    },
+    {
+      "type": "heading",
+      "original": "Coverage: why one run misses most of the list",
+      "translation": "覆盖率：为什么跑一次会漏掉大半清单",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Take the final list of kept points from a forest run as the reference set, and simulate adding trees one by one in random order (averaged over 2,000 random orderings). Across the open-ended runs:",
+      "translation": "把一次森林运行最终保留的要点清单当作参考全集，模拟按随机顺序逐棵加入树（取 2,000 次随机排列的平均）。在开放式任务实跑中："
+    },
+    {
+      "type": "list",
+      "original": "One answer covered 28–54% of the final list — roughly a third to a half of the points worth keeping.\n5 to 8 answers were needed to reach 80% coverage.\n8 to 12 answers were needed to reach 90% coverage.\nOn large-context open audits, the curve was still climbing at tree 16.",
+      "translation": "单次回答仅覆盖最终清单的 28–54%——大约只有值得保留要点的三分之一到一半。\n达到 80% 覆盖率需要 5 到 8 次回答。\n达到 90% 覆盖率需要 8 到 12 次回答。\n在大上下文开放式审计中，哪怕跑到第 16 棵树，覆盖曲线仍在爬升。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "One answer covered 28–54% of the final list — roughly a third to a half of the points worth keeping.",
+          "translation": "单次回答仅覆盖最终清单的 28–54%——大约只有值得保留要点的三分之一到一半。"
+        },
+        {
+          "original": "5 to 8 answers were needed to reach 80% coverage.",
+          "translation": "达到 80% 覆盖率需要 5 到 8 次回答。"
+        },
+        {
+          "original": "8 to 12 answers were needed to reach 90% coverage.",
+          "translation": "达到 90% 覆盖率需要 8 到 12 次回答。"
+        },
+        {
+          "original": "On large-context open audits, the curve was still climbing at tree 16.",
+          "translation": "在大上下文开放式审计中，哪怕跑到第 16 棵树，覆盖曲线仍在爬升。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "By contrast, on the closed prompt introduced in Level 1 — where the structure was fixed in advance — one answer already covered 89%.",
+      "translation": "相比之下，第一层提到的封闭式提示词（结构提前锁死）单次回答就已覆盖 89%。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Haw4QA7bAAEYQG4.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "Even the strongest model does not close the coverage gap alone: on a large-context audit, a single Opus run covered under half (46%) of the final list. That is why high-stakes open tasks sometimes warrant 16 to 20 runs — when you want genuine confidence that the major blind spots have been surfaced before committing weeks of engineering effort.",
+      "translation": "即便最强模型单枪匹马也填不平覆盖率缺口：在大上下文审计中，单次 Opus 运行仅覆盖不到一半（46%）的最终清单。正因如此，高风险开放式任务有时值得跑上 16 到 20 轮——在投入数周工程精力之前，你希望真正有把握把主要盲区都挖出来。"
+    },
+    {
+      "type": "heading",
+      "original": "Where the extra coverage comes from",
+      "translation": "额外覆盖率从哪里来",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Not every run varied prompt wording, because some runs tested pure repeats first. Comparing pairs of answers across the four runs that varied both wordings and models separates where new points actually come from:",
+      "translation": "并非每次实跑都改动了提示词措辞，因为部分实跑先测试了纯重复。对比同时变化措辞与模型的 4 次实跑中成对回答的差异，就能把新要点的来源拆清楚："
+    },
+    {
+      "type": "list",
+      "original": "Same model, same prompt (pure sampling): 18–46% of one answer's points were absent in another.\nSame model, reworded prompt: 19–50% — only 1 to 5 percentage points more variety than a plain repeat.\nDifferent model family: 24–59% — 6 to 18 percentage points more variety than a plain repeat.",
+      "translation": "同模型、同提示词（纯采样）：一次回答中 18–46% 的要点在另一次回答里没有出现。\n同模型、改写提示词：19–50%——只比纯重复多出 1 到 5 个百分点的多样性。\n不同模型家族：24–59%——比纯重复多出 6 到 18 个百分点的多样性。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Same model, same prompt (pure sampling): 18–46% of one answer's points were absent in another.",
+          "translation": "同模型、同提示词（纯采样）：一次回答中 18–46% 的要点在另一次回答里没有出现。"
+        },
+        {
+          "original": "Same model, reworded prompt: 19–50% — only 1 to 5 percentage points more variety than a plain repeat.",
+          "translation": "同模型、改写提示词：19–50%——只比纯重复多出 1 到 5 个百分点的多样性。"
+        },
+        {
+          "original": "Different model family: 24–59% — 6 to 18 percentage points more variety than a plain repeat.",
+          "translation": "不同模型家族：24–59%——比纯重复多出 6 到 18 个百分点的多样性。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Sampling creates the base diversity, and adding another model family adds far more coverage than rephrasing the prompt. Light rewording still earns its place, though, as a filter: a point that appears under only one phrasing gets automatically flagged as rare so checkers verify it isn't a wording artefact.",
+      "translation": "采样提供了基础多样性，而引入另一个模型家族带来的增量覆盖远大于改写提示词。不过轻度改写作为过滤器仍有其价值：只在单一措辞下冒出来的要点会自动被标为罕见，交由核查模型验证它是不是措辞诱导出的伪影。"
+    },
+    {
+      "type": "heading",
+      "original": "Agreement levels and protecting rare points",
+      "translation": "一致度与保护罕见要点",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Every merged item comes back with its exact support — for example, 16 of 16 trees across all models versus 6 of 16 trees. A single answer presents every bullet with identical visual authority; a forest turns a flat list into a confidence spectrum where unanimous items separate cleanly from borderline ones.",
+      "translation": "每条归并后的要点都会附带精确支持度——比如跨所有模型 16/16 棵树一致认同，对比 6/16 棵树提到。单次回答会让每条列表看起来拥有完全相同的视觉权威；而森林把扁平清单变成了一条置信度光谱，全票共识项和边缘项一目了然。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Just as important is what happens at the bottom of that spectrum. Across all eight runs, 360 merged points were flagged as rare:",
+      "translation": "光谱底端发生的事情同样关键。在全部 8 次实跑中，共有 360 条归并要点被标为罕见："
+    },
+    {
+      "type": "list",
+      "original": "246 (68%) were kept by the checker vote as valid, useful findings that other trees missed.\n54 (15%) were disputed (split vote, flagged for human judgment).\n60 (17%) were dropped — and the single most common drop reason was duplicate (cleaning up cases where the merger kept two phrasings of one point separate), not hallucination.",
+      "translation": "246 条（68%）经核查投票保留，确认为其他树漏掉的有效、有用发现。\n54 条（15%）存在争议（票数打平，标出供人工裁决）。\n60 条（17%）被剔除——而且最常见的剔除原因并不是幻觉，而是重复（duplicate，即清理归并步骤里把同一要点的两种说法错分成两条的情况）。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "246 (68%) were kept by the checker vote as valid, useful findings that other trees missed.",
+          "translation": "246 条（68%）经核查投票保留，确认为其他树漏掉的有效、有用发现。"
+        },
+        {
+          "original": "54 (15%) were disputed (split vote, flagged for human judgment).",
+          "translation": "54 条（15%）存在争议（票数打平，标出供人工裁决）。"
+        },
+        {
+          "original": "60 (17%) were dropped — and the single most common drop reason was duplicate (cleaning up cases where the merger kept two phrasings of one point separate), not hallucination.",
+          "translation": "60 条（17%）被剔除——而且最常见的剔除原因并不是幻觉，而是重复（duplicate，即清理归并步骤里把同一要点的两种说法错分成两条的情况）。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "In the open-ended runs, kept rare points accounted for 31% to 74% of the final list. A naive majority vote — keeping only what more than half the runs mentioned — would have deleted between a third and three-quarters of the valid output.",
+      "translation": "在开放式实跑中，经核查保留下来的罕见要点占到了最终清单的 31% 到 74%。如果采用天真的多数投票——只保留超过半数运行提到的内容——就会直接删掉三分之一到四分之三的有效产出。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Important: Rare does not mean wrong. Checkers kept 68% of 360 rare items and dropped only 17%; kept rare items made up 31–74% of the final list in open runs.\nWhat it means for us: Never collapse a multi-run list to majority consensus alone. Use agreement to measure confidence, and use checker voting to rescue the valid long tail.\nWhy it matters: Unanimous items tell you the obvious things every model already sees. The verified rare items are often where the non-obvious edge cases and subtle risks live.",
+      "translation": "重点：罕见不等于错误。核查模型保留了 360 条罕见要点中的 68%，仅剔除 17%；在开放式实跑中，保留的罕见要点占最终清单的 31–74%。\n对我们的意义：绝不要把多轮结果粗暴压缩成多数共识。用一致度衡量置信度，用核查投票抢救有效的长尾发现。\n为什么重要：全票共识项告诉你的是所有模型都能一眼看出的显而易见之处；而经过验证的罕见条目，往往藏着不那么明显边界情况和隐蔽风险。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "Expect a single run on an open question to cover roughly 30–50% of the useful points; 80% takes 5–8 runs and 90% takes 8–12.\nModel diversity contributes much more new coverage (6–18 extra points) than prompt rewording (1–5 extra points).\nKeep the rare tail behind a checker vote instead of discarding minority items by majority rule.",
+      "translation": "开放式任务跑一次通常只能覆盖 30–50% 的有用要点；覆盖 80% 需要 5–8 轮，90% 需要 8–12 轮。\n模型多样性带来的新增覆盖（额外 6–18 个百分点）远高于提示词改写（额外 1–5 个百分点）。\n用核查投票把关罕见长尾，不要靠多数决一刀切丢掉少数派条目。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Expect a single run on an open question to cover roughly 30–50% of the useful points; 80% takes 5–8 runs and 90% takes 8–12.",
+          "translation": "开放式任务跑一次通常只能覆盖 30–50% 的有用要点；覆盖 80% 需要 5–8 轮，90% 需要 8–12 轮。"
+        },
+        {
+          "original": "Model diversity contributes much more new coverage (6–18 extra points) than prompt rewording (1–5 extra points).",
+          "translation": "模型多样性带来的新增覆盖（额外 6–18 个百分点）远高于提示词改写（额外 1–5 个百分点）。"
+        },
+        {
+          "original": "Keep the rare tail behind a checker vote instead of discarding minority items by majority rule.",
+          "translation": "用核查投票把关罕见长尾，不要靠多数决一刀切丢掉少数派条目。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Level 4: importance estimation as a second signal",
+      "translation": "第四层：把重要性评估作为第二信号",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: how do you separate high-impact points from obvious minor ones?",
+      "translation": "这一层回答的问题是：如何把高影响要点和显而易见的琐碎小事分开？"
+    },
+    {
+      "type": "paragraph",
+      "original": "Agreement tells you how reliably models notice a point. It does not tell you how much the point matters. Every model in a forest can easily agree on a low-impact hygiene item, while only two trees notice a flaw that breaks the core architecture.",
+      "translation": "一致度告诉你模型有多稳定地「注意到」某个点，但并不告诉你这个点有多「重要」。森林里的每个模型都能轻松就一条低影响的卫生建议达成全票共识，而足以破坏核心架构的缺陷可能只有两棵树注意到。"
+    },
+    {
+      "type": "paragraph",
+      "original": "To solve that, every tree rates each item it returns — and every checker rates each rare item it keeps — on a three-tier scale:",
+      "translation": "为解决这个问题，每棵树都要对自己返回的每条要点（核查模型也要对自己保留的每条罕见要点）按三级标准打分："
+    },
+    {
+      "type": "list",
+      "original": "critical: changes the core decision, architecture, or conclusion if missed;\nimportant: meaningfully improves the result and is worth addressing;\nminor: useful detail, edge case, or polish.",
+      "translation": "critical（关键）：漏掉就会改变核心决策、架构或结论；\nimportant（重要）：能实质性改善结果，值得处理；\nminor（次要）：有用的细节、边界情况或打磨建议。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "critical: changes the core decision, architecture, or conclusion if missed;",
+          "translation": "critical（关键）：漏掉就会改变核心决策、架构或结论；"
+        },
+        {
+          "original": "important: meaningfully improves the result and is worth addressing;",
+          "translation": "important（重要）：能实质性改善结果，值得处理；"
+        },
+        {
+          "original": "minor: useful detail, edge case, or polish.",
+          "translation": "minor（次要）：有用的细节、边界情况或打磨建议。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "The prompt explicitly tells models to calibrate across their own list and reserve critical for the few points that truly drive the outcome.",
+      "translation": "提示词明确要求模型在自己的清单内部做好校准，把 critical 留给真正主导结果的少数要点。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Importance rating was added to the workflow partway through the eight runs, so four of the eight runs include it (three guidelines runs across six models, plus one document-review run using only three small models). Across those four runs, agreement and self-rated importance reinforced each other without being redundant:",
+      "translation": "重要性评分是在这 8 次实跑中途加入工作流的，因此其中 4 次包含该字段（3 次跨 6 个模型的规范制定实跑，加 1 次仅用 3 个小模型的文档评审实跑）。在这 4 次实跑中，一致度与模型自评重要性相辅相成且不冗余："
+    },
+    {
+      "type": "list",
+      "original": "Common points were rated critical 2 to 8 times more often than rare points (14–31% of mentions on common items vs. 2–14% on rare items).\nThe correlation between agreement share and average importance rating was moderate (0.28 to 0.51, on a -1 to 1 scale where 0 is no link and 1 is a perfect match): related, but carrying distinct information.\nWith a diverse multi-model forest, 77–95% of the items a single answer marked critical turned out to be points found by more than half the forest. With small models alone, that dropped to 52% — showing that a weaker model's self-rated importance cannot be trusted without the agreement count beside it.",
+      "translation": "常见要点被评为 critical 的频率是罕见要点的 2 到 8 倍（常见要点提及中占 14–31%，罕见要点中占 2–14%）。\n一致度占比与平均重要性评分呈中等正相关（0.28 到 0.51，范围 -1 到 1，0 表示无关联、1 表示完全一致）：两者相关，但各自携带独立信息。\n在多模型混合森林中，单次回答标为 critical 的条目有 77–95% 最终也被超过半数森林发现；但在纯小模型实跑中这一比例掉到 52%——说明若旁边没有一致度计数佐证，较弱模型的自评重要性并不可靠。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Common points were rated critical 2 to 8 times more often than rare points (14–31% of mentions on common items vs. 2–14% on rare items).",
+          "translation": "常见要点被评为 critical 的频率是罕见要点的 2 到 8 倍（常见要点提及中占 14–31%，罕见要点中占 2–14%）。"
+        },
+        {
+          "original": "The correlation between agreement share and average importance rating was moderate (0.28 to 0.51, on a -1 to 1 scale where 0 is no link and 1 is a perfect match): related, but carrying distinct information.",
+          "translation": "一致度占比与平均重要性评分呈中等正相关（0.28 到 0.51，范围 -1 到 1，0 表示无关联、1 表示完全一致）：两者相关，但各自携带独立信息。"
+        },
+        {
+          "original": "With a diverse multi-model forest, 77–95% of the items a single answer marked critical turned out to be points found by more than half the forest. With small models alone, that dropped to 52% — showing that a weaker model's self-rated importance cannot be trusted without the agreement count beside it.",
+          "translation": "在多模型混合森林中，单次回答标为 critical 的条目有 77–95% 最终也被超过半数森林发现；但在纯小模型实跑中这一比例掉到 52%——说明若旁边没有一致度计数佐证，较弱模型的自评重要性并不可靠。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Haw4UKtaYAEU8FO.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "Interestingly, stronger models were not more self-confident than weaker ones. Across the runs with importance ratings, Claude Opus labeled the smallest share of its own points critical (10–13%), compared with 11–27% for the other models on the same tasks, and 23–30% in the small-model-only run. That aligns with published research on LLM uncertainty: models asked to verbalize confidence alone tend to be overconfident, and pairing self-ratings with multi-sample consistency gives a much better signal than either alone [6].",
+      "translation": "有意思的是，更强的模型并不比弱模型更「自信」。在带重要性评分的实跑中，Claude Opus 给自己要点贴 critical 标签的比例最低（10–13%），同任务下其他模型为 11–27%，纯小模型实跑更是高达 23–30%。这与已发表的 LLM 不确定性研究一致：单靠模型口头自报置信度往往过度自信，把自评与多样本一致性结合起来，能得到比单独使用任一信号强得多的判断依据 [6]。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Putting agreement and importance side by side creates a simple four-quadrant map for reviewing a 60-to-120-item report without reading every line with equal effort:",
+      "translation": "把一致度和重要性并排放在一起，就能构成一张简单的四象限图，让你审查 60 到 120 条报告时不必逐行平均用力："
+    },
+    {
+      "type": "list",
+      "original": "High agreement + critical: the core of the answer. Act on these first.\nRare + critical (rated critical by a tree or a checker): read by hand. This is the highest-leverage and highest-risk cell — either a subtle catch everyone else missed or a false alarm that needs human verification.\nHigh agreement + minor: well-known hygiene. Keep if cheap to apply.\nRare + minor: lowest priority. Keep only if checkers validated it and the cost is negligible.",
+      "translation": "高一致度 + 关键（critical）：答案的核心，优先采取行动。\n罕见 + 关键（由某棵树或核查模型标为 critical）：务必人工精读。这是杠杆最高、风险也最高的格子——要么是别人都漏掉的隐蔽大坑，要么是需要人工核实的误报。\n高一致度 + 次要（minor）：人人皆知的卫生项，改动成本低就顺手做。\n罕见 + 次要（minor）：最低优先级，仅当核查通过且几乎无成本时再保留。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "High agreement + critical: the core of the answer. Act on these first.",
+          "translation": "高一致度 + 关键（critical）：答案的核心，优先采取行动。"
+        },
+        {
+          "original": "Rare + critical (rated critical by a tree or a checker): read by hand. This is the highest-leverage and highest-risk cell — either a subtle catch everyone else missed or a false alarm that needs human verification.",
+          "translation": "罕见 + 关键（由某棵树或核查模型标为 critical）：务必人工精读。这是杠杆最高、风险也最高的格子——要么是别人都漏掉的隐蔽大坑，要么是需要人工核实的误报。"
+        },
+        {
+          "original": "High agreement + minor: well-known hygiene. Keep if cheap to apply.",
+          "translation": "高一致度 + 次要（minor）：人人皆知的卫生项，改动成本低就顺手做。"
+        },
+        {
+          "original": "Rare + minor: lowest priority. Keep only if checkers validated it and the cost is negligible.",
+          "translation": "罕见 + 次要（minor）：最低优先级，仅当核查通过且几乎无成本时再保留。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Important: Common items were rated critical 2–8 times more often than rare ones, yet with small models alone only 52% of self-rated critical items had majority support.\nWhat it means for us: Ask for an importance field on every point — it costs almost zero extra tokens and turns a long merged list into a prioritized map.\nWhy it matters: You do not have time to inspect 100 findings equally. Agreement × importance shows you exactly where to spend human attention.",
+      "translation": "重点：常见要点被标为 critical 的频率是罕见要点的 2–8 倍，但在纯小模型下，自评为 critical 的条目只有 52% 获得多数支持。\n对我们的意义：让每条要点都输出 importance 字段——几乎不增加 token 成本，却能把冗长的归并清单变成一张带优先级的地图。\n为什么重要：你没时间对 100 条发现投入同等精力。「一致度 × 重要性」精准指出了人类注意力最该花在哪里。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "Agreement measures noticeability; importance measures impact. Collect both.\nStronger models are not more aggressive with critical labels — Opus was the most conservative at 10–13%.\nAlways inspect the rare + critical quadrant manually.",
+      "translation": "一致度衡量「有多容易被注意到」，重要性衡量「影响有多大」，两者都要收集。\n强模型并不会更激进地打 critical 标签——Opus 反而最克制，仅占 10–13%。\n永远人工复核「罕见 + 关键」象限。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Agreement measures noticeability; importance measures impact. Collect both.",
+          "translation": "一致度衡量「有多容易被注意到」，重要性衡量「影响有多大」，两者都要收集。"
+        },
+        {
+          "original": "Stronger models are not more aggressive with critical labels — Opus was the most conservative at 10–13%.",
+          "translation": "强模型并不会更激进地打 critical 标签——Opus 反而最克制，仅占 10–13%。"
+        },
+        {
+          "original": "Always inspect the rare + critical quadrant manually.",
+          "translation": "永远人工复核「罕见 + 关键」象限。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Level 5: using the forest to decompose problems and write instructions",
+      "translation": "第五层：用随机森林拆解问题与编写指令",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: how does a random forest make weaker models perform reliably?",
+      "translation": "这一层回答的问题是：随机森林如何让较弱的模型也能稳定输出？"
+    },
+    {
+      "type": "paragraph",
+      "original": "Return to the opening premise: if you do not have access to the most advanced models (or do not want to pay frontier prices for every execution step), two levers make weaker models work reliably:",
+      "translation": "回到开头的前提：如果你用不到最前沿的模型（或者不想为每一个执行步骤都支付旗舰模型价格），有两个杠杆能让较弱模型可靠工作："
+    },
+    {
+      "type": "list",
+      "original": "Decompose a large, ambiguous problem into small, independent sub-tasks.\nProvide extensive, explicit instructions so the model executes rules instead of guessing them.",
+      "translation": "把庞大模糊的问题拆解为细小、独立的子任务。\n提供详尽明确的指令，让模型按规则执行而不是自己瞎猜。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Decompose a large, ambiguous problem into small, independent sub-tasks.",
+          "translation": "把庞大模糊的问题拆解为细小、独立的子任务。"
+        },
+        {
+          "original": "Provide extensive, explicit instructions so the model executes rules instead of guessing them.",
+          "translation": "提供详尽明确的指令，让模型按规则执行而不是自己瞎猜。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "The trap is that both levers require high-coverage upfront thinking. If your decomposition misses a whole class of sub-problems, or your instruction set has gaps, the downstream execution fails no matter how cleanly the weaker model follows directions.",
+      "translation": "陷阱在于，这两个杠杆都要求前期思考具备高覆盖率。如果你的拆解漏掉了一整类子问题，或者指令集本身有漏洞，那么无论下游弱模型多听话，最终执行还是会失败。"
+    },
+    {
+      "type": "paragraph",
+      "original": "That is where the random forest fits in the workflow:",
+      "translation": "这正是随机森林在工作流中的位置："
+    },
+    {
+      "type": "list",
+      "original": "Use the forest to map the problem space. Run 12–20 trees on the broad, open question. Group the counted, verified findings into clean sub-problems. Each sub-problem now has a narrow scope and clear evidence — small enough for a cheaper model to tackle one piece at a time.\nUse the forest to build extensive instructions. Run a forest to generate coding standards, review checklists, or migration rules. When updating existing rules, a useful trick is to run two prompts side by side — one from scratch (no existing rules shown) and one review prompt (asking what to change). Comparing the two counts separates real gaps from changes the model only proposed because the review prompt nudged it to change something.\nChain forests when tasks are large. The output of one forest (for example, a counted list of system problems) can feed a second forest (standards to fix them), which feeds a third (concrete fixes per problem). Each stage narrows the scope until the final prompt is nearly closed and execution becomes straightforward.\nAlways end with human selection. A forest measures model consensus, not truth. Models learn from overlapping sources, so they can agree unanimously on a preference you reject or an assumption that turns out inaccurate when checked against the actual system. Across the eight runs, high-agreement items were deliberately overruled when they conflicted with team style (for instance, keeping code self-documenting instead of adding comments even when 16 out of 18 answers in a guidelines run recommended them), and several strongly supported findings had to be refined after verifying them in the source.",
+      "translation": "用森林测绘问题空间：针对宽泛的开放式问题跑 12–20 棵树，把计数且核验过的发现聚合成清晰的子问题。现在每个子问题都范围狭窄、证据确凿——小到足以交给便宜模型逐个击破。\n用森林构建详尽指令：跑一片森林来生成编码规范、评审清单或迁移规则。更新现有规则时有个实用技巧：并行跑两个提示词——一个从零生成（不展示旧规则），一个做评审修改（询问该改什么）。对比两边的计数，就能把真正缺失的盲区，与模型仅因「评审提示词暗示它得提点修改意见」而硬凑出来的改动区分开。\n任务庞大时串联多片森林：第一片森林的输出（如带计数的系统问题清单）可以喂给第二片森林（制定修复规范），再喂给第三片（逐条生成具体修复方案）。每一阶段都不断收窄范围，直到最后一步接近封闭式任务、执行变得水到渠成。\n始终以人工挑选收尾：森林衡量的是模型共识，而非真理。模型从高度重叠的语料中学习，因此可能全票赞成某条你不认同的风格偏好，或某条对照真实系统一查就不准确的假设。在 8 次实跑中，当高一致度条目与团队风格冲突时会被刻意否决（例如在一轮规范实跑里，18 个回答中有 16 个建议多写注释，但团队仍坚持靠代码自解释而非堆砌注释），也有若干高票发现对照源码核实后需要修正。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Use the forest to map the problem space. Run 12–20 trees on the broad, open question. Group the counted, verified findings into clean sub-problems. Each sub-problem now has a narrow scope and clear evidence — small enough for a cheaper model to tackle one piece at a time.",
+          "translation": "用森林测绘问题空间：针对宽泛的开放式问题跑 12–20 棵树，把计数且核验过的发现聚合成清晰的子问题。现在每个子问题都范围狭窄、证据确凿——小到足以交给便宜模型逐个击破。"
+        },
+        {
+          "original": "Use the forest to build extensive instructions. Run a forest to generate coding standards, review checklists, or migration rules. When updating existing rules, a useful trick is to run two prompts side by side — one from scratch (no existing rules shown) and one review prompt (asking what to change). Comparing the two counts separates real gaps from changes the model only proposed because the review prompt nudged it to change something.",
+          "translation": "用森林构建详尽指令：跑一片森林来生成编码规范、评审清单或迁移规则。更新现有规则时有个实用技巧：并行跑两个提示词——一个从零生成（不展示旧规则），一个做评审修改（询问该改什么）。对比两边的计数，就能把真正缺失的盲区，与模型仅因「评审提示词暗示它得提点修改意见」而硬凑出来的改动区分开。"
+        },
+        {
+          "original": "Chain forests when tasks are large. The output of one forest (for example, a counted list of system problems) can feed a second forest (standards to fix them), which feeds a third (concrete fixes per problem). Each stage narrows the scope until the final prompt is nearly closed and execution becomes straightforward.",
+          "translation": "任务庞大时串联多片森林：第一片森林的输出（如带计数的系统问题清单）可以喂给第二片森林（制定修复规范），再喂给第三片（逐条生成具体修复方案）。每一阶段都不断收窄范围，直到最后一步接近封闭式任务、执行变得水到渠成。"
+        },
+        {
+          "original": "Always end with human selection. A forest measures model consensus, not truth. Models learn from overlapping sources, so they can agree unanimously on a preference you reject or an assumption that turns out inaccurate when checked against the actual system. Across the eight runs, high-agreement items were deliberately overruled when they conflicted with team style (for instance, keeping code self-documenting instead of adding comments even when 16 out of 18 answers in a guidelines run recommended them), and several strongly supported findings had to be refined after verifying them in the source.",
+          "translation": "始终以人工挑选收尾：森林衡量的是模型共识，而非真理。模型从高度重叠的语料中学习，因此可能全票赞成某条你不认同的风格偏好，或某条对照真实系统一查就不准确的假设。在 8 次实跑中，当高一致度条目与团队风格冲突时会被刻意否决（例如在一轮规范实跑里，18 个回答中有 16 个建议多写注释，但团队仍坚持靠代码自解释而非堆砌注释），也有若干高票发现对照源码核实后需要修正。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "That human review step is much faster and sharper with counts in front of you: instead of vaguely disagreeing with one chat reply, you see 16 of 18 next to a proposal and make a conscious, documented call to accept, modify, or overrule it.",
+      "translation": "面前摆着精确计数时，人工评审这一步会快得多也锐利得多：你不再是对着单条聊天回复含糊地表示反对，而是看着某条建议旁边写着「16/18」，然后有意识地、留痕地决定采纳、修改还是否决它。"
+    },
+    {
+      "type": "paragraph",
+      "original": "And if you have no frontier models at all, the method still works — it simply shifts the ratio of model size to tree count. One of the eight runs tested this directly using only three small, flat-rate models (18 trees total, with no frontier model in the mix): single-answer coverage started lower (28%), and 90% coverage took 12 answers rather than 8. The forest absorbed the weaker models' higher variability through repetition, produced a thorough, verified instruction set, and then those same small models could execute against it cleanly.",
+      "translation": "即使你完全用不到前沿模型，这套方法依然奏效——只是调整了模型规模与树数量之间的配比。8 次实跑中就有一次专门测试了纯小模型方案，仅使用 3 个按固定费率计费的小模型（共 18 棵树，不含任何前沿模型）：单次回答起步覆盖率更低（28%），达到 90% 覆盖率需要 12 次回答而非 8 次。森林通过重复运行吸收了弱模型更高的波动性，产出了一份扎实且经核验的指令集，随后这些小模型本身就能对照这份指令干净利落地完成执行。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Important: High agreement is consensus across models, not proof of correctness. Even near-unanimous items sometimes need to be corrected against reality or deliberately overruled to match your standards.\nWhat it means for us: Treat the forest as a high-coverage radar and decision aid, never as an autopilot.\nWhy it matters: Seeing the exact agreement count turns every override into an explicit, informed choice instead of a blind guess.",
+      "translation": "重点：高一致度只是模型间的共识，不是正确性的证明。即便几乎全票通过的条目，有时也需要对照现实修正，或为了契合团队标准而刻意否决。\n对我们的意义：把森林当作高覆盖率雷达与决策辅助工具，绝不当成自动驾驶。\n为什么重要：看到精确的一致度计数，能让每一次否决都变成显式、知情的选择，而非盲猜。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "Use the forest upfront to generate the two things weaker models need most: clean sub-task decomposition and extensive instructions.\nPair a \"from scratch\" forest with a \"review\" forest when evolving standards, to control for prompt bias.\nWithout frontier models, compensate for lower single-answer coverage by increasing the number of trees.",
+      "translation": "在前期用森林生成弱模型最需要的两样东西：清晰的子任务拆解与详尽指令。\n演进规范时把「从零生成」森林与「评审旧规」森林配对运行，以控制提示词诱导偏差。\n没有前沿模型时，通过增加树的数量来弥补较低的单次覆盖率。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Use the forest upfront to generate the two things weaker models need most: clean sub-task decomposition and extensive instructions.",
+          "translation": "在前期用森林生成弱模型最需要的两样东西：清晰的子任务拆解与详尽指令。"
+        },
+        {
+          "original": "Pair a \"from scratch\" forest with a \"review\" forest when evolving standards, to control for prompt bias.",
+          "translation": "演进规范时把「从零生成」森林与「评审旧规」森林配对运行，以控制提示词诱导偏差。"
+        },
+        {
+          "original": "Without frontier models, compensate for lower single-answer coverage by increasing the number of trees.",
+          "translation": "没有前沿模型时，通过增加树的数量来弥补较低的单次覆盖率。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Level 6: sizing a forest, trade-offs, and limits",
+      "translation": "第六层：森林规模配置、成本权衡与局限",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This level answers: how many runs should you use, when is it worth the cost, and where does the method break?",
+      "translation": "这一层回答的问题是：该跑多少轮、什么时候值回票价，以及这套方法会在哪里失效？"
+    },
+    {
+      "type": "paragraph",
+      "original": "Running 16 to 20 agents in parallel obviously burns more tokens than a single call. The key is matching forest size to how open the task is, and mixing model tiers deliberately.",
+      "translation": "并行跑 16 到 20 个 Agent 显然比单次调用消耗更多 token。关键在于让森林规模与任务的开放程度匹配，并有意识地混搭不同档次的模型。"
+    },
+    {
+      "type": "heading",
+      "original": "How many trees to run",
+      "translation": "该跑多少棵树",
+      "level": 3
+    },
+    {
+      "type": "list",
+      "original": "Closed or template-bound question (fixed list of items to fill in): 3–4 trees is plenty. One answer already covers ~89% with ~4% rerun loss; extra trees add little.\nOpen question from model knowledge (rules, checklists, evaluation criteria): 12–18 trees across at least three model families. Expect ~80% coverage around tree 5 and ~90% around tree 8–9.\nOpen question over large context (codebase audit, architecture review, document analysis): 16–20 trees across multiple families. Reaching 80% takes 7–8 trees, and new valid findings still surface past tree 15.\nCheap or small models only: lean on 12–20 trees across 2–3 distinct small models rather than adding more prompt rewrites.",
+      "translation": "封闭式或模板化问题（固定条目清单逐项填空）：3–4 棵树就够了。单次回答已覆盖约 89%、重跑流失仅约 4%，多跑收益极小。\n基于模型知识的开放式问题（规则、检查清单、评估标准）：跨至少 3 个模型家族跑 12–18 棵树。大约第 5 棵树达到 80% 覆盖率，第 8–9 棵树达到 90%。\n大上下文开放式问题（代码库审计、架构评审、文档分析）：跨多家族跑 16–20 棵树。达到 80% 需要 7–8 棵树，超过第 15 棵树后依然会有新的有效发现冒出。\n纯便宜/小模型方案：跨 2–3 个不同的小模型跑 12–20 棵树，不要把预算浪费在增加更多提示词改写上。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Closed or template-bound question (fixed list of items to fill in): 3–4 trees is plenty. One answer already covers ~89% with ~4% rerun loss; extra trees add little.",
+          "translation": "封闭式或模板化问题（固定条目清单逐项填空）：3–4 棵树就够了。单次回答已覆盖约 89%、重跑流失仅约 4%，多跑收益极小。"
+        },
+        {
+          "original": "Open question from model knowledge (rules, checklists, evaluation criteria): 12–18 trees across at least three model families. Expect ~80% coverage around tree 5 and ~90% around tree 8–9.",
+          "translation": "基于模型知识的开放式问题（规则、检查清单、评估标准）：跨至少 3 个模型家族跑 12–18 棵树。大约第 5 棵树达到 80% 覆盖率，第 8–9 棵树达到 90%。"
+        },
+        {
+          "original": "Open question over large context (codebase audit, architecture review, document analysis): 16–20 trees across multiple families. Reaching 80% takes 7–8 trees, and new valid findings still surface past tree 15.",
+          "translation": "大上下文开放式问题（代码库审计、架构评审、文档分析）：跨多家族跑 16–20 棵树。达到 80% 需要 7–8 棵树，超过第 15 棵树后依然会有新的有效发现冒出。"
+        },
+        {
+          "original": "Cheap or small models only: lean on 12–20 trees across 2–3 distinct small models rather than adding more prompt rewrites.",
+          "translation": "纯便宜/小模型方案：跨 2–3 个不同的小模型跑 12–20 棵树，不要把预算浪费在增加更多提示词改写上。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Cost and the frontier trade-off",
+      "translation": "成本与前沿模型权衡",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "In practice, mixing models changes the economics of an ensemble. Running all trees on flagship API-billed models gets expensive fast, whereas mixing a small number of frontier trees with flat-rate or fast models — or running a pure small-model forest on subscription tools — multiplies tree count without multiplying API spend. That trade undercuts paying for a single frontier API call as a substitute for process: frontier-only pricing loses its advantage when a mixed or small-model forest delivers higher coverage and a confidence count on every point.",
+      "translation": "实践中，混搭模型会彻底改变集成方法的经济账。全部用按量计费的旗舰 API 跑树很快就会很贵；而把少量前沿树与固定月费或高速模型混搭——或在订阅制工具上跑纯小模型森林——可以在不倍增 API 账单的前提下把树的数量拉高。这种权衡直接动摇了「靠一次旗舰 API 调用替代流程」的做法：当混合森林或小模型森林既能给出更高覆盖率、又为每条要点附上置信计数时，纯旗舰单次调用的价格优势就站不住脚了。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Published ensemble studies point in the same direction. Scaling up independent sampling-and-voting agents steadily raised reasoning accuracy across benchmarks, with smaller models gaining the most — in one test on grade-school math (GSM8K), an ensemble of a 13-billion-parameter model (Llama2-13B) outperformed a single run of a model more than five times larger (Llama2-70B) [7]. Similarly, an ensemble of 12 diverse LLMs forecasting real-world questions matched the accuracy of a crowd of 925 human forecasters, even though no individual model did [8].",
+      "translation": "已发表的集成研究也指向同一方向：扩大独立采样与投票的 Agent 规模，会在各类基准上稳步提升推理准确率，且小模型受益最大——在小学数学基准 GSM8K 的一项测试中，130 亿参数模型（Llama2-13B）的集成表现超过了参数量大 5 倍以上的单次 Llama2-70B [7]。同样，12 个不同 LLM 组成的集成在真实世界预测题上追平了 925 名人类预测者的群体准确率，而没有任何单个模型能独自做到 [8]。"
+    },
+    {
+      "type": "heading",
+      "original": "Five limits of the method",
+      "translation": "这套方法的五个局限",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Keep five structural limits in mind before trusting any forest report:",
+      "translation": "在信任任何一份森林报告之前，请记住五个结构性局限："
+    },
+    {
+      "type": "list",
+      "original": "The merger is itself an LLM. It can occasionally leave two phrasings of the same point separate (which inflates rerun loss slightly, though checkers catch most as duplicates) or merge two subtly different points together. Rerun-loss numbers should be read as an upper bound.\nCoverage is measured against the forest, not ground truth. By definition, the cumulative coverage curve ends at 100% of what all trees found together; it cannot detect a blind spot shared by every model in the run.\nAgreement is not truth. Models share training corpora and biases. Unanimous findings still require grounding in the actual source.\nPrompt framing shifts agreement counts. A prompt asking for problems or changes nudges models to find changes; a narrow prompt forces uniformity. Compare counts only within similar prompt types.\nBuilt for list-type tasks. The workflow shines on audits, discovery, requirements, criteria, plans, and decomposition. It is not the right tool for single-answer math, direct code generation, or long-form prose.",
+      "translation": "归并器本身也是 LLM：它偶尔会把同一要点的两种说法分开放（这会略微抬高重跑流失率，尽管核查器大多会按重复剔除），或把两个细微不同的点错并到一起。因此重跑流失率应视作上限值。\n覆盖率是相对于「整片森林」而非「客观真值」测量的：按定义，累计覆盖曲线终点是所有树共同发现的 100%；如果参测所有模型存在共同盲区，森林本身无法察觉。\n一致度不等于真理：模型共享大量训练语料和偏见，全票发现仍需回到原始材料核实。\n提示词框架会偏移一致度计数：专门要求找问题或提改动的提示词会诱导模型去找茬，过窄的提示词会强迫结果趋同。只能在相似提示词类型内部比较计数。\n专为清单型任务设计：这套工作流擅长审计、问题发现、需求梳理、评估标准、方案规划和任务拆解；并不适合单答案数学题、直接写代码或长文写作。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "The merger is itself an LLM. It can occasionally leave two phrasings of the same point separate (which inflates rerun loss slightly, though checkers catch most as duplicates) or merge two subtly different points together. Rerun-loss numbers should be read as an upper bound.",
+          "translation": "归并器本身也是 LLM：它偶尔会把同一要点的两种说法分开放（这会略微抬高重跑流失率，尽管核查器大多会按重复剔除），或把两个细微不同的点错并到一起。因此重跑流失率应视作上限值。"
+        },
+        {
+          "original": "Coverage is measured against the forest, not ground truth. By definition, the cumulative coverage curve ends at 100% of what all trees found together; it cannot detect a blind spot shared by every model in the run.",
+          "translation": "覆盖率是相对于「整片森林」而非「客观真值」测量的：按定义，累计覆盖曲线终点是所有树共同发现的 100%；如果参测所有模型存在共同盲区，森林本身无法察觉。"
+        },
+        {
+          "original": "Agreement is not truth. Models share training corpora and biases. Unanimous findings still require grounding in the actual source.",
+          "translation": "一致度不等于真理：模型共享大量训练语料和偏见，全票发现仍需回到原始材料核实。"
+        },
+        {
+          "original": "Prompt framing shifts agreement counts. A prompt asking for problems or changes nudges models to find changes; a narrow prompt forces uniformity. Compare counts only within similar prompt types.",
+          "translation": "提示词框架会偏移一致度计数：专门要求找问题或提改动的提示词会诱导模型去找茬，过窄的提示词会强迫结果趋同。只能在相似提示词类型内部比较计数。"
+        },
+        {
+          "original": "Built for list-type tasks. The workflow shines on audits, discovery, requirements, criteria, plans, and decomposition. It is not the right tool for single-answer math, direct code generation, or long-form prose.",
+          "translation": "专为清单型任务设计：这套工作流擅长审计、问题发现、需求梳理、评估标准、方案规划和任务拆解；并不适合单答案数学题、直接写代码或长文写作。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Carry forward:",
+      "translation": "阶段小结："
+    },
+    {
+      "type": "list",
+      "original": "Size the forest by openness: 3–4 trees for closed tasks, 12–18 for open knowledge tasks, 16–20 for large-context audits.\nMixing flat-rate or small models with a few strong models gives most of the coverage gain at a fraction of frontier-only cost.\nRemember the five limits: imperfect LLM merging, relative coverage, shared blind spots, prompt framing bias, and list-only task fit.",
+      "translation": "按任务开放度配置森林规模：封闭任务 3–4 棵树，开放知识任务 12–18 棵树，大上下文审计 16–20 棵树。\n将固定费率或小模型与少量强模型混搭，可用纯旗舰方案零头般的成本拿到绝大部分覆盖率增益。\n牢记五个局限：LLM 归并不完美、覆盖率是相对值、共同盲区、提示词框架偏差，以及仅适用于清单型任务。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Size the forest by openness: 3–4 trees for closed tasks, 12–18 for open knowledge tasks, 16–20 for large-context audits.",
+          "translation": "按任务开放度配置森林规模：封闭任务 3–4 棵树，开放知识任务 12–18 棵树，大上下文审计 16–20 棵树。"
+        },
+        {
+          "original": "Mixing flat-rate or small models with a few strong models gives most of the coverage gain at a fraction of frontier-only cost.",
+          "translation": "将固定费率或小模型与少量强模型混搭，可用纯旗舰方案零头般的成本拿到绝大部分覆盖率增益。"
+        },
+        {
+          "original": "Remember the five limits: imperfect LLM merging, relative coverage, shared blind spots, prompt framing bias, and list-only task fit.",
+          "translation": "牢记五个局限：LLM 归并不完美、覆盖率是相对值、共同盲区、提示词框架偏差，以及仅适用于清单型任务。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Approaches to the same problem",
+      "translation": "同一问题的其他解法对比",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "Several known methods improve LLM reliability by calling models more than once. They differ sharply in what they output and what they throw away:",
+      "translation": "已有多种通过多次调用来提升 LLM 可靠性的方法，它们在「输出什么」和「丢弃什么」上差异巨大："
+    },
+    {
+      "type": "list",
+      "original": "Single answer. Output: one list. Cost: 1 call. Limit: on open big-context questions, roughly 40% of points change on a rerun with no signal of what is missing or fragile.\nSelf-consistency [4]. Output: the most frequent final answer across sampled reasoning paths (+17.9 points on the GSM8K math benchmark). Limit: requires an exact-match answer such as a number or multiple-choice label.\nUniversal self-consistency [5]. Output: the single full-text answer an LLM judges most consistent with the rest. Limit: picks one candidate, discarding valid points that only appeared in the other candidates.\nMore agents, sampling and voting [7]. Output: majority answer across many independent samples; largest relative gains on smaller models. Limit: pure majority rule drops minority findings without verifying them.\nMixture-of-agents [9]. Output: one synthesized answer produced by layered aggregator models over multiple proposers. Limit: hides agreement levels; the aggregator decides silently what to keep or drop.\nMulti-agent debate [10]. Output: one answer refined across rounds where models critique each other. Limit: breaks independence between runs, so agreement can reflect anchoring rather than independent confirmation.\nRandom forest of LLMs [1]. Output: every distinct point across isolated trees, with per-model and per-wording counts, self-rated importance, and checker votes on rare items. Strong side: high coverage plus explicit confidence and priority on every point. Limit: designed for list-type tasks, requires parallel runs, and depends on an LLM merge step.",
+      "translation": "单次回答（Single answer）：输出 1 份清单，成本 1 次调用。局限：大上下文开放问题重跑约 40% 要点变化，且毫无缺失或脆弱性提示。\n自洽性（Self-consistency [4]）：输出多条采样推理路径中出现频率最高的最终答案（GSM8K 数学基准提升 +17.9 分）。局限：要求答案可精确匹配，如数字或选择题选项。\n通用自洽性（Universal self-consistency [5]）：由 LLM 选出与其余候选最一致的一份完整文本。局限：只挑一份候选，丢掉了仅出现在其他候选中的有效要点。\n多 Agent 采样投票（More agents, sampling and voting [7]）：在大量独立样本中取多数答案，小模型相对收益最大。局限：纯多数决会不经验证地丢弃少数派发现。\n混合代理（Mixture-of-agents [9]）：分层聚合模型在多个提议者之上综合出一份答案。局限：隐藏了一致度，聚合器静默决定留什么、删什么。\n多代理辩论（Multi-agent debate [10]）：模型经多轮互相批评打磨出一份答案。局限：破坏了各轮独立性，最终一致可能只是锚定效应而非独立印证。\n大语言模型随机森林（Random forest of LLMs [1]）：输出跨隔离树的所有独立要点，附带按模型/按措辞计数、自评重要性以及罕见条目的核查投票。优势：高覆盖率 + 每条要点显式置信度与优先级。局限：专为清单型任务设计、需并行运行、且依赖一步 LLM 归并。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Single answer. Output: one list. Cost: 1 call. Limit: on open big-context questions, roughly 40% of points change on a rerun with no signal of what is missing or fragile.",
+          "translation": "单次回答（Single answer）：输出 1 份清单，成本 1 次调用。局限：大上下文开放问题重跑约 40% 要点变化，且毫无缺失或脆弱性提示。"
+        },
+        {
+          "original": "Self-consistency [4]. Output: the most frequent final answer across sampled reasoning paths (+17.9 points on the GSM8K math benchmark). Limit: requires an exact-match answer such as a number or multiple-choice label.",
+          "translation": "自洽性（Self-consistency [4]）：输出多条采样推理路径中出现频率最高的最终答案（GSM8K 数学基准提升 +17.9 分）。局限：要求答案可精确匹配，如数字或选择题选项。"
+        },
+        {
+          "original": "Universal self-consistency [5]. Output: the single full-text answer an LLM judges most consistent with the rest. Limit: picks one candidate, discarding valid points that only appeared in the other candidates.",
+          "translation": "通用自洽性（Universal self-consistency [5]）：由 LLM 选出与其余候选最一致的一份完整文本。局限：只挑一份候选，丢掉了仅出现在其他候选中的有效要点。"
+        },
+        {
+          "original": "More agents, sampling and voting [7]. Output: majority answer across many independent samples; largest relative gains on smaller models. Limit: pure majority rule drops minority findings without verifying them.",
+          "translation": "多 Agent 采样投票（More agents, sampling and voting [7]）：在大量独立样本中取多数答案，小模型相对收益最大。局限：纯多数决会不经验证地丢弃少数派发现。"
+        },
+        {
+          "original": "Mixture-of-agents [9]. Output: one synthesized answer produced by layered aggregator models over multiple proposers. Limit: hides agreement levels; the aggregator decides silently what to keep or drop.",
+          "translation": "混合代理（Mixture-of-agents [9]）：分层聚合模型在多个提议者之上综合出一份答案。局限：隐藏了一致度，聚合器静默决定留什么、删什么。"
+        },
+        {
+          "original": "Multi-agent debate [10]. Output: one answer refined across rounds where models critique each other. Limit: breaks independence between runs, so agreement can reflect anchoring rather than independent confirmation.",
+          "translation": "多代理辩论（Multi-agent debate [10]）：模型经多轮互相批评打磨出一份答案。局限：破坏了各轮独立性，最终一致可能只是锚定效应而非独立印证。"
+        },
+        {
+          "original": "Random forest of LLMs [1]. Output: every distinct point across isolated trees, with per-model and per-wording counts, self-rated importance, and checker votes on rare items. Strong side: high coverage plus explicit confidence and priority on every point. Limit: designed for list-type tasks, requires parallel runs, and depends on an LLM merge step.",
+          "translation": "大语言模型随机森林（Random forest of LLMs [1]）：输出跨隔离树的所有独立要点，附带按模型/按措辞计数、自评重要性以及罕见条目的核查投票。优势：高覆盖率 + 每条要点显式置信度与优先级。局限：专为清单型任务设计、需并行运行、且依赖一步 LLM 归并。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Decision guide",
+      "translation": "选型与使用指南",
+      "level": 2
+    },
+    {
+      "type": "list",
+      "original": "You need one exact answer or classification. Use: self-consistency with 5–10 samples and majority vote. Then check: whether minority samples share a distinct reasoning error.\nYou need a complete audit, plan, or problem list over a large codebase or document set. Use: a forest of 16–20 trees across at least three model families, with importance ratings. Then check: every rare + critical item manually against the source.\nYou are writing or updating engineering rules and instructions. Use: 12–18 trees, pairing a from-scratch prompt with a review prompt. Then check: whether proposed changes also surface from scratch, and record any deliberate overrides beside the count.\nYou only have access to smaller or cheaper models. Use: 12–20 trees across 2–3 model families to build the decomposition and extensive instructions first, then run small, scoped execution tasks one at a time. Then check: the checker reasons on dropped and disputed items.\nYour forest returns nearly identical lists across trees. Use: fewer trees next time. Then check: whether your prompt is so narrow that the models have no room to surface unexpected points.",
+      "translation": "需要一个精确答案或分类结果：用 5–10 个样本的自洽性 + 多数投票；随后检查少数派样本是否存在共同的特定推理错误。\n需要对大型代码库或文档集做完整审计、方案规划或问题排查：跨至少 3 个模型家族跑 16–20 棵树的森林并开启重要性评分；随后对照源码人工逐一核查所有「罕见 + 关键」条目。\n编写或更新工程规范与指令：跑 12–18 棵树，将「从零生成」与「评审旧规」配对运行；随后检查提议的改动是否在从零生成中也出现，并在计数旁记录所有刻意否决。\n只能使用较小或便宜的模型：跨 2–3 个模型家族跑 12–20 棵树，先产出生拆解方案与详尽指令，再逐个执行范围清晰的小任务；随后检查被剔除和争议条目的核查理由。\n森林里每棵树返回的清单几乎一模一样：下次减少树的数量；同时检查你的提示词是不是写得太窄，导致模型根本没有空间发现意外要点。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "You need one exact answer or classification. Use: self-consistency with 5–10 samples and majority vote. Then check: whether minority samples share a distinct reasoning error.",
+          "translation": "需要一个精确答案或分类结果：用 5–10 个样本的自洽性 + 多数投票；随后检查少数派样本是否存在共同的特定推理错误。"
+        },
+        {
+          "original": "You need a complete audit, plan, or problem list over a large codebase or document set. Use: a forest of 16–20 trees across at least three model families, with importance ratings. Then check: every rare + critical item manually against the source.",
+          "translation": "需要对大型代码库或文档集做完整审计、方案规划或问题排查：跨至少 3 个模型家族跑 16–20 棵树的森林并开启重要性评分；随后对照源码人工逐一核查所有「罕见 + 关键」条目。"
+        },
+        {
+          "original": "You are writing or updating engineering rules and instructions. Use: 12–18 trees, pairing a from-scratch prompt with a review prompt. Then check: whether proposed changes also surface from scratch, and record any deliberate overrides beside the count.",
+          "translation": "编写或更新工程规范与指令：跑 12–18 棵树，将「从零生成」与「评审旧规」配对运行；随后检查提议的改动是否在从零生成中也出现，并在计数旁记录所有刻意否决。"
+        },
+        {
+          "original": "You only have access to smaller or cheaper models. Use: 12–20 trees across 2–3 model families to build the decomposition and extensive instructions first, then run small, scoped execution tasks one at a time. Then check: the checker reasons on dropped and disputed items.",
+          "translation": "只能使用较小或便宜的模型：跨 2–3 个模型家族跑 12–20 棵树，先产出生拆解方案与详尽指令，再逐个执行范围清晰的小任务；随后检查被剔除和争议条目的核查理由。"
+        },
+        {
+          "original": "Your forest returns nearly identical lists across trees. Use: fewer trees next time. Then check: whether your prompt is so narrow that the models have no room to surface unexpected points.",
+          "translation": "森林里每棵树返回的清单几乎一模一样：下次减少树的数量；同时检查你的提示词是不是写得太窄，导致模型根本没有空间发现意外要点。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "Takeaways",
+      "translation": "全文总结",
+      "level": 2
+    },
+    {
+      "type": "list",
+      "original": "A single LLM answer to an open question is a sample, not the full answer: on large-context tasks, 37–53% of points vanish when you simply ask again.\nStronger models do not eliminate this variability — Opus lost 39% of its points on a codebase rerun, matching mid-tier models.\nOne answer to an open task typically covers only 28–54% of the useful list; reaching 80% takes 5–8 runs and 90% takes 8–12.\nA random forest of LLMs runs many isolated trees across repeats, light prompt rewrites, and multiple model families, then merges and counts every distinct point.\nSwitching model families adds far more new coverage (6–18 extra points) than rewording the prompt (1–5 points), while rewording helps flag phrasing artefacts.\nKeeping trees strictly independent preserves the meaning of agreement; once models see each other's drafts, votes stop being independent.\nNever discard minority points by majority vote: checkers kept 68% of 360 rare items, and kept rare items made up 31–74% of the final list in open runs.\nFlag an item as rare not just by low tree share (≤34%), but also if only one model or only one wording returned it.\nPair agreement counts with self-rated importance (critical, important, minor); common items are rated critical 2–8× more often, and the rare + critical cell tells you exactly what to verify by hand.\nAgreement is consensus, not truth — keep a human at the end to verify against the source and make deliberate, visible overrides.\nThe workflow turns weak or cheap models into reliable builders by giving them the two things they need most: clean sub-task decomposition and extensive, explicit instructions.\nSize the forest to the openness of the task: 3–4 trees for closed tasks, 12–18 for open knowledge tasks, and 16–20 for high-stakes audits over large context.",
+      "translation": "开放式问题上，LLM 的单次回答只是一次采样而非完整答案：在大上下文任务中，重问一次就会消失 37–53% 的要点。\n更强的模型无法消除这种波动——Opus 在代码库重跑中流失 39% 的要点，与中档模型相当。\n开放式任务跑一次通常只覆盖有用清单的 28–54%；达到 80% 需 5–8 轮，达到 90% 需 8–12 轮。\n大语言模型随机森林跨重复运行、轻度提示词改写与多模型家族并行跑多棵隔离树，再归并统计每条独立要点。\n切换模型家族带来的新增覆盖（额外 6–18 个百分点）远胜于改写提示词（1–5 个百分点），而改写有助于标记措辞伪影。\n保持各棵树严格独立才能维持一致度的意义；一旦模型看到彼此草稿，投票就不再独立。\n绝不用多数投票丢弃少数派要点：核查器保留了 360 条罕见条目中的 68%，且保留下来的罕见条目占开放式任务最终清单的 31–74%。\n标记罕见条目不能只看低树占比（≤34%），只要仅由单一模型或单一措辞返回也应标为罕见。\n把一致度计数与自评重要性（critical、important、minor）配对；常见要点被标为 critical 的频率高 2–8 倍，「罕见 + 关键」象限精准指出必须人工核查的重点。\n一致度是共识而非真理——把人类留在终点，对照原始材料核实并做出显式、可追踪的否决。\n这套工作流通过提供弱/便宜模型最缺的两样东西——清晰的子任务拆解与详尽明确的指令——把它们变成可靠的构建者。\n按任务开放度配置森林规模：封闭任务 3–4 棵树，开放知识任务 12–18 棵树，高风险大上下文审计 16–20 棵树。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "A single LLM answer to an open question is a sample, not the full answer: on large-context tasks, 37–53% of points vanish when you simply ask again.",
+          "translation": "开放式问题上，LLM 的单次回答只是一次采样而非完整答案：在大上下文任务中，重问一次就会消失 37–53% 的要点。"
+        },
+        {
+          "original": "Stronger models do not eliminate this variability — Opus lost 39% of its points on a codebase rerun, matching mid-tier models.",
+          "translation": "更强的模型无法消除这种波动——Opus 在代码库重跑中流失 39% 的要点，与中档模型相当。"
+        },
+        {
+          "original": "One answer to an open task typically covers only 28–54% of the useful list; reaching 80% takes 5–8 runs and 90% takes 8–12.",
+          "translation": "开放式任务跑一次通常只覆盖有用清单的 28–54%；达到 80% 需 5–8 轮，达到 90% 需 8–12 轮。"
+        },
+        {
+          "original": "A random forest of LLMs runs many isolated trees across repeats, light prompt rewrites, and multiple model families, then merges and counts every distinct point.",
+          "translation": "大语言模型随机森林跨重复运行、轻度提示词改写与多模型家族并行跑多棵隔离树，再归并统计每条独立要点。"
+        },
+        {
+          "original": "Switching model families adds far more new coverage (6–18 extra points) than rewording the prompt (1–5 points), while rewording helps flag phrasing artefacts.",
+          "translation": "切换模型家族带来的新增覆盖（额外 6–18 个百分点）远胜于改写提示词（1–5 个百分点），而改写有助于标记措辞伪影。"
+        },
+        {
+          "original": "Keeping trees strictly independent preserves the meaning of agreement; once models see each other's drafts, votes stop being independent.",
+          "translation": "保持各棵树严格独立才能维持一致度的意义；一旦模型看到彼此草稿，投票就不再独立。"
+        },
+        {
+          "original": "Never discard minority points by majority vote: checkers kept 68% of 360 rare items, and kept rare items made up 31–74% of the final list in open runs.",
+          "translation": "绝不用多数投票丢弃少数派要点：核查器保留了 360 条罕见条目中的 68%，且保留下来的罕见条目占开放式任务最终清单的 31–74%。"
+        },
+        {
+          "original": "Flag an item as rare not just by low tree share (≤34%), but also if only one model or only one wording returned it.",
+          "translation": "标记罕见条目不能只看低树占比（≤34%），只要仅由单一模型或单一措辞返回也应标为罕见。"
+        },
+        {
+          "original": "Pair agreement counts with self-rated importance (critical, important, minor); common items are rated critical 2–8× more often, and the rare + critical cell tells you exactly what to verify by hand.",
+          "translation": "把一致度计数与自评重要性（critical、important、minor）配对；常见要点被标为 critical 的频率高 2–8 倍，「罕见 + 关键」象限精准指出必须人工核查的重点。"
+        },
+        {
+          "original": "Agreement is consensus, not truth — keep a human at the end to verify against the source and make deliberate, visible overrides.",
+          "translation": "一致度是共识而非真理——把人类留在终点，对照原始材料核实并做出显式、可追踪的否决。"
+        },
+        {
+          "original": "The workflow turns weak or cheap models into reliable builders by giving them the two things they need most: clean sub-task decomposition and extensive, explicit instructions.",
+          "translation": "这套工作流通过提供弱/便宜模型最缺的两样东西——清晰的子任务拆解与详尽明确的指令——把它们变成可靠的构建者。"
+        },
+        {
+          "original": "Size the forest to the openness of the task: 3–4 trees for closed tasks, 12–18 for open knowledge tasks, and 16–20 for high-stakes audits over large context.",
+          "translation": "按任务开放度配置森林规模：封闭任务 3–4 棵树，开放知识任务 12–18 棵树，高风险大上下文审计 16–20 棵树。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Which of these numbers does not match what you see when you ask your model the same open question twice?",
+      "translation": "上面这些数字里，哪一个和你自己把同一开放式问题问模型两次时看到的现象不符？"
+    },
+    {
+      "type": "heading",
+      "original": "References",
+      "translation": "参考文献",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "[1] Makarevich, S. Agentic factory, random_forest workflow. https://github.com/sermakarevich/agentic_factory (app/random_forest).\n[2] Sclar, M., Choi, Y., Tsvetkov, Y., Suhr, A. (2023). Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design. arXiv:2310.11324.\n[3] Breiman, L. (2001). Random Forests. Machine Learning 45, 5–32. doi:10.1023/A:1010933404324.\n[4] Wang, X., Wei, J., Schuurmans, D., et al. (2022). Self-Consistency Improves Chain of Thought Reasoning in Language Models. arXiv:2203.11171.\n[5] Chen, X., Aksitov, R., Alon, U., et al. (2023). Universal Self-Consistency for Large Language Model Generation. arXiv:2311.17311.\n[6] Xiong, M., Hu, Z., Lu, X., et al. (2023). Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs. arXiv:2306.13063.\n[7] Li, J., Zhang, Q., Yu, Y., Fu, Q., Ye, D. (2024). More Agents Is All You Need. arXiv:2402.05120.\n[8] Schoenegger, P., Tuminauskaite, I., Park, P. S., Tetlock, P. E. (2024). Wisdom of the Silicon Crowd: LLM Ensemble Prediction Capabilities Rival Human Crowd Accuracy. arXiv:2402.19379.\n[9] Wang, J., Wang, J., Athiwaratkun, B., Zhang, C., Zou, J. (2024). Mixture-of-Agents Enhances Large Language Model Capabilities. arXiv:2406.04692.\n[10] Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., Mordatch, I. (2023). Improving Factuality and Reasoning in Language Models through Multiagent Debate. arXiv:2305.14325.",
+      "translation": "[1] Makarevich, S. Agentic factory, random_forest 工作流：https://github.com/sermakarevich/agentic_factory (app/random_forest)。\n[2] Sclar 等 (2023). 量化语言模型对提示词设计中伪特征的敏感性，arXiv:2310.11324。\n[3] Breiman, L. (2001). Random Forests. Machine Learning 45, 5–32.\n[4] Wang 等 (2022). Self-Consistency Improves Chain of Thought Reasoning in Language Models, arXiv:2203.11171。\n[5] Chen 等 (2023). Universal Self-Consistency for Large Language Model Generation, arXiv:2311.17311。\n[6] Xiong 等 (2023). Can LLMs Express Their Uncertainty?, arXiv:2306.13063。\n[7] Li 等 (2024). More Agents Is All You Need, arXiv:2402.05120。\n[8] Schoenegger 等 (2024). Wisdom of the Silicon Crowd, arXiv:2402.19379。\n[9] Wang 等 (2024). Mixture-of-Agents Enhances Large Language Model Capabilities, arXiv:2406.04692。\n[10] Du 等 (2023). Improving Factuality and Reasoning in Language Models through Multiagent Debate, arXiv:2305.14325。"
+    }
+  ]
+}
