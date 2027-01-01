@@ -1,0 +1,37 @@
+{
+  "slug": "addyosmani-coding-agent-verification-loop",
+  "canonicalUrl": "https://x.com/addyosmani/status/2138534760326774900",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "This is a good post on helping agents verify their work.",
+      "translation": "这是一篇关于如何帮 Agent 验证自己工作的很棒的帖子。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Another tip is your verification loop should improve whenever a bug slips through.",
+      "translation": "另一条建议是：每当有 Bug 漏网时，你的验证闭环都应该跟着进化。"
+    },
+    {
+      "type": "paragraph",
+      "original": "If you run into a bug while reviewing, ask the agent to fix it and then ask why the bug wasn't detected by the agent's own tests. Perhaps it never ran the app or maybe the bug was in the agent's test case as well as in the code. Convert this insight into a property test, lint rule or add an explicit step to the agent's verify skill, so that the next time it encounters a similar issue, it can prevent it.",
+      "translation": "如果你在评审时撞见一个 Bug，先让 Agent 修复它，再追问为什么这个 Bug 没被 Agent 自己的测试抓出来。也许它压根没跑起来看应用，或者 Bug 同时藏在代码和它自己写的测试用例里。把这条发现转化成属性测试（property test）、lint 规则，或者在 Agent 的 verify skill 里加一条明确步骤，这样下次再遇到同类问题就能提前拦住。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Keep humans reviewing the verification layers too. Don't assume they are perfect.",
+      "translation": "也要让人类持续审查这些验证层本身，别假设它们万无一失。"
+    },
+    {
+      "type": "paragraph",
+      "original": "One piece of advice that hasn't expired since a year ago is to find a way for your agent to check its work. I think this is because this is a compounding piece of advice - each validation mechanism you add helps future agents.",
+      "translation": "从一年前到现在一直没过时的一条建议，就是想办法让 Agent 检查自己的工作。我认为原因是它自带复利效应——你每多加一层校验机制，都会持续帮到未来的每一代 Agent。"
+    },
+    {
+      "type": "quote",
+      "original": "It's time to fix your coding agent's verification loop.\n\nHere's how to make your tests:\n\n- Lean: Cover just the essentials\n- Fast: Speed up your linters and test runners\n- Robust: fill coverage gaps with QA agents, property tests, and formal verification",
+      "translation": "是时候修好你的 Coding Agent 验证闭环了。\n\n如何打造你的测试体系：\n\n- 精简（Lean）：只覆盖核心关键点\n- 快速（Fast）：给 linter 和测试运行器提速\n- 稳健（Robust）：用 QA Agent、属性测试和形式化验证补齐覆盖缺口"
+    }
+  ]
+}

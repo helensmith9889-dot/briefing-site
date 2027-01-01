@@ -1,0 +1,127 @@
+{
+  "slug": "kuhhbin-china-draft-ai-law-81-articles",
+  "canonicalUrl": "https://x.com/kuhhbin/status/2138656793756606738",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "China's draft AI law is out! AI-safety advocates seem to have won the argument.",
+      "translation": "中国《人工智能法（草案）》正式公布了！AI 安全派似乎在这轮争论中占了上风。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Labs building \"critical AI\" may be required to have an AI safety team. It would also mandate pre-release safety testing, human control and give the government formal powers to destroy AI systems.",
+      "translation": "研发「关键 AI」的实验室可能被要求设立专门的 AI 安全团队；草案还将强制要求上线前安全测试、人类控制，并赋予政府正式销毁 AI 系统的法定权力。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha4FRlQWUAAvY59.png",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "The draft reads: \"AI developers and providers shall adopt strict measures to prevent and control the following extreme AI risks:",
+      "translation": "草案写道：「人工智能研发者和提供者应当采取严格措施，防范和控制以下极端人工智能风险："
+    },
+    {
+      "type": "list",
+      "original": "Risks of loss of control, including autonomous escape and manipulation of humans.\nRisks of the proliferation of controlled items in the biological, chemical, radiological and nuclear fields.\nRisks of conducting or assisting in conducting highly autonomous cyber-attacks.\nOther extreme risks that could seriously endanger national security or the public interest, or harm human welfare.\"",
+      "translation": "失控风险，包括自主逃逸和操纵人类。\n生物、化学、放射性和核领域受控物项的扩散风险。\n实施或协助实施高度自主网络攻击的风险。\n其他可能严重危害国家安全、公共利益或损害人类福祉的极端风险。」",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Risks of loss of control, including autonomous escape and manipulation of humans.",
+          "translation": "失控风险，包括自主逃逸和操纵人类。"
+        },
+        {
+          "original": "Risks of the proliferation of controlled items in the biological, chemical, radiological and nuclear fields.",
+          "translation": "生物、化学、放射性和核领域受控物项的扩散风险。"
+        },
+        {
+          "original": "Risks of conducting or assisting in conducting highly autonomous cyber-attacks.",
+          "translation": "实施或协助实施高度自主网络攻击的风险。"
+        },
+        {
+          "original": "Other extreme risks that could seriously endanger national security or the public interest, or harm human welfare.\"",
+          "translation": "其他可能严重危害国家安全、公共利益或损害人类福祉的极端风险。」"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "It also explicitly cites the risk of \"human casualties\". (AI translation)",
+      "translation": "草案还明确提到了「人员伤亡」风险。（AI 译文）"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "The draft introduces the concept of \"critical AI\"",
+      "translation": "草案引入了「关键 AI（critical AI）」概念。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The government will determine which systems qualify according to:",
+      "translation": "政府将依据以下标准认定哪些系统属于关键 AI："
+    },
+    {
+      "type": "list",
+      "original": "Their importance to economic and social development.\nTheir importance to the public interest and individual rights.\nTheir degree of autonomous decision-making.\nThe potential damage if they are attacked, sabotaged or otherwise malfunction.",
+      "translation": "对经济社会发展的重要程度。\n对公共利益和个人权益的重要程度。\n自主决策的程度。\n遭受攻击、破坏或发生故障时可能造成的潜在危害。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Their importance to economic and social development.",
+          "translation": "对经济社会发展的重要程度。"
+        },
+        {
+          "original": "Their importance to the public interest and individual rights.",
+          "translation": "对公共利益和个人权益的重要程度。"
+        },
+        {
+          "original": "Their degree of autonomous decision-making.",
+          "translation": "自主决策的程度。"
+        },
+        {
+          "original": "The potential damage if they are attacked, sabotaged or otherwise malfunction.",
+          "translation": "遭受攻击、破坏或发生故障时可能造成的潜在危害。"
+        }
+      ]
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "It may also exempt open-weight developers from liability: \"AI developers who provide AI models or components on an open-source basis under a licence, making the relevant permissions freely available to an unspecified public and publicly disclosing their functions and safety risks, may be exempt from tort liability for damage caused by others using those models or components, except in cases of intentional wrongdoing or gross negligence.\"",
+      "translation": "草案还可能为开源权重开发者提供免责：「人工智能研发者依据许可协议以开源方式提供人工智能模型或组件，向不特定公众免费开放相关权限，并公开披露其功能与安全风险的，对他人使用该模型或组件造成的损害，除故意或重大过失外，可以免于承担侵权责任。」"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "In line with other party commentaries, tokens to become a measurable unit of economic activity. The draft calls to “Promote the production, circulation and consumption of tokens.”",
+      "translation": "与其他官方评论口径一致，Token 将成为可度量的经济活动单位。草案提出「促进 token 的生产、流通和消费」。"
+    },
+    {
+      "type": "paragraph",
+      "original": "\"The state shall establish and improve an economic statistical system adapted to the development of artificial intelligence,\" note that the NBS has announced plans to develop new ways to measure the impact of AI on the economy.",
+      "translation": "「国家建立健全适应人工智能发展的经济统计体系」，另需注意国家统计局已宣布计划研究衡量 AI 对经济影响的新统计方法。"
+    }
+  ]
+}
