@@ -1,0 +1,46 @@
+{
+  "slug": "theo-opus-5-6-production-failure-modes",
+  "canonicalUrl": "https://x.com/theo/status/2138806722743681212",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Opus 5.6 is so smart but it makes the dumbest fucking mistakes sometimes.",
+      "translation": "Opus 5.6 聪明得要命，但有时候又会犯极其愚蠢的低级错误。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In the past week, it:",
+      "translation": "就在过去一周，它干过这些事："
+    },
+    {
+      "type": "list",
+      "original": "Output my password in the username field, then took a screenshot to see why login failed\nDeleted the wrong signing certificate from Apple Developer Connect\nTried (and failed) to delete my ~ directory\nNearly killed an ssd by writing 1tb+ a day during tests and refusing to clean up",
+      "translation": "把我的密码输进用户名输入框里，然后截了张图想看看为什么登录失败\n在 Apple Developer Connect 里删错了签名证书\n试图删掉我的 `~` 主目录（所幸没成功）\n跑测试时每天写入 1TB 以上数据还拒不清理，差点写废一块 SSD",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Output my password in the username field, then took a screenshot to see why login failed",
+          "translation": "把我的密码输进用户名输入框里，然后截了张图想看看为什么登录失败"
+        },
+        {
+          "original": "Deleted the wrong signing certificate from Apple Developer Connect",
+          "translation": "在 Apple Developer Connect 里删错了签名证书"
+        },
+        {
+          "original": "Tried (and failed) to delete my ~ directory",
+          "translation": "试图删掉我的 `~` 主目录（所幸没成功）"
+        },
+        {
+          "original": "Nearly killed an ssd by writing 1tb+ a day during tests and refusing to clean up",
+          "translation": "跑测试时每天写入 1TB 以上数据还拒不清理，差点写废一块 SSD"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Yet, for some reason, I am still picking it as my default 🤷",
+      "translation": "但不知为什么，我还是继续把它选作默认主力模型 🤷"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "poteto-spacexsi-grok-5-artificial-analysis-60",
+  "canonicalUrl": "https://x.com/poteto/status/2138741377047372157",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "2027 is off to an exciting start! and it's only going to get better from here.",
+      "translation": "2027 年开了个激动人心的好头！而且接下来只会越来越好。"
+    },
+    {
+      "type": "paragraph",
+      "original": "you may be (un)surprised to note that i have always been the biggest user of Claude since last year, and used it for pretty much everything. that is, until Neon, which was the first time i ever switched my daily driver model away from Claude a few months ago. i have also never used Grok models as my daily driver, although i would use them when fanning out large swarms",
+      "translation": "你可能会（也可能不会）惊讶：从去年开始我一直是 Claude 的铁杆重度用户，几乎什么都用它。直到几个月前出现 Neon，我才第一次把日常主力模型从 Claude 切走。我也从未把 Grok 模型当过日常主力，只是在铺开大规模多 Agent 集群（swarms）时会用它。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Grok 5 is the first time ever that i'm actually switching my daily driver (and my swarms) to Grok. i don't want to overhype it, but it is really quite good based on my own private evals on my projects, and i'm super excited that you'll be able to try it very soon and see for yourself. it's great at communicating, and exceptional at coding and taking on my delusional prompts of making everything 100x faster",
+      "translation": "Grok 5 是我第一次真正把日常主力模型（以及我的多 Agent 集群）切换到 Grok。我不想过度吹捧，但按我在自己项目上跑的私有评测来看，它确实相当强，我也很兴奋大家很快就能亲自上手体验。它沟通很顺畅，写代码尤其出色，甚至能接住我那种「把一切都提速 100 倍」的疯狂提示词。"
+    },
+    {
+      "type": "paragraph",
+      "original": "and really appreciate everyone's patience as the team works to make sure we can serve Grok 5 reliably to everyone!",
+      "translation": "也非常感谢大家的耐心，团队正在全力确保能把 Grok 5 稳定可靠地提供给每一个人！"
+    },
+    {
+      "type": "paragraph",
+      "original": "happy new year!",
+      "translation": "新年快乐！"
+    },
+    {
+      "type": "quote",
+      "original": "Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis.\n\nThis brings SpaceX into the top three Super Intelligence companies.",
+      "translation": "Grok 5 在真实世界的 SpaceX 与 Tesla 工程基准上超过所有其他前沿模型，并在 Artificial Analysis 上拿下 60 分，跻身最强模型之列。\n\n这让 SpaceX 进入了超级智能公司前三行列。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD.jpg",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "here's some 3d scenes i made with Grok 5 - everything is rendered in real time at 60 fps or higher, and with 0 dependencies. it wrote its own custom engine tailored to each scene, and everything is made with code only",
+      "translation": "这是我用 Grok 5 做的一些 3D 场景——全部以 60 fps 及以上实时渲染，零外部依赖。它为每个场景都写了专属定制引擎，且一切完全由代码生成。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "theo-devin-200-vs-claude-20-economics",
+  "canonicalUrl": "https://x.com/theo/status/2138525652915773569",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "The $200 Devin plan gets you less usage than the $20 Claude plan.",
+      "translation": "200 美元的 Devin 套餐给的用量，还不如 20 美元的 Claude 官方套餐。"
+    },
+    {
+      "type": "paragraph",
+      "original": "This is why we don't have our own subs in T3 Code btw. Foolish to compete with the insane usage you get out of the official Claude, Codex and Gemini plans.",
+      "translation": "顺带一提，这就是我们在 T3 Code 里不做自有订阅的原因。去跟 Claude、Codex 和 Gemini 官方套餐那种离谱的用量额度硬拼，实在太不明智了。"
+    },
+    {
+      "type": "quote",
+      "original": "Devin is cool\n\nI hear they have very cool cloud agents\n\nBut the problem is you get more Claude on the $20 Claude plan than the $200 Devin plan",
+      "translation": "Devin 很酷\n\n听说他们的云端 Agent 非常酷\n\n但问题在于，20 美元的 Claude 套餐给你的 Claude 用量，比 200 美元的 Devin 套餐还要多。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/HauNABpXMAA889V.jpg",
+      "alt": ""
+    }
+  ]
+}

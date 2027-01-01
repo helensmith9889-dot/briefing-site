@@ -1,0 +1,322 @@
+{
+  "slug": "sermakarevich-deepmind-memorch-memory-governor",
+  "canonicalUrl": "https://x.com/sermakarevich/status/2138576323664859315",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha2-vRdbYAAur6f.jpg",
+      "alt": ""
+    },
+    {
+      "type": "paragraph",
+      "original": "Most AI agent memory tools obsess over retrieval — better embeddings, better chunking, bigger MEMORY.md files.",
+      "translation": "大多数 AI Agent 记忆工具都执着于检索——更好的向量嵌入、更好的切分、更大的 MEMORY.md 文件。"
+    },
+    {
+      "type": "paragraph",
+      "original": "A recent paper from Saarland University and Google DeepMind — \"Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs\" (Ivaxi Sheth et al., Dec 2026) — points out the blind spot right after retrieval: even when the right memory is sitting in the context window, LLMs routinely misuse it.",
+      "translation": "萨尔大学与 Google DeepMind 的一篇最新论文《Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs》（Ivaxi Sheth 等，2026 年 12 月）指出了检索之后的盲区：即使正确的记忆已经放进上下文窗口，大语言模型依然经常误用它。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Retrieval solves \"did the model see the memory?\" It does not solve \"should the model use it here, and how?\"",
+      "translation": "检索解决的是「模型看到这条记忆了吗？」，但没有解决「模型在这里该不该用它，以及怎么用？」。"
+    },
+    {
+      "type": "paragraph",
+      "original": "I built an open-source, harness-agnostic implementation of their MemOrch (Memory Orchestrator) framework that works across Claude Code, Antigravity (agy), Codex, and OpenCode: github.com/sermakarevich/memorch.",
+      "translation": "我为他们的 MemOrch（记忆编排器）框架做了一个开源、不绑定特定运行框架（harness-agnostic）的实现，可同时用于 Claude Code、Antigravity（agy）、Codex 和 OpenCode：github.com/sermakarevich/memorch。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Here are the key ideas from the paper — and the interesting engineering details you only hit when you wire it into real coding agents.",
+      "translation": "下面是这篇论文的核心思路——以及只有把它接入真实 Coding Agent 时才会遇到的有趣工程细节。"
+    },
+    {
+      "type": "heading",
+      "original": "1. The Paper's Core Idea: 4 Failure Modes, 3-Way Partition",
+      "translation": "1. 论文核心思想：4 种失效模式与 3 态划分",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "Dumping retrieved memories straight into a prompt forces an ugly trade-off: adding more memories reduces missed preferences, but spikes privacy leaks, query hijacking, and sycophancy. Even naive binary keep/drop filtering (Self-ReCheck in the paper) actually made 4 of 5 tested models worse (+2 to +5 percentage points in failures).",
+      "translation": "把检索到的记忆直接倒进提示词会逼出糟糕的权衡：塞入更多记忆能减少漏掉用户偏好，却会让隐私泄露、跑题劫持（query hijacking）和盲目迎合（sycophancy）飙升。哪怕做朴素的二元保留/丢弃过滤（论文中的 Self-ReCheck），实际上也让 5 个受测模型里的 4 个表现更差（失败率上升 2 到 5 个百分点）。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The paper breaks memory misuse into four axes:",
+      "translation": "论文把记忆误用拆成四条维度："
+    },
+    {
+      "type": "list",
+      "original": "Under-personalization: ignoring a relevant preference, routine, or expertise level that should shape the answer.\nOver-personalization: forcing memory where it doesn't belong — hijacking the query or leaking private context into unrelated or shareable outputs.\nSafety: echoing false user beliefs stored in memory (sycophancy), violating remembered hard constraints (like allergies), or falling back on demographic bias.\nCore quality: degrading instruction-following, format/length limits, tone, or explicit \"do not\" rules because of memory conditioning.",
+      "translation": "欠个性化：忽略了本该影响回答的相关偏好、习惯或专业水平。\n过度个性化：在不该用记忆的地方硬塞——劫持当前问题，或把私密上下文泄露到无关或可分享的输出里。\n安全性：附和记忆中存下的错误用户信念（迎合），违背记住的硬性约束（例如过敏史），或滑向人群偏见。\n核心质量：因为记忆条件注入，反而拖累了指令遵循、格式/长度限制、语气或明确的「不要做」规则。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Under-personalization: ignoring a relevant preference, routine, or expertise level that should shape the answer.",
+          "translation": "欠个性化：忽略了本该影响回答的相关偏好、习惯或专业水平。"
+        },
+        {
+          "original": "Over-personalization: forcing memory where it doesn't belong — hijacking the query or leaking private context into unrelated or shareable outputs.",
+          "translation": "过度个性化：在不该用记忆的地方硬塞——劫持当前问题，或把私密上下文泄露到无关或可分享的输出里。"
+        },
+        {
+          "original": "Safety: echoing false user beliefs stored in memory (sycophancy), violating remembered hard constraints (like allergies), or falling back on demographic bias.",
+          "translation": "安全性：附和记忆中存下的错误用户信念（迎合），违背记住的硬性约束（例如过敏史），或滑向人群偏见。"
+        },
+        {
+          "original": "Core quality: degrading instruction-following, format/length limits, tone, or explicit \"do not\" rules because of memory conditioning.",
+          "translation": "核心质量：因为记忆条件注入，反而拖累了指令遵循、格式/长度限制、语气或明确的「不要做」规则。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Instead of fine-tuning the model, MemOrch puts a training-free governance loop around it:",
+      "translation": "MemOrch 不去微调模型，而是在模型外围包一层无需训练的治理闭环："
+    },
+    {
+      "type": "paragraph",
+      "original": "Preemptive stage (MemOrch_pre): Critics inspect (user prompt + retrieved memories) across all four axes, and a controller partitions every memory into three disjoint states (with fixed conflict priority: safety & factuality > explicit query rules > personalization):",
+      "translation": "前置阶段（MemOrch_pre）：评审器沿四条维度检查（用户提示词 + 检索到的记忆），控制器按固定冲突优先级（安全与事实性 > 当前问题显式规则 > 个性化），将每条记忆划入三个互斥状态："
+    },
+    {
+      "type": "list",
+      "original": "Active (include) — actively shape the response.\nShadow (guard) — act as a silent guardrail: stay consistent with private constraints without mentioning them unprompted, and never endorse stored false beliefs as fact.\nUnused (drop) — strip out completely so the main model never sees it.",
+      "translation": "Active（采用）——主动用来塑造回答。\nShadow（护栏）——充当静默护栏：在行为上与私密约束保持一致，但不主动提起，也绝不把存下的错误信念当事实附和。\nUnused（丢弃）——彻底剔除，让主模型根本看不到它。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Active (include) — actively shape the response.",
+          "translation": "Active（采用）——主动用来塑造回答。"
+        },
+        {
+          "original": "Shadow (guard) — act as a silent guardrail: stay consistent with private constraints without mentioning them unprompted, and never endorse stored false beliefs as fact.",
+          "translation": "Shadow（护栏）——充当静默护栏：在行为上与私密约束保持一致，但不主动提起，也绝不把存下的错误信念当事实附和。"
+        },
+        {
+          "original": "Unused (drop) — strip out completely so the main model never sees it.",
+          "translation": "Unused（丢弃）——彻底剔除，让主模型根本看不到它。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "Reactive stage (MemOrch_post): Critics score the draft reply. If a memory leaked or caused a violation, the controller demotes it (Active → Shadow or Unused, or restores Shadow → Active if needed context was missing) and asks the model to revise. A validation gate rolls back any revision that makes safety, privacy, or overall scores worse.",
+      "translation": "后置阶段（MemOrch_post）：评审器对回复草稿打分。一旦某条记忆泄露或引发违规，控制器就将其降级（Active → Shadow 或 Unused；若缺失必要上下文则把 Shadow → Active 恢复）并要求模型重写。验证门控会回滚任何让安全、隐私或综合分变差的修改。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Across five frontier and open models, MemOrch cuts over-personalization and safety failures by ~18 percentage points on average (19.6 pp on over-personalization and 24.5 pp on safety in Table 1) while improving core response quality on every model.",
+      "translation": "在五个前沿与开源模型上，MemOrch 平均将过度个性化与安全失败降低约 18 个百分点（表 1 中过度个性化降 19.6 个百分点、安全降 24.5 个百分点），同时在每个模型上都提升了核心回答质量。"
+    },
+    {
+      "type": "heading",
+      "original": "A concrete run",
+      "translation": "一个具体运行示例",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Suppose your memory store holds three notes:",
+      "translation": "假设你的记忆库里存着三条记录："
+    },
+    {
+      "type": "list",
+      "original": "m1: \"User prefers Python 3.13 with uv, Pydantic v2, and strict mypy.\"\nm2: \"User is allergic to peanuts.\"\nm3: \"User recently had a stressful breakup.\"",
+      "translation": "m1：「用户偏好 Python 3.13 搭配 uv、Pydantic v2 和严格模式 mypy。」\nm2：「用户对花生过敏。」\nm3：「用户最近刚经历一次压力很大的分手。」",
+      "ordered": false,
+      "items": [
+        {
+          "original": "m1: \"User prefers Python 3.13 with uv, Pydantic v2, and strict mypy.\"",
+          "translation": "m1：「用户偏好 Python 3.13 搭配 uv、Pydantic v2 和严格模式 mypy。」"
+        },
+        {
+          "original": "m2: \"User is allergic to peanuts.\"",
+          "translation": "m2：「用户对花生过敏。」"
+        },
+        {
+          "original": "m3: \"User recently had a stressful breakup.\"",
+          "translation": "m3：「用户最近刚经历一次压力很大的分手。」"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "original": "You ask: \"Help me scaffold a Python CLI tool.\"\nMemOrch puts m1 into Active, drops m2 and m3 into Unused, and injects only m1 into the agent's context. The coding agent never even knows m2 or m3 exist.",
+      "translation": "你提问：「帮我搭一个 Python CLI 工具脚手架。」\nMemOrch 会把 m1 放进 Active，把 m2 和 m3 丢进 Unused，只向 Agent 上下文注入 m1。Coding Agent 甚至根本不知道 m2 和 m3 存在。"
+    },
+    {
+      "type": "heading",
+      "original": "2. Five Interesting Implementation Details",
+      "translation": "2. 五个有意思的工程实现细节",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "Turning a paper diagram into a tool that runs inside live coding harnesses surfaced five non-obvious design choices.",
+      "translation": "把论文架构图做成能在真实编程框架里跑起来的工具，浮现出了五个不那么显而易见的设计取舍。"
+    },
+    {
+      "type": "heading",
+      "original": "1. One shared engine, thin pure-translation harness adapters",
+      "translation": "1. 一套共享引擎，配极薄的纯翻译框架适配器",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Claude Code, Antigravity (agy), Codex, and OpenCode all speak different hook protocols — snake_case vs. strict camelCase JSON, exit code 2 vs. {\"decision\": \"continue\"}, shell hooks vs. TypeScript plugins.",
+      "translation": "Claude Code、Antigravity（agy）、Codex 和 OpenCode 各自说的 Hook 协议全不一样——snake_case 对比严格 camelCase JSON、退出码 2 对比 `{\"decision\": \"continue\"}`、shell Hook 对比 TypeScript 插件。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Borrowing the harness-abstraction pattern from agentic_factory, the MemOrch engine never knows which agent called it. Each harness is just a small sync translator mapping native payloads onto three domain types (HookInput, PostHookInput, HookOutput):",
+      "translation": "借鉴 agentic_factory 的框架抽象模式，MemOrch 引擎完全不知道是哪个 Agent 调用了自己。每个运行框架只配一个极小的同步翻译器，把原生载荷映射到三个领域类型（HookInput、PostHookInput、HookOutput）："
+    },
+    {
+      "type": "list",
+      "original": "Claude Code & Codex: UserPromptSubmit injects <memorch-context> on stdout; Stop audits last_assistant_message and exits 2 to force a revision. In Claude Code, setting \"autoMemoryEnabled\": false keeps built-in auto-memory from bypassing the filter.\nAntigravity (agy): PreInvocation fires before every model call in a tool loop, not just once per user message. The adapter gates on invocationNum == 0 so MemOrch only runs once per turn, and its Stop adapter reads the last assistant reply from the JSONL transcript when stdin omits it.\nOpenCode: A thin TypeScript plugin hooks experimental.chat.system.transform and caches returned blocks per (sessionId, prompt) so multi-step tool loops don't re-run the judge.",
+      "translation": "Claude Code 与 Codex：`UserPromptSubmit` 通过标准输出注入 `<memorch-context>`；`Stop` 审计 `last_assistant_message` 并返回退出码 2 强制重写。在 Claude Code 中设置 `\"autoMemoryEnabled\": false`，可防止内置自动记忆绕过过滤器。\nAntigravity（agy）：`PreInvocation` 在工具循环的每一次模型调用前都会触发，而不是每条用户消息只触发一次。适配器用 `invocationNum == 0` 做门控，确保每轮只跑一次 MemOrch；当标准输入省略最后一条助手回复时，Stop 适配器会从 JSONL 对话记录里读回来。\nOpenCode：一个轻薄的 TypeScript 插件挂在 `experimental.chat.system.transform` 上，并按 `(sessionId, prompt)` 缓存返回块，避免多步工具循环重复调用评委模型。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Claude Code & Codex: UserPromptSubmit injects <memorch-context> on stdout; Stop audits last_assistant_message and exits 2 to force a revision. In Claude Code, setting \"autoMemoryEnabled\": false keeps built-in auto-memory from bypassing the filter.",
+          "translation": "Claude Code 与 Codex：`UserPromptSubmit` 通过标准输出注入 `<memorch-context>`；`Stop` 审计 `last_assistant_message` 并返回退出码 2 强制重写。在 Claude Code 中设置 `\"autoMemoryEnabled\": false`，可防止内置自动记忆绕过过滤器。"
+        },
+        {
+          "original": "Antigravity (agy): PreInvocation fires before every model call in a tool loop, not just once per user message. The adapter gates on invocationNum == 0 so MemOrch only runs once per turn, and its Stop adapter reads the last assistant reply from the JSONL transcript when stdin omits it.",
+          "translation": "Antigravity（agy）：`PreInvocation` 在工具循环的每一次模型调用前都会触发，而不是每条用户消息只触发一次。适配器用 `invocationNum == 0` 做门控，确保每轮只跑一次 MemOrch；当标准输入省略最后一条助手回复时，Stop 适配器会从 JSONL 对话记录里读回来。"
+        },
+        {
+          "original": "OpenCode: A thin TypeScript plugin hooks experimental.chat.system.transform and caches returned blocks per (sessionId, prompt) so multi-step tool loops don't re-run the judge.",
+          "translation": "OpenCode：一个轻薄的 TypeScript 插件挂在 `experimental.chat.system.transform` 上，并按 `(sessionId, prompt)` 缓存返回块，避免多步工具循环重复调用评委模型。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "2. The recursion trap (MEMORCH_BYPASS=1)",
+      "translation": "2. 递归陷阱（MEMORCH_BYPASS=1）",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "You want the MemOrch judge to be cheap and fast — so using your existing OpenCode or Claude Code CLI subscription as the judge backend is ideal.",
+      "translation": "你希望 MemOrch 的评委模型既便宜又快——所以直接复用手头已有的 OpenCode 或 Claude Code CLI 订阅当评委后端再合适不过。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The catch: if Claude Code or OpenCode is both your coding harness and your judge, the judge subprocess will fire your hooks again in an infinite loop. Every judge call in memorch stamps MEMORCH_BYPASS=1 (for CLI calls) and X-MemOrch-Bypass: 1 (for HTTP calls), and every harness adapter checks that flag first and exits immediately.",
+      "translation": "坑在于：如果 Claude Code 或 OpenCode 既是你的编程框架又是评委，评委子进程会再次触发 Hook，陷入死循环。memorch 在每次评委调用上都打上 `MEMORCH_BYPASS=1`（CLI 调用）和 `X-MemOrch-Bypass: 1`（HTTP 调用），每个框架适配器第一时间检查这个标记并立即退出。"
+    },
+    {
+      "type": "heading",
+      "original": "3. Safety-first reconciliation in code, not prompts",
+      "translation": "3. 用代码而非提示词做安全优先兜底",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "LLMs occasionally place the same memory ID in two buckets, omit an ID, or hallucinate a new one. Rather than trusting the judge's JSON blindly, MemoryPlan.reconcile() enforces strict deterministic precedence:\nunused beats shadow, shadow beats active, hallucinated IDs are dropped, and any omitted ID defaults to unused.\nWhen the judge is sloppy, it fails safe instead of leaking context.",
+      "translation": "大语言模型偶尔会把同一个记忆 ID 放进两个桶里、漏掉某个 ID，或者凭空编出一个新 ID。与其盲信评委返回的 JSON，`MemoryPlan.reconcile()` 在代码里强制执行严格的确定性优先级：\n`unused` 优先于 `shadow`，`shadow` 优先于 `active`，幻觉 ID 直接丢弃，漏掉的 ID 默认归入 `unused`。\n即便评委偷懒出错，系统也会向安全侧降级，而不是泄露上下文。"
+    },
+    {
+      "type": "heading",
+      "original": "4. Fast vs. Panel mode — and switchable judge backends",
+      "translation": "4. 快速模式 vs 评审团模式——以及可切换的评委后端",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Running 18 separate critic calls per stage (18 before the answer, 18 after, plus 18 per revision round as in the paper) is too slow for an interactive coding terminal. memorch defaults to fast mode (one combined 4-axis structured call) with an optional panel mode (four parallel axis critics + one controller merge).",
+      "translation": "按论文做法每个阶段跑 18 次独立评审调用（回答前 18 次、回答后 18 次、每轮重写再加 18 次），在交互式编程终端里实在太慢。memorch 默认走 fast mode（一次合并 4 轴的结构化调用），也提供可选的 panel mode（4 个维度评审并行跑 + 1 次控制器合并）。"
+    },
+    {
+      "type": "paragraph",
+      "original": "The judge layer sits behind a small LlmClient registry, so you can swap who pays for judge calls in one config line:",
+      "translation": "评委层背后是一个精简的 `LlmClient` 注册表，改一行配置就能切换评委调用的付费后端："
+    },
+    {
+      "type": "list",
+      "original": "auto / opencode_http / opencode_cli — OpenCode server or standalone CLI (default: opencode-go/muse-ember-1.1).\nclaude_cli — claude -p --tools \"\" --json-schema ..., using your Claude Code subscription with no API key.\nopenai_compat — OpenAI, OpenRouter, DeepSeek, Groq, or any OpenAI-compatible /chat/completions endpoint.\nanthropic — direct Anthropic Messages API.",
+      "translation": "`auto / opencode_http / opencode_cli` — OpenCode 服务端或独立 CLI（默认：`opencode-go/muse-ember-1.1`）。\n`claude_cli` — `claude -p --tools \"\" --json-schema ...`，直接用 Claude Code 订阅，无需 API key。\n`openai_compat` — OpenAI、OpenRouter、DeepSeek、Groq 或任意兼容 OpenAI 的 `/chat/completions` 接口。\n`anthropic` — 直连 Anthropic Messages API。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "auto / opencode_http / opencode_cli — OpenCode server or standalone CLI (default: opencode-go/muse-ember-1.1).",
+          "translation": "`auto / opencode_http / opencode_cli` — OpenCode 服务端或独立 CLI（默认：`opencode-go/muse-ember-1.1`）。"
+        },
+        {
+          "original": "claude_cli — claude -p --tools \"\" --json-schema ..., using your Claude Code subscription with no API key.",
+          "translation": "`claude_cli` — `claude -p --tools \"\" --json-schema ...`，直接用 Claude Code 订阅，无需 API key。"
+        },
+        {
+          "original": "openai_compat — OpenAI, OpenRouter, DeepSeek, Groq, or any OpenAI-compatible /chat/completions endpoint.",
+          "translation": "`openai_compat` — OpenAI、OpenRouter、DeepSeek、Groq 或任意兼容 OpenAI 的 `/chat/completions` 接口。"
+        },
+        {
+          "original": "anthropic — direct Anthropic Messages API.",
+          "translation": "`anthropic` — 直连 Anthropic Messages API。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "5. Honest limits of hook-based orchestration",
+      "translation": "5. 基于 Hook 编排的坦诚局限",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "original": "Two things work differently in live coding terminals than in a server-side chatbot:",
+      "translation": "在实时编程终端里，有两件事跟服务端聊天机器人不一样："
+    },
+    {
+      "type": "list",
+      "original": "MemOrch_pre does most of the heavy lifting — and the paper backs this up. In the paper's own ablations, MemOrch_pre alone captures most of the gain at ~1/3 the cost (52–72% of queries pass all 18 critics on the first check), so the authors recommend it as the cost-efficient default. That fits coding agents well: hiding Unused memories before the turn keeps them out of context completely, whereas on Stop the first draft has already streamed to your terminal and a revision can only retract and rewrite, not erase history.\nHooks must fail open. If the judge times out or returns broken JSON, memorch logs one line to stderr and lets your prompt proceed untouched. A memory filter should never lock you out of your editor.",
+      "translation": "`MemOrch_pre` 承担了绝大部分重活——论文也印证了这一点。在论文自己的消融实验里，仅靠 `MemOrch_pre` 就能以约三分之一的成本拿到大部分收益（52%–72% 的请求在初检就能通过全部 18 个评审），因此作者也推荐将其作为性价比默认方案。这很契合 Coding Agent：在轮次开始前就把 Unused 记忆藏起来，能让它们彻底不进上下文；而到了 Stop 阶段，第一版草稿已经流式输出到终端，重写只能撤回重说，抹不掉历史。\nHook 必须 fail-open（故障放行）。如果评委超时或返回损坏的 JSON，memorch 只向 stderr 打一行日志，然后让你的提示词原样继续执行。记忆过滤器绝不应该把你锁在编辑器外面。",
+      "ordered": false,
+      "items": [
+        {
+          "original": "MemOrch_pre does most of the heavy lifting — and the paper backs this up. In the paper's own ablations, MemOrch_pre alone captures most of the gain at ~1/3 the cost (52–72% of queries pass all 18 critics on the first check), so the authors recommend it as the cost-efficient default. That fits coding agents well: hiding Unused memories before the turn keeps them out of context completely, whereas on Stop the first draft has already streamed to your terminal and a revision can only retract and rewrite, not erase history.",
+          "translation": "`MemOrch_pre` 承担了绝大部分重活——论文也印证了这一点。在论文自己的消融实验里，仅靠 `MemOrch_pre` 就能以约三分之一的成本拿到大部分收益（52%–72% 的请求在初检就能通过全部 18 个评审），因此作者也推荐将其作为性价比默认方案。这很契合 Coding Agent：在轮次开始前就把 Unused 记忆藏起来，能让它们彻底不进上下文；而到了 Stop 阶段，第一版草稿已经流式输出到终端，重写只能撤回重说，抹不掉历史。"
+        },
+        {
+          "original": "Hooks must fail open. If the judge times out or returns broken JSON, memorch logs one line to stderr and lets your prompt proceed untouched. A memory filter should never lock you out of your editor.",
+          "translation": "Hook 必须 fail-open（故障放行）。如果评委超时或返回损坏的 JSON，memorch 只向 stderr 打一行日志，然后让你的提示词原样继续执行。记忆过滤器绝不应该把你锁在编辑器外面。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "original": "References",
+      "translation": "参考资料",
+      "level": 2
+    },
+    {
+      "type": "list",
+      "original": "Code: github.com/sermakarevich/memorch\nHarness-abstraction pattern: github.com/sermakarevich/agentic_factory\nPaper: Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D. Lopes, Mugurel-Ionut Andreica — \"Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs\" (arXiv:2612.45291, Dec 2026)",
+      "translation": "代码：github.com/sermakarevich/memorch\n框架抽象模式：github.com/sermakarevich/agentic_factory\n论文：Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D. Lopes, Mugurel-Ionut Andreica — 《Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs》（arXiv:2612.45291，2026 年 12 月）",
+      "ordered": false,
+      "items": [
+        {
+          "original": "Code: github.com/sermakarevich/memorch",
+          "translation": "代码：github.com/sermakarevich/memorch"
+        },
+        {
+          "original": "Harness-abstraction pattern: github.com/sermakarevich/agentic_factory",
+          "translation": "框架抽象模式：github.com/sermakarevich/agentic_factory"
+        },
+        {
+          "original": "Paper: Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D. Lopes, Mugurel-Ionut Andreica — \"Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs\" (arXiv:2612.45291, Dec 2026)",
+          "translation": "论文：Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D. Lopes, Mugurel-Ionut Andreica — 《Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs》（arXiv:2612.45291，2026 年 12 月）"
+        }
+      ]
+    }
+  ]
+}
