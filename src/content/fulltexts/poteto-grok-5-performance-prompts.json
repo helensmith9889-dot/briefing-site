@@ -1,0 +1,22 @@
+{
+  "slug": "poteto-grok-5-performance-prompts",
+  "canonicalUrl": "https://x.com/poteto/status/2139142978375463208",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "new fav grok 5 perf prompts:",
+      "translation": "最近最喜欢的 Grok 5 性能优化提示词："
+    },
+    {
+      "type": "paragraph",
+      "original": "Do the hard, right thing. Reject workarounds, embrace the pain, and fix root causes. Caching, timeouts, limits, caps are a crutch until the code is fast.",
+      "translation": "做难但正确的事。拒绝权宜补丁，迎难而上，修复根本原因。在代码本身真正变快之前，缓存、超时、限流、上限都只是拐杖。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Push to the limits of physics. On hot paths and scale, never accept the first working result. Compute hardware limits in bandwidth, cycles, cores, or frame time, iterate hard until near them, and keep only measured gains. Leave cold bugfixes simple.",
+      "translation": "逼近物理极限。在热路径和规模化场景上，绝不接受第一个“能跑通”的结果。按带宽、CPU 周期、核心数或帧时间算出硬件上限，狠狠迭代直到逼近上限，且只保留有实测收益的改动。冷门的 bug 修复则保持简单。"
+    }
+  ]
+}
