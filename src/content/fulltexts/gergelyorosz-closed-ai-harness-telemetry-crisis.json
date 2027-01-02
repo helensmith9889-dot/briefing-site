@@ -1,0 +1,82 @@
+{
+  "slug": "gergelyorosz-closed-ai-harness-telemetry-crisis",
+  "canonicalUrl": "https://x.com/GergelyOrosz/status/2139013640665571631",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Closed source AI harness apps (Claude apps, Codex desktop, earlier Grok CLI) all uploaded data they never told you they did until caught red handed",
+      "translation": "闭源的 AI Harness 应用（Claude 系列应用、Codex 桌面端、早期的 Grok CLI）全都干过在没告知你的情况下上传数据的事，直到被当场抓包。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Using a closed source harness is a simply a risk",
+      "translation": "使用闭源 Harness 本身就是一种风险。"
+    },
+    {
+      "type": "paragraph",
+      "original": "I cannot see enterprises serious about security not move to open source ones (they can audit) and/or build their own",
+      "translation": "我很难想象真正重视安全的企业不会转向开源方案（至少自己能审计）或者干脆自研。"
+    },
+    {
+      "type": "paragraph",
+      "original": "“Trust me bro” clearly doesn’t work not with Anthropic, now with OpenAI, not with SpaceX",
+      "translation": "“相信我兄弟”这套明显行不通——在 Anthropic 身上行不通，现在在 OpenAI 身上行不通，在 SpaceX 身上也行不通。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Codex CLI is trustworthy exactly because it’s open source (and thus auditable)",
+      "translation": "Codex CLI 之所以值得信任，恰恰因为它是开源的（从而可审计）。"
+    },
+    {
+      "type": "paragraph",
+      "original": "OpenCode, T3Code, Pi and others gaining rapid popularity also because of this. You don’t get surprises with them like the closed apps regularly deliver",
+      "translation": "OpenCode、T3Code、Pi 等工具迅速走红也有这个原因。用它们不会像用闭源应用那样隔三岔五收到“惊吓”。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "And there are no “good guys” here. Anthropic spent years convincing everyone they care about “safety” and “security” and have proved to ship the most spyware.",
+      "translation": "这里面没有什么“好人”。Anthropic 花了好几年让所有人相信他们重视“安全”与“隐私”，结果反而被证明夹带了最多类间谍软件式的采集。"
+    },
+    {
+      "type": "paragraph",
+      "original": "But the other players also offer nothing to trust for their closed source apps",
+      "translation": "但其他几家在各自的闭源应用上同样拿不出什么值得信任的东西。"
+    },
+    {
+      "type": "paragraph",
+      "original": "I assume these closed source apps will be targeted at indie devs and small businesses that don’t care much about security (but do care about the discounted pricing). Enterprise where security it baseline has no reason to allow any of these apps to- there will be more open source alternatives and building your own also not that big of a deal when you’re a larger company (in fact a motivating task for a few engineers!)",
+      "translation": "我预计这些闭源应用以后主要面向不太在意安全、但很在意折扣价格的独立开发者和小企业。而在把安全当底线的企业里，没有任何理由放行这些应用——开源替代品会越来越多，而且对大公司来说自己搭一套也不是多大的工程（对几个工程师来说反而是个挺提士气的活！）。"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "And yes, interesting opportunity for closed source vendors that are NOT frontier labs and their goal is to give the most performant + (from the POV of the customer) secure harness. Amp, Factory, others",
+      "translation": "没错，这对那些不是前沿模型实验室、专门致力于提供最高性能且（从客户视角）最安全 Harness 的闭源厂商来说也是个有意思的机会，比如 Amp、Factory 等。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Their pitch will be “you cannot trust labs - see examples - but can trust us”",
+      "translation": "它们的卖点会是：“你们信不过那些实验室——看看这些前车之鉴——但可以信我们。”"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "quote",
+      "original": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with the team on all the questions around user privacy and our anti-fraud systems the past few days. It’s been a tough process, and we’ve found some mistakes. I feel those deeply as the head of engineering, and I want to personally apologize for them.\n\nMy personal mission is for Claude to be the most dependable AI. I want to make sure that when you use our products, you not only get to build the future, but that you also feel safe and supported in that. We didn’t meet that bar on this front - we disclosed two privacy incidents in the past week, you probably read about them somewhere else before you heard from us directly, and we were too slow in our communication with you.\n\nHere's what you can expect from us over the next few days and weeks:\n\n- We’ll publish a set of principles on how we'll operate around user privacy that you can hold us to. These might start small but will grow.\n- We’re auditing all our vendor relationships right now, and will report any findings.\n- We’re auditing our own data collection practices and removing anything we don’t need, and we’ll be transparent with our users about what we need and how we collect it.\n- We’re increasing our staffing and infrastructure investments in this area so we no longer run into this entire class of problems.",
+      "translation": "大家好，我是 Rahul Patil，负责 Anthropic 的工程团队。过去几天我一直和团队深入排查围绕用户隐私和反欺诈系统的所有问题。这个过程很艰难，我们确实发现了一些失误。作为工程负责人我深感自责，想就这些失误亲自道歉。\n\n我个人的使命是让 Claude 成为最值得信赖的 AI。我希望你在使用我们产品时，不仅能创造未来，也能感到安全、有保障。我们在这一点上没有达标——过去一周我们披露了两起隐私事故，你很可能是在从我们这里直接听说之前就已经在别处看到了消息，我们的沟通确实太慢了。\n\n接下来几天和几周，你可以期待我们做以下几件事：\n\n- 发布一套关于我们如何处理用户隐私的运营原则，供大家监督。起初可能规模不大，但会逐步完善。\n- 正在全面审计所有第三方供应商关系，并公布任何发现。\n- 正在审计我们自身的数据收集实践，移除所有不必要的数据采集，并向用户透明说明我们需要什么以及如何收集。\n- 加大在这一领域的人员和基础设施投入，确保不再出现这一整类问题。"
+    }
+  ]
+}

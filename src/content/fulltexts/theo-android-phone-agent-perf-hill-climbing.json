@@ -1,0 +1,39 @@
+{
+  "slug": "theo-android-phone-agent-perf-hill-climbing",
+  "canonicalUrl": "https://x.com/theo/status/2139155422548500778",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "I gave my agents a shitty Android phone to hill climb perf fixes on. I had no idea how slow our app was before 😭",
+      "translation": "我给自己的 Agent 配了一部很烂的安卓手机，让它们在上面一步步爬山优化性能。我以前根本不知道我们的应用原来这么慢 😭"
+    },
+    {
+      "type": "paragraph",
+      "original": "Got from 74 second full loads to ~8s. I think I can get it under 3s.",
+      "translation": "全量加载时间已经从 74 秒降到了约 8 秒。我觉得还能压到 3 秒以内。"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha_OGiGbgAAhC5y.jpg",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Reminder: this is a test environment with 19 linked environments and half a terabyte of history, all on a phone that cost $100.",
+      "translation": "提醒一下：这是一个包含 19 个关联环境、半个 TB 历史数据的测试环境，而且全都跑在一部 100 美元的手机上。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Very unlikely anyone had an experience this bad before, but it should absolutely fly now :)",
+      "translation": "之前大概率没人遇到过这么惨的体验，但现在用起来应该会快到飞起 :)"
+    }
+  ]
+}

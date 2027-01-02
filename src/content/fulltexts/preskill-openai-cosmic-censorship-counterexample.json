@@ -1,0 +1,27 @@
+{
+  "slug": "preskill-openai-cosmic-censorship-counterexample",
+  "canonicalUrl": "https://x.com/preskill/status/2138807056434188412",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "I’m not completely sure, but (if correct) this recently announced result from OpenAI seems to settle in our favor a bet Kip Thorne and I made with Stephen Hawking in 1997 concerning cosmic censorship in general relativity.",
+      "translation": "我还不完全确定，但如果正确的话，OpenAI 最近公布的这项结果似乎将以有利于我们一方的结局，了结我和 Kip Thorne 在 1997 年与斯蒂芬·霍金就广义相对论中“宇宙监督猜想”打下的赌约。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Kip has remarked that the bet is intended as “a challenge to the next generation of physicists.” Neither one of us anticipated what that next generation would be.",
+      "translation": "Kip 曾说过，这个赌约意在作为“给下一代物理学家的挑战”。我们俩谁也没想到，这“下一代”竟会是这样。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Happy New Year, everyone!",
+      "translation": "祝大家新年快乐！"
+    },
+    {
+      "type": "paragraph",
+      "original": "The paper: https://www.alphaxiv.org/abs/2612.cosmic-censorship.pdf\nThe bet: https://www.preskill.caltech.edu/new_naked_bet.html",
+      "translation": "论文：https://www.alphaxiv.org/abs/2612.cosmic-censorship.pdf\n赌约原文：https://www.preskill.caltech.edu/new_naked_bet.html"
+    }
+  ]
+}

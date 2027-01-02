@@ -1,0 +1,96 @@
+{
+  "slug": "mattpocockuk-7-experiments-on-pat-leave",
+  "canonicalUrl": "https://x.com/mattpocockuk/status/2138921198729719829",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "7 things I messed about while I was away on pat leave:",
+      "translation": "休陪产假期间折腾的 7 件事："
+    },
+    {
+      "type": "list",
+      "original": "Formal verification (TLA+, Quint etc) seems fantastic but there are many pitfalls. But there's a variant of SDD in there I can really get behind. Layer property testing on top to prevent spec drift and you've got a stew going.",
+      "translation": "形式化验证（TLA+、Quint 等）看起来很棒，但坑也不少。不过里面有一种规格驱动开发（SDD）的变体我很认可。在上面再叠加一层属性测试（property testing）来防止规格与实现漂移，这就很像样了。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Formal verification (TLA+, Quint etc) seems fantastic but there are many pitfalls. But there's a variant of SDD in there I can really get behind. Layer property testing on top to prevent spec drift and you've got a stew going.",
+          "translation": "形式化验证（TLA+、Quint 等）看起来很棒，但坑也不少。不过里面有一种规格驱动开发（SDD）的变体我很认可。在上面再叠加一层属性测试（property testing）来防止规格与实现漂移，这就很像样了。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Built https://github.com/mattpocock/cookout, a collaboration board for your agents (local or remote!). It has run 100% of my agent sessions since late November.",
+      "translation": "做了 https://github.com/mattpocock/cookout，一个给你的 Agent 用的协作看板（本地和远程都支持！）。从 11 月底以来，我 100% 的 Agent 会话都在上面跑。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Built https://github.com/mattpocock/cookout, a collaboration board for your agents (local or remote!). It has run 100% of my agent sessions since late November.",
+          "translation": "做了 https://github.com/mattpocock/cookout，一个给你的 Agent 用的协作看板（本地和远程都支持！）。从 11 月底以来，我 100% 的 Agent 会话都在上面跑。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Trialled replacing all blocking code review with decision reviews. https://github.com/mattpocock/skills/pull/1622 It makes decisions, not code, the unit of review. Loving it so far but needs tuning.",
+      "translation": "试验把所有阻塞式的代码评审换成“决策评审”（https://github.com/mattpocock/skills/pull/1622）。它把评审的单位从代码变成了决策。目前体验很喜欢，但还需要继续调优。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Trialled replacing all blocking code review with decision reviews. https://github.com/mattpocock/skills/pull/1622 It makes decisions, not code, the unit of review. Loving it so far but needs tuning.",
+          "translation": "试验把所有阻塞式的代码评审换成“决策评审”（https://github.com/mattpocock/skills/pull/1622）。它把评审的单位从代码变成了决策。目前体验很喜欢，但还需要继续调优。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Ran a huge long-running experiment to find an autocompaction window I was happy with. 300K on Opus 5.6 seems great. /chief-of-staff is now /ea, by the way.",
+      "translation": "跑了一场大规模长时间实验，想找到一个让我满意的自动压缩上下文窗口（autocompaction window）。Opus 5.6 设在 300K 效果不错。顺便一提，/chief-of-staff 现在改名叫 /ea 了。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Ran a huge long-running experiment to find an autocompaction window I was happy with. 300K on Opus 5.6 seems great. /chief-of-staff is now /ea, by the way.",
+          "translation": "跑了一场大规模长时间实验，想找到一个让我满意的自动压缩上下文窗口（autocompaction window）。Opus 5.6 设在 300K 效果不错。顺便一提，/chief-of-staff 现在改名叫 /ea 了。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "Had a lot of time to nail the VECTOR method - my 6-step process for delegating non-coding work to AI. More details soon.",
+      "translation": "有充足时间把 VECTOR 方法打磨成型了——这是我把非编码工作委派给 AI 的 6 步流程。更多细节很快公布。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "Had a lot of time to nail the VECTOR method - my 6-step process for delegating non-coding work to AI. More details soon.",
+          "translation": "有充足时间把 VECTOR 方法打磨成型了——这是我把非编码工作委派给 AI 的 6 步流程。更多细节很快公布。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "I successfully didn't log into X for a month and didn't miss it. An agent (on cookout) ran daily and curated me a playlist of talks which I watched religiously. I feel MORE up to date than when I was checking X daily (the playlist: https://www.youtube.com/watch?v=dYh7TQkuYFE&list=PLCHWqXZ-4dH0)",
+      "translation": "成功做到一个月没登录 X，而且一点也不想念。一个跑在 cookout 上的 Agent 每天给我精选一份演讲播放列表，我期期不落地看完了。我觉得自己比以前天天刷 X 时跟得更紧（播放列表：https://www.youtube.com/watch?v=dYh7TQkuYFE&list=PLCHWqXZ-4dH0）。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "I successfully didn't log into X for a month and didn't miss it. An agent (on cookout) ran daily and curated me a playlist of talks which I watched religiously. I feel MORE up to date than when I was checking X daily (the playlist: https://www.youtube.com/watch?v=dYh7TQkuYFE&list=PLCHWqXZ-4dH0)",
+          "translation": "成功做到一个月没登录 X，而且一点也不想念。一个跑在 cookout 上的 Agent 每天给我精选一份演讲播放列表，我期期不落地看完了。我觉得自己比以前天天刷 X 时跟得更紧（播放列表：https://www.youtube.com/watch?v=dYh7TQkuYFE&list=PLCHWqXZ-4dH0）。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "original": "I made big plans for this year. 2027 is going to be great.",
+      "translation": "为今年定了大计划。2027 年会很精彩。",
+      "ordered": true,
+      "items": [
+        {
+          "original": "I made big plans for this year. 2027 is going to be great.",
+          "translation": "为今年定了大计划。2027 年会很精彩。"
+        }
+      ]
+    }
+  ]
+}

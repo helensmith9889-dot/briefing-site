@@ -1,0 +1,94 @@
+{
+  "slug": "mitsuhiko-agents-dont-hallucinate",
+  "canonicalUrl": "https://x.com/mitsuhiko/status/2138993534476980332",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "One pet peeve of mine is when people say that agents hallucinated something. LLMs might hallucinate, but coding agents do not and an LLMs ability to \"hallucinate\" can be very helpful to reverse engineer. I wrote about it. https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+      "translation": "我一直很反感别人说“Agent 产生幻觉了”。大模型可能会产生幻觉，但 Coding Agent 不会——而且大模型这种敢于“猜”的能力，拿来做逆向工程其实非常有用。我专门写了篇文章讲这件事：https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "“LLMs are bad at X” is a pretty common trope I see very often when it comes to people talking about what LLMs can do. I personally have adopted the view of “LLMs are good at everything that lends itself to in-context learning”, which turns out to be a ton.",
+      "translation": "谈论大模型能力时，“大模型不擅长 X”是我经常听到的老生常谈。我个人更认同另一种看法：“大模型擅长一切适合上下文内学习（in-context learning）的事”——而这类事其实多得惊人。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In-context learning is the ability of a model to adapt its behavior based on information in its current input. This can either come from the initial prompt or as a result of tool calls in the conversation history. In practice, it means that on current-generation models, a ton of problems can be solved with in-context learning even if they are completely unknown to the LLM.",
+      "translation": "上下文内学习指的是模型根据当前输入里的信息调整自身行为的能力。这些信息既可以来自初始提示词，也可以来自对话历史里的工具调用返回结果。在实践中，这意味着在当前这一代模型上，即便问题对大模型来说完全陌生，也有大量难题能靠上下文内学习解决。"
+    },
+    {
+      "type": "paragraph",
+      "original": "You can, for instance, create a novel programming language that compiles to native code and only present an LLM with a compiler and ask it to create the documentation for that language from the compiler alone. You can then either continue that conversation or prime it from that created documentation alone and you can have an agent program in it.",
+      "translation": "举个例子：你可以发明一门能编译成原生代码的全新编程语言，只把编译器本身交给大模型，让它单凭这个编译器写出语言文档。接着你既可以继续这段对话，也可以只拿它刚写出来的文档作为提示词，就能让 Agent 用这门新语言编程。"
+    },
+    {
+      "type": "heading",
+      "original": "How It Does It",
+      "translation": "它是怎么做到的",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "original": "This is a generally very reproducible situation that you can try yourself. Have one agent and one model create your favorite language as per your specification and then pass that binary compiler to another model.",
+      "translation": "这是一个高度可复现的场景，你自己就能试。让一个 Agent 和一个模型按你的规格造出你喜欢的编程语言，然后把编译出来的二进制编译器交给另一个模型。"
+    },
+    {
+      "type": "paragraph",
+      "original": "It roughly goes like this: the model starts with the binary and will try to run it with --help to see what it has to work with. It then dumps the strings and symbols from the compiler and its runtime library if there is one.",
+      "translation": "过程大致如下：模型拿到二进制文件后，会先试着运行 `--help` 看看有哪些参数可用。接着它会从编译器和运行时库（如果有的话）里提取字符串和符号表。"
+    },
+    {
+      "type": "paragraph",
+      "original": "This gives away quite a bit; in particular, this will reveal keywords and error messages. In the case of a recent try I did, it also found the source of the standard library embedded in the binary. From the error messages alone it picked up that the language has operations with handlers, which it took for algebraic effects, and something called a “callback binding”.",
+      "translation": "这一步就能暴露出相当多信息，尤其是关键字和报错信息。在我最近一次尝试里，它还在二进制里翻出了嵌入的标准库源码。仅凭报错信息，它就判断出这门语言有带处理器的“operations”（它据此联想到代数效应），以及一种叫“callback binding（回调绑定）”的语法。"
+    },
+    {
+      "type": "paragraph",
+      "original": "From there, it starts guessing. Its first hello world compiled right away because it had just read the standard library. The callback binding was harder. It tried let x <- f();, let x = <- f(); and let (x) = f(); and the compiler rejected all of them. So it wrote a script that tried tokens in different positions and grouped the errors. One stood out: let fn (. A few programs later it had let fn(x: i64) -> i64 = f(3);, which is exactly what the language wants.",
+      "translation": "从这里开始它就上手猜了。它的第一个 hello world 一次就编译通过，因为刚才已经读过标准库源码。回调绑定要难得多。它先试了 `let x <- f();`、`let x = <- f();` 和 `let (x) = f();`，全被编译器拒了。于是它自己写了个脚本，把不同 token 放到不同位置批量尝试并按报错归类。其中一个结果很显眼：`let fn (`。又试了几个小程序后，它摸出了 `let fn(x: i64) -> i64 = f(3);`，这正是这门语言要求的写法。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Once it has something working, the model writes itself a script and runs tons of batches of tiny programs to answer questions about what works and doesn’t work. It immediately tried to figure out arithmetic, if integer overflows wrap, if recursive calls of local functions are possible and more.",
+      "translation": "一旦跑通了基础写法，模型就会给自己写脚本，成批运行大量微型程序来验证哪些能行、哪些不行。它立刻着手排查算术运算、整数溢出是否回绕、局部函数能不能递归调用等细节。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Unsurprisingly, not everything it writes compiles or runs, but the mistakes tend to be recoverable. Every error it encountered, it utilized to narrow down the search. This shows in-context learning at work: the model knows a lot about languages already and it uses that for the guesses, but the answers to those guesses narrow down further tries and also supply it with truly novel information it has never seen before that it can use going forward.",
+      "translation": "不出所料，它写的东西并不是每次都能编译或运行，但犯的错大多可以恢复。它遇到的每一个报错，都被用来缩小搜索范围。这正是上下文内学习在发挥作用：模型本身已经懂很多编程语言，拿这些先验知识来猜；而每次猜测返回的真实结果，既帮它收窄后续尝试空间，又给它补充了它从未见过的新信息，供下一步继续使用。"
+    },
+    {
+      "type": "paragraph",
+      "original": "After about five minutes of trial and error the model knows enough to write an example program and preliminary documentation.",
+      "translation": "经过大约五分钟的试错，模型掌握的信息就足够写出示例程序和初版文档了。"
+    },
+    {
+      "type": "paragraph",
+      "original": "To give you an idea of what the model was up against, this is a small program that shows off some of the more unusual parts of the language:",
+      "translation": "为了让你直观感受模型面对的是什么难度，下面这段小程序展示了这门语言里比较反常规的部分："
+    },
+    {
+      "type": "code",
+      "original": "import \"std/io\";\nimport \"std/result\";\n\ntype Book = Empty | Entry(name: str, number: str, rest: Book);\n\n// An operation: it has no body, the caller's scope provides one.\nlet log: fn(str) -> unit;\n\nlet lookup = fn(book: Book, name: str) -> result.Result<str, str> {\n    match book {\n        Empty => result.Err(name + \" is not listed\"),\n        Entry(entry, number, rest) => if entry == name {\n            result.Ok(number)\n        } else {\n            lookup(rest, name)\n        },\n    }\n};\n\nlet connect = fn(book: Book, from: str, to: str) -> result.Result<unit, str> {\n    result.Ok(log(lookup(book, from)? + \" calls \" + lookup(book, to)?))\n};\n\nlet with_book = fn(use: fn(Book) -> i64) -> i64 {\n    use(Entry(\"Ada\", \"101\", Entry(\"Lin\", \"102\", Empty)))\n};\n\nlet main = fn() -> i64 {\n    // The rest of the block becomes the callback passed to with_book.\n    let fn(book: Book) -> i64 = with_book();\n    scope (log = fn(line: str) -> unit { io.write(line + \"\\n\"); }) {\n        spawn connect(book, \"Ada\", \"Lin\");\n        match await spawn connect(book, \"Lin\", \"Sam\") {\n            result.Ok(_) => (),\n            result.Err(message) => log(message),\n        }\n    }\n    0\n};",
+      "translation": null,
+      "lang": "text"
+    },
+    {
+      "type": "paragraph",
+      "original": "This language obviously borrows from many languages but crucially it does not map cleanly onto any one in particular. For example, functions only exist as let name = fn(...) -> T { ... };, sum types name their fields but are constructed and matched positionally and concurrency is structured through scope, spawn and await. There is only a while loop, generics are quite simplistic and there is the concept of “operations” which are functions that are dynamically injected into scopes. And there is special syntax for passing a function body as callable argument to another function (with_book).",
+      "translation": "这门语言显然借鉴了许多语言，但关键在于它并不能干净地对应到任何一门现成语言上。比如函数只能写成 `let name = fn(...) -> T { ... };`；和类型（sum types）虽给字段起了名，但构造和模式匹配都按位置进行；并发通过 `scope`、`spawn` 和 `await` 结构化管理；循环只有 `while`，泛型很简单，还有动态注入作用域的“operations”函数，以及把后续代码块作为回调参数传给另一个函数（如 `with_book`）的特殊语法。"
+    },
+    {
+      "type": "paragraph",
+      "original": "In a second session I asked it to write programs in the language from that documentation, and to fix the documentation where it turned out to be wrong.",
+      "translation": "在第二轮会话里，我让它根据这份文档用该语言写几个程序，如果发现文档有错就顺手改对。"
+    }
+  ]
+}

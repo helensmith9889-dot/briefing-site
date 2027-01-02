@@ -1,0 +1,78 @@
+{
+  "slug": "simonw-2026-year-of-tools-in-a-loop",
+  "canonicalUrl": "https://x.com/simonw/status/2139168975951196548",
+  "lang": "en",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "original": "Every year I attempt to summarize everything that happened in the world of LLMs in the past 12 months - 2026 was a LOT! Here's this year's round-up, which I'm calling \"The year of tools in a loop\" https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "translation": "每年我都会试着把过去 12 个月里大模型领域发生的一切做个总结——2026 年发生的事实在太多了！这是今年的年度盘点，我把它命名为“工具循环之年”：https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "I classify models in 3 buckets:",
+      "translation": "我把模型分成三类："
+    },
+    {
+      "type": "paragraph",
+      "original": "Agent-class models (Nov 2025) got good at driving tools in a loop",
+      "translation": "Agent 级模型（2025 年 11 月）：擅长在循环中驱动工具。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Goal-class (Fable 5, Opus 5.5, GPT-6 Astra, Jun 2026) are relentlessly proactive in chasing a goal",
+      "translation": "Goal 级模型（Fable 5、Opus 5.5、GPT-6 Astra，2026 年 6 月）：会不知疲倦地主动追逐目标。"
+    },
+    {
+      "type": "paragraph",
+      "original": "Imagination-class (Nov/Dec) can effectively build any software you can imagine!",
+      "translation": "Imagination 级模型（2026 年 11/12 月）：实际上几乎能做出你能想象到的任何软件！"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha_cP2GaIAACav9.jpg",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "Here's the table of contents for the rest of the article https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "translation": "这是文章其余部分的目录：https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha_eLbda4AAdlR-.png",
+      "alt": ""
+    },
+    {
+      "type": "thread_break",
+      "original": "",
+      "translation": null
+    },
+    {
+      "type": "paragraph",
+      "original": "I'm also finally ready to admit that the pelican benchmark may be saturated - here are the best pelicans from the end of 2025 compared to the best pelicans today",
+      "translation": "我也终于愿意承认，鹈鹕基准测试（pelican benchmark）可能已经饱和了——这是 2025 年底最好的鹈鹕画作与今天最好结果的对比"
+    },
+    {
+      "type": "image",
+      "original": "",
+      "translation": null,
+      "src": "https://pbs.twimg.com/media/Ha_epsdbgAAXnWe.jpg",
+      "alt": ""
+    }
+  ]
+}
